@@ -32,3 +32,18 @@ import CMBLean
 
 #print CMBLean.formal_direction_transverse
 #print axioms CMBLean.formal_direction_transverse
+
+#print CMBLean.diagonal_hasFDerivAt
+#print axioms CMBLean.diagonal_hasFDerivAt
+
+#print CMBLean.diagonal_fderiv
+#print axioms CMBLean.diagonal_fderiv
+
+#print CMBLean.diagonal_deriv_apply
+#print axioms CMBLean.diagonal_deriv_apply
+
+#print CMBLean.diagonal_deriv_radial
+#print axioms CMBLean.diagonal_deriv_radial
+
+#print CMBLean.diagonal_fderiv_screen
+#print axioms CMBLean.diagonal_fderiv_screen

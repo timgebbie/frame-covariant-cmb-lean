@@ -1,4 +1,4 @@
-# Frame-covariant CMB Lean certification — v1.3.0 (partial angular checkpoint)
+# Frame-covariant CMB Lean certification — v1.3.1 (partial angular checkpoint)
 
 The three algebraic pilots compile with Lean 4.19.0, Lake 5.0.0-6caaee8 and mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. All dependencies are fixed in lake-manifest.json. Twelve exported theorems have inspected types and axiom reports: propext, Classical.choice and Quot.sound only.
 
@@ -23,9 +23,21 @@ The theorem maps specify limited support for numbered equations, not equivalence
 
 ## Current situation
 
+v1.3.1 adds five analytic diagonal-derivative declarations, pending the new cloud build. They cover arbitrary finite rank including zero, without assuming symmetry or trace-freeness. No full claim or certificate group is closed.
+
 v1.2 is complete. v1.3 is in progress: eight screen/formal-derivative infrastructure declarations compiled successfully in cloud run 40324609098 at a9ac680a1133b47b32427ba315444f5d178fefbe. All 12 exported theorem types and axiom reports were inspected. This checkpoint does not close v1.3.
 
 The v1.2 pilot exit criterion has substantive evidence from successful cloud run 40286562295 at source commit 6ae80f19a3e4f6d57fe6d48f975a407683f444cd. v1.3 adds CMBLean/Angular.lean; the four pilot theorem statements and proofs are unchanged. The latest successful cloud run includes the entire project.
+
+### New analytic derivative declarations
+
+| Theorem | Equation support | Scope |
+|---|---|---|
+| `CMBLean.diagonal_hasFDerivAt` | (25) | Continuous multilinear diagonal; analytic ambient derivative |
+| `CMBLean.diagonal_fderiv` | (25) | Continuous multilinear diagonal; analytic ambient derivative |
+| `CMBLean.diagonal_deriv_apply` | (25) | Continuous multilinear diagonal; analytic ambient derivative |
+| `CMBLean.diagonal_deriv_radial` | (25) | Continuous multilinear diagonal; analytic ambient derivative |
+| `CMBLean.diagonal_fderiv_screen` | (26) | Continuous multilinear diagonal; analytic ambient derivative |
 
 ### Eight primary claims
 

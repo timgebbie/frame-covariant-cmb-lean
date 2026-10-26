@@ -1,7 +1,7 @@
 """Require an axiom report for each exported pilot theorem; reject extra axioms."""
 from pathlib import Path
 import re,json
-names=['acceleration_sum', 'angular_euler', 'quartic_coefficient', 'quartic_moment_substitution', 'screen_tangent', 'screen_of_tangent', 'screen_idempotent', 'screen_radial_zero', 'linear_screen_split', 'formal_direction_sub', 'formal_direction_radial', 'formal_direction_transverse']
+names=['acceleration_sum', 'angular_euler', 'quartic_coefficient', 'quartic_moment_substitution', 'screen_tangent', 'screen_of_tangent', 'screen_idempotent', 'screen_radial_zero', 'linear_screen_split', 'formal_direction_sub', 'formal_direction_radial', 'formal_direction_transverse', 'diagonal_hasFDerivAt', 'diagonal_fderiv', 'diagonal_deriv_apply', 'diagonal_deriv_radial', 'diagonal_fderiv_screen']
 text=Path('evidence/types-and-axioms.log').read_text()
 allowed={'propext','Classical.choice','Quot.sound'}
 report={}

@@ -30,3 +30,11 @@ Definitional fidelity: no trace-free tensor is defined as a polynomial by fiat. 
 Coverage: T02 infrastructure only; all eight complete claims and 21 complete groups remain open.
 
 Scope: pointwise screen and formal polynomial algebra. No full geodesic, sphere, PSTF or normalisation certificate; no validation of integral_solution.py.
+
+## v1.3.1 analytic extension
+
+Statement fidelity: the diagonal function is T(x,...,x). Its derivative is proved analytically as a sum of single-slot substitutions. The radial identity is rank times the diagonal value; screen splitting uses the previous independently defined screen. Neither the derivative formula nor homogeneity is assumed as a target hypothesis.
+
+Hypotheses: continuous n-linear real-valued T on a real normed space; all finite n including zero. The screen theorem adds an inner-product structure. Unit e is not needed for the algebraic split, but is required to interpret screen as the physical projector. No symmetry or trace-freeness is assumed; hence the sum is not yet replaced by n times one slot.
+
+Axioms: all five declarations are included in the build/type/axiom audit; current build pending. Definitional fidelity: no identification with coordinate polynomials or PSTF tensors is imposed. Coverage: supporting (25),(26), full T01/T02 and all primary claims remain open. Scope: ambient derivatives; intrinsic sphere well-definedness, symmetric contraction, trace, normalisation and infinite sums remain unproved. No validation of integral_solution.py.
