@@ -19,7 +19,7 @@ theorem quartic_coefficient (l mu c0 c1 c2 : ℝ) (hl : l ≠ 0) :
   have h : Finset.antidiagonal 4 = {(0, 4), (1, 3), (2, 2), (3, 1), (4, 0)} := by decide
   rw [h]
   simp only [kernel, taylor, Polynomial.coeff_add, Polynomial.coeff_sub,
-    Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+    Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C]
   norm_num
   field_simp [hl]
   <;> ring
