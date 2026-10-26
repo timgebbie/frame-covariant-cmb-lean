@@ -1,7 +1,7 @@
 """Require an axiom report for each exported pilot theorem; reject extra axioms."""
 from pathlib import Path
 import re,json
-names=['acceleration_sum','angular_euler','quartic_coefficient','quartic_moment_substitution']
+names=['acceleration_sum', 'angular_euler', 'quartic_coefficient', 'quartic_moment_substitution', 'screen_tangent', 'screen_of_tangent', 'screen_idempotent', 'screen_radial_zero', 'linear_screen_split', 'formal_direction_sub', 'formal_direction_radial', 'formal_direction_transverse']
 text=Path('evidence/types-and-axioms.log').read_text()
 allowed={'propext','Classical.choice','Quot.sound'}
 report={}
@@ -22,5 +22,5 @@ for p in [Path('CMBLean.lean'),Path('Audit.lean'),*Path('CMBLean').glob('*.lean'
  if re.search(r'\b(sorry|admit|native_decide|axiom)\b',p.read_text()):
   raise SystemExit('Review prohibited token in '+str(p))
 Path('evidence/axioms.json').write_text(json.dumps(report,indent=2)+'\n')
-print('PASS: all four axiom reports present and within the foundational allowlist.')
+print('PASS: all exported theorem axiom reports present and within the foundational allowlist.')
 print('This does not establish manuscript fidelity or complete claim coverage.')

@@ -16,3 +16,17 @@ All four algebraic pilot theorems have actual build and transitive axiom evidenc
 ## Future situation
 
 Complete the general angular/PSTF bridge in v1.3; do not infer tensor normalisation from polynomial algebra alone.
+
+## v1.3.0 extension review
+
+Statement fidelity: screen is K−⟨e,K⟩e on the real rest space, matching the spatial part of (19). Unit e is explicit for tangency, idempotence and radial annihilation. The formal transverse theorem proves an algebraic identity for homogeneous three-variable polynomials, with arbitrary polynomial a; identifying a=K·e and the intrinsic sphere derivative remains open.
+
+Hypotheses: real inner-product space; no spacetime curvature or gauge assumption. Linear functionals are not defined to be physical derivatives. Homogeneity is explicit, including rank zero.
+
+Axioms and holes: all eight new declarations are included in Audit.lean and the axiom policy. Certification awaits the current cloud run.
+
+Definitional fidelity: no trace-free tensor is defined as a polynomial by fiat. No PSTF contraction or target table row is assumed. No analytic or tensor correspondence is claimed.
+
+Coverage: T02 infrastructure only; all eight complete claims and 21 complete groups remain open.
+
+Scope: pointwise screen and formal polynomial algebra. No full geodesic, sphere, PSTF or normalisation certificate; no validation of integral_solution.py.

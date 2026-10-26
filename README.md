@@ -1,4 +1,4 @@
-# Frame-covariant CMB Lean certification — v1.2.0
+# Frame-covariant CMB Lean certification — v1.3.0 (partial angular checkpoint)
 
 The three algebraic pilots compile with Lean 4.19.0, Lake 5.0.0-6caaee8 and mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. All dependencies are fixed in lake-manifest.json. Four exported theorems have inspected types and axiom reports: propext, Classical.choice and Quot.sound only.
 
@@ -23,13 +23,15 @@ The theorem maps specify limited support for numbered equations, not equivalence
 
 ## Current situation
 
+v1.2 is complete. v1.3 is in progress: eight screen/formal-derivative infrastructure declarations have been added and require the current cloud run. This checkpoint does not close v1.3.
+
 The v1.2 pilot exit criterion has substantive evidence from successful cloud run 40286562295 at source commit 6ae80f19a3e4f6d57fe6d48f975a407683f444cd. This milestone changes documentation, source comments and package version, and receives a fresh cloud build before delivery. No mathematical statements, definitions or proof tactics change.
 
 ### Eight primary claims
 
 | Claim | Target | Certificate groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Two algebraic pilots; full claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Two algebraic pilots plus new screen/formal-derivative infrastructure under build; full claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; no certificate |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; no certificate |
 | C4 | Source-distance efficiency | T14 T15 | Specified; no certificate |
@@ -46,7 +48,7 @@ All 21 complete groups remain open. A supporting pilot does not close its group.
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
 | T01 | C1 | 23; 24; 7; 6; 32; III | Contract specified; proof open |
-| T02 | C1 | 25; 26 | Euler pilot compiled; tensor/sphere bridges open |
+| T02 | C1 | 25; 26 | Euler pilot compiled; screen/formal split under build; tensor/sphere bridges open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
@@ -80,3 +82,16 @@ Detailed hypotheses, source hashes and evidence paths: [theorem-map.csv](theorem
 ## Future situation
 
 Proceed to v1.3 arbitrary-rank angular algebra. Prove the tensor/polynomial and normalisation bridges before claiming PSTF or hierarchy results. Preserve earlier DR bundles and provide a downloadable ZIP at each version increment. Request the latest bundle on a cold start if unavailable. All compilation and scientific execution remain in the cloud.
+
+### v1.3 infrastructure exports
+
+| Theorem | Equation support | Scope |
+|---|---|---|
+| `CMBLean.screen_tangent` | (19) | Screen algebra or formal polynomial identity; bridges open |
+| `CMBLean.screen_of_tangent` | (19) | Screen algebra or formal polynomial identity; bridges open |
+| `CMBLean.screen_idempotent` | (19) | Screen algebra or formal polynomial identity; bridges open |
+| `CMBLean.screen_radial_zero` | (19) | Screen algebra or formal polynomial identity; bridges open |
+| `CMBLean.linear_screen_split` | (26) | Screen algebra or formal polynomial identity; bridges open |
+| `CMBLean.formal_direction_sub` | (26) | Screen algebra or formal polynomial identity; bridges open |
+| `CMBLean.formal_direction_radial` | (26) | Screen algebra or formal polynomial identity; bridges open |
+| `CMBLean.formal_direction_transverse` | (26) | Screen algebra or formal polynomial identity; bridges open |
