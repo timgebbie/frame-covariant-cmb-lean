@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 
-/-! UNCOMPILED DRAFT. L is the polynomial variable. C0, C1, C2 are arbitrary
+/-! Algebraic pilot. L is the polynomial variable. C0, C1, C2 are arbitrary
 real Taylor data. This defines neither an actual spectrum nor circle measure. -/
 namespace CMBLean
 open Polynomial

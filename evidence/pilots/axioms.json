@@ -1,0 +1,22 @@
+{
+  "CMBLean.acceleration_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.angular_euler": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.quartic_coefficient": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.quartic_moment_substitution": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,105 @@
+# CMB Lean theorem contracts — v1.1.1
+
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
+
+## Definitions shared by the contracts
+
+The spacetime metric has signature (-,+,+,+). A threading is a future unit timelike field u, not a gauge choice. Set h=g+u⊗u, p=E(u+e), E>0, g(u,e)=0, g(e,e)=1, and P=h-e⊗e. The spatial derivative projects the derivative and all tensor slots. Set A=∇ᵤu, Θ=div u, H=Θ/3, and use precisely the shear/vorticity orientation in (1). K=A+σ(e)+ε(e,ω); K⊥=PK. No scalar-mode or vorticity restriction is made in the general angular contracts.
+
+At one event let V be the three-dimensional real inner-product rest space. Symmetric tensors are symmetric multilinear forms Vⁿ→ℝ; trace means contraction of any pair with an orthonormal basis. PSTF is the orthogonal projection onto symmetric trace-free tensors, not an assumed contraction rule. Define Oₙ(e)=PSTF(e⊗ⁿ), P_T(x)=T(x,…,x). Polynomial degree n is a natural number; lower ranks are used only with n≥1 or n≥2 as appropriate. The zero polynomial is allowed. Coordinate polynomial calculations use Fin 3 and require an isometry-equivariance bridge before receiving tensor credit.
+
+On the unit sphere βₙ=n!/(2n−1)!! with β₀=1, Δₙ=4πβₙ/(2n+1). No αₙ convention is imported: v1.1.6 mentions αₙ only in its external normalisation comparison, without an internal normative definition. Establish that comparison's bridge before using αₙ. In particular, harmonic derivatives (2)–(5) and algebraic contractions (7) are separate interfaces. Physical k obeys k̇=−Hk; a nonzero mode means k≠0. The scalar expansion sign is X=−ΣX(k)Q as stipulated in Table III.
+
+Order statements retain the paper's almost-FLRW magnitude interpretation. They are not exact equalities of unrestricted fields. Exact finite boosts, derivatives of a one-parameter family at zero tilt, and selected products of physical small quantities must be separate theorems. A finite Taylor coefficient does not supply a uniform remainder bound. No global second-order gauge construction is introduced.
+
+## T00 — photon rates and brightness Liouville
+
+Anchors: (1), (17)–(20). For a Lorentzian metric-compatible connection, a C¹ unit field u, and an affinely parametrised future null geodesic p with ∇ₚp=0, define E=−g(p,u) and e=p/E−u. Prove E′=−E²(H+A·e+σ(e,e)) and h∇ₚe=−EK⊥, with K as (19). These are exact kinematic statements. For a differentiable distribution f on the future null cone obeying its transport equation, prove the energy-integrated equation (20). Require integrability of E³f and E⁴∂Ef, vanishing E⁴f at both energy endpoints, and dominated differentiation for spacetime/direction derivatives through the integral. First prove the integration-by-parts identity ∫₀∞E⁴∂Ef=−4∫₀∞E³f. The collision functional is an explicit input; no exact Thomson theorem is implied by the truncated RHS of (16).
+
+## T01 — PSTF/polynomial equivalence
+
+Anchors: (6), (7), (23), (24), (32), Table III C5–C6, Appendix B. For every n, prove the map T↦P_T is injective on symmetric tensors and maps them bijectively to homogeneous degree-n polynomials; trace-free tensors correspond to harmonic polynomials. For n≥2 prove ΔP_T=n(n−1)P_trace(T). Prove T·Oₙ=T·e⊗ⁿ for trace-free T, basis independence, the raising and contraction identities, Oₙ·Oₙ=βₙ on the sphere, and the angular orthogonality integral with Δₙ. For (32) require m≥2 and a symmetric T whose single trace is itself trace-free. Do not apply that one-trace formula to arbitrary tensors with nonzero repeated trace. Full PSTF must be defined independently.
+
+## T02 — angular derivative and rank
+
+Anchors: (25)–(26). For a symmetric rank-n tensor T and n≥1, prove DP_T(x)[v]=nT(v,x,…,x), and DP_T(x)[x]=nP_T(x). For |e|=1, prove DP_T(e)[K−(K·e)e]=DP_T(e)[K]−n(K·e)P_T(e). For PSTF T use T01 to rewrite the derivative contractions against Oₙ₋₁ and recover (26). Sum first over finitely many ranks. An infinite series version additionally requires uniform convergence of the derivative series, or a weak harmonic-testing argument. The polynomial pilot proves only the Euler identity, not T01 or the full derivative formula.
+
+## T03 — acceleration, shear and rotation reductions
+
+Anchors: (27)–(33). For arbitrary A,ω∈V, symmetric trace-free σ of rank 2, and symmetric trace-free T of rank n≥2, prove the four polynomial equalities printed in (27)–(30) on every unit e. Rank n−1 cases extend to n=1 with absent terms explicitly omitted; rank-zero cases are separate. The coefficients are n/(2n+1), 2n/(2n+3), n(n−1)/((2n+1)(2n−1)), and (n−1)/(2n−1), with the epsilon orientation of (1). Derive them from T01, including the vanishing antisymmetric contraction; do not assume the four equalities. No aligned-wavevector restriction is permitted in this group.
+
+## T04 — hierarchy coefficient table
+
+Anchors: (16), (20), (26)–(30), Table I. For each natural ℓ≥4 derive the six LHS coefficients by applying T03 to source ranks ℓ−1, ℓ+1, ℓ−2, ℓ+2, ℓ, ℓ and combining the energy factor 4 from T00. In row order the resulting coefficients must be ℓ+3, −(ℓ+1)(ℓ−2)/(2ℓ+3), ℓ+2, −(ℓ−1)(ℓ+1)(ℓ+2)/((2ℓ+3)(2ℓ+5)), 5ℓ/(2ℓ+3), −ℓ. All denominators must be proved nonzero. Separately prove boundedness of every redshift coefficient and the limits of coefficient/ℓ: 1, −1/2, 1, −1/4, 0, −1. A sum of the displayed rational coefficients is only conditional algebraic support, not a derivation of the table.
+
+## T05 — top-rank shear sign
+
+Anchors: (16), (22), Table I row 3. For ℓ≥4 and arbitrary rank-(ℓ−2) PSTF T and shear σ, derive the coefficient of PSTF(σ⊗T) on the LHS as 4+(ℓ−2)=ℓ+2 from the leading harmonic component of T03. Transposition negates it. Derive the leading RHS coefficient −1 after division by ℓ and passage to the limit. Arithmetic alone receives no sign-derivation credit; orientation/sign and normalisation bridges must already be proved. Historical claims about a published misprint remain documentary, not Lean results.
+
+## T06 — exact photon frame map
+
+Anchors: §VI B (around (73)); (D1)–(D2) for the first-order corollary. In one Lorentzian tangent space let u future unit timelike, e spatial unit, E>0, v spatial with |v|²<1, γ=(1−|v|²)^(−1/2). Set ũ=γ(u+v), p=E(u+e), Ẽ=−g(p,ũ), ẽ=p/Ẽ−ũ. Prove Ẽ=γE(1−v·e)>0, g(ẽ,ũ)=0, g(ẽ,ẽ)=1, and reconstruction p=Ẽ(ũ+ẽ). For v(t)=tw, take derivatives at t=0 to obtain dẼ/dt=−Ew·e and dẽ/dt=−w+(w·e)(u+e). (D1) and (D2) are first-order formulas, not the exact finite map. No geodesic assumption is needed for this pointwise group.
+
+## T07 — fourth-power brightness boost
+
+Anchors: §VI B following (73), (14). With T06, a measurable nonnegative scalar phase-space f and finite brightness at the event/direction, substitute Ẽ=𝒟E into ∫Ẽ³f dẼ, with 𝒟>0 independent of E at fixed direction. Prove Π̃(ẽ)=𝒟⁴Π(e). Bolometric directional temperatures transform as T̃(ẽ)=𝒟T(e) for the same positive radiation constant. The monopole-normalised τ needs the transformed directional mean; do not infer τ̃=τ−v·e exactly.
+
+## T08 — moving-screen rate shift
+
+Anchors: (8)–(9), (76), (D3)–(D5). Let the fields and tilted congruence form differentiable families through FLRW, with ũ=u+v to first order, u·v=0 and the T00 direction equations. Compare screen vectors by the original screen projection. Prove the first retained variation of K⊥ is P(∇ᵤv+∇ₑv+Hv). In particular derive the projector contribution P(v⊗u♭+u⊗v♭)∇ₚe=−EH Pv at retained order, using the background value of (D4). Differentiate the projector as well as the direction. Record that products of v with first-order A,σ or nonbackground Θ are omitted in this rate statement; retaining them requires the exact finite-family expression. The kinematic route via (8) must reproduce the same result independently.
+
+## T09 — multipole relabelling
+
+Anchors: (53), (73)–(75). Let τ be a finite PSTF sky expansion and v spatial. The rank-ℓ coefficient (ℓ≥2) of v⊥·∂eτ is exactly −(ℓ−1)PSTF(v⊗τ_{ℓ−1})+(ℓ+1)(ℓ+2)/(2ℓ+3) v⌟τ_{ℓ+1}. Derive by T03, then identify this as the angular part of the retained-order boost using T06/T07. Doppler modulation −(v·e)τ and the mean-normalisation correction are excluded only at the specified angularly enhanced order, not identically zero. Include the dipole separately. Infinite expansions require T02's convergence bridge.
+
+## T10 — fixed-endpoint frame covariance
+
+Anchors: §VI B, (73)–(75), (D1)–(D5). For a single scalar distribution transported by the same null flow (or a covariant collision transport law), prove that expressing photon data successively through intermediate future-unit observers composes to the direct expression between fixed physical emitter and receiver observers. Prove Π_R and T_R as functions of the receiver's unit direction agree for all intermediate threadings. For every well-defined multipole integral, deduce equality in that fixed receiver basis. The transport-to-hierarchy identification must use T00–T03, not an assumption that two hierarchy solutions are already equal. Raw skies in different physical receiver frames are not asserted equal. Existence/uniqueness of the transport solution and any caustic ray-selection rule must be explicit hypotheses until separately proved.
+
+## T11 — conformal spatial connection
+
+Anchors: (57)–(61). For a torsion-free spatial connection and its background connection, C=∇−∇̊, prove the tensor-slot sum (57) for contravariant tensors. In the first-order scalar conformal sector impose Cᶜ_ab=δᶜ_a g_b+δᶜ_b g_a−h_ab gᶜ, g=DΦ_C, and derive (59). For a rank-ℓ PSTF brightness tensor, track the basis and metric contractions and derive (60), then use T02 on degree ℓ−1 to obtain g·∂eΠ. Treat ℓ=0 separately and ℓ=1 without negative slots. This ambient derivative has a longitudinal component. Certification of (61) requires the tensor/basis bridge; Euler algebra alone is insufficient.
+
+## T12 — conformal normalisation cancellation
+
+Anchor: (70), §V G. For h=e^(2Φ_C)h̊ and corresponding unit vectors e=e^(−Φ_C)e̊, prove Oₙ=e^(−nΦ_C)O̊ₙ and corresponding coefficient scaling Πₙ=e^(nΦ_C)Π̊ₙ for the same brightness. Along a differentiable ray, prove d(e^(nΦ_C)Π̊ₙ)/dt=e^(nΦ_C)(dΠ̊ₙ/dt+n(dΦ_C/dt)Π̊ₙ). Substitute into the complete temporal plus spatial transport to identify cancellation of the longitudinal term isolated in T11. Do not discard that term by definition; prove the sign after index lowering and time/spatial split. The screen term's retained-order invariance is a distinct corollary. No tensor-sector conformal geometry is assumed.
+
+## T13 — scalar curvature potential
+
+Anchors: (63)–(67), (E1). For an irrotational congruence, take the exact Gauss equation (65) and the stated shear propagation equation as named hypotheses and algebraically derive (66), including σ². At σ=0 conclude ³R_PSTF=E+π/2. Separately, under the first-order conformal scalar curvature relation (63) and potential definition (64), derive Hess_PSTF(Φ_C−Φ_H)=0. Conclude Φ_C=Φ_H only on a specified domain on which this Hessian is injective. A concrete target is a nonzero flat Fourier mode with wavevector q≠0; show q⊗q−|q|²h/3≠0. An unrestricted flat-patch assertion is false: constants, linear functions and |x|² lie in the kernel. A uniform convergence is not zero optical distortion. This qualification is a fidelity issue in the prose, not a reason to change the manuscript.
+
+## T14 — line-of-sight efficiency
+
+Anchors: (54)–(56), (68)–(69), (87). Let s>0, F:[0,s]→ℝ² continuous, Δe(χ)=−∫₀χF(r)dr. Prove ∫₀ˢΔe(χ)dχ=−∫₀ˢ(s−r)F(r)dr. For C¹ emitted τ_E(x,e), prove the tangent-direction chain rule for τ_E(x−(s−χ)e,e), retaining both −(s−χ)∇⊥τ_E and the intrinsic angular derivative. Prove (68) with C¹ factors (or absolutely continuous functions and integrable derivatives), including the sign and endpoint Δe(0)=0. Identify F=aK⊥ and subsequently the scalar combined gradient under T11–T13 at Born order. Dividing displacement by s gives the source's efficiency. For distributed sources require absolute integrability on 0≤r≤s≤s_max before Fubini. Do not give every source the recombination distance.
+
+## T15 — point-mass normalisation
+
+Anchors: (52), (62), Appendix F, Figure 1. For real G,M and b>0 prove the absolutely convergent improper integral ∫ℝ GMb/(b²+z²)^(3/2) dz=2GM/b. The scalar, weak-field, straight-ray, c=1 point-mass specialisation has Φ_H=−Φ_A (vanishing anisotropic stress) and hence total magnitude 4GM/b. This is a special-case normalisation check, not the general optical theorem or a treatment of a ray through the mass.
+
+## T16 — aligned coefficients and residual
+
+Anchors: (78)–(85). Under A=A k̂, σ=σ PSTF(k̂⊗k̂), τₙ=τₙPSTF(k̂⊗ⁿ), |k̂|=1, derive Λ recursion (78), coefficient formulas (79)–(81), and the rank-preserving coefficient (85) from T03/T01. For natural ℓ≥4 set R_N and R_C to the exact expressions (83),(84), Pℓ=ℓ(ℓ+1)/((2ℓ−1)(2ℓ+3)). Prove R_N−R_C−Pℓ=−4(2ℓ²+2ℓ−3)/((2ℓ−3)(2ℓ−1)(2ℓ+3)(2ℓ+5)); prove ℓ² times this tends to −1/2. A statement about the stencils acting on fℓ additionally needs bounds on its finite differences; equality of coefficients' leading limits is not equality of the two operators.
+
+## T17 — cubic cancellation and quartic scaling
+
+Anchor: (88), §VII. For complex t₁,t₂,t₃ and real λ, prove the coefficient of λ³ in |λt₁+λ²t₂+λ³t₃|² is 2Re(t₁ conjugate(t₂)), and of λ⁴ is |t₂|²+2Re(t₁ conjugate(t₃)). For random source T and deflection α require joint measurability, integrability of each product, independence of α from (T,∇T), and Eα=0; conclude E[T α·∇T]=0. Alternatively centred joint Gaussianity gives vanishing third moments. Gaussianity without centring is insufficient. Quartic factorisation requires independence of the fields and derivatives, not merely zero cubic expectation. No claim that every physical source-deflection pair satisfies these premises.
+
+## T18 — quartic kernel and remainder
+
+Anchors: (90)–(91), (C1)–(C4). Separate three levels. (i) Exact polynomial kernel (ℓLμ−L²)²=ℓ²L²μ²−2ℓL³μ+L⁴. For ℓ>0 multiply this by C+C′[−Lμ+L²(1−μ²)/(2ℓ)]+C″L²μ²/2. Its coefficient of L⁴ is C+(5ℓC′/2)μ²+(ℓ²C″/2−ℓC′/2)μ⁴. Under the linear moment functional with M(1)=1, M(μ²)=1/2, M(μ⁴)=3/8, prove its mean is C+17ℓC′/16+3ℓ²C″/16. (ii) Prove these moments for normalised circle measure and vanishing odd moments. (iii) Derive (90) for independent homogeneous isotropic fields with the stated Fourier measure, integrable covariance/spectral moments, and justified interchanges/limits. An actual asymptotic theorem for (91) needs ℓ>0, smooth C, derivative bounds near ℓ, and lens-spectrum tail estimates as L/ℓ→0. Those constants/domains are not supplied by the manuscript; the initial target is the finite coefficient identity only. Power-law substitution yields (n−2)(3n−8)C/16.
+
+## T19 — ensemble variance
+
+Anchor: §VII, Power is conserved (unnumbered). On probability spaces (Ω_T,P_T),(Ω_B,P_B), let T:Ω_T×X→ℝ jointly measurable and B:Ω_B→X measurable. Assume ∫T(ω,x)dP_T=m₁ and ∫T(ω,x)²dP_T=m₂<∞ for every x, with measurability sufficient for Tonelli/Fubini. On the product law (independence), prove E[T(ω_T,B(ω_B))]=m₁, second moment=m₂, variance=m₂−m₁². No invertibility or area preservation of B is needed. Deriving ∫ΔCℓ d²ℓ=0 additionally requires an integrable spectral representation. This is not a statement about each realised sky's area integral or each multipole separately.
+
+## T20 — conditional enhanced-term classification
+
+Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map arguments as transverse position (2), radial position (1), intrinsic emission direction (2), energy (1), observer transverse velocity (2), and observer longitudinal velocity (1). For a differentiable observation map and its first variations, expand the bilinear retained terms explicitly. Under an isotropic/homogeneous background, bounded radial derivative at fixed high angular rank, a stipulated low-rank emission pattern in the baryon frame, and collision sources excluded from this map and tracked separately, show that only transverse displacement and receiver angular aberration differentiate the high-rank sky. The count is over these nine components, not a proof of physical completeness for every radiation process. Tight coupling and radial-scale bounds must remain explicit hypotheses. Tensor shear can feed the general angular operator (T03), but the scalar conformal two-potential connection cannot certify its amplitude. Thus C8 is reuse of general results with a stated scalar/tensor boundary, not a twenty-second group.
+
+## Current situation
+
+The 21 groups are remapped to the compiled v1.1.6 baseline. Mathematical contracts and scope restrictions are specified; detailed geometric/probabilistic Lean interfaces remain to be implemented. No group has a compiled certificate. The three narrow pilot contracts are executable-source drafts in pilot-drafts, with no proof credit.
+
+## Future situation
+
+Restore a cloud runtime able to execute the pinned Lean compiler; compile the pilots and inspect every exported theorem's type and axioms. Issue v1.2 only with honest build standing. Then implement the bridges in milestone order, retaining the six-part audit and separate DR bundles at every version increment.

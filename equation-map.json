@@ -1,0 +1,864 @@
+{
+  "source_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "method": "unchanged source compiled with REVTeX 4.2f; aux labels",
+  "anchors": [
+    {
+      "label": "sec:intro",
+      "number": "I",
+      "page": "1",
+      "source_line": 96
+    },
+    {
+      "label": "sec:conventions",
+      "number": "II",
+      "page": "2",
+      "source_line": 204
+    },
+    {
+      "label": "sec:conv-kin",
+      "number": "II\\,A",
+      "page": "2",
+      "source_line": 223
+    },
+    {
+      "label": "eq:kinematics",
+      "number": "1",
+      "page": "2",
+      "source_line": 246
+    },
+    {
+      "label": "sec:orders",
+      "number": "II\\,B",
+      "page": "2",
+      "source_line": 256
+    },
+    {
+      "label": "sec:conv-harmonics",
+      "number": "II\\,C",
+      "page": "3",
+      "source_line": 286
+    },
+    {
+      "label": "eq:harmonic",
+      "number": "2",
+      "page": "3",
+      "source_line": 293
+    },
+    {
+      "label": "eq:raise",
+      "number": "3",
+      "page": "3",
+      "source_line": 308
+    },
+    {
+      "label": "eq:lower",
+      "number": "4",
+      "page": "3",
+      "source_line": 313
+    },
+    {
+      "label": "eq:scalarmode",
+      "number": "5",
+      "page": "3",
+      "source_line": 327
+    },
+    {
+      "label": "sec:conv-pstf",
+      "number": "II\\,D",
+      "page": "3",
+      "source_line": 371
+    },
+    {
+      "label": "eq:betaratios",
+      "number": "6",
+      "page": "3",
+      "source_line": 380
+    },
+    {
+      "label": "eq:identities",
+      "number": "7",
+      "page": "4",
+      "source_line": 390
+    },
+    {
+      "label": "sec:threading",
+      "number": "II\\,E",
+      "page": "4",
+      "source_line": 399
+    },
+    {
+      "label": "eq:frame-transf",
+      "number": "8",
+      "page": "4",
+      "source_line": 412
+    },
+    {
+      "label": "eq:dK",
+      "number": "9",
+      "page": "4",
+      "source_line": 418
+    },
+    {
+      "label": "eq:twoframes",
+      "number": "10",
+      "page": "4",
+      "source_line": 441
+    },
+    {
+      "label": "sec:weyl",
+      "number": "II\\,F",
+      "page": "4",
+      "source_line": 449
+    },
+    {
+      "label": "eq:weyl",
+      "number": "11",
+      "page": "4",
+      "source_line": 458
+    },
+    {
+      "label": "sec:hierarchy",
+      "number": "III",
+      "page": "5",
+      "source_line": 529
+    },
+    {
+      "label": "sec:formulation",
+      "number": "III",
+      "page": "5",
+      "source_line": 557
+    },
+    {
+      "label": "sec:multipoles",
+      "number": "III\\,A",
+      "page": "5",
+      "source_line": 560
+    },
+    {
+      "label": "eq:multipole",
+      "number": "12",
+      "page": "5",
+      "source_line": 570
+    },
+    {
+      "label": "eq:moments",
+      "number": "13",
+      "page": "5",
+      "source_line": 588
+    },
+    {
+      "label": "eq:bolometric",
+      "number": "14",
+      "page": "5",
+      "source_line": 605
+    },
+    {
+      "label": "eq:taupi",
+      "number": "15",
+      "page": "5",
+      "source_line": 613
+    },
+    {
+      "label": "sec:divergence",
+      "number": "III\\,B",
+      "page": "6",
+      "source_line": 627
+    },
+    {
+      "label": "eq:hierarchy-exact",
+      "number": "16",
+      "page": "6",
+      "source_line": 647
+    },
+    {
+      "label": "sec:liouville",
+      "number": "III\\,C",
+      "page": "6",
+      "source_line": 671
+    },
+    {
+      "label": "eq:dE",
+      "number": "17",
+      "page": "6",
+      "source_line": 679
+    },
+    {
+      "label": "eq:de",
+      "number": "18",
+      "page": "6",
+      "source_line": 681
+    },
+    {
+      "label": "eq:K",
+      "number": "19",
+      "page": "6",
+      "source_line": 688
+    },
+    {
+      "label": "eq:liouville",
+      "number": "20",
+      "page": "6",
+      "source_line": 701
+    },
+    {
+      "label": "eq:aberration",
+      "number": "21",
+      "page": "6",
+      "source_line": 713
+    },
+    {
+      "label": "eq:nl-source",
+      "number": "22",
+      "page": "6",
+      "source_line": 727
+    },
+    {
+      "label": "sec:reduction",
+      "number": "III\\,C\\,1",
+      "page": "7",
+      "source_line": 741
+    },
+    {
+      "label": "eq:plain",
+      "number": "23",
+      "page": "7",
+      "source_line": 748
+    },
+    {
+      "label": "eq:eO",
+      "number": "24",
+      "page": "7",
+      "source_line": 757
+    },
+    {
+      "label": "eq:dPide",
+      "number": "25",
+      "page": "7",
+      "source_line": 769
+    },
+    {
+      "label": "eq:abersplit",
+      "number": "26",
+      "page": "7",
+      "source_line": 783
+    },
+    {
+      "label": "sec:four-reductions",
+      "number": "III\\,C\\,2",
+      "page": "7",
+      "source_line": 794
+    },
+    {
+      "label": "eq:red-A",
+      "number": "27",
+      "page": "7",
+      "source_line": 804
+    },
+    {
+      "label": "eq:red-s",
+      "number": "28",
+      "page": "7",
+      "source_line": 813
+    },
+    {
+      "label": "eq:red-sT",
+      "number": "29",
+      "page": "7",
+      "source_line": 821
+    },
+    {
+      "label": "eq:red-w",
+      "number": "30",
+      "page": "7",
+      "source_line": 826
+    },
+    {
+      "label": "eq:eO-Pi",
+      "number": "31",
+      "page": "7",
+      "source_line": 842
+    },
+    {
+      "label": "eq:detrace",
+      "number": "32",
+      "page": "7",
+      "source_line": 854
+    },
+    {
+      "label": "eq:vO",
+      "number": "33",
+      "page": "7",
+      "source_line": 865
+    },
+    {
+      "label": "sec:collecting",
+      "number": "III\\,C\\,3",
+      "page": "8",
+      "source_line": 883
+    },
+    {
+      "label": "sec:shearsign",
+      "number": "III\\,D",
+      "page": "8",
+      "source_line": 972
+    },
+    {
+      "label": "sec:transposition",
+      "number": "III\\,D\\,1",
+      "page": "8",
+      "source_line": 992
+    },
+    {
+      "label": "sec:weaklynl",
+      "number": "IV",
+      "page": "8",
+      "source_line": 1012
+    },
+    {
+      "label": "tab:coefficients",
+      "number": "I",
+      "page": "9",
+      "source_line": 915
+    },
+    {
+      "label": "sec:linearisation-removes",
+      "number": "IV\\,A",
+      "page": "9",
+      "source_line": 1022
+    },
+    {
+      "label": "sec:arbitrary-threading",
+      "number": "IV\\,B",
+      "page": "10",
+      "source_line": 1088
+    },
+    {
+      "label": "eq:master",
+      "number": "36",
+      "page": "10",
+      "source_line": 1097
+    },
+    {
+      "label": "eq:B",
+      "number": "37",
+      "page": "10",
+      "source_line": 1103
+    },
+    {
+      "label": "eq:source-cdm",
+      "number": "39",
+      "page": "10",
+      "source_line": 1120
+    },
+    {
+      "label": "sec:pstfreduction",
+      "number": "IV\\,C",
+      "page": "10",
+      "source_line": 1137
+    },
+    {
+      "label": "eq:kcontr",
+      "number": "41",
+      "page": "10",
+      "source_line": 1151
+    },
+    {
+      "label": "eq:c1",
+      "number": "42",
+      "page": "10",
+      "source_line": 1178
+    },
+    {
+      "label": "eq:c4",
+      "number": "45",
+      "page": "10",
+      "source_line": 1194
+    },
+    {
+      "label": "eq:factorise",
+      "number": "46",
+      "page": "11",
+      "source_line": 1212
+    },
+    {
+      "label": "eq:modeform",
+      "number": "47",
+      "page": "11",
+      "source_line": 1228
+    },
+    {
+      "label": "sec:scalefactor",
+      "number": "IV\\,D",
+      "page": "11",
+      "source_line": 1232
+    },
+    {
+      "label": "eq:nlrs",
+      "number": "48",
+      "page": "11",
+      "source_line": 1245
+    },
+    {
+      "label": "eq:shear-source",
+      "number": "50",
+      "page": "11",
+      "source_line": 1277
+    },
+    {
+      "label": "eq:aweight",
+      "number": "51",
+      "page": "11",
+      "source_line": 1284
+    },
+    {
+      "label": "sec:content",
+      "number": "V",
+      "page": "11",
+      "source_line": 1292
+    },
+    {
+      "label": "sec:physics",
+      "number": "V",
+      "page": "11",
+      "source_line": 1293
+    },
+    {
+      "label": "sec:first-order",
+      "number": "V\\,A",
+      "page": "11",
+      "source_line": 1366
+    },
+    {
+      "label": "tab:physics",
+      "number": "II",
+      "page": "12",
+      "source_line": 1317
+    },
+    {
+      "label": "sec:lensing",
+      "number": "V\\,B",
+      "page": "12",
+      "source_line": 1393
+    },
+    {
+      "label": "eq:bendK",
+      "number": "52",
+      "page": "13",
+      "source_line": 1431
+    },
+    {
+      "label": "sec:frameinv",
+      "number": "V\\,C",
+      "page": "13",
+      "source_line": 1437
+    },
+    {
+      "label": "sec:newtonian-pair",
+      "number": "V\\,D",
+      "page": "13",
+      "source_line": 1509
+    },
+    {
+      "label": "eq:newt-pair",
+      "number": "53",
+      "page": "13",
+      "source_line": 1522
+    },
+    {
+      "label": "sec:efficiency",
+      "number": "V\\,E",
+      "page": "14",
+      "source_line": 1540
+    },
+    {
+      "label": "eq:dtau",
+      "number": "54",
+      "page": "14",
+      "source_line": 1551
+    },
+    {
+      "label": "eq:Kint",
+      "number": "55",
+      "page": "14",
+      "source_line": 1562
+    },
+    {
+      "label": "eq:deltax",
+      "number": "56",
+      "page": "14",
+      "source_line": 1569
+    },
+    {
+      "label": "sec:curvhalf",
+      "number": "V\\,F",
+      "page": "14",
+      "source_line": 1582
+    },
+    {
+      "label": "eq:conndiff",
+      "number": "57",
+      "page": "14",
+      "source_line": 1615
+    },
+    {
+      "label": "eq:conformalC",
+      "number": "58",
+      "page": "14",
+      "source_line": 1631
+    },
+    {
+      "label": "eq:eC",
+      "number": "59",
+      "page": "15",
+      "source_line": 1636
+    },
+    {
+      "label": "eq:conn-two",
+      "number": "60",
+      "page": "15",
+      "source_line": 1652
+    },
+    {
+      "label": "eq:curvop",
+      "number": "61",
+      "page": "15",
+      "source_line": 1662
+    },
+    {
+      "label": "eq:bendH",
+      "number": "62",
+      "page": "15",
+      "source_line": 1680
+    },
+    {
+      "label": "sec:conformal-factor",
+      "number": "V\\,F\\,1",
+      "page": "15",
+      "source_line": 1690
+    },
+    {
+      "label": "eq:3ricci",
+      "number": "63",
+      "page": "15",
+      "source_line": 1699
+    },
+    {
+      "label": "eq:potentials",
+      "number": "64",
+      "page": "15",
+      "source_line": 1712
+    },
+    {
+      "label": "eq:gauss-54",
+      "number": "65",
+      "page": "15",
+      "source_line": 1729
+    },
+    {
+      "label": "eq:gauss-tf",
+      "number": "66",
+      "page": "15",
+      "source_line": 1739
+    },
+    {
+      "label": "eq:PhiCPhiH",
+      "number": "67",
+      "page": "15",
+      "source_line": 1748
+    },
+    {
+      "label": "sec:bulkendpoint",
+      "number": "V\\,G",
+      "page": "16",
+      "source_line": 1776
+    },
+    {
+      "label": "eq:byparts",
+      "number": "68",
+      "page": "16",
+      "source_line": 1792
+    },
+    {
+      "label": "eq:swap",
+      "number": "69",
+      "page": "16",
+      "source_line": 1806
+    },
+    {
+      "label": "eq:basisfactor",
+      "number": "70",
+      "page": "16",
+      "source_line": 1837
+    },
+    {
+      "label": "sec:residue",
+      "number": "V\\,H",
+      "page": "16",
+      "source_line": 1877
+    },
+    {
+      "label": "sec:frame",
+      "number": "VI",
+      "page": "17",
+      "source_line": 1922
+    },
+    {
+      "label": "sec:cdm-triple",
+      "number": "VI\\,A",
+      "page": "17",
+      "source_line": 1957
+    },
+    {
+      "label": "eq:Kcdm",
+      "number": "71",
+      "page": "18",
+      "source_line": 1969
+    },
+    {
+      "label": "eq:cdm-triple",
+      "number": "72",
+      "page": "18",
+      "source_line": 1986
+    },
+    {
+      "label": "sec:relabel",
+      "number": "VI\\,B",
+      "page": "18",
+      "source_line": 2016
+    },
+    {
+      "label": "eq:slot",
+      "number": "73",
+      "page": "18",
+      "source_line": 2033
+    },
+    {
+      "label": "eq:slotmult",
+      "number": "74",
+      "page": "18",
+      "source_line": 2052
+    },
+    {
+      "label": "eq:relabel",
+      "number": "75",
+      "page": "18",
+      "source_line": 2075
+    },
+    {
+      "label": "eq:dvperp",
+      "number": "76",
+      "page": "19",
+      "source_line": 2127
+    },
+    {
+      "label": "sec:aligned",
+      "number": "VI\\,C",
+      "page": "19",
+      "source_line": 2146
+    },
+    {
+      "label": "eq:legendre",
+      "number": "77",
+      "page": "19",
+      "source_line": 2162
+    },
+    {
+      "label": "eq:lamrec",
+      "number": "78",
+      "page": "19",
+      "source_line": 2183
+    },
+    {
+      "label": "eq:alignN",
+      "number": "79",
+      "page": "19",
+      "source_line": 2193
+    },
+    {
+      "label": "eq:alignC",
+      "number": "80",
+      "page": "19",
+      "source_line": 2202
+    },
+    {
+      "label": "eq:aligndiff",
+      "number": "81",
+      "page": "20",
+      "source_line": 2225
+    },
+    {
+      "label": "eq:stencil",
+      "number": "82",
+      "page": "20",
+      "source_line": 2235
+    },
+    {
+      "label": "eq:resN",
+      "number": "83",
+      "page": "20",
+      "source_line": 2254
+    },
+    {
+      "label": "eq:resC",
+      "number": "84",
+      "page": "20",
+      "source_line": 2262
+    },
+    {
+      "label": "eq:rankpres",
+      "number": "85",
+      "page": "20",
+      "source_line": 2272
+    },
+    {
+      "label": "sec:quartic",
+      "number": "VII",
+      "page": "20",
+      "source_line": 2324
+    },
+    {
+      "label": "eq:psi",
+      "number": "87",
+      "page": "21",
+      "source_line": 2341
+    },
+    {
+      "label": "eq:remap",
+      "number": "88",
+      "page": "21",
+      "source_line": 2350
+    },
+    {
+      "label": "eq:dCl",
+      "number": "90",
+      "page": "21",
+      "source_line": 2386
+    },
+    {
+      "label": "eq:remainder",
+      "number": "91",
+      "page": "21",
+      "source_line": 2405
+    },
+    {
+      "label": "sec:discussion",
+      "number": "VIII",
+      "page": "21",
+      "source_line": 2461
+    },
+    {
+      "label": "app:conventions",
+      "number": "A",
+      "page": "24",
+      "source_line": 2607
+    },
+    {
+      "label": "app:longer",
+      "number": "B",
+      "page": "24",
+      "source_line": 2692
+    },
+    {
+      "label": "app:quartic-remainder",
+      "number": "C",
+      "page": "24",
+      "source_line": 2707
+    },
+    {
+      "label": "eq:dCl-L",
+      "number": "C1",
+      "page": "24",
+      "source_line": 2724
+    },
+    {
+      "label": "eq:kern",
+      "number": "C2",
+      "page": "24",
+      "source_line": 2731
+    },
+    {
+      "label": "eq:argexp",
+      "number": "C3",
+      "page": "24",
+      "source_line": 2737
+    },
+    {
+      "label": "eq:angavg",
+      "number": "C4",
+      "page": "24",
+      "source_line": 2748
+    },
+    {
+      "label": "app:shift",
+      "number": "D",
+      "page": "24",
+      "source_line": 2767
+    },
+    {
+      "label": "eq:doppler",
+      "number": "D1",
+      "page": "24",
+      "source_line": 2779
+    },
+    {
+      "label": "eq:aber",
+      "number": "D2",
+      "page": "24",
+      "source_line": 2784
+    },
+    {
+      "label": "eq:tworates",
+      "number": "D3",
+      "page": "24",
+      "source_line": 2797
+    },
+    {
+      "label": "eq:redshiftcoef",
+      "number": "D4",
+      "page": "24",
+      "source_line": 2823
+    },
+    {
+      "label": "tab:conventions",
+      "number": "III",
+      "page": "25",
+      "source_line": 2620
+    },
+    {
+      "label": "eq:dK-again",
+      "number": "D5",
+      "page": "26",
+      "source_line": 2832
+    },
+    {
+      "label": "app:tensor",
+      "number": "E",
+      "page": "26",
+      "source_line": 2847
+    },
+    {
+      "label": "eq:gauss-tensor",
+      "number": "E1",
+      "page": "26",
+      "source_line": 2907
+    },
+    {
+      "label": "app:endpoints",
+      "number": "F",
+      "page": "26",
+      "source_line": 2933
+    },
+    {
+      "label": "app:enumeration",
+      "number": "G",
+      "page": "27",
+      "source_line": 2949
+    },
+    {
+      "label": "tab:enumeration",
+      "number": "IV",
+      "page": "28",
+      "source_line": 2975
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 import Mathlib.Data.Real.Basic
 
-/-! UNCOMPILED DRAFT. Homogeneous polynomials in a rest-space coordinate basis.
+/-! Algebraic pilot. Homogeneous polynomials in a rest-space coordinate basis.
 No claim that a polynomial has already been identified with the paper's PSTF tensor. -/
 namespace CMBLean
 open MvPolynomial

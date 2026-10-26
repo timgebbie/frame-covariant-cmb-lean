@@ -1,0 +1,897 @@
+{
+  "source_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "numbering": "Sequential source inventory cross-checked against every compiled equation label; unlabelled rows inferred between confirmed labels",
+  "equations": [
+    {
+      "number": "1",
+      "labels": [
+        "eq:kinematics"
+      ],
+      "source_line": 243,
+      "latex": "\\nabla_b u_a = -A_a u_b + \\ts\\frac13 h_{ab}\\Theta\n  + \\ep_{abc}\\omega^c + \\sigma_{ab} ,\n  \\label{eq:kinematics}",
+      "verified_label": true
+    },
+    {
+      "number": "2",
+      "labels": [
+        "eq:harmonic"
+      ],
+      "source_line": 291,
+      "latex": "Q_{A_\\ell} = (-k)^{-\\ell}\\,\\D_{\\la A_\\ell\\ra} Q .\n  \\label{eq:harmonic}",
+      "verified_label": true
+    },
+    {
+      "number": "3",
+      "labels": [
+        "eq:raise"
+      ],
+      "source_line": 306,
+      "latex": "\\D_{\\la a}Q_{A_\\ell\\ra} = -k\\,Q_{aA_\\ell} ,\n  \\label{eq:raise}",
+      "verified_label": true
+    },
+    {
+      "number": "4",
+      "labels": [
+        "eq:lower"
+      ],
+      "source_line": 311,
+      "latex": "\\D^aQ_{aA_\\ell} = +\\frac{\\ell+1}{2\\ell+1}\\,k\\,Q_{A_\\ell}\n  \\label{eq:lower}",
+      "verified_label": true
+    },
+    {
+      "number": "5",
+      "labels": [
+        "eq:scalarmode"
+      ],
+      "source_line": 323,
+      "latex": "\\D_aX = +k\\,X(k)\\,Q_a ,\n  \\qquad\n  \\D_{\\la a}\\D_{b\\ra}X = -k^2X(k)\\,Q_{ab} ,\n  \\label{eq:scalarmode}",
+      "verified_label": true
+    },
+    {
+      "number": "6",
+      "labels": [
+        "eq:betaratios"
+      ],
+      "source_line": 376,
+      "latex": "\\frac{\\beta_\\ell}{\\beta_{\\ell-1}} = \\frac{\\ell}{2\\ell-1} ,\n  \\qquad\n  \\frac{\\beta_\\ell}{\\beta_{\\ell+1}} = \\frac{2\\ell+1}{\\ell+1}\n  \\label{eq:betaratios}",
+      "verified_label": true
+    },
+    {
+      "number": "7",
+      "labels": [
+        "eq:identities"
+      ],
+      "source_line": 383,
+      "latex": "\\begin{gathered}\n  e_a O^{aA_\\ell} = \\frac{\\ell+1}{2\\ell+1}\\,O^{A_\\ell} ,\n  \\\\\n  e_ae_b O^{abA_\\ell}\n  = \\frac{(\\ell+1)(\\ell+2)}{(2\\ell+1)(2\\ell+3)}\\,O^{A_\\ell} ,\n\\end{gathered}\n  \\label{eq:identities}",
+      "verified_label": true
+    },
+    {
+      "number": "8",
+      "labels": [
+        "eq:frame-transf"
+      ],
+      "source_line": 404,
+      "latex": "\\begin{gathered}\n  \\tilde A_a \\simeq A_a + \\dot v_a + Hv_a ,\n  \\qquad\n  \\tilde\\sigma_{ab} \\simeq \\sigma_{ab} + \\D_{\\la a}v_{b\\ra} ,\n  \\\\\n  \\tilde\\omega_a \\simeq \\omega_a - \\ts\\frac12\\,{\\rm curl}\\,v_a ,\n\\end{gathered}\n  \\label{eq:frame-transf}",
+      "verified_label": true
+    },
+    {
+      "number": "9",
+      "labels": [
+        "eq:dK"
+      ],
+      "source_line": 415,
+      "latex": "\\tilde K_\\perp^a - K_\\perp^a \\simeq\n  \\Bigl(\\frac{\\dd v^a}{\\dd t} + Hv^a\\Bigr)_{\\!\\perp} ,\n  \\label{eq:dK}",
+      "verified_label": true
+    },
+    {
+      "number": "10",
+      "labels": [
+        "eq:twoframes"
+      ],
+      "source_line": 437,
+      "latex": "\\sigma^{\\!_C}_{ab} = \\D_{\\la a}v^{\\!_C}_{b\\ra} ,\n  \\qquad\n  \\tilde A_a = -\\bigl(\\dot v^{\\!_C}_a + Hv^{\\!_C}_a\\bigr) .\n  \\label{eq:twoframes}",
+      "verified_label": true
+    },
+    {
+      "number": "11",
+      "labels": [
+        "eq:weyl"
+      ],
+      "source_line": 454,
+      "latex": "E_{ab}=C_{acbd}u^cu^d ,\n  \\qquad\n  H_{ab}=\\ts\\frac12\\,\\ep_{acd}\\,C^{cd}{}_{be}\\,u^e ,\n  \\label{eq:weyl}",
+      "verified_label": true
+    },
+    {
+      "number": "12",
+      "labels": [
+        "eq:multipole"
+      ],
+      "source_line": 568,
+      "latex": "\\tau(x,e) = \\sum_{\\ell\\ge 1} \\tau_{A_\\ell}(x)\\, O^{A_\\ell} ,\n  \\label{eq:multipole}",
+      "verified_label": true
+    },
+    {
+      "number": "13",
+      "labels": [
+        "eq:moments"
+      ],
+      "source_line": 584,
+      "latex": "\\rho_{\\!_R} = \\oint\\Pi\\,\\dd\\Omega , \\quad\n  q^{\\!_R}_a = \\oint\\Pi\\,O_a\\,\\dd\\Omega , \\quad\n  \\pi^{\\!_R}_{ab} = \\oint\\Pi\\,O_{ab}\\,\\dd\\Omega ,\n  \\label{eq:moments}",
+      "verified_label": true
+    },
+    {
+      "number": "14",
+      "labels": [
+        "eq:bolometric"
+      ],
+      "source_line": 601,
+      "latex": "\\Bigl[\\frac{T(x,e)}{T_{\\!_R}(x)}\\Bigr]^{4}\n  = \\frac{\\Pi(x,e)}{\\Pi_{\\varnothing}}\n  = 1 + \\frac{4\\pi}{\\rho_{\\!_R}}\\sum_{\\ell\\ge1}\\Pi_{A_\\ell}O^{A_\\ell} ,\n  \\label{eq:bolometric}",
+      "verified_label": true
+    },
+    {
+      "number": "15",
+      "labels": [
+        "eq:taupi"
+      ],
+      "source_line": 610,
+      "latex": "\\tau_{A_\\ell} \\simeq \\frac{\\pi}{\\rho_{\\!_R}}\\,\\Pi_{A_\\ell}\n  \\qquad (\\ell\\ge1) ,\n  \\label{eq:taupi}",
+      "verified_label": true
+    },
+    {
+      "number": "16",
+      "labels": [
+        "eq:hierarchy-exact"
+      ],
+      "source_line": 631,
+      "latex": "\\begin{split}\n  &\\dot\\Pi^{\\la A_\\ell\\ra} + \\ts\\frac43\\Theta\\,\\Pi^{A_\\ell}\n  + \\D^{\\la a_\\ell}\\Pi^{A_{\\ell-1}\\ra}\n  + \\frac{(\\ell+1)}{(2\\ell+3)}\\D_b\\Pi^{bA_\\ell}\n  - \\frac{(\\ell+1)(\\ell-2)}{(2\\ell+3)}A_b\\Pi^{bA_\\ell}\n  + (\\ell+3)A^{\\la a_\\ell}\\Pi^{A_{\\ell-1}\\ra}\n  - \\ell\\,\\omega^b\\ep_{bc}{}^{\\la a_\\ell}\\Pi^{A_{\\ell-1}\\ra c} \\\\\n  &\\quad - \\frac{(\\ell-1)(\\ell+1)(\\ell+2)}{(2\\ell+3)(2\\ell+5)}\n    \\sigma_{bc}\\Pi^{bcA_\\ell}\n  + \\frac{5\\ell}{(2\\ell+3)}\\sigma_b{}^{\\la a_\\ell}\\Pi^{A_{\\ell-1}\\ra b}\n  + (\\ell+2)\\sigma^{\\la a_\\ell a_{\\ell-1}}\\Pi^{A_{\\ell-2}\\ra} \\\\\n  &= -\\ne\\st\\left[\\Pi^{A_\\ell} - \\Pi^{\\la A_{\\ell-1}}\\vb^{a_\\ell\\ra}\n    - \\left(\\frac{\\ell+1}{2\\ell+3}\\right)\\Pi^{A_\\ell a}v_{\\!_Ba}\\right]\n    + O(\\ep\\vb^2,\\vb^3) .\n\\end{split}\n  \\label{eq:hierarchy-exact}",
+      "verified_label": true
+    },
+    {
+      "number": "17",
+      "labels": [
+        "eq:dE"
+      ],
+      "source_line": 676,
+      "latex": "\\frac{\\dd E}{\\dd\\lambda} &= -E^2\\bigl(\\ts\\frac13\\Theta + A_ae^a\n    + \\sigma_{ab}e^ae^b\\bigr) ,\n  \\label{eq:dE}",
+      "verified_label": true
+    },
+    {
+      "number": "18",
+      "labels": [
+        "eq:de"
+      ],
+      "source_line": 676,
+      "latex": "\\frac{\\dd e^{\\la a\\ra}}{\\dd\\lambda} &= -E\\,K_\\perp^a ,\n  \\label{eq:de}",
+      "verified_label": true
+    },
+    {
+      "number": "19",
+      "labels": [
+        "eq:K"
+      ],
+      "source_line": 684,
+      "latex": "K^a \\equiv A^a + \\sigma^a{}_be^b + \\ep^a{}_{bc}e^b\\omega^c ,\n  \\qquad\n  K_\\perp^a \\equiv (h^a{}_b - e^ae_b)K^b .\n  \\label{eq:K}",
+      "verified_label": true
+    },
+    {
+      "number": "20",
+      "labels": [
+        "eq:liouville"
+      ],
+      "source_line": 694,
+      "latex": "&\\quad + \\underbrace{K_\\perp^a\\,\\frac{\\partial\\Pi}{\\partial e^a}}_{\\text{aberration}}\n  \\;+\\; C[\\Pi] .\n  \\label{eq:liouville}",
+      "verified_label": true
+    },
+    {
+      "number": "21",
+      "labels": [
+        "eq:aberration"
+      ],
+      "source_line": 710,
+      "latex": "\\bigl(\\delta\\dot\\tau\\bigr)_{\\!_{NL}}\n  = \\Bigl[K^a_\\perp\\,\\frac{\\partial\\tau}{\\partial e^a}\\Bigr]_{O(\\ell)} .\n  \\label{eq:aberration}",
+      "verified_label": true
+    },
+    {
+      "number": "22",
+      "labels": [
+        "eq:nl-source"
+      ],
+      "source_line": 718,
+      "latex": "\\bigl(\\delta\\dot\\tau\\bigr)_{\\!_{NL}}^{A_\\ell} \\simeq\n  + \\ell\\Bigl[\n    \\ts\\frac14 \\sigma_{bc}\\,\\tau^{bcA_\\ell}\n    - \\sigma^{\\la a_\\ell a_{\\ell-1}}\\tau^{A_{\\ell-2}\\ra}\n    - A^{\\la a_\\ell}\\tau^{A_{\\ell-1}\\ra}\n    + \\ts\\frac12 A_b\\,\\tau^{bA_\\ell}\n    + \\omega^b \\ep_{bc}{}^{\\la a_\\ell}\\tau^{A_{\\ell-1}\\ra c}\n  \\Bigr] .\n  \\label{eq:nl-source}",
+      "verified_label": true
+    },
+    {
+      "number": "23",
+      "labels": [
+        "eq:plain"
+      ],
+      "source_line": 746,
+      "latex": "\\Pi_{A_\\ell}O^{A_\\ell} = \\Pi_{A_\\ell}e^{A_\\ell} ,\n  \\label{eq:plain}",
+      "verified_label": true
+    },
+    {
+      "number": "24",
+      "labels": [
+        "eq:eO"
+      ],
+      "source_line": 754,
+      "latex": "e^aO^{A_\\ell} = O^{aA_\\ell}\n    + \\frac{\\ell}{2\\ell+1}\\,h^{a\\la a_\\ell}O^{A_{\\ell-1}\\ra} ,\n  \\label{eq:eO}",
+      "verified_label": true
+    },
+    {
+      "number": "25",
+      "labels": [
+        "eq:dPide"
+      ],
+      "source_line": 765,
+      "latex": "\\frac{\\partial\\Pi}{\\partial e^a}\n  = \\sum_{n} n\\,\\Pi_{aA_{n-1}}e^{A_{n-1}}\n  = \\sum_{n} n\\,\\Pi_{aA_{n-1}}O^{A_{n-1}} .\n  \\label{eq:dPide}",
+      "verified_label": true
+    },
+    {
+      "number": "26",
+      "labels": [
+        "eq:abersplit"
+      ],
+      "source_line": 779,
+      "latex": "K_\\perp^a\\frac{\\partial\\Pi}{\\partial e^a}\n  = \\sum_n n\\,K^b\\Pi_{bA_{n-1}}O^{A_{n-1}}\n  - \\sum_n n\\,(K_be^b)\\,\\Pi_{A_n}O^{A_n} .\n  \\label{eq:abersplit}",
+      "verified_label": true
+    },
+    {
+      "number": "27",
+      "labels": [
+        "eq:red-A"
+      ],
+      "source_line": 799,
+      "latex": "&\\quad + \\frac{n}{2n+1}\\,A_b\\Pi^{bA_{n-1}}O_{A_{n-1}} ,\n  \\label{eq:red-A}",
+      "verified_label": true
+    },
+    {
+      "number": "28",
+      "labels": [
+        "eq:red-s"
+      ],
+      "source_line": 806,
+      "latex": "&+ \\frac{n(n-1)}{(2n+1)(2n-1)}\\,\\sigma_{bc}\\Pi^{bcA_{n-2}}O_{A_{n-2}} ,\n  \\label{eq:red-s}",
+      "verified_label": true
+    },
+    {
+      "number": "29",
+      "labels": [
+        "eq:red-sT"
+      ],
+      "source_line": 816,
+      "latex": "&\\quad + \\frac{n-1}{2n-1}\\,\\sigma_{bc}\\Pi^{bcA_{n-2}}O_{A_{n-2}} ,\n  \\label{eq:red-sT}",
+      "verified_label": true
+    },
+    {
+      "number": "30",
+      "labels": [
+        "eq:red-w"
+      ],
+      "source_line": 823,
+      "latex": "\\ep^b{}_{cd}e^c\\omega^d\\,\\Pi_{bA_{n-1}}O^{A_{n-1}}\n  = \\omega^d\\ep_{db}{}^{\\la a_n}\\Pi^{A_{n-1}\\ra b}O_{A_n} ,\n  \\label{eq:red-w}",
+      "verified_label": true
+    },
+    {
+      "number": "31",
+      "labels": [
+        "eq:eO-Pi"
+      ],
+      "source_line": 839,
+      "latex": "\\Pi_{A_n}e^dO^{A_n} = \\Pi_{A_n}O^{dA_n}\n    + \\frac{n}{2n+1}\\,\\Pi^d{}_{A_{n-1}}O^{A_{n-1}} ,\n  \\label{eq:eO-Pi}",
+      "verified_label": true
+    },
+    {
+      "number": "32",
+      "labels": [
+        "eq:detrace"
+      ],
+      "source_line": 851,
+      "latex": "T^{\\la B_m\\ra} = T^{B_m}\n    - \\frac{m(m-1)}{2(2m-1)}\\,h^{(b_1b_2}t^{B_{m-2})} ,\n  \\label{eq:detrace}",
+      "verified_label": true
+    },
+    {
+      "number": "33",
+      "labels": [
+        "eq:vO"
+      ],
+      "source_line": 862,
+      "latex": "v^{\\la d}O^{A_n\\ra} = v^{(d}O^{A_n)}\n    - \\frac{n}{2n+1}\\,h^{(da_1}v_bO^{A_{n-1})b} .\n  \\label{eq:vO}",
+      "verified_label": true
+    },
+    {
+      "number": "34",
+      "labels": [],
+      "source_line": 872,
+      "latex": "\\frac{n+1}{2n+3}\\Bigl[\\frac{n}{n+1}-\\frac{2n}{(2n+1)(n+1)}\\Bigr]\n  = \\frac{n(2n-1)}{(2n+3)(2n+1)} .",
+      "verified_label": false
+    },
+    {
+      "number": "35",
+      "labels": [],
+      "source_line": 877,
+      "latex": "\\frac{n}{2n+1} + \\frac{n(2n-1)}{(2n+3)(2n+1)} = \\frac{2n}{2n+3} ,",
+      "verified_label": false
+    },
+    {
+      "number": "36",
+      "labels": [
+        "eq:master"
+      ],
+      "source_line": 1091,
+      "latex": "\\dot\\tau + e^a\\D_a\\tau \\simeq\n  \\underbrace{\\mathcal{B} + C[\\tau]}_{\\text{almost-FLRW}}\n  + \\underbrace{(\\delta\\dot\\tau)_{\\!_{OV}}\n    + (\\delta\\dot\\tau)_{\\!_{NL}}\n    + \\delta\\dot C_{\\!_{NL}}}_{O(\\ep^2)} ,\n  \\label{eq:master}",
+      "verified_label": true
+    },
+    {
+      "number": "37",
+      "labels": [
+        "eq:B"
+      ],
+      "source_line": 1100,
+      "latex": "\\mathcal{B}(x,e) &\\simeq +\\ts\\frac13\\D^a\\tau_a\n    - (\\D_a\\ln T + A_a)e^a - \\sigma_{ab}e^ae^b ,\n  \\label{eq:B}",
+      "verified_label": true
+    },
+    {
+      "number": "38",
+      "labels": [],
+      "source_line": 1100,
+      "latex": "C[\\tau](x,e) &\\simeq +\\st\\ne\\bigl(\\bar f_1 e^a v^B_a\n    + \\bar f_2 e^ae^b\\tau_{ab} - \\tau\\bigr) ,",
+      "verified_label": false
+    },
+    {
+      "number": "39",
+      "labels": [
+        "eq:source-cdm"
+      ],
+      "source_line": 1116,
+      "latex": "\\bigl(\\delta\\dot\\tau\\bigr)^{A_\\ell}_{\\!_{NL}} \\simeq\n  +\\,\\ell\\Bigl[\\ts\\frac14\\sigma_{bc}\\tau^{bcA_\\ell}\n  - \\sigma^{\\la a_\\ell a_{\\ell-1}}\\tau^{A_{\\ell-2}\\ra}\\Bigr] ,\n  \\label{eq:source-cdm}",
+      "verified_label": true
+    },
+    {
+      "number": "40",
+      "labels": [],
+      "source_line": 1124,
+      "latex": "\\delta\\dot C_{\\!_{NL}} \\simeq +\\st\\ne\\,O_{A_\\ell}\n    \\bigl[\\tau^{\\la A_{\\ell-1}}v^{a_\\ell\\ra}_B\n    + \\ts\\frac12\\tau^{A_\\ell a}v^B_a\\bigr] .",
+      "verified_label": false
+    },
+    {
+      "number": "41",
+      "labels": [
+        "eq:kcontr"
+      ],
+      "source_line": 1144,
+      "latex": "\\begin{gathered}\n  \\hat k^a\\hat k_{\\la aA_\\ell\\ra} = \\frac{\\ell+1}{2\\ell+1}\\,\\hat k_{\\la A_\\ell\\ra} ,\n  \\\\\n  \\hat k^a\\hat k^b\\hat k_{\\la abA_\\ell\\ra}\n   = \\frac{(\\ell+1)(\\ell+2)}{(2\\ell+1)(2\\ell+3)}\\,\\hat k_{\\la A_\\ell\\ra} ,\n\\end{gathered}\n  \\label{eq:kcontr}",
+      "verified_label": true
+    },
+    {
+      "number": "42",
+      "labels": [
+        "eq:c1"
+      ],
+      "source_line": 1173,
+      "latex": "A_{\\la a_\\ell}\\tau_{A_{\\ell-1}\\ra}\n   &\\sim (4\\pi)\\,Q_{A_\\ell}\\!\\int\\!\\frac{k^2\\dd k}{(2\\pi)^3}\\,\n     A(k)\\,\\tau_{\\ell-1}(|k^*-k|) ,\n   &&\\text{coefficient } 1 ,\n   \\label{eq:c1}",
+      "verified_label": true
+    },
+    {
+      "number": "43",
+      "labels": [],
+      "source_line": 1173,
+      "latex": "A^a\\tau_{aA_\\ell}\n   &\\sim (4\\pi)\\,\\frac{(\\ell+1)}{(2\\ell+1)}\\,Q_{A_\\ell}\\!\\int\\!\\frac{k^2\\dd k}{(2\\pi)^3}\\,\n     A(k)\\,\\tau_{\\ell+1}(|k^*-k|) ,\n   &&\\to \\tfrac12 ,",
+      "verified_label": false
+    },
+    {
+      "number": "44",
+      "labels": [],
+      "source_line": 1173,
+      "latex": "\\sigma_{\\la a_\\ell a_{\\ell-1}}\\tau_{A_{\\ell-2}\\ra}\n   &\\sim (4\\pi)\\,Q_{A_\\ell}\\!\\int\\!\\frac{k^2\\dd k}{(2\\pi)^3}\\,\n     \\sigma(k)\\,\\tau_{\\ell-2}(|k^*-k|) ,\n   &&\\text{coefficient } 1 ,",
+      "verified_label": false
+    },
+    {
+      "number": "45",
+      "labels": [
+        "eq:c4"
+      ],
+      "source_line": 1173,
+      "latex": "\\sigma^{ab}\\tau_{abA_\\ell}\n   &\\sim (4\\pi)\\,\\frac{(\\ell+1)(\\ell+2)}{(2\\ell+1)(2\\ell+3)}\\,Q_{A_\\ell}\\!\n     \\int\\!\\frac{k^2\\dd k}{(2\\pi)^3}\\,\n     \\sigma(k)\\,\\tau_{\\ell+2}(|k^*-k|) ,\n   &&\\to \\tfrac14 .\n   \\label{eq:c4}",
+      "verified_label": true
+    },
+    {
+      "number": "46",
+      "labels": [
+        "eq:factorise"
+      ],
+      "source_line": 1204,
+      "latex": "\\begin{gathered}\n  \\frac{(\\ell+1)(\\ell+2)}{2\\ell+3}\\cdot\\frac{\\ell+1}{2\\ell+1}\n   = \\frac{(\\ell+1)^2(\\ell+2)}{(2\\ell+1)(2\\ell+3)} ,\n  \\\\\n  (\\ell+3)c_2\\cdot\\frac{(\\ell+1)(\\ell+2)}{(2\\ell+1)(2\\ell+3)}\n   = \\frac{(\\ell+1)^2(\\ell+2)^2(\\ell+3)}{(2\\ell+1)(2\\ell+3)^2(2\\ell+5)} ,\n\\end{gathered}\n  \\label{eq:factorise}",
+      "verified_label": true
+    },
+    {
+      "number": "47",
+      "labels": [
+        "eq:modeform"
+      ],
+      "source_line": 1219,
+      "latex": "\\begin{split}\n  \\frac{\\dd}{\\dd t}&(\\delta\\tau)^{\\!_{NL}}_\\ell(k^*,t)\n  \\simeq +\\,(4\\pi)\\,\\ell\\!\\int_{k_0}^{\\infty}\\!\\frac{k^2\\dd k}{(2\\pi)^3} \\\\\n  &\\times\\Bigl[-\\sigma(k,t)\\,\\tau_{\\ell-2}(|k^*-k|,t) \\\\\n  &\\qquad\\ + \\ts\\frac{1}{16}\\sigma(k,t)\\,\\tau_{\\ell+2}(|k^*-k|,t) \\\\\n  &\\qquad\\ - A(k,t)\\,\\tau_{\\ell-1}(|k^*-k|,t) \\\\\n  &\\qquad\\ + \\ts\\frac14 A(k,t)\\,\\tau_{\\ell+1}(|k^*-k|,t)\\Bigr] .\n\\end{split}\n  \\label{eq:modeform}",
+      "verified_label": true
+    },
+    {
+      "number": "48",
+      "labels": [
+        "eq:nlrs"
+      ],
+      "source_line": 1237,
+      "latex": "&\\qquad\\ \\ + \\mathcal{C}_+(\\ell)\\,\\tau_{\\ell+2}(|k^*-k|,\\eta)\\Bigr] ,\n  \\label{eq:nlrs}",
+      "verified_label": true
+    },
+    {
+      "number": "49",
+      "labels": [],
+      "source_line": 1264,
+      "latex": "\\begin{split}\n  \\ts\\frac12(\\rho+p)\\,\\sigma_{ab} \\simeq{}&\n  \\bigl(\\D_{\\la a}\\D_{b\\ra}\\Phi_H\\bigr)^{\\!\\textbf{.}}\n  + 3H\\,\\D_{\\la a}\\D_{b\\ra}\\Phi_H \\\\\n  &- H\\,\\D_{\\la a}\\D_{b\\ra}(\\Phi_H+\\Phi_A) ,\n\\end{split}",
+      "verified_label": false
+    },
+    {
+      "number": "50",
+      "labels": [
+        "eq:shear-source"
+      ],
+      "source_line": 1275,
+      "latex": "\\sigma(k,\\eta) \\simeq -\\frac{D'}{a}\\,\\Delta(k,\\eta_0) ,\n  \\label{eq:shear-source}",
+      "verified_label": true
+    },
+    {
+      "number": "51",
+      "labels": [
+        "eq:aweight"
+      ],
+      "source_line": 1282,
+      "latex": "a(\\eta)\\,\\sigma(k,\\eta)\\,\\dd\\eta \\simeq -\\Delta(k,\\eta_0)\\,\\dd D ,\n  \\label{eq:aweight}",
+      "verified_label": true
+    },
+    {
+      "number": "52",
+      "labels": [
+        "eq:bendK"
+      ],
+      "source_line": 1429,
+      "latex": "\\Delta e_\\perp\\big|_{K} = -\\int_0^{\\chi_*}\\!\\nabla_{\\!\\perp}\\Phi_A\\,\\dd\\chi .\n  \\label{eq:bendK}",
+      "verified_label": true
+    },
+    {
+      "number": "53",
+      "labels": [
+        "eq:newt-pair"
+      ],
+      "source_line": 1518,
+      "latex": "\\bigl(\\delta\\dot\\tau\\bigr)^{A_\\ell}_{\\!_{NL}} =\n  -(\\ell-1)\\,A^{\\la a_\\ell}\\tau^{A_{\\ell-1}\\ra}\n  + \\frac{(\\ell+1)(\\ell+2)}{2\\ell+3}\\,A_b\\tau^{bA_\\ell} ,\n  \\label{eq:newt-pair}",
+      "verified_label": true
+    },
+    {
+      "number": "54",
+      "labels": [
+        "eq:dtau"
+      ],
+      "source_line": 1547,
+      "latex": "\\partial_{e}\\tau^{(1)}\\big|_{x(\\chi)}\n  = -(\\chi_*-\\chi)\\,\\nabla_{\\!\\perp}\\tau_E\n  + \\partial_e\\tau_E\\big|_{x_E} + \\ldots .\n  \\label{eq:dtau}",
+      "verified_label": true
+    },
+    {
+      "number": "55",
+      "labels": [
+        "eq:Kint"
+      ],
+      "source_line": 1556,
+      "latex": "\\int_0^{\\chi_*}\\!K_\\perp\\cdot\\partial_e\\tau^{(1)}\\,a\\,\\dd\\chi\n  = \\underbrace{\\Bigl[-\\!\\int_0^{\\chi_*}\\!(\\chi_*-\\chi)\\,\\nabla_{\\!\\perp}\\Phi_A\\,\\dd\\chi\\Bigr]\n    \\cdot\\nabla_{\\!\\perp}\\tau_E}_{\\text{lensing, }\\Phi_A\\text{ part}}\n  \\;-\\;\\underbrace{\\Delta e_\\perp\\big|_K\\cdot\\partial_e\\tau_E}_{\\text{aberration at }E}\n  \\;+\\;(\\text{lensing of secondaries}) .\n  \\label{eq:Kint}",
+      "verified_label": true
+    },
+    {
+      "number": "56",
+      "labels": [
+        "eq:deltax"
+      ],
+      "source_line": 1566,
+      "latex": "\\delta x_\\perp = -\\int_0^{\\chi_*}\\!(\\chi_*-\\chi)\\,\n  \\nabla_{\\!\\perp}(\\Phi_A-\\Phi_H)\\,\\dd\\chi ,\n  \\label{eq:deltax}",
+      "verified_label": true
+    },
+    {
+      "number": "57",
+      "labels": [
+        "eq:conndiff"
+      ],
+      "source_line": 1612,
+      "latex": "\\D_b\\Pi^{A_\\ell} = \\mathring\\D_b\\Pi^{A_\\ell}\n    + \\sum_{i=1}^{\\ell}C^{a_i}{}_{bc}\\,\\Pi^{a_1\\cdots c\\cdots a_\\ell} .\n  \\label{eq:conndiff}",
+      "verified_label": true
+    },
+    {
+      "number": "58",
+      "labels": [
+        "eq:conformalC"
+      ],
+      "source_line": 1629,
+      "latex": "C^c{}_{ab} = \\delta^c_a\\D_b\\Phi_C + \\delta^c_b\\D_a\\Phi_C - h_{ab}\\D^c\\Phi_C .\n  \\label{eq:conformalC}",
+      "verified_label": true
+    },
+    {
+      "number": "59",
+      "labels": [
+        "eq:eC"
+      ],
+      "source_line": 1634,
+      "latex": "e^bC^a{}_{bc} = e^ag_c + \\delta^a_c\\,(g_be^b) - e_c\\,g^a ,\n  \\label{eq:eC}",
+      "verified_label": true
+    },
+    {
+      "number": "60",
+      "labels": [
+        "eq:conn-two"
+      ],
+      "source_line": 1649,
+      "latex": "\\frac{\\ell^2}{2\\ell-1}\\,g_c\\Pi^{c}{}_{A_{\\ell-1}}O^{A_{\\ell-1}}\n  + \\frac{\\ell(\\ell-1)}{2\\ell-1}\\,g^a\\,e^c\\Pi_{caA_{\\ell-2}}O^{A_{\\ell-2}} .\n  \\label{eq:conn-two}",
+      "verified_label": true
+    },
+    {
+      "number": "61",
+      "labels": [
+        "eq:curvop"
+      ],
+      "source_line": 1660,
+      "latex": "\\delta\\bigl(e^b\\D_b\\Pi\\bigr) = (\\D^a\\Phi_C)\\,\\frac{\\partial\\Pi}{\\partial e^a} ,\n  \\label{eq:curvop}",
+      "verified_label": true
+    },
+    {
+      "number": "62",
+      "labels": [
+        "eq:bendH"
+      ],
+      "source_line": 1678,
+      "latex": "\\Delta e_\\perp\\big|_{\\rm sections} = +\\int_0^{\\chi_*}\\!\\nabla_{\\!\\perp}\\Phi_C\\,\\dd\\chi ,\n  \\label{eq:bendH}",
+      "verified_label": true
+    },
+    {
+      "number": "63",
+      "labels": [
+        "eq:3ricci"
+      ],
+      "source_line": 1697,
+      "latex": "{}^{(3)}\\!R_{\\la ab\\ra} = -\\D_{\\la a}\\D_{b\\ra}\\Phi_C .\n  \\label{eq:3ricci}",
+      "verified_label": true
+    },
+    {
+      "number": "64",
+      "labels": [
+        "eq:potentials"
+      ],
+      "source_line": 1708,
+      "latex": "E_{ab}-\\ts\\frac12\\pi_{ab}\\approx\\D_{\\la a}\\D_{b\\ra}\\Phi_A ,\n  \\qquad\n  E_{ab}+\\ts\\frac12\\pi_{ab}\\approx-\\D_{\\la a}\\D_{b\\ra}\\Phi_H ,\n  \\label{eq:potentials}",
+      "verified_label": true
+    },
+    {
+      "number": "65",
+      "labels": [
+        "eq:gauss-54"
+      ],
+      "source_line": 1726,
+      "latex": "{}^{(3)}\\!R_{\\la ab\\ra} = -\\dot\\sigma_{\\la ab\\ra} - \\Theta\\sigma_{ab}\n    + \\D_{\\la a}A_{b\\ra} + A_{\\la a}A_{b\\ra} + \\pi_{ab} ,\n  \\label{eq:gauss-54}",
+      "verified_label": true
+    },
+    {
+      "number": "66",
+      "labels": [
+        "eq:gauss-tf"
+      ],
+      "source_line": 1736,
+      "latex": "{}^{(3)}\\!R_{\\la ab\\ra} = E_{ab} + \\ts\\frac12\\pi_{ab}\n    - \\ts\\frac13\\Theta\\sigma_{ab} + \\sigma_{\\la a}{}^c\\sigma_{b\\ra c} .\n  \\label{eq:gauss-tf}",
+      "verified_label": true
+    },
+    {
+      "number": "67",
+      "labels": [
+        "eq:PhiCPhiH"
+      ],
+      "source_line": 1745,
+      "latex": "\\D_{\\la a}\\D_{b\\ra}\\Phi_C = \\D_{\\la a}\\D_{b\\ra}\\Phi_H ,\n  \\qquad\\text{so}\\qquad \\Phi_C = \\Phi_H ,\n  \\label{eq:PhiCPhiH}",
+      "verified_label": true
+    },
+    {
+      "number": "68",
+      "labels": [
+        "eq:byparts"
+      ],
+      "source_line": 1786,
+      "latex": "&\\quad + \\int_0^{\\chi_*}\\!\\!\\Delta e_\\perp\\!\\cdot\\!\\frac{\\dd}{\\dd\\chi}\n    \\bigl(\\partial_e\\tau^{(1)}\\bigr)\\dd\\chi .\n  \\label{eq:byparts}",
+      "verified_label": true
+    },
+    {
+      "number": "69",
+      "labels": [
+        "eq:swap"
+      ],
+      "source_line": 1803,
+      "latex": "\\int_0^{\\chi_*}\\!\\!\\Delta e_\\perp(\\chi)\\,\\dd\\chi\n  = -\\int_0^{\\chi_*}\\!\\!(\\chi_*-\\chi)\\,\\nabla_{\\!\\perp}\\Phi_A\\,\\dd\\chi ,\n  \\label{eq:swap}",
+      "verified_label": true
+    },
+    {
+      "number": "70",
+      "labels": [
+        "eq:basisfactor"
+      ],
+      "source_line": 1833,
+      "latex": "O^{A_\\ell}=e^{-\\ell\\Phi_C}\\,\\mathring O^{A_\\ell} ,\n  \\qquad\n  \\Pi_{A_\\ell}=e^{+\\ell\\Phi_C}\\,\\mathring\\Pi_{A_\\ell} ,\n  \\label{eq:basisfactor}",
+      "verified_label": true
+    },
+    {
+      "number": "71",
+      "labels": [
+        "eq:Kcdm"
+      ],
+      "source_line": 1966,
+      "latex": "K^a_{\\!_C} = \\bigl(\\D^{\\la a}v^{b\\ra}_{\\!_C}\\bigr)e_b\n  = \\bigl(e^b\\D_bv^a_{\\!_C}\\bigr)_{\\!\\perp} + (\\text{longitudinal}) ,\n  \\label{eq:Kcdm}",
+      "verified_label": true
+    },
+    {
+      "number": "72",
+      "labels": [
+        "eq:cdm-triple"
+      ],
+      "source_line": 1981,
+      "latex": "\\bigl(\\delta\\dot\\tau\\bigr)^{A_\\ell}_{\\!_{NL}} =\n  -(\\ell-2)\\,\\sigma^{\\la a_\\ell a_{\\ell-1}}\\tau^{A_{\\ell-2}\\ra}\n  + (\\ell+3)\\,c_2\\,\\sigma_{bc}\\tau^{bcA_\\ell}\n  + \\frac{3\\ell}{2\\ell+3}\\,\\sigma_b{}^{\\la a_\\ell}\\tau^{A_{\\ell-1}\\ra b} ,\n  \\label{eq:cdm-triple}",
+      "verified_label": true
+    },
+    {
+      "number": "73",
+      "labels": [
+        "eq:slot"
+      ],
+      "source_line": 2030,
+      "latex": "\\hat\\tau(x,e) \\equiv \\tau_{\\!_C}\\bigl(x,e_{\\!_C}(e)\\bigr)\n  = \\tau_{\\!_N}(x,e) - v^{\\!_C}_ae^a .\n  \\label{eq:slot}",
+      "verified_label": true
+    },
+    {
+      "number": "74",
+      "labels": [
+        "eq:slotmult"
+      ],
+      "source_line": 2048,
+      "latex": "\\hat\\tau_{A_\\ell} = \\tau^{\\!_N}_{A_\\ell}\\ \\ (\\ell\\ge2) ,\n  \\qquad\n  \\hat\\tau_a = \\tau^{\\!_N}_a - v^{\\!_C}_a ,\n  \\label{eq:slotmult}",
+      "verified_label": true
+    },
+    {
+      "number": "75",
+      "labels": [
+        "eq:relabel"
+      ],
+      "source_line": 2070,
+      "latex": "&\\quad + \\frac{(\\ell+1)(\\ell+2)}{2\\ell+3}\\,v_{\\!_C}^b\\,\\tau_{bA_\\ell} ,\n  \\label{eq:relabel}",
+      "verified_label": true
+    },
+    {
+      "number": "76",
+      "labels": [
+        "eq:dvperp"
+      ],
+      "source_line": 2124,
+      "latex": "\\frac{\\dd}{\\dd t}\\bigl(v^a_\\perp\\bigr)\n  = \\Bigl(\\frac{\\dd v^a}{\\dd t}\\Bigr)_{\\!\\perp} ,\n  \\label{eq:dvperp}",
+      "verified_label": true
+    },
+    {
+      "number": "77",
+      "labels": [
+        "eq:legendre"
+      ],
+      "source_line": 2155,
+      "latex": "\\dot c_\\ell\\big|_{\\mathrm{C},\\sigma}\n    &\\simeq \\ts\\frac{\\ell}{4}\\,\\sigma\\,\\bigl(c_{\\ell+2}-c_{\\ell-2}\\bigr) ,\n    \\qquad \\ell\\gg1 .\n  \\label{eq:legendre}",
+      "verified_label": true
+    },
+    {
+      "number": "78",
+      "labels": [
+        "eq:lamrec"
+      ],
+      "source_line": 2180,
+      "latex": "\\mu\\,\\Lambda_m = \\Lambda_{m+1} + r_m\\Lambda_{m-1} ,\n  \\qquad r_m\\equiv\\frac{m^2}{4m^2-1} ,\n  \\label{eq:lamrec}",
+      "verified_label": true
+    },
+    {
+      "number": "79",
+      "labels": [
+        "eq:alignN"
+      ],
+      "source_line": 2190,
+      "latex": "\\frac{(\\ell+1)^2(\\ell+2)}{(2\\ell+1)(2\\ell+3)}\\,\\tau_{\\ell+1}\n  - (\\ell-1)\\,\\tau_{\\ell-1} .\n  \\label{eq:alignN}",
+      "verified_label": true
+    },
+    {
+      "number": "80",
+      "labels": [
+        "eq:alignC"
+      ],
+      "source_line": 2199,
+      "latex": "\\frac{(\\ell+1)^2(\\ell+2)^2(\\ell+3)}{(2\\ell+1)(2\\ell+3)^2(2\\ell+5)}\\,\\tau_{\\ell+2}\n  - (\\ell-2)\\,\\tau_{\\ell-2} ,\n  \\label{eq:alignC}",
+      "verified_label": true
+    },
+    {
+      "number": "81",
+      "labels": [
+        "eq:aligndiff"
+      ],
+      "source_line": 2215,
+      "latex": "\\begin{gathered}\n  \\frac{(\\ell+1)(\\ell+2)}{2\\ell+3}\\,\\beta_{\\ell+1}\\tau_{\\ell+1}\n  - \\frac{\\ell(\\ell-1)}{2\\ell-1}\\,\\beta_{\\ell-1}\\tau_{\\ell-1} ,\n  \\\\\n  \\frac{(\\ell+1)(\\ell+2)(\\ell+3)}{(2\\ell+3)(2\\ell+5)}\\,\\beta_{\\ell+2}\\tau_{\\ell+2}\n  \\\\\n  \\qquad\\qquad\n  - \\frac{\\ell(\\ell-1)(\\ell-2)}{(2\\ell-1)(2\\ell-3)}\\,\\beta_{\\ell-2}\\tau_{\\ell-2} ,\n\\end{gathered}\n  \\label{eq:aligndiff}",
+      "verified_label": true
+    },
+    {
+      "number": "82",
+      "labels": [
+        "eq:stencil"
+      ],
+      "source_line": 2230,
+      "latex": "&\\quad + \\bigl(c_+-c_-\\bigr)f_\\ell + \\ldots\n  \\label{eq:stencil}",
+      "verified_label": true
+    },
+    {
+      "number": "83",
+      "labels": [
+        "eq:resN"
+      ],
+      "source_line": 2251,
+      "latex": "c_+-c_- =\n  \\frac{2(2\\ell^2+2\\ell-1)}{(2\\ell-1)(2\\ell+3)} \\;\\to\\; 1\n  \\label{eq:resN}",
+      "verified_label": true
+    },
+    {
+      "number": "84",
+      "labels": [
+        "eq:resC"
+      ],
+      "source_line": 2257,
+      "latex": "c_+-c_- =\n  \\frac{3\\,(4\\ell^4+8\\ell^3-11\\ell^2-15\\ell+6)}\n       {(2\\ell-3)(2\\ell-1)(2\\ell+3)(2\\ell+5)}\n  \\;\\to\\; \\tfrac34\n  \\label{eq:resC}",
+      "verified_label": true
+    },
+    {
+      "number": "85",
+      "labels": [
+        "eq:rankpres"
+      ],
+      "source_line": 2269,
+      "latex": "\\ell\\Bigl[\\frac{\\ell}{2\\ell-1}-r_{\\ell+1}-r_\\ell\\Bigr]\n   = \\frac{\\ell(\\ell+1)}{(2\\ell-1)(2\\ell+3)} \\;\\to\\; \\tfrac14 ,\n  \\label{eq:rankpres}",
+      "verified_label": true
+    },
+    {
+      "number": "86",
+      "labels": [],
+      "source_line": 2305,
+      "latex": "\\begin{gathered}\n  \\frac{(2\\ell-1)\\beta_\\ell}{\\beta_{\\ell-1}\\sqrt{\\ell-1}}\n   = \\frac{\\ell}{\\sqrt{\\ell-1}} \\to \\sqrt\\ell ,\n  \\\\\n  \\frac14\\,\\frac{(2\\ell+3)\\beta_\\ell}{\\beta_{\\ell+1}\\sqrt{\\ell+1}}\n   = \\frac{(2\\ell+3)(2\\ell+1)}{4(\\ell+1)^{3/2}} \\to \\sqrt\\ell ,\n\\end{gathered}",
+      "verified_label": false
+    },
+    {
+      "number": "87",
+      "labels": [
+        "eq:psi"
+      ],
+      "source_line": 2338,
+      "latex": "\\psi(\\bm\\theta) = -\\int_0^{\\chi_*}\\!\\dd\\chi\\,\n  \\frac{\\chi_*-\\chi}{\\chi_*\\,\\chi}\\,(\\Phi_A-\\Phi_H)\\bigl(\\chi\\bm\\theta,\\eta_0-\\chi\\bigr) ,\n  \\label{eq:psi}",
+      "verified_label": true
+    },
+    {
+      "number": "88",
+      "labels": [
+        "eq:remap"
+      ],
+      "source_line": 2345,
+      "latex": "\\tau_R = \\tau^{(1)}\n  + \\underbrace{\\alpha^a\\nabla_{\\!a}\\tau^{(1)}}_{\\delta\\tau^{\\rm NL}}\n  + \\underbrace{\\ts\\frac12\\alpha^a\\alpha^b\\nabla_{\\!a}\\nabla_{\\!b}\\tau^{(1)}}_{\\tau^{(3)}}\n  + O(\\ep^4) .\n  \\label{eq:remap}",
+      "verified_label": true
+    },
+    {
+      "number": "89",
+      "labels": [],
+      "source_line": 2371,
+      "latex": "R \\equiv \\ts\\frac12\\bigl\\langle|\\bm\\alpha|^2\\bigr\\rangle\n  = \\frac{1}{4\\pi}\\int\\!\\dd L\\,L^3C^\\psi_L ,",
+      "verified_label": false
+    },
+    {
+      "number": "90",
+      "labels": [
+        "eq:dCl"
+      ],
+      "source_line": 2376,
+      "latex": "\\begin{split}\n  \\Delta C_\\ell\n  &= \\bigl\\langle|\\delta\\tau^{\\rm NL}|^2\\bigr\\rangle_\\ell\n   + 2\\bigl\\langle\\tau^{(1)}\\tau^{(3)}\\bigr\\rangle_\\ell \\\\\n  &= \\int\\!\\frac{\\dd^2\\ell'}{(2\\pi)^2}\\,\n     \\bigl[\\bm\\ell'\\cdot(\\bm\\ell-\\bm\\ell')\\bigr]^2\n     C^\\psi_{|\\bm\\ell-\\bm\\ell'|}\\,C_{\\ell'} \\\\\n  &\\quad - \\ell^2R\\,C_\\ell .\n\\end{split}\n  \\label{eq:dCl}",
+      "verified_label": true
+    },
+    {
+      "number": "91",
+      "labels": [
+        "eq:remainder"
+      ],
+      "source_line": 2402,
+      "latex": "\\Delta C_\\ell \\simeq \\frac{1}{2\\pi}\\int\\!\\dd L\\,L^5C^\\psi_L\\,\n  \\Bigl[\\ts\\frac{3}{16}\\ell^2C_\\ell'' + \\ts\\frac{17}{16}\\ell C_\\ell' + C_\\ell\\Bigr] ,\n  \\label{eq:remainder}",
+      "verified_label": true
+    },
+    {
+      "number": "C1",
+      "labels": [
+        "eq:dCl-L"
+      ],
+      "source_line": 2720,
+      "latex": "\\Delta C_\\ell = \\int\\!\\frac{\\dd^2L}{(2\\pi)^2}\\,\n    \\bigl[(\\bm\\ell-\\bm L)\\!\\cdot\\!\\bm L\\bigr]^2 C^\\psi_L\\,C_{|\\bm\\ell-\\bm L|}\n    - \\ell^2R\\,C_\\ell ,\n  \\label{eq:dCl-L}",
+      "verified_label": true
+    },
+    {
+      "number": "C2",
+      "labels": [
+        "eq:kern"
+      ],
+      "source_line": 2728,
+      "latex": "\\bigl[(\\bm\\ell-\\bm L)\\!\\cdot\\!\\bm L\\bigr]^2\n   = \\ell^2L^2\\mu^2 - 2\\ell L^3\\mu + L^4 ,\n  \\label{eq:kern}",
+      "verified_label": true
+    },
+    {
+      "number": "C3",
+      "labels": [
+        "eq:argexp"
+      ],
+      "source_line": 2734,
+      "latex": "|\\bm\\ell-\\bm L| - \\ell\n   = -L\\mu + \\frac{L^2}{2\\ell}\\bigl(1-\\mu^2\\bigr) + O(L^3/\\ell^2) ,\n  \\label{eq:argexp}",
+      "verified_label": true
+    },
+    {
+      "number": "C4",
+      "labels": [
+        "eq:angavg"
+      ],
+      "source_line": 2744,
+      "latex": "\\frac{\\ell^2L^2}{2}\\,C_\\ell\n  + L^4\\Bigl[\\ts\\frac{3}{16}\\ell^2C''_\\ell\n   + \\ts\\frac{17}{16}\\ell C'_\\ell + C_\\ell\\Bigr] .\n  \\label{eq:angavg}",
+      "verified_label": true
+    },
+    {
+      "number": "D1",
+      "labels": [
+        "eq:doppler"
+      ],
+      "source_line": 2777,
+      "latex": "\\tilde E = E\\,(1 - v_ae^a) ,\n  \\label{eq:doppler}",
+      "verified_label": true
+    },
+    {
+      "number": "D2",
+      "labels": [
+        "eq:aber"
+      ],
+      "source_line": 2782,
+      "latex": "\\tilde e^a = e^a - v^a + (v_be^b)\\,(u^a+e^a) ,\n  \\label{eq:aber}",
+      "verified_label": true
+    },
+    {
+      "number": "D3",
+      "labels": [
+        "eq:tworates"
+      ],
+      "source_line": 2793,
+      "latex": "h^a{}_b\\,p^c\\nabla_c e^b = -E\\,K^a_\\perp ,\n  \\qquad\n  \\tilde h^a{}_b\\,p^c\\nabla_c\\tilde e^b = -\\tilde E\\,\\tilde K^a_\\perp .\n  \\label{eq:tworates}",
+      "verified_label": true
+    },
+    {
+      "number": "D4",
+      "labels": [
+        "eq:redshiftcoef"
+      ],
+      "source_line": 2818,
+      "latex": "&= -E\\bigl(\\ts\\frac13\\Theta + A_ce^c + \\sigma_{cd}e^ce^d\\bigr)\n  = \\frac{1}{E}\\frac{\\dd E}{\\dd\\lambda} ,\n  \\label{eq:redshiftcoef}",
+      "verified_label": true
+    },
+    {
+      "number": "D5",
+      "labels": [
+        "eq:dK-again"
+      ],
+      "source_line": 2829,
+      "latex": "\\tilde K^a_\\perp - K^a_\\perp\n  = \\Bigl(\\frac{\\dd v}{\\dd t}\\Bigr)^{\\!a}_{\\!\\perp} + H\\,v^a_\\perp ,\n  \\label{eq:dK-again}",
+      "verified_label": true
+    },
+    {
+      "number": "E1",
+      "labels": [
+        "eq:gauss-tensor"
+      ],
+      "source_line": 2904,
+      "latex": "\\bigl({}^{(3)}\\!R_{\\la ab\\ra}\\bigr)^{T}\n    = E^{T}_{ab} + \\ts\\frac12\\pi^{T}_{ab} - H\\,\\sigma^{T}_{ab}\n  \\label{eq:gauss-tensor}",
+      "verified_label": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 
-/-! UNCOMPILED DRAFT. Algebra of one displayed row, not a PSTF derivation. -/
+/-! Algebraic pilot. Algebra of one displayed row, not a PSTF derivation. -/
 namespace CMBLean
 
 theorem acceleration_sum (l : ℕ) (_hl : 4 ≤ l) :

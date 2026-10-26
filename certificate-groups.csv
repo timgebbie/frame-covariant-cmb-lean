@@ -1,0 +1,22 @@
+group,claims,labels,compiled_numbers,source_lines,status,contract
+T00,C1,eq:kinematics eq:dE eq:de eq:liouville,eq:kinematics=1; eq:dE=17; eq:de=18; eq:liouville=20,246; 679; 681; 701,specified; not certified,CONTRACTS.md
+T01,C1,eq:plain eq:eO eq:identities eq:betaratios eq:detrace tab:conventions,eq:plain=23; eq:eO=24; eq:identities=7; eq:betaratios=6; eq:detrace=32; tab:conventions=III,748; 757; 390; 380; 854; 2620,specified; not certified,CONTRACTS.md
+T02,C1,eq:dPide eq:abersplit,eq:dPide=25; eq:abersplit=26,769; 783,specified; not certified,CONTRACTS.md
+T03,C1 C8,eq:red-A eq:red-s eq:red-sT eq:red-w,eq:red-A=27; eq:red-s=28; eq:red-sT=29; eq:red-w=30,804; 813; 821; 826,specified; not certified,CONTRACTS.md
+T04,C1,eq:hierarchy-exact tab:coefficients,eq:hierarchy-exact=16; tab:coefficients=I,647; 915,specified; not certified,CONTRACTS.md
+T05,C1,eq:hierarchy-exact eq:nl-source,eq:hierarchy-exact=16; eq:nl-source=22,647; 727,specified; not certified,CONTRACTS.md
+T06,C2,sec:relabel eq:doppler eq:aber,"sec:relabel=VI\,B; eq:doppler=D1; eq:aber=D2",2016; 2779; 2784,specified; not certified,CONTRACTS.md
+T07,C2,sec:relabel eq:bolometric,"sec:relabel=VI\,B; eq:bolometric=14",2016; 605,specified; not certified,CONTRACTS.md
+T08,C2,eq:dK eq:dvperp eq:tworates eq:redshiftcoef eq:dK-again,eq:dK=9; eq:dvperp=76; eq:tworates=D3; eq:redshiftcoef=D4; eq:dK-again=D5,418; 2127; 2797; 2823; 2832,specified; not certified,CONTRACTS.md
+T09,C2,eq:newt-pair eq:slot eq:slotmult eq:relabel,eq:newt-pair=53; eq:slot=73; eq:slotmult=74; eq:relabel=75,1522; 2033; 2052; 2075,specified; not certified,CONTRACTS.md
+T10,C2 C8,sec:relabel,"sec:relabel=VI\,B",2016,specified; not certified,CONTRACTS.md
+T11,C3,eq:conndiff eq:conformalC eq:eC eq:conn-two eq:curvop,eq:conndiff=57; eq:conformalC=58; eq:eC=59; eq:conn-two=60; eq:curvop=61,1615; 1631; 1636; 1652; 1662,specified; not certified,CONTRACTS.md
+T12,C3,eq:basisfactor,eq:basisfactor=70,1837,specified; not certified,CONTRACTS.md
+T13,C3,eq:3ricci eq:potentials eq:gauss-54 eq:gauss-tf eq:PhiCPhiH,eq:3ricci=63; eq:potentials=64; eq:gauss-54=65; eq:gauss-tf=66; eq:PhiCPhiH=67,1699; 1712; 1729; 1739; 1748,specified; not certified,CONTRACTS.md
+T14,C4,eq:dtau eq:Kint eq:deltax eq:byparts eq:swap eq:psi,eq:dtau=54; eq:Kint=55; eq:deltax=56; eq:byparts=68; eq:swap=69; eq:psi=87,1551; 1562; 1569; 1792; 1806; 2341,specified; not certified,CONTRACTS.md
+T15,C3 C4,eq:bendK eq:bendH app:endpoints,eq:bendK=52; eq:bendH=62; app:endpoints=F,1431; 1680; 2933,specified; not certified,CONTRACTS.md
+T16,C1 C2,eq:lamrec eq:alignN eq:alignC eq:aligndiff eq:resN eq:resC eq:rankpres,eq:lamrec=78; eq:alignN=79; eq:alignC=80; eq:aligndiff=81; eq:resN=83; eq:resC=84; eq:rankpres=85,2183; 2193; 2202; 2225; 2254; 2262; 2272,specified; not certified,CONTRACTS.md
+T17,C6,eq:remap sec:quartic,eq:remap=88; sec:quartic=VII,2350; 2324,specified; not certified,CONTRACTS.md
+T18,C6,eq:dCl eq:remainder eq:dCl-L eq:kern eq:argexp eq:angavg,eq:dCl=90; eq:remainder=91; eq:dCl-L=C1; eq:kern=C2; eq:argexp=C3; eq:angavg=C4,2386; 2405; 2724; 2731; 2737; 2748,specified; not certified,CONTRACTS.md
+T19,C7,sec:quartic,sec:quartic=VII,2324,specified; not certified,CONTRACTS.md
+T20,C5 C8,tab:physics tab:enumeration app:tensor,tab:physics=II; tab:enumeration=IV; app:tensor=E,1317; 2975; 2847,specified; not certified,CONTRACTS.md
