@@ -49,7 +49,6 @@ theorem diagonal_fderiv_screen {n : ℕ}
       (fderiv ℝ (diagonal T) e) K -
         inner (𝕜 := ℝ) e K * (n • diagonal T e) := by
   rw [diagonal_fderiv]
-  simpa only [diagonal_deriv_radial] using
-    (linear_screen_split e K (diagonalDeriv T e).toLinearMap)
+  simp [screen, diagonal_deriv_radial]
 end Screen
 end CMBLean
