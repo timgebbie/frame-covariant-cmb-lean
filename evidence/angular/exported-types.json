@@ -1,0 +1,14 @@
+{
+  "CMBLean.acceleration_sum": "theorem CMBLean.acceleration_sum : ∀ (l : ℕ),\n  4 ≤ l → 4 * (↑l + 1) / (2 * ↑l + 3) - (↑l + 1) * (↑l + 2) / (2 * ↑l + 3) = -((↑l + 1) * (↑l - 2)) / (2 * ↑l + 3)",
+  "CMBLean.angular_euler": "theorem CMBLean.angular_euler : ∀ (n : ℕ) (p : MvPolynomial (Fin 3) ℝ),\n  p.IsHomogeneous n → ∑ i, MvPolynomial.X i * (MvPolynomial.pderiv i) p = n • p",
+  "CMBLean.quartic_coefficient": "theorem CMBLean.quartic_coefficient : ∀ (l mu c0 c1 c2 : ℝ),\n  l ≠ 0 →\n    (CMBLean.kernel l mu * CMBLean.taylor l mu c0 c1 c2).coeff 4 =\n      c0 + 5 * l * c1 / 2 * mu ^ 2 + (l ^ 2 * c2 / 2 - l * c1 / 2) * mu ^ 4",
+  "CMBLean.quartic_moment_substitution": "theorem CMBLean.quartic_moment_substitution : ∀ (l c0 c1 c2 m2 m4 : ℝ),\n  m2 = 1 / 2 →\n    m4 = 3 / 8 →\n      c0 + 5 * l * c1 / 2 * m2 + (l ^ 2 * c2 / 2 - l * c1 / 2) * m4 = c0 + 17 / 16 * l * c1 + 3 / 16 * l ^ 2 * c2",
+  "CMBLean.screen_tangent": "theorem CMBLean.screen_tangent.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]\n  (e K : V), inner e e = 1 → inner e (CMBLean.screen e K) = 0",
+  "CMBLean.screen_of_tangent": "theorem CMBLean.screen_of_tangent.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace ℝ V] (e K : V), inner e K = 0 → CMBLean.screen e K = K",
+  "CMBLean.screen_idempotent": "theorem CMBLean.screen_idempotent.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace ℝ V] (e K : V),\n  inner e e = 1 → CMBLean.screen e (CMBLean.screen e K) = CMBLean.screen e K",
+  "CMBLean.screen_radial_zero": "theorem CMBLean.screen_radial_zero.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace ℝ V] (e : V), inner e e = 1 → CMBLean.screen e e = 0",
+  "CMBLean.linear_screen_split": "theorem CMBLean.linear_screen_split.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace ℝ V] (e K : V) (L : V →ₗ[ℝ] ℝ), L (CMBLean.screen e K) = L K - inner e K * L e",
+  "CMBLean.formal_direction_sub": "theorem CMBLean.formal_direction_sub : ∀ (p : MvPolynomial (Fin 3) ℝ) (v w : Fin 3 → MvPolynomial (Fin 3) ℝ),\n  (CMBLean.formalDirection p fun i => v i - w i) = CMBLean.formalDirection p v - CMBLean.formalDirection p w",
+  "CMBLean.formal_direction_radial": "theorem CMBLean.formal_direction_radial : ∀ (n : ℕ) (p : MvPolynomial (Fin 3) ℝ),\n  p.IsHomogeneous n → CMBLean.formalDirection p MvPolynomial.X = n • p",
+  "CMBLean.formal_direction_transverse": "theorem CMBLean.formal_direction_transverse : ∀ (n : ℕ) (p : MvPolynomial (Fin 3) ℝ),\n  p.IsHomogeneous n →\n    ∀ (v : Fin 3 → MvPolynomial (Fin 3) ℝ) (a : MvPolynomial (Fin 3) ℝ),\n      (CMBLean.formalDirection p fun i => v i - a * MvPolynomial.X i) = CMBLean.formalDirection p v - a * n • p"
+}

@@ -1,0 +1,10 @@
+⚠ [2802/2811] Built CMBLean.Coefficient
+warning: ././././CMBLean/Coefficient.lean:12:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2807/2811] Built CMBLean.Euler
+⚠ [2808/2811] Built CMBLean.Quartic
+warning: ././././CMBLean/Quartic.lean:25:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2809/2811] Built CMBLean.Angular
+✔ [2810/2811] Built CMBLean
+Build completed successfully.

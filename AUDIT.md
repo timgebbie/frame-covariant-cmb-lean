@@ -23,7 +23,7 @@ Statement fidelity: screen is K−⟨e,K⟩e on the real rest space, matching th
 
 Hypotheses: real inner-product space; no spacetime curvature or gauge assumption. Linear functionals are not defined to be physical derivatives. Homogeneity is explicit, including rank zero.
 
-Axioms and holes: all eight new declarations are included in Audit.lean and the axiom policy. Certification awaits the current cloud run.
+Axioms and holes: all eight new declarations are included in Audit.lean and the axiom policy. Cloud run 40324609098 passed the full build. All 12 exported types were inspected; each report contains only propext, Classical.choice and Quot.sound. The source scan found no sorry, admit, added axiom or native_decide.
 
 Definitional fidelity: no trace-free tensor is defined as a polynomial by fiat. No PSTF contraction or target table row is assumed. No analytic or tensor correspondence is claimed.
 
