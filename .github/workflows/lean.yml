@@ -1,0 +1,54 @@
+name: Lean pilots
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify cloud runtime and install pinned toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          {
+            uname -a
+            pwd
+            python3 -c 'import os; print("EXECUTION_CHECK:", 6*7); print(os.readlink(f"/proc/{os.getpid()}/exe"))'
+            curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+            sha256sum "$RUNNER_TEMP/elan.tar.gz"
+            mkdir -p "$RUNNER_TEMP/elan-install"
+            tar --no-same-owner -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan-install"
+            "$RUNNER_TEMP/elan-install/elan-init" -y --default-toolchain none --no-modify-path
+            export PATH="$HOME/.elan/bin:$PATH"
+            echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+            lean --version
+            lake --version
+          } 2>&1 | tee evidence/environment.log
+      - name: Build and inspect theorem dependencies
+        shell: bash
+        run: bash scripts/ci-build.sh
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-pilot-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            lake-manifest.json
+            lean-toolchain
+            lakefile.toml
+            CMBLean.lean
+            CMBLean/
+            Audit.lean
+            theorem-map.csv
+            scripts/
+          if-no-files-found: error
+          retention-days: 30
