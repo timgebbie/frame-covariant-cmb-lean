@@ -12,7 +12,9 @@ run_logged() {
   return "$result"
 }
 printf '%s\n' "${GITHUB_SHA:-unknown}" > evidence/repository-commit.txt
+cp lake-manifest.json evidence/committed-manifest.json
 run_logged update lake update
+cmp lake-manifest.json evidence/committed-manifest.json
 cp lake-manifest.json evidence/lake-manifest.json
 actual_mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
 printf '%s\n' "$actual_mathlib" > evidence/mathlib-revision.txt
