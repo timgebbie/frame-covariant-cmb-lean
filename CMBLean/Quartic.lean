@@ -15,8 +15,10 @@ noncomputable def taylor (l mu c0 c1 c2 : ℝ) : Polynomial ℝ :=
 theorem quartic_coefficient (l mu c0 c1 c2 : ℝ) (hl : l ≠ 0) :
     ((kernel l mu) * (taylor l mu c0 c1 c2)).coeff 4 =
       c0 + (5*l*c1/2)*mu^2 + (l^2*c2/2-l*c1/2)*mu^4 := by
-  rw [Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ]
-  norm_num [Finset.sum_range_succ, kernel, taylor]
+  rw [Polynomial.coeff_mul]
+  have h : Finset.antidiagonal 4 = {(0, 4), (1, 3), (2, 2), (3, 1), (4, 0)} := by decide
+  rw [h]
+  norm_num [kernel, taylor]
   field_simp [hl]
   <;> ring
 
