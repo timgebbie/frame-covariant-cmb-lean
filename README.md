@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.2 — Analytic diagonal-derivative checkpoint
+Version: v1.3.2 — Symmetric tensor derivative checkpoint
 
 Formal verification code and evidence for:
 
@@ -18,17 +18,17 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.3.2 adds permutation-symmetry reduction and the single-contraction derivative and screen formulas; current cloud build pending. Tensor reconstruction, trace and PSTF bridges remain open.
+v1.2 is complete. v1.3 remains open. Twenty exported theorems compile, including three new permutation-symmetry results. Full cloud run [40460901181](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40460901181) passed at `4da704fbe8bd5c8e8bc8df0fe830c863bac60e7f`. All 20 printed types and transitive axiom reports were inspected; dependencies are exactly `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source.
 
-v1.2 is complete. v1.3 remains open. Seventeen exported theorems compile, including five new analytic derivatives of continuous multilinear diagonal functions. Full cloud run [40326415703](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40326415703) passed at fd845fdaf7202e83e72469fdc346cc08a83a4a9e. All 17 printed types and axiom reports were reviewed; dependencies are exactly propext, Classical.choice and Quot.sound. No sorry, admit, added axiom or native_decide is present in project source.
+For a continuous multilinear tensor invariant under every slot permutation, all single-slot contractions agree. Its analytic diagonal derivative is therefore n times any chosen contraction, and the screen derivative has the corresponding transverse split. The chosen slot `j : Fin n` explicitly requires positive rank; the earlier sum and radial formulas still cover rank zero. Unit direction is required for physical projector interpretation, although the algebraic split holds without it. No trace-free condition or PSTF contraction formula is assumed.
 
-The new result differentiates T(x,...,x) analytically as a sum of slot substitutions, proves its radial rank identity, and obtains the screen-direction split. It holds for every finite rank including zero. Symmetry, trace-freeness, PSTF equivalence and intrinsic sphere well-definedness have not been proved or assumed. The slot sum has not yet been replaced by n times one symmetric contraction. No complete primary claim or certificate group is certified.
+This completes the symmetry-reduction slice of T02. Tensor/polynomial reconstruction, trace/harmonic correspondence, PSTF projection and intrinsic sphere well-definedness remain open. No complete primary claim or certificate group is certified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; screen/formal and analytic diagonal infrastructure; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; screen/formal, analytic diagonal and symmetric derivative infrastructure; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -45,7 +45,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
 | T01 | C1 | 23; 24; 7; 6; 32; III | Diagonal analytic function available; tensor/polynomial and PSTF equivalence open |
-| T02 | C1 | 25; 26 | Formal and analytic diagonal derivatives compiled; symmetry, PSTF and sphere bridges open |
+| T02 | C1 | 25; 26 | Analytic symmetric single-contraction derivative compiled; PSTF and sphere bridges open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
@@ -88,8 +88,11 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.diagonal_deriv_apply` | CMBLean.Diagonal | (25) |
 | `CMBLean.diagonal_deriv_radial` | CMBLean.Diagonal | (25) |
 | `CMBLean.diagonal_fderiv_screen` | CMBLean.Diagonal | (26) |
+| `CMBLean.symmetric_slot_equal` | CMBLean.Symmetry | (25) |
+| `CMBLean.symmetric_diagonal_derivative` | CMBLean.Symmetry | (25) |
+| `CMBLean.symmetric_diagonal_screen` | CMBLean.Symmetry | (26) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/diagonal/exported-types.json), [axioms](evidence/diagonal/axioms.json) and [build log](evidence/diagonal/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/symmetry/exported-types.json), [axioms](evidence/symmetry/axioms.json) and [build log](evidence/symmetry/build.log) are retained.
 
 ## Scientific boundary
 
@@ -113,7 +116,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Continue v1.3 with permutation symmetry and the n-times-one-slot derivative formula, tensor diagonal-polynomial reconstruction, harmonic/trace correspondence, intrinsic sphere differentiation, PSTF projection and normalisation. Derive the general angular reductions before closing the milestone. Keep physical/geodesic and infinite-series bridges explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
+Continue v1.3 with tensor diagonal-polynomial reconstruction, harmonic/trace correspondence, intrinsic sphere differentiation, PSTF projection and normalisation. Derive the general angular reductions before closing the milestone. Keep physical/geodesic and infinite-series bridges explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
 
 ## Contributors
 
