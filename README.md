@@ -1,10 +1,11 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.1 — Analytic diagonal-derivative checkpoint
+Version: v1.3.2 — Analytic diagonal-derivative checkpoint
 
 Formal verification code and evidence for:
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
+> [arXiv:astro-ph/9912072v4](https://arxiv.org/abs/astro-ph/9912072v4).
 > Frozen manuscript baseline: `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`.
 
 [Current situation](#current-situation) · [Future situation](#future-situation) ·
@@ -16,6 +17,8 @@ Partial angular/analytic checkpoint. Lean 4.19.0, Lake 5.0.0-6caaee8, mathlib c4
 The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA-256 bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f. No manuscript changes. The self-contained 1+3 formulation is retained. These proofs do not validate integral_solution.py.
 
 ## Current situation
+
+v1.3.2 adds permutation-symmetry reduction and the single-contraction derivative and screen formulas; current cloud build pending. Tensor reconstruction, trace and PSTF bridges remain open.
 
 v1.2 is complete. v1.3 remains open. Seventeen exported theorems compile, including five new analytic derivatives of continuous multilinear diagonal functions. Full cloud run [40326415703](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40326415703) passed at fd845fdaf7202e83e72469fdc346cc08a83a4a9e. All 17 printed types and axiom reports were reviewed; dependencies are exactly propext, Classical.choice and Quot.sound. No sorry, admit, added axiom or native_decide is present in project source.
 

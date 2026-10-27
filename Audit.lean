@@ -47,3 +47,12 @@ import CMBLean
 
 #print CMBLean.diagonal_fderiv_screen
 #print axioms CMBLean.diagonal_fderiv_screen
+
+#print CMBLean.symmetric_slot_equal
+#print axioms CMBLean.symmetric_slot_equal
+
+#print CMBLean.symmetric_diagonal_derivative
+#print axioms CMBLean.symmetric_diagonal_derivative
+
+#print CMBLean.symmetric_diagonal_screen
+#print axioms CMBLean.symmetric_diagonal_screen
