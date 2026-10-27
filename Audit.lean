@@ -84,3 +84,27 @@ import CMBLean
 #print axioms CMBLean.tensor_polynomial_basis_compatible
 #print CMBLean.diagonal_smul
 #print axioms CMBLean.diagonal_smul
+#print CMBLean.matrix_tensor_apply
+#print axioms CMBLean.matrix_tensor_apply
+#print CMBLean.matrix_tensor_components
+#print axioms CMBLean.matrix_tensor_components
+#print CMBLean.matrix_tensor_reconstruct
+#print axioms CMBLean.matrix_tensor_reconstruct
+#print CMBLean.matrix_tensor_injective
+#print axioms CMBLean.matrix_tensor_injective
+#print CMBLean.matrix_tensor_diagonal
+#print axioms CMBLean.matrix_tensor_diagonal
+#print CMBLean.matrix_tensor_polynomial
+#print axioms CMBLean.matrix_tensor_polynomial
+#print CMBLean.matrix_tensor_symmetric
+#print axioms CMBLean.matrix_tensor_symmetric
+#print CMBLean.matrix_tensor_symmetric_iff
+#print axioms CMBLean.matrix_tensor_symmetric_iff
+#print CMBLean.matrix_tensor_trace
+#print axioms CMBLean.matrix_tensor_trace
+#print CMBLean.matrix_tensor_pstf_diagonal
+#print axioms CMBLean.matrix_tensor_pstf_diagonal
+#print CMBLean.matrix_tensor_derivative
+#print axioms CMBLean.matrix_tensor_derivative
+#print CMBLean.matrix_tensor_screen_derivative
+#print axioms CMBLean.matrix_tensor_screen_derivative
