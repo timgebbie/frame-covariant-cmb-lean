@@ -1,10 +1,29 @@
-# Six-part audit — v1.3.3
+# Six-part audit — v1.3.4
 
 ## Current situation
 
-All 42 exported statements passed the full cloud build and type/axiom inspection. The forward tensor-polynomial bridge is arbitrary rank; the PSTF projection, contraction, norm and trace/formal-Laplacian bridge is rank two. All eight complete claims and 21 complete groups remain open.
+All 54 exported statements passed the full cloud build and type/axiom inspection. The explicit rank-two matrix–multilinear model link is proved. All eight complete claims and 21 complete groups remain open.
 
 ## Future situation
+
+Prove symmetric-tensor reconstruction from diagonal polynomials, arbitrary-rank trace/PSTF and sphere/physical bridges. Extend basis-change compatibility to tensor traces. No integral_solution.py validation is implied.
+
+## Current six-part review
+
+1. Statement fidelity: the 12 new printed types prove the continuous bilinear matrix construction, both matrix/component reconstruction directions, injectivity of the construction, diagonal and polynomial equality, symmetry equivalence, standard-basis trace, STF contraction and analytic derivative/screen compatibility. These support T01/T02 and (23), (25), (26), (32), but do not certify the full numbered equations. Component reconstruction is distinct from the still-unproved symmetric-tensor reconstruction from a diagonal polynomial.
+2. Explicit hypotheses: all matrices are real 3×3; tensors are continuous real bilinear maps on EuclideanSpace ℝ (Fin 3). Symmetry and trace-freeness are used only where stated. The trace and component definitions use the standard orthonormal basis. Unit direction is unnecessary for the algebraic screen formula but remains necessary for physical projector interpretation. Exact per-theorem hypotheses are recorded in CSV/JSON.
+3. Axioms and holes: full build, printed-type inspection and all 54 transitive axiom checks passed in run 40499004876. Reports contain exactly propext, Classical.choice and Quot.sound. No sorryAx, additional axioms, sorry, admit or native_decide occurs in the current project proof path. All exported declarations, audit entries and map rows agree. Final Lean sources and dependency pins match the successful artifact byte-for-byte; proof-script failures, if any, are preserved rather than credited.
+4. Definitional fidelity: matrixTensor is a finite sum of products of actual continuous coordinate projections, not a placeholder with assumed bilinearity. Its underlying space carries the Euclidean inner product and compatible norm. Recovery of components and reconstruction of arbitrary continuous bilinear tensors are proved using basis extensionality. Equality of the two coordinate polynomials is proved using evaluation over the reals. Slot symmetry is derived from matrix symmetry and the converse is proved. tensorTrace2 is an explicit orthonormal-basis contraction. The existing independent PSTF construction is used through proved contraction identities. Arbitrary-basis tensor trace invariance and observer-frame transformations are not asserted.
+5. Eight-claim coverage: C1 gains rank-two T01/T02 evidence; C6 retains finite algebraic support. C1–C8 and all 21 complete certificate groups remain open. README contains the full current claim, group and theorem tables. No rank-two theorem is promoted to arbitrary-rank coverage.
+6. Scope limitations: pointwise Euclidean rest-space algebra and ambient derivatives, within the self-contained 1+3 formulation. No global gauge reformulation is introduced. No geodesic/Liouville, general-rank harmonic/PSTF, sphere integration, infinite-series or physical-observer transformation claim is certified. The manuscript is unchanged. These proofs do not validate integral_solution.py.
+
+## Historical v1.3.3 audit
+
+## Historical v1.3.3 situation
+
+All 42 exported statements passed the full cloud build and type/axiom inspection. The forward tensor-polynomial bridge is arbitrary rank; the PSTF projection, contraction, norm and trace/formal-Laplacian bridge is rank two. All eight complete claims and 21 complete groups remain open.
+
+## Historical v1.3.3 next step
 
 Prove tensor-polynomial reconstruction, link the matrix and multilinear models explicitly, extend trace/PSTF to arbitrary rank, and establish sphere and physical bridges. No integral_solution.py validation is implied.
 

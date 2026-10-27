@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.4 — Matrix–multilinear bridge (build pending)
+Version: v1.3.4 — Euclidean matrix–multilinear bridge
 
 Formal verification code and evidence for:
 
@@ -18,19 +18,19 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete. v1.3 remains open. All 42 exported theorems compile, including 22 new bridge results. Full cloud run [40494529919](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40494529919) passed at `f5debcc6e73aad612058b23f13b3b9615f1920ff`. Every printed type and transitive axiom report was inspected. Dependencies are within `propext`, `Classical.choice` and `Quot.sound`; no `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source.
+v1.2 is complete. v1.3 remains open. All 54 exported theorems compile, including 12 new matrix–multilinear bridge statements. Full cloud run [40499004876](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40499004876) passed at `e418e1be18f863bc9920bd1e0807a19908d4fe88`. Every printed type and transitive axiom report was inspected. Only `propext`, `Classical.choice` and `Quot.sound` occur; no `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source.
 
-The tensor bridge constructs a homogeneous coordinate polynomial for every finite-rank continuous multilinear tensor and proves that its evaluation is T(x,…,x). Evaluation agrees in any two finite bases. This forward construction does not yet establish symmetric-tensor injectivity or polynomial reconstruction.
+Real 3×3 matrices are now explicitly linked to continuous bilinear tensors on `EuclideanSpace ℝ (Fin 3)`. Both reconstruction directions are proved: taking components after constructing a tensor recovers the matrix, and reconstructing from the components of any continuous bilinear tensor recovers that tensor. Matrix symmetry is equivalent to ordinary slot symmetry. This is matrix/component reconstruction, not yet reconstruction of a symmetric tensor from its diagonal polynomial.
 
-The rank-two PSTF bridge uses real 3×3 rest-space matrices. It proves symmetry, vanishing trace, idempotence, the orthogonality and uniqueness that characterize projection, and equivariance under orthogonal coordinate changes. Contraction against an STF tensor is unchanged by projection. For raw e⊗e the squared norm is (2/3)|e|⁴, hence 2/3 for unit e. Its coordinate quadratic polynomial has formal Laplacian twice the trace, so formal harmonicity is equivalent to zero trace. Symmetry remains a separate condition; these statements do not certify arbitrary-rank PSTF or sphere integration.
+For these rank-two tensors, the general coordinate-polynomial construction is proved equal to the quadratic matrix polynomial. Diagonal contraction and standard-orthonormal-basis trace agree across the two representations. The STF contraction rule and analytic derivative/screen formulas are connected to the same Euclidean tensor model. Earlier rank-two projection, uniqueness, orthogonal-matrix equivariance, norm and trace/formal-Laplacian results remain verified.
 
-The v1.3.2 symmetry reduction remains verified: the analytic diagonal derivative of a slot-symmetric tensor is n times a chosen contraction, with positive rank explicit through `j : Fin n`. No complete primary claim or certificate group is certified.
+The forward tensor-polynomial construction remains arbitrary rank; the reconstruction and PSTF model link here is rank two. General polarization/injectivity, homogeneous-polynomial reconstruction, arbitrary-rank trace/PSTF, intrinsic sphere differentiation and angular integration remain open. No complete primary claim or certificate group is certified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward tensor-polynomial and rank-two PSTF bridges; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, rank-two PSTF and matrix–tensor bridges; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -46,8 +46,8 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | Forward tensor-polynomial bridge and rank-two projection/trace case compiled; arbitrary-rank equivalence open |
-| T02 | C1 | 25; 26 | Analytic symmetric derivative compiled; arbitrary-rank PSTF/sphere identification open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | Forward tensor-polynomial, rank-two PSTF and matrix–tensor equivalence compiled; arbitrary-rank equivalence open |
+| T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
@@ -115,8 +115,20 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.quadratic_polynomial_eval` | CMBLean.PSTF2 | (23) |
 | `CMBLean.quadratic_laplacian` | CMBLean.PSTF2 | (32) |
 | `CMBLean.quadratic_harmonic_iff_trace` | CMBLean.PSTF2 | (32) |
+| `CMBLean.matrix_tensor_apply` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_components` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_reconstruct` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_injective` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_diagonal` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_polynomial` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_symmetric` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_symmetric_iff` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_trace` | CMBLean.MatrixBridge | (32) |
+| `CMBLean.matrix_tensor_pstf_diagonal` | CMBLean.MatrixBridge | (23) |
+| `CMBLean.matrix_tensor_derivative` | CMBLean.MatrixBridge | (25) |
+| `CMBLean.matrix_tensor_screen_derivative` | CMBLean.MatrixBridge | (26) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/bridges/exported-types.json), [axioms](evidence/bridges/axioms.json) and [build log](evidence/bridges/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/matrix-bridge/exported-types.json), [axioms](evidence/matrix-bridge/axioms.json) and [build log](evidence/matrix-bridge/build.log) are retained.
 
 ## Scientific boundary
 
@@ -140,7 +152,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Continue v1.3 with symmetric-tensor injectivity/polarization and homogeneous-polynomial reconstruction; an arbitrary-rank, basis-independent trace operator and harmonic correspondence; and the independently characterized PSTF projection at all ranks. Connect the rank-two coordinate model to the general tensor representation explicitly. Establish intrinsic sphere differentiation, general normalization and angular integration, then derive the general angular reductions. Keep physical/geodesic and infinite-series bridges explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
+Continue v1.3 with symmetric-tensor injectivity/polarization and homogeneous-polynomial reconstruction; basis-independent trace for general rank; and independently characterized PSTF projection at all ranks. Formalize how tensor components transform under an arbitrary orthonormal basis, beyond the proved matrix-conjugation statement. Establish intrinsic sphere differentiation, general normalization and angular integration, then derive the angular reductions. Keep physical/geodesic and infinite-series hypotheses explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
 
 ## Contributors
 

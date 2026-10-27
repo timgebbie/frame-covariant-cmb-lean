@@ -12,8 +12,8 @@
     "definition_restrictions": "Arithmetic of a displayed Table I row only; no PSTF derivation",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Arithmetic of a displayed Table I row only; no PSTF derivation"
   },
   {
@@ -29,8 +29,8 @@
     "definition_restrictions": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge"
   },
   {
@@ -46,8 +46,8 @@
     "definition_restrictions": "Finite coefficient before averaging; no analytic expansion bound",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Finite coefficient before averaging; no analytic expansion bound"
   },
   {
@@ -63,8 +63,8 @@
     "definition_restrictions": "Moment substitution only; no proof these are circle averages",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Moment substitution only; no proof these are circle averages"
   },
   {
@@ -80,8 +80,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -97,8 +97,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -114,8 +114,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -131,8 +131,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -148,8 +148,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -165,8 +165,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -182,8 +182,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -199,8 +199,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -216,8 +216,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -233,8 +233,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -250,8 +250,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -267,8 +267,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -284,8 +284,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -301,8 +301,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -318,8 +318,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -335,8 +335,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -352,8 +352,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -369,8 +369,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -386,8 +386,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -403,8 +403,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -420,8 +420,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -437,8 +437,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -454,8 +454,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -471,8 +471,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -488,8 +488,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -505,8 +505,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -522,8 +522,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -539,8 +539,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -556,8 +556,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -573,8 +573,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -590,8 +590,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -607,8 +607,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -624,8 +624,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -641,8 +641,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -658,8 +658,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -675,8 +675,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -692,8 +692,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -709,8 +709,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/bridges/build.log",
-    "axiom_report": "evidence/bridges/axioms.json",
+    "build_log": "evidence/matrix-bridge/build.log",
+    "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -722,10 +722,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Arbitrary real 3\u00d73 A; arbitrary two Euclidean three-vectors v : Fin 2 \u2192 EuclideanSpace \u211d (Fin 3).",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -739,10 +739,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Arbitrary real 3\u00d73 A; components are evaluated on the standard orthonormal Euclidean basis.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -756,10 +756,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Arbitrary continuous real bilinear T on EuclideanSpace \u211d (Fin 3); no symmetry or trace-free premise.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -773,10 +773,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "No additional hypotheses; the domain is all real 3\u00d73 matrices and the codomain is continuous real bilinear tensors on Euclidean three-space.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -790,10 +790,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Arbitrary real 3\u00d73 A and Euclidean three-vector e.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -807,10 +807,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Arbitrary real 3\u00d73 A; tensorPolynomial uses the standard orthonormal Euclidean basis.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -824,10 +824,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Real 3\u00d73 A with A.transpose=A; ordinary slot-permutation invariance is derived.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -841,10 +841,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Arbitrary real 3\u00d73 A; equivalent conditions are invariance under every permutation of the two slots and A.transpose=A.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -858,10 +858,10 @@
     "equation_number": "32",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Arbitrary real 3\u00d73 A; tensor trace is the sum of diagonal contractions in the standard orthonormal Euclidean basis.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -875,10 +875,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Real 3\u00d73 T with T.transpose=T and trace T=0; arbitrary Euclidean three-vector e. No unit-vector hypothesis.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -892,10 +892,10 @@
     "equation_number": "25",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Real 3\u00d73 A with A.transpose=A; arbitrary Euclidean three-vectors e,v. No trace-free premise.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
@@ -909,10 +909,10 @@
     "equation_number": "26",
     "claim_id": "C1",
     "statement_scope": "Explicit rank-two matrix/continuous multilinear tensor bridge; supporting T01/T02, not complete numbered equation",
-    "explicit_hypotheses": "See source; exact printed type audit pending",
+    "explicit_hypotheses": "Real 3\u00d73 A with A.transpose=A; arbitrary Euclidean three-vectors e,K. Unit e is not required algebraically but is needed to interpret screen as the physical projector.",
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/matrix-bridge/build.log",
     "axiom_report": "evidence/matrix-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
