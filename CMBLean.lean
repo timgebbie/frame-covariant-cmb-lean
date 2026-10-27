@@ -4,3 +4,5 @@ import CMBLean.Quartic
 import CMBLean.Angular
 import CMBLean.Diagonal
 import CMBLean.Symmetry
+import CMBLean.TensorPolynomial
+import CMBLean.PSTF2

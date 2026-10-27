@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.2 — Symmetric tensor derivative checkpoint
+Version: v1.3.3 — Tensor polynomial and rank-two PSTF bridge (build pending)
 
 Formal verification code and evidence for:
 

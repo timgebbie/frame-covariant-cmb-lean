@@ -56,3 +56,35 @@ import CMBLean
 
 #print CMBLean.symmetric_diagonal_screen
 #print axioms CMBLean.symmetric_diagonal_screen
+#print CMBLean.tensor_polynomial_eval
+#print axioms CMBLean.tensor_polynomial_eval
+#print CMBLean.tensor_polynomial_homogeneous
+#print axioms CMBLean.tensor_polynomial_homogeneous
+#print CMBLean.tensor_polynomial_basis_eval
+#print axioms CMBLean.tensor_polynomial_basis_eval
+#print CMBLean.tensor_polynomial_basis_compatible
+#print axioms CMBLean.tensor_polynomial_basis_compatible
+#print CMBLean.diagonal_smul
+#print axioms CMBLean.diagonal_smul
+#print CMBLean.pstf2_symmetric
+#print axioms CMBLean.pstf2_symmetric
+#print CMBLean.pstf2_trace
+#print axioms CMBLean.pstf2_trace
+#print CMBLean.pstf2_mem
+#print axioms CMBLean.pstf2_mem
+#print CMBLean.pstf2_of_stf
+#print axioms CMBLean.pstf2_of_stf
+#print CMBLean.pstf2_idempotent
+#print axioms CMBLean.pstf2_idempotent
+#print CMBLean.pstf2_residual_orthogonal
+#print axioms CMBLean.pstf2_residual_orthogonal
+#print CMBLean.pstf2_contraction
+#print axioms CMBLean.pstf2_contraction
+#print CMBLean.pstf2_orthogonal_equivariant
+#print axioms CMBLean.pstf2_orthogonal_equivariant
+#print CMBLean.pstf2_raw_contraction
+#print axioms CMBLean.pstf2_raw_contraction
+#print CMBLean.pstf2_raw_norm
+#print axioms CMBLean.pstf2_raw_norm
+#print CMBLean.pstf2_raw_norm_unit
+#print axioms CMBLean.pstf2_raw_norm_unit
