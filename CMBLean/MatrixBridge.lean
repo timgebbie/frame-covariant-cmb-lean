@@ -55,10 +55,10 @@ theorem matrix_tensor_polynomial (A : RestMatrix) :
   apply MvPolynomial.funext
   intro x
   let e : RestVector := (EuclideanSpace.equiv (Fin 3) ℝ).symm x
-  have he : (fun i => e i) = x := rfl
-  have hb : (fun i => restBasis.toBasis.repr e i) = x := rfl
-  rw [← hb, tensor_polynomial_basis_eval]
-  rw [matrix_tensor_diagonal, quadratic_polynomial_eval]
+  have hp := tensor_polynomial_basis_eval (matrixTensor A) restBasis.toBasis e
+  change MvPolynomial.eval x (tensorPolynomial (matrixTensor A) restBasis) =
+    diagonal (matrixTensor A) e at hp
+  rw [hp, matrix_tensor_diagonal, quadratic_polynomial_eval]
   rfl
 
 theorem matrix_tensor_symmetric (A : RestMatrix) (hA : A.transpose = A) :
@@ -66,7 +66,9 @@ theorem matrix_tensor_symmetric (A : RestMatrix) (hA : A.transpose = A) :
   intro s v
   have hne : s (0 : Fin 2) ≠ s 1 := fun h => (by decide : (0 : Fin 2) ≠ 1) (s.injective h)
   have hs : (s 0 = 0 ∧ s 1 = 1) ∨ (s 0 = 1 ∧ s 1 = 0) := by
-    fin_cases h0 : s 0 <;> fin_cases h1 : s 1 <;> simp_all
+    have hs0 : s 0 = 0 ∨ s 0 = 1 := by omega
+    have hs1 : s 1 = 0 ∨ s 1 = 1 := by omega
+    rcases hs0 with h0 | h0 <;> rcases hs1 with h1 | h1 <;> simp_all
   rcases hs with ⟨h0, h1⟩ | ⟨h0, h1⟩
   · simp only [matrix_tensor_apply, h0, h1]
   · simp only [matrix_tensor_apply, h0, h1]
