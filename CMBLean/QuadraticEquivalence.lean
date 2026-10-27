@@ -28,11 +28,12 @@ theorem quadratic_hessian_reconstruction (p : MvPolynomial (Fin 3) ℝ)
       (2 : MvPolynomial (Fin 3) ℝ) * p := by
     calc
       _ = ∑ i : Fin 3, X i * (∑ j : Fin 3, X j * pderiv j (pderiv i p)) := by
-        simp only [hc, Finset.mul_sum]
+        simp only [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro i _
         apply Finset.sum_congr rfl
         intro j _
+        conv_rhs => rw [hc i j]
         ring
       _ = ∑ i : Fin 3, X i * pderiv i p := by simp_rw [h1]
       _ = 2 * p := by simpa only [nsmul_eq_mul, Nat.cast_ofNat] using hp.sum_X_mul_pderiv
@@ -48,11 +49,12 @@ theorem quadratic_hessian_reconstruction (p : MvPolynomial (Fin 3) ℝ)
   calc
     _ = C (1 / 2 : ℝ) * (∑ i : Fin 3, ∑ j : Fin 3,
         C (coeff 0 (pderiv j (pderiv i p))) * X i * X j) := by
-      simp only [quadraticPolynomial, quadraticHessianMatrix, hcoef, Finset.mul_sum]
+      simp only [quadraticPolynomial, quadraticHessianMatrix, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i _
       apply Finset.sum_congr rfl
       intro j _
+      rw [hcoef]
       ring
     _ = p := by rw [h2, ← mul_assoc, hhalf, one_mul]
 
