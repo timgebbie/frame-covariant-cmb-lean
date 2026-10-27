@@ -130,8 +130,10 @@ theorem quadratic_polynomial_eval (A : RestMatrix) (e : Fin 3 → ℝ) :
 
 theorem quadratic_laplacian (A : RestMatrix) :
     formalLaplacian (quadraticPolynomial A) = MvPolynomial.C (2 * Matrix.trace A) := by
+  have htwo : MvPolynomial.C (2 : ℝ) = (2 : MvPolynomial (Fin 3) ℝ) := by
+    exact map_ofNat MvPolynomial.C 2
   simp [formalLaplacian, quadraticPolynomial, Fin.sum_univ_succ,
-    MvPolynomial.pderiv_mul, Matrix.trace_fin_three, map_add, map_mul] <;> ring
+    MvPolynomial.pderiv_mul, Matrix.trace_fin_three, map_add, map_mul, htwo] <;> ring
 
 theorem quadratic_harmonic_iff_trace (A : RestMatrix) :
     formalLaplacian (quadraticPolynomial A) = 0 ↔ Matrix.trace A = 0 := by
