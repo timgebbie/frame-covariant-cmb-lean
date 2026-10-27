@@ -108,3 +108,19 @@ import CMBLean
 #print axioms CMBLean.matrix_tensor_derivative
 #print CMBLean.matrix_tensor_screen_derivative
 #print axioms CMBLean.matrix_tensor_screen_derivative
+#print CMBLean.bilinear_polarization
+#print axioms CMBLean.bilinear_polarization
+#print CMBLean.symmetric_bilinear_diagonal_injective
+#print axioms CMBLean.symmetric_bilinear_diagonal_injective
+#print CMBLean.symmetric_bilinear_polynomial_injective
+#print axioms CMBLean.symmetric_bilinear_polynomial_injective
+#print CMBLean.matrix_from_quadratic
+#print axioms CMBLean.matrix_from_quadratic
+#print CMBLean.quadratic_polynomial_injective
+#print axioms CMBLean.quadratic_polynomial_injective
+#print CMBLean.matrix_from_tensor_polynomial
+#print axioms CMBLean.matrix_from_tensor_polynomial
+#print CMBLean.reconstruct_from_tensor_polynomial
+#print axioms CMBLean.reconstruct_from_tensor_polynomial
+#print CMBLean.quadratic_requires_symmetry
+#print axioms CMBLean.quadratic_requires_symmetry

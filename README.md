@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.4 — Euclidean matrix–multilinear bridge
+Version: v1.3.5 — Rank-two polarization and reconstruction (build pending)
 
 Formal verification code and evidence for:
 
