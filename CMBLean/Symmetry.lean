@@ -19,7 +19,8 @@ theorem symmetric_slot_equal {n : ℕ}
     funext k
     by_cases hij : i = j
     · subst j
-      simp
+      by_cases hki : k = i <;>
+        simp [Equiv.swap_apply_def, Function.update_apply, hki]
     · by_cases hki : k = i
       · subst k
         simp [Function.update_apply, hij, Ne.symm hij]
