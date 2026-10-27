@@ -1,6 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
+import CMBLean.TensorPolynomial
 
+noncomputable section
 namespace CMBLean
 abbrev RestMatrix := Matrix (Fin 3) (Fin 3) ℝ
 
@@ -81,5 +83,65 @@ theorem pstf2_raw_norm_unit (e : Fin 3 → ℝ) (he : ∑ i : Fin 3, e i ^ 2 = 1
     tensorPair2 (pstf2 (rawTensor2 e)) (pstf2 (rawTensor2 e)) = (2 / 3 : ℝ) := by
   rw [pstf2_raw_norm, he]
   norm_num
+
+theorem tensorPair2_definite (A : RestMatrix) (h : tensorPair2 A A = 0) : A = 0 := by
+  have hs : (∑ i : Fin 3, ∑ j : Fin 3, (A j i) ^ 2) = 0 := by
+    simpa [tensorPair2, Matrix.trace, Matrix.diag, Matrix.mul_apply,
+      Matrix.transpose_apply, pow_two] using h
+  have hi (i : Fin 3) : (∑ j : Fin 3, (A j i) ^ 2) = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg
+      (fun k _ => Finset.sum_nonneg (fun j _ => sq_nonneg (A j k)))).mp hs i
+      (Finset.mem_univ i)
+  ext i j
+  exact sq_eq_zero_iff.mp ((Finset.sum_eq_zero_iff_of_nonneg
+    (fun k _ => sq_nonneg (A k j))).mp (hi j) i (Finset.mem_univ i))
+
+/-- The independent orthogonal-projection property for rank-two Euclidean tensors. -/
+def IsSTFProjection2 (A P : RestMatrix) : Prop :=
+  IsSTF2 P ∧ ∀ T : RestMatrix, IsSTF2 T → tensorPair2 T (A - P) = 0
+
+theorem pstf2_is_projection (A : RestMatrix) : IsSTFProjection2 A (pstf2 A) :=
+  ⟨pstf2_mem A, fun T hT => pstf2_residual_orthogonal T A hT⟩
+
+theorem pstf2_projection_unique (A P : RestMatrix) (hP : IsSTFProjection2 A P) :
+    P = pstf2 A := by
+  have hD : IsSTF2 (P - pstf2 A) := by
+    constructor
+    · rw [Matrix.transpose_sub, hP.1.1, pstf2_symmetric]
+    · rw [Matrix.trace_sub, hP.1.2, pstf2_trace, sub_self]
+  have ha := hP.2 (P - pstf2 A) hD
+  have hb := pstf2_residual_orthogonal (P - pstf2 A) A hD
+  have hh : tensorPair2 (P - pstf2 A) (P - pstf2 A) = 0 := by
+    simp only [tensorPair2, mul_sub, Matrix.trace_sub] at ha hb ⊢
+    linarith
+  exact sub_eq_zero.mp (tensorPair2_definite _ hh)
+
+noncomputable def quadraticPolynomial (A : RestMatrix) : MvPolynomial (Fin 3) ℝ :=
+  ∑ i : Fin 3, ∑ j : Fin 3,
+    MvPolynomial.C (A i j) * MvPolynomial.X i * MvPolynomial.X j
+
+noncomputable def formalLaplacian (p : MvPolynomial (Fin 3) ℝ) :
+    MvPolynomial (Fin 3) ℝ := ∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i p)
+
+theorem quadratic_polynomial_eval (A : RestMatrix) (e : Fin 3 → ℝ) :
+    MvPolynomial.eval e (quadraticPolynomial A) = tensorPair2 A (rawTensor2 e) := by
+  simp [quadraticPolynomial, tensorPair2, rawTensor2, Matrix.trace_fin_three,
+    Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_succ] <;> ring
+
+theorem quadratic_laplacian (A : RestMatrix) :
+    formalLaplacian (quadraticPolynomial A) = MvPolynomial.C (2 * Matrix.trace A) := by
+  simp [formalLaplacian, quadraticPolynomial, Fin.sum_univ_succ,
+    MvPolynomial.pderiv_mul, Matrix.trace_fin_three, map_add, map_mul] <;> ring
+
+theorem quadratic_harmonic_iff_trace (A : RestMatrix) :
+    formalLaplacian (quadraticPolynomial A) = 0 ↔ Matrix.trace A = 0 := by
+  rw [quadratic_laplacian]
+  constructor
+  · intro h
+    have hv := congrArg (MvPolynomial.eval (fun _ : Fin 3 => (0 : ℝ))) h
+    simp at hv
+    linarith
+  · intro h
+    simp [h]
 
 end CMBLean
