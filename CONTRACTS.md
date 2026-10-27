@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — v1.1.1
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.5
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-The 21 groups are remapped to the compiled v1.1.6 baseline. Mathematical contracts and scope restrictions are specified; detailed geometric/probabilistic Lean interfaces remain to be implemented. No group has a compiled certificate. The three narrow pilot contracts are executable-source drafts in pilot-drafts, with no proof credit.
+The 21 full group contracts remain open and are mapped to the frozen v1.1.6 baseline. The v1.2 algebraic pilots and the supporting v1.3.5 angular/tensor slices have passed the pinned cloud build: 62 exported theorems with all printed types and transitive axioms inspected. These include rank-two symmetric reconstruction from a tensor's own diagonal polynomial, but not general-rank T01 equivalence. See README.md, theorem-map.json and AUDIT.md for current coverage and precise hypotheses. The specifications above retain their original mathematical scope; proposed full-group names are not compiled declarations.
 
 ## Future situation
 
-Restore a cloud runtime able to execute the pinned Lean compiler; compile the pilots and inspect every exported theorem's type and axioms. Issue v1.2 only with honest build standing. Then implement the bridges in milestone order, retaining the six-part audit and separate DR bundles at every version increment.
+Continue the partial v1.3 angular milestone with homogeneous-polynomial surjectivity, general-rank polarization and trace/PSTF, basis-independent trace and sphere/integration bridges. Implement later milestones in the approved order, retaining the six-part audit and a separate DR ZIP for every exact version increment. All builds remain in the cloud.

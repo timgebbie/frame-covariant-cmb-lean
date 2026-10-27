@@ -1,14 +1,33 @@
-# Six-part audit — v1.3.4
+# Six-part audit — v1.3.5
 
 ## Current situation
 
-All 54 exported statements passed the full cloud build and type/axiom inspection. The explicit rank-two matrix–multilinear model link is proved. All eight complete claims and 21 complete groups remain open.
+All 62 exported statements passed the full cloud build and printed-type/axiom inspection. Rank-two symmetric tensors can now be reconstructed from their own diagonal coordinate polynomials. All eight complete claims and 21 complete groups remain open.
 
 ## Future situation
 
-Prove symmetric-tensor reconstruction from diagonal polynomials, arbitrary-rank trace/PSTF and sphere/physical bridges. Extend basis-change compatibility to tensor traces. No integral_solution.py validation is implied.
+Prove surjectivity onto every homogeneous degree-two polynomial, then general-rank polarization, trace/PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
 
 ## Current six-part review
+
+1. Statement fidelity: eight new printed types establish bilinear polarization, injectivity from diagonals, finite-basis polynomial injectivity, symmetric matrix coefficient recovery, matrix quadratic injectivity, recovery of tensor components, tensor reconstruction from its polynomial, and an explicit counterexample without symmetry. They support T01 and equation (23), not the complete numbered equation. The new inverse is a left inverse on symmetric tensor images; no right inverse for arbitrary homogeneous polynomials is claimed.
+2. Explicit hypotheses: the abstract polarization and diagonal injectivity statements use any real normed space, continuous bilinear maps and ordinary slot symmetry. Polynomial injectivity additionally uses an actual finite basis. Concrete recovery uses EuclideanSpace ℝ (Fin 3) and its standard orthonormal basis. No trace-free or unit-vector premise is needed for this checkpoint. The negative example deliberately omits symmetry. All hypotheses are recorded per theorem in CSV/JSON.
+3. Axioms and holes: run 40550048323 passed the full build and all 62 transitive axiom checks; reports contain only propext, Classical.choice and Quot.sound. No sorryAx, added axiom, sorry, admit or native_decide occurs in the project proof path. Export declarations, Audit.lean entries and map rows agree. Final proof sources and dependency pins match the successful artifact; earlier 54 printed types are unchanged. Failed proof-script iterations, if any, are retained without being credited.
+4. Definitional fidelity: polarization is derived from actual multilinearity and permutation symmetry. matrixFromPolynomial is the explicit evaluation formula (p(eᵢ+eⱼ)−p(eᵢ)−p(eⱼ))/2, defined for every polynomial; recovery is proved only on symmetric quadratic images. It does not assume the target equality. The fixed Euclidean matrix–tensor bridge connects this formula to continuous bilinear tensors. The counterexample is an explicitly exhibited nonzero skew matrix. General homogeneous-polynomial surjectivity and arbitrary-rank reconstruction remain separate obligations.
+5. Eight-claim coverage: C1 gains rank-two T01 reconstruction evidence; C6 retains finite algebraic support. All C1–C8 and all 21 complete certificate groups remain open. README contains all current claim, group and exported-theorem rows. Arbitrary dimension for rank-two polarization is not arbitrary tensor rank.
+6. Scope limitations: pointwise real normed-space algebra with a concrete Euclidean rest-space realization, within the self-contained 1+3 formulation. No observer-frame transformation, global gauge substitution, geodesic/Liouville, general harmonic/PSTF, sphere integration, infinite-series or manuscript-level physical claim is certified. The manuscript is unchanged. These proofs do not validate integral_solution.py.
+
+## Historical v1.3.4 audit
+
+## Historical v1.3.4 situation
+
+All 54 exported statements passed the full cloud build and type/axiom inspection. The explicit rank-two matrix–multilinear model link is proved. All eight complete claims and 21 complete groups remain open.
+
+## Historical v1.3.4 next step
+
+Prove symmetric-tensor reconstruction from diagonal polynomials, arbitrary-rank trace/PSTF and sphere/physical bridges. Extend basis-change compatibility to tensor traces. No integral_solution.py validation is implied.
+
+## Historical v1.3.4 six-part review
 
 1. Statement fidelity: the 12 new printed types prove the continuous bilinear matrix construction, both matrix/component reconstruction directions, injectivity of the construction, diagonal and polynomial equality, symmetry equivalence, standard-basis trace, STF contraction and analytic derivative/screen compatibility. These support T01/T02 and (23), (25), (26), (32), but do not certify the full numbered equations. Component reconstruction is distinct from the still-unproved symmetric-tensor reconstruction from a diagonal polynomial.
 2. Explicit hypotheses: all matrices are real 3×3; tensors are continuous real bilinear maps on EuclideanSpace ℝ (Fin 3). Symmetry and trace-freeness are used only where stated. The trace and component definitions use the standard orthonormal basis. Unit direction is unnecessary for the algebraic screen formula but remains necessary for physical projector interpretation. Exact per-theorem hypotheses are recorded in CSV/JSON.

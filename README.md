@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.5 — Rank-two polarization and reconstruction (build pending)
+Version: v1.3.5 — Rank-two polarization and reconstruction
 
 Formal verification code and evidence for:
 
@@ -18,19 +18,19 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete. v1.3 remains open. All 54 exported theorems compile, including 12 new matrix–multilinear bridge statements. Full cloud run [40499004876](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40499004876) passed at `e418e1be18f863bc9920bd1e0807a19908d4fe88`. Every printed type and transitive axiom report was inspected. Only `propext`, `Classical.choice` and `Quot.sound` occur; no `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source.
+v1.2 is complete. v1.3 remains open. All 62 exported theorems compile, including eight new polarization and reconstruction statements. Full cloud run [40550048323](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40550048323) passed at `c72d615c806fd4e120e95c52b4f4c137ac1daeac`. Every printed type and transitive axiom report was inspected. Only `propext`, `Classical.choice` and `Quot.sound` occur. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. The previous 54 printed types are unchanged.
 
-Real 3×3 matrices are now explicitly linked to continuous bilinear tensors on `EuclideanSpace ℝ (Fin 3)`. Both reconstruction directions are proved: taking components after constructing a tensor recovers the matrix, and reconstructing from the components of any continuous bilinear tensor recovers that tensor. Matrix symmetry is equivalent to ordinary slot symmetry. This is matrix/component reconstruction, not yet reconstruction of a symmetric tensor from its diagonal polynomial.
+For continuous symmetric bilinear tensors on any real normed space, polarization recovers T(x,y) from q(x+y), q(x) and q(y), where q(x)=T(x,x). Equality of diagonals therefore implies equality of tensors. With an actual finite basis, equality of coordinate polynomials also implies equality of tensors.
 
-For these rank-two tensors, the general coordinate-polynomial construction is proved equal to the quadratic matrix polynomial. Diagonal contraction and standard-orthonormal-basis trace agree across the two representations. The STF contraction rule and analytic derivative/screen formulas are connected to the same Euclidean tensor model. Earlier rank-two projection, uniqueness, orthogonal-matrix equivariance, norm and trace/formal-Laplacian results remain verified.
+On Euclidean three-space, an explicit polynomial-evaluation formula recovers each symmetric matrix coefficient and reconstructs a symmetric bilinear tensor from its own coordinate polynomial. A nonzero skew-matrix counterexample with zero quadratic polynomial proves that unrestricted matrix injectivity is false. This reconstruction is proved for polynomials already known to arise from symmetric tensors; surjectivity onto every homogeneous degree-two polynomial is still open.
 
-The forward tensor-polynomial construction remains arbitrary rank; the reconstruction and PSTF model link here is rank two. General polarization/injectivity, homogeneous-polynomial reconstruction, arbitrary-rank trace/PSTF, intrinsic sphere differentiation and angular integration remain open. No complete primary claim or certificate group is certified.
+Earlier arbitrary-rank forward tensor-polynomial, symmetric derivative, rank-two PSTF and matrix–tensor bridges remain verified. General-rank polarization, homogeneous-polynomial surjectivity, arbitrary-rank trace/PSTF, orthonormal-basis trace invariance, intrinsic sphere differentiation and angular integration remain open. No complete primary claim or certificate group is certified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, rank-two PSTF and matrix–tensor bridges; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, rank-two PSTF, matrix–tensor and symmetric polynomial reconstruction bridges; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -46,7 +46,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | Forward tensor-polynomial, rank-two PSTF and matrix–tensor equivalence compiled; arbitrary-rank equivalence open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | Forward tensor-polynomial, rank-two PSTF, matrix–tensor bridge and symmetric rank-two polynomial reconstruction compiled; general equivalence open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -127,8 +127,16 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.matrix_tensor_pstf_diagonal` | CMBLean.MatrixBridge | (23) |
 | `CMBLean.matrix_tensor_derivative` | CMBLean.MatrixBridge | (25) |
 | `CMBLean.matrix_tensor_screen_derivative` | CMBLean.MatrixBridge | (26) |
+| `CMBLean.bilinear_polarization` | CMBLean.Polarization | (23) |
+| `CMBLean.symmetric_bilinear_diagonal_injective` | CMBLean.Polarization | (23) |
+| `CMBLean.symmetric_bilinear_polynomial_injective` | CMBLean.Polarization | (23) |
+| `CMBLean.matrix_from_quadratic` | CMBLean.Polarization | (23) |
+| `CMBLean.quadratic_polynomial_injective` | CMBLean.Polarization | (23) |
+| `CMBLean.matrix_from_tensor_polynomial` | CMBLean.Polarization | (23) |
+| `CMBLean.reconstruct_from_tensor_polynomial` | CMBLean.Polarization | (23) |
+| `CMBLean.quadratic_requires_symmetry` | CMBLean.Polarization | (23) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/matrix-bridge/exported-types.json), [axioms](evidence/matrix-bridge/axioms.json) and [build log](evidence/matrix-bridge/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/polarization/exported-types.json), [axioms](evidence/polarization/axioms.json) and [build log](evidence/polarization/build.log) are retained.
 
 ## Scientific boundary
 
@@ -152,7 +160,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Continue v1.3 with symmetric-tensor injectivity/polarization and homogeneous-polynomial reconstruction; basis-independent trace for general rank; and independently characterized PSTF projection at all ranks. Formalize how tensor components transform under an arbitrary orthonormal basis, beyond the proved matrix-conjugation statement. Establish intrinsic sphere differentiation, general normalization and angular integration, then derive the angular reductions. Keep physical/geodesic and infinite-series hypotheses explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
+Continue v1.3 with reconstruction of every homogeneous degree-two polynomial, then general-rank polarization and homogeneous-polynomial equivalence. Prove basis-independent trace and independently characterized PSTF projection for general rank. Establish intrinsic sphere differentiation, normalization and angular integration before claiming the general angular reductions. Keep physical/geodesic and infinite-series hypotheses explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
 
 ## Contributors
 
