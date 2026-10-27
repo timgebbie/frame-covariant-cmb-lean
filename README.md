@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.5 — Rank-two polarization and reconstruction
+Version: v1.3.6 — Homogeneous quadratic equivalence (build pending)
 
 Formal verification code and evidence for:
 

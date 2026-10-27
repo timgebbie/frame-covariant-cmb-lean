@@ -124,3 +124,22 @@ import CMBLean
 #print axioms CMBLean.reconstruct_from_tensor_polynomial
 #print CMBLean.quadratic_requires_symmetry
 #print axioms CMBLean.quadratic_requires_symmetry
+
+#print CMBLean.quadratic_polynomial_homogeneous
+#print axioms CMBLean.quadratic_polynomial_homogeneous
+#print CMBLean.quadratic_hessian_reconstruction
+#print axioms CMBLean.quadratic_hessian_reconstruction
+#print CMBLean.quadratic_symmetrize
+#print axioms CMBLean.quadratic_symmetrize
+#print CMBLean.matrix_from_polynomial_symmetric
+#print axioms CMBLean.matrix_from_polynomial_symmetric
+#print CMBLean.homogeneous_quadratic_reconstruction
+#print axioms CMBLean.homogeneous_quadratic_reconstruction
+#print CMBLean.homogeneous_quadratic_unique_matrix
+#print axioms CMBLean.homogeneous_quadratic_unique_matrix
+#print CMBLean.homogeneous_quadratic_unique_tensor
+#print axioms CMBLean.homogeneous_quadratic_unique_tensor
+#print CMBLean.homogeneous_quadratic_harmonic_iff_recovered_trace
+#print axioms CMBLean.homogeneous_quadratic_harmonic_iff_recovered_trace
+#print CMBLean.homogeneous_harmonic_unique_stf
+#print axioms CMBLean.homogeneous_harmonic_unique_stf
