@@ -1,0 +1,26 @@
+⚠ [2801/2815] Built CMBLean.Coefficient
+warning: ././././CMBLean/Coefficient.lean:12:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2807/2815] Built CMBLean.Quartic
+warning: ././././CMBLean/Quartic.lean:25:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2808/2815] Built CMBLean.Euler
+✔ [2809/2815] Built CMBLean.Angular
+✔ [2810/2815] Built CMBLean.Diagonal
+✔ [2811/2815] Built CMBLean.Symmetry
+✔ [2812/2815] Built CMBLean.TensorPolynomial
+⚠ [2813/2815] Built CMBLean.PSTF2
+warning: ././././CMBLean/PSTF2.lean:24:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:28:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:36:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:80:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:129:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:136:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2814/2815] Built CMBLean
+Build completed successfully.

@@ -1,4 +1,23 @@
-# Six-part audit — v1.2.0
+# Six-part audit — v1.3.3
+
+## Current situation
+
+All 42 exported statements passed the full cloud build and type/axiom inspection. The forward tensor-polynomial bridge is arbitrary rank; the PSTF projection, contraction, norm and trace/formal-Laplacian bridge is rank two. All eight complete claims and 21 complete groups remain open.
+
+## Future situation
+
+Prove tensor-polynomial reconstruction, link the matrix and multilinear models explicitly, extend trace/PSTF to arbitrary rank, and establish sphere and physical bridges. No integral_solution.py validation is implied.
+
+## v1.3.3 tensor-polynomial and rank-two PSTF extension — current six-part audit
+
+1. Statement fidelity: all 42 printed types were inspected. The arbitrary-rank forward construction evaluates to the multilinear diagonal and is homogeneous; its basis-compatibility statement concerns evaluated values. Rank-two matrix projection, contraction, orthogonal equivariance, squared norm and trace/formal-Laplacian statements support T01. They are not certificates for its arbitrary-rank targets or the full numbered equations. The frozen v1.1.6 anchors and manuscript hashes remain unchanged.
+2. Explicit hypotheses: continuous real n-linear T on real normed V; natural rank/dimension including zero; a coordinate family is arbitrary until a theorem explicitly requires an actual basis. No symmetry is required for the forward polynomial map. Rank-two statements use all real 3×3 matrices, with ordinary transpose symmetry and zero trace explicit when required. Equivariance assumes both orthogonality matrix equations. Unit input is required only to specialize the norm to 2/3. The uniqueness theorem assumes the independent defining projection property and the existence theorem proves it for the implementation. Every exact hypothesis is recorded per theorem in CSV/JSON.
+3. Axioms and holes: full build, all printed types and all transitive axiom reports passed in run 40494529919. Every exported theorem is covered by Audit.lean and the machine-readable map. Only propext, Classical.choice and Quot.sound are allowed; no sorryAx or added axioms occur. Source scans found no sorry, admit, axiom declaration or native_decide. Both failed attempts (a noncomputable annotation and a polynomial constant coercion) and their artifacts are preserved. Their repairs did not weaken statements or hypotheses. The final source is matched byte-for-byte against the successful build artifact.
+4. Definitional fidelity: tensorPolynomial is an explicit finite multilinear expansion, not an asserted bijection. pstf2 is constructed from symmetrization and trace removal, then proved to be the unique matrix satisfying the independent orthogonal-projection property; its contraction identity is derived. Orthogonal conjugation equivariance prevents dependence on a selected orthonormal coordinate system within this matrix model. The general continuous multilinear representation and rank-two matrix model still require an explicit linking theorem. The quadratic harmonic equivalence is formal and does not supply an analytic Laplacian or imply symmetry of the original matrix. No full PSTF target identity is an added axiom or unproved hypothesis.
+5. Eight-claim coverage: C1 gains restricted T01/T02 infrastructure; C6 retains its algebraic pilot support. C1–C8 and all 21 complete certificate groups remain open. README contains the full claim, group and exported-theorem tables. The rank-two result is never promoted to arbitrary-rank coverage.
+6. Scope limitations: a pointwise Euclidean three-dimensional rest-space calculation consistent with the spatial part of the self-contained 1+3 formulation. No spacetime connection, observer-frame transformation, arbitrary-rank normalization, sphere measure, infinite-series interchange or geodesic/physical bridge is certified. No manuscript was altered. These proofs do not validate integral_solution.py.
+
+## Historical v1.2.0 pilot review
 
 
 1. Statement fidelity: inspected printed types match all four source declarations. The coefficient pilot supports Table I/(16), homogeneous-polynomial Euler supports the algebra behind (25), and the quartic pilots support part of (C4). The numbered-equation map was inherited unchanged from the v1.1.6 manuscript audit. The pilot statements are limited supporting identities, not the complete numbered equations.
@@ -9,11 +28,11 @@
 6. Scope limitations: the self-contained 1+3 frame-covariant formulation is retained. No gauge formalism substitutes for it. These proofs do not validate integral_solution.py. No manuscript was altered.
 
 
-## Current situation
+## Historical pilot situation
 
 All four algebraic pilot theorems have actual build and transitive axiom evidence. Eight primary claims and the 21 full groups remain open.
 
-## Future situation
+## Historical next step
 
 Complete the general angular/PSTF bridge in v1.3; do not infer tensor normalisation from polynomial algebra alone.
 
@@ -47,3 +66,4 @@ Axioms: all five declarations are included in the build/type/axiom audit; the fu
 4. Definitional fidelity: SlotSymmetric means invariance under all permutations, not equality of the desired contractions by definition. Equality follows using a transposition; the derivative follows from the previously proved analytic slot sum. No tensor/polynomial bijection, trace operator, PSTF projection or harmonic equivalence is imposed or inferred.
 5. Eight-claim coverage: C1 gains supporting T02 evidence; C6 retains its finite algebraic pilots. C1–C8 and all 21 complete groups remain uncertified. The complete current tables appear in README.md; exact theorem-to-equation mappings and limitations appear in theorem-map.csv/json.
 6. Scope limitations: pointwise ambient tensor derivatives only. The three-dimensional rest-space, coordinate equivariance, sphere restriction, trace/PSTF, finite and infinite sky sums, normalisation and physical/geodesic bridges remain distinct obligations. The self-contained 1+3 formulation is retained. No manuscript change or validation of integral_solution.py occurred.
+

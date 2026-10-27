@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.3 — Tensor polynomial and rank-two PSTF bridge (build pending)
+Version: v1.3.3 — Tensor polynomial and rank-two PSTF bridge
 
 Formal verification code and evidence for:
 
@@ -12,23 +12,25 @@ Formal verification code and evidence for:
 [Scientific boundary](#scientific-boundary) · [Reproduce](#reproduce) ·
 [Contributors](#contributors) · [AI disclaimer](#ai-disclaimer)
 
-Partial angular/analytic checkpoint. Lean 4.19.0, Lake 5.0.0-6caaee8, mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b; all nine dependency revisions are fixed in lake-manifest.json.
+Partial angular/tensor checkpoint. Lean 4.19.0, Lake 5.0.0-6caaee8, mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b; all nine dependency revisions are fixed in lake-manifest.json.
 
 The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA-256 bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f. No manuscript changes. The self-contained 1+3 formulation is retained. These proofs do not validate integral_solution.py.
 
 ## Current situation
 
-v1.2 is complete. v1.3 remains open. Twenty exported theorems compile, including three new permutation-symmetry results. Full cloud run [40460901181](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40460901181) passed at `4da704fbe8bd5c8e8bc8df0fe830c863bac60e7f`. All 20 printed types and transitive axiom reports were inspected; dependencies are exactly `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source.
+v1.2 is complete. v1.3 remains open. All 42 exported theorems compile, including 22 new bridge results. Full cloud run [40494529919](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40494529919) passed at `f5debcc6e73aad612058b23f13b3b9615f1920ff`. Every printed type and transitive axiom report was inspected. Dependencies are within `propext`, `Classical.choice` and `Quot.sound`; no `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source.
 
-For a continuous multilinear tensor invariant under every slot permutation, all single-slot contractions agree. Its analytic diagonal derivative is therefore n times any chosen contraction, and the screen derivative has the corresponding transverse split. The chosen slot `j : Fin n` explicitly requires positive rank; the earlier sum and radial formulas still cover rank zero. Unit direction is required for physical projector interpretation, although the algebraic split holds without it. No trace-free condition or PSTF contraction formula is assumed.
+The tensor bridge constructs a homogeneous coordinate polynomial for every finite-rank continuous multilinear tensor and proves that its evaluation is T(x,…,x). Evaluation agrees in any two finite bases. This forward construction does not yet establish symmetric-tensor injectivity or polynomial reconstruction.
 
-This completes the symmetry-reduction slice of T02. Tensor/polynomial reconstruction, trace/harmonic correspondence, PSTF projection and intrinsic sphere well-definedness remain open. No complete primary claim or certificate group is certified.
+The rank-two PSTF bridge uses real 3×3 rest-space matrices. It proves symmetry, vanishing trace, idempotence, the orthogonality and uniqueness that characterize projection, and equivariance under orthogonal coordinate changes. Contraction against an STF tensor is unchanged by projection. For raw e⊗e the squared norm is (2/3)|e|⁴, hence 2/3 for unit e. Its coordinate quadratic polynomial has formal Laplacian twice the trace, so formal harmonicity is equivalent to zero trace. Symmetry remains a separate condition; these statements do not certify arbitrary-rank PSTF or sphere integration.
+
+The v1.3.2 symmetry reduction remains verified: the analytic diagonal derivative of a slot-symmetric tensor is n times a chosen contraction, with positive rank explicit through `j : Fin n`. No complete primary claim or certificate group is certified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; screen/formal, analytic diagonal and symmetric derivative infrastructure; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward tensor-polynomial and rank-two PSTF bridges; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -44,8 +46,8 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | Diagonal analytic function available; tensor/polynomial and PSTF equivalence open |
-| T02 | C1 | 25; 26 | Analytic symmetric single-contraction derivative compiled; PSTF and sphere bridges open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | Forward tensor-polynomial bridge and rank-two projection/trace case compiled; arbitrary-rank equivalence open |
+| T02 | C1 | 25; 26 | Analytic symmetric derivative compiled; arbitrary-rank PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
@@ -91,8 +93,30 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.symmetric_slot_equal` | CMBLean.Symmetry | (25) |
 | `CMBLean.symmetric_diagonal_derivative` | CMBLean.Symmetry | (25) |
 | `CMBLean.symmetric_diagonal_screen` | CMBLean.Symmetry | (26) |
+| `CMBLean.tensor_polynomial_eval` | CMBLean.TensorPolynomial | (23) |
+| `CMBLean.tensor_polynomial_homogeneous` | CMBLean.TensorPolynomial | (23) |
+| `CMBLean.tensor_polynomial_basis_eval` | CMBLean.TensorPolynomial | (23) |
+| `CMBLean.tensor_polynomial_basis_compatible` | CMBLean.TensorPolynomial | (23) |
+| `CMBLean.diagonal_smul` | CMBLean.TensorPolynomial | (25) |
+| `CMBLean.pstf2_symmetric` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_trace` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_mem` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_of_stf` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_idempotent` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_residual_orthogonal` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_contraction` | CMBLean.PSTF2 | (23) |
+| `CMBLean.pstf2_orthogonal_equivariant` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_raw_contraction` | CMBLean.PSTF2 | (23) |
+| `CMBLean.pstf2_raw_norm` | CMBLean.PSTF2 | (6) |
+| `CMBLean.pstf2_raw_norm_unit` | CMBLean.PSTF2 | (6) |
+| `CMBLean.tensorPair2_definite` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_is_projection` | CMBLean.PSTF2 | (32) |
+| `CMBLean.pstf2_projection_unique` | CMBLean.PSTF2 | (32) |
+| `CMBLean.quadratic_polynomial_eval` | CMBLean.PSTF2 | (23) |
+| `CMBLean.quadratic_laplacian` | CMBLean.PSTF2 | (32) |
+| `CMBLean.quadratic_harmonic_iff_trace` | CMBLean.PSTF2 | (32) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/symmetry/exported-types.json), [axioms](evidence/symmetry/axioms.json) and [build log](evidence/symmetry/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/bridges/exported-types.json), [axioms](evidence/bridges/axioms.json) and [build log](evidence/bridges/build.log) are retained.
 
 ## Scientific boundary
 
@@ -102,7 +126,7 @@ A kernel-checked theorem certifies its formal statement under its recorded hypot
 
 | Path | Contents |
 |---|---|
-| `CMBLean/` | Pilot, screen, formal-polynomial and analytic diagonal proofs |
+| `CMBLean/` | Pilot, screen, analytic derivative, tensor-polynomial and rank-two PSTF proofs |
 | `Audit.lean` | Printed types and transitive axioms for every exported theorem |
 | `theorem-map.csv` / `.json` | Theorem-to-equation map, hypotheses and limitations |
 | `CONTRACTS.md` | Specifications for the 21 full certificate groups |
@@ -116,7 +140,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Continue v1.3 with tensor diagonal-polynomial reconstruction, harmonic/trace correspondence, intrinsic sphere differentiation, PSTF projection and normalisation. Derive the general angular reductions before closing the milestone. Keep physical/geodesic and infinite-series bridges explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
+Continue v1.3 with symmetric-tensor injectivity/polarization and homogeneous-polynomial reconstruction; an arbitrary-rank, basis-independent trace operator and harmonic correspondence; and the independently characterized PSTF projection at all ranks. Connect the rank-two coordinate model to the general tensor representation explicitly. Establish intrinsic sphere differentiation, general normalization and angular integration, then derive the general angular reductions. Keep physical/geodesic and infinite-series bridges explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
 
 ## Contributors
 
