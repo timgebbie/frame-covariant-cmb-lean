@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.6 — Homogeneous quadratic equivalence
+Version: v1.3.7 — Orthonormal basis and PSTF bridge (build pending)
 
 Formal verification code and evidence for:
 

@@ -143,3 +143,26 @@ import CMBLean
 #print axioms CMBLean.homogeneous_quadratic_harmonic_iff_recovered_trace
 #print CMBLean.homogeneous_harmonic_unique_stf
 #print axioms CMBLean.homogeneous_harmonic_unique_stf
+
+#print CMBLean.rest_basis_inner
+#print axioms CMBLean.rest_basis_inner
+#print CMBLean.basis_change_left
+#print axioms CMBLean.basis_change_left
+#print CMBLean.basis_change_right
+#print axioms CMBLean.basis_change_right
+#print CMBLean.tensor_components_change_basis
+#print axioms CMBLean.tensor_components_change_basis
+#print CMBLean.tensor_components_reconstruct
+#print axioms CMBLean.tensor_components_reconstruct
+#print CMBLean.tensor_trace_basis_independent
+#print axioms CMBLean.tensor_trace_basis_independent
+#print CMBLean.tensor_components_symmetric_iff
+#print axioms CMBLean.tensor_components_symmetric_iff
+#print CMBLean.tensor_components_stf_iff
+#print axioms CMBLean.tensor_components_stf_iff
+#print CMBLean.tensor_from_basis_components
+#print axioms CMBLean.tensor_from_basis_components
+#print CMBLean.tensor_pstf_components
+#print axioms CMBLean.tensor_pstf_components
+#print CMBLean.tensor_pstf_basis_independent
+#print axioms CMBLean.tensor_pstf_basis_independent
