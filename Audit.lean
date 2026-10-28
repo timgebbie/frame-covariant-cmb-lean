@@ -166,3 +166,21 @@ import CMBLean
 #print axioms CMBLean.tensor_pstf_components
 #print CMBLean.tensor_pstf_basis_independent
 #print axioms CMBLean.tensor_pstf_basis_independent
+
+#print CMBLean.symmetric_curry_left
+#print axioms CMBLean.symmetric_curry_left
+
+#print CMBLean.symmetric_diagonal_curry
+#print axioms CMBLean.symmetric_diagonal_curry
+
+#print CMBLean.rank_zero_diagonal
+#print axioms CMBLean.rank_zero_diagonal
+
+#print CMBLean.rank_one_diagonal
+#print axioms CMBLean.rank_one_diagonal
+
+#print CMBLean.symmetric_tensor_diagonal_injective
+#print axioms CMBLean.symmetric_tensor_diagonal_injective
+
+#print CMBLean.symmetric_tensor_polynomial_injective
+#print axioms CMBLean.symmetric_tensor_polynomial_injective
