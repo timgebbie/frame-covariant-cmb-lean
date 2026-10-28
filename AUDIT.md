@@ -1,14 +1,33 @@
-# Six-part audit — v1.3.6
+# Six-part audit — v1.3.7
 
 ## Current situation
 
-All 71 exported statements passed the full cloud build and printed-type/axiom inspection. The rank-two symmetric matrix/tensor correspondence now covers every homogeneous quadratic in three real coordinates. Homogeneous harmonic quadratics have unique STF matrix representatives. All eight complete claims and 21 complete groups remain open.
+All 82 exported statements passed the full cloud build and printed-type/axiom inspection. Rank-two tensor components, trace and the constructed PSTF projection now have a proved arbitrary-orthonormal-basis bridge. All eight complete claims and 21 complete groups remain open.
 
 ## Future situation
 
-Prove general-rank polarization and polynomial equivalence, basis-independent trace, arbitrary-rank PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
+Prove general-rank polynomial equivalence, trace/PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
 
 ## Current six-part review
+
+1. Statement fidelity: 11 new printed types establish the standard coordinate/inner-product identity, both orthogonality identities for actual basis-change matrices, tensor component transformation and reconstruction, trace invariance, symmetry/STF equivalences, reconstruction as a tensor, component compatibility of tensorPSTF2 and basis independence of that projection. These support rank-two T01 and equations (23)/(32), not the complete numbered equations or arbitrary rank.
+2. Explicit hypotheses: vectors lie in EuclideanSpace ℝ (Fin 3); tensors are continuous real bilinear forms; b is an actual OrthonormalBasis (Fin 3) ℝ RestVector. No orientation restriction or tensor symmetry is imposed on the transformation, trace or projection results. The symmetry and STF theorems state equivalences rather than assuming the conclusion. Exact hypotheses are listed in CSV/JSON.
+3. Axioms and holes: run 40657318974 passed the full build and all 82 transitive axiom checks. Reports contain only propext, Classical.choice and Quot.sound. No sorryAx, added axiom, sorry, admit or native_decide occurs in project proof sources. Declarations, Audit.lean entries and map rows agree. Final sources and pins match the successful artifact; all 71 prior printed types are unchanged. Failed iterations, if any, are retained without proof credit.
+4. Definitional fidelity: basisChange consists of the actual coordinates of b; orthogonality is derived from the orthonormal basis, not assumed for a free matrix. tensorComponentsIn evaluates the tensor on pairs of basis vectors. Its UᵀAU transformation law is proved using the existing full component reconstruction. Trace invariance follows from that law and orthogonality. tensorFromBasis constructs an actual continuous bilinear tensor. tensorPSTF2 transports the previously independent matrix projection through the proved matrix–tensor equivalence. Its compatibility with arbitrary orthonormal components and reconstruction is proved, closing the rank-two representation gap left by matrix-conjugation equivariance alone.
+5. Eight-claim coverage: C1 gains the rank-two basis-independence part of T01; arbitrary-rank equivalence, trace identities, PSTF and sphere integrals remain open. C6 retains finite algebraic support. All eight primary claims and 21 complete groups remain open. README retains all claim, group and theorem rows.
+6. Scope limitations: orthonormal basis changes inside one Euclidean rest space, in the self-contained 1+3 formulation. This is not a Lorentz boost, changed observer congruence, geodesic/Liouville theorem, arbitrary-rank PSTF theorem or sphere integral. The harmonic correspondence retained from v1.3.6 concerns the formal polynomial Laplacian. The immutable manuscript is unchanged. These proofs do not validate integral_solution.py.
+
+## Historical v1.3.6 audit
+
+## Historical v1.3.6 situation
+
+All 71 exported statements passed the full cloud build and printed-type/axiom inspection. The rank-two symmetric matrix/tensor correspondence now covers every homogeneous quadratic in three real coordinates. Homogeneous harmonic quadratics have unique STF matrix representatives. All eight complete claims and 21 complete groups remain open.
+
+## Historical v1.3.6 next step
+
+Prove general-rank polarization and polynomial equivalence, basis-independent trace, arbitrary-rank PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
+
+## Historical v1.3.6 six-part review
 
 1. Statement fidelity: nine new printed types establish homogeneity of matrix quadratics, reconstruction by constant second-derivative coefficients, invariance under symmetrization, symmetry of the evaluation recovery map, its right-inverse property on homogeneous quadratics, unique symmetric matrix and bilinear tensor representatives, harmonicity/trace equivalence and unique STF matrix representation. They support the rank-two part of T01 and equations (23)/(32); they do not certify complete numbered equations or arbitrary rank.
 2. Explicit hypotheses: all coordinate polynomials have real coefficients in three variables. Recovery and existence require IsHomogeneous 2, allowing zero. Uniqueness is among symmetric matrices or continuous slot-symmetric bilinear tensors on EuclideanSpace ℝ (Fin 3). The harmonic result uses the explicitly defined formal coordinate Laplacian; no sphere eigenvalue or analytic Laplacian identity is asserted. STF means transpose symmetry and zero trace. Every premise is listed in CSV/JSON.

@@ -12,8 +12,8 @@
     "definition_restrictions": "Arithmetic of a displayed Table I row only; no PSTF derivation",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Arithmetic of a displayed Table I row only; no PSTF derivation"
   },
   {
@@ -29,8 +29,8 @@
     "definition_restrictions": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge"
   },
   {
@@ -46,8 +46,8 @@
     "definition_restrictions": "Finite coefficient before averaging; no analytic expansion bound",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Finite coefficient before averaging; no analytic expansion bound"
   },
   {
@@ -63,8 +63,8 @@
     "definition_restrictions": "Moment substitution only; no proof these are circle averages",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Moment substitution only; no proof these are circle averages"
   },
   {
@@ -80,8 +80,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -97,8 +97,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -114,8 +114,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -131,8 +131,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -148,8 +148,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -165,8 +165,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -182,8 +182,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -199,8 +199,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -216,8 +216,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -233,8 +233,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -250,8 +250,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -267,8 +267,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -284,8 +284,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -301,8 +301,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -318,8 +318,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -335,8 +335,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -352,8 +352,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -369,8 +369,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -386,8 +386,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -403,8 +403,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -420,8 +420,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -437,8 +437,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -454,8 +454,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -471,8 +471,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -488,8 +488,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -505,8 +505,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -522,8 +522,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -539,8 +539,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -556,8 +556,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -573,8 +573,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -590,8 +590,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -607,8 +607,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -624,8 +624,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -641,8 +641,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -658,8 +658,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -675,8 +675,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -692,8 +692,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -709,8 +709,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -726,8 +726,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -743,8 +743,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -760,8 +760,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -777,8 +777,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -794,8 +794,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -811,8 +811,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -828,8 +828,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -845,8 +845,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -862,8 +862,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -879,8 +879,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -896,8 +896,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -913,8 +913,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -930,8 +930,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -947,8 +947,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -964,8 +964,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -981,8 +981,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -998,8 +998,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1015,8 +1015,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1032,8 +1032,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1049,8 +1049,8 @@
     "definition_restrictions": "Nonzero skew-matrix counterexample demonstrates failure of injectivity without symmetry; not a positive reconstruction theorem.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1066,8 +1066,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1083,8 +1083,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1100,8 +1100,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1117,8 +1117,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1134,8 +1134,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1151,8 +1151,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1168,8 +1168,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1185,8 +1185,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1202,8 +1202,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/quadratic-equivalence/build.log",
-    "axiom_report": "evidence/quadratic-equivalence/axioms.json",
+    "build_log": "evidence/orthonormal-bridge/build.log",
+    "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1215,10 +1215,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any vector in EuclideanSpace \u211d (Fin 3) and index i; restBasis is the standard orthonormal basis.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1232,10 +1232,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any actual OrthonormalBasis (Fin 3) \u211d RestVector; basisChange columns are the basis vectors in standard coordinates. No orientation assumption.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1249,10 +1249,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any actual OrthonormalBasis (Fin 3) \u211d RestVector; completeness and orthonormality are supplied by the basis structure. No orientation assumption.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1266,10 +1266,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any continuous real bilinear tensor T on Euclidean three-space and any actual orthonormal basis b; no symmetry, trace-free or unit-direction premise.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1283,10 +1283,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any continuous real bilinear tensor T on Euclidean three-space and any actual orthonormal basis b; basisChange is defined from b, not assumed orthogonal.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1300,10 +1300,10 @@
     "equation_number": "32",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any continuous real bilinear tensor T on Euclidean three-space and any orthonormal basis indexed by Fin 3; no symmetry premise.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1317,10 +1317,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any continuous real bilinear tensor T on Euclidean three-space and any orthonormal basis b; equivalence between transpose symmetry of the component matrix and ordinary slot symmetry of T.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1334,10 +1334,10 @@
     "equation_number": "32",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any continuous real bilinear tensor T on Euclidean three-space and any orthonormal basis b; IsSTF2 independently means component transpose symmetry and zero trace.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1351,10 +1351,10 @@
     "equation_number": "23",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any continuous real bilinear tensor T on Euclidean three-space and any orthonormal basis b; tensorFromBasis transports component matrices back to actual tensors.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1368,10 +1368,10 @@
     "equation_number": "32",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any continuous real bilinear tensor T on Euclidean three-space and any orthonormal basis b; tensorPSTF2 uses the previously constructed matrix projection and matrix\u2013tensor bridge.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
@@ -1385,10 +1385,10 @@
     "equation_number": "32",
     "claim_id": "C1",
     "statement_scope": "Rank-two orthonormal-basis bridge supporting T01, not full numbered-equation certification",
-    "explicit_hypotheses": "See source; printed-type audit pending",
+    "explicit_hypotheses": "Any continuous real bilinear tensor T on Euclidean three-space and any orthonormal basis b; recompute pstf2 on the b-components and reconstruct the tensor. No symmetry premise on T.",
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING cloud build",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/orthonormal-bridge/build.log",
     "axiom_report": "evidence/orthonormal-bridge/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"

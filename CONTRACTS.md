@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.6
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.7
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-The 21 full group contracts remain open and mapped to the frozen v1.1.6 baseline. The v1.2 pilots and supporting v1.3.6 angular/tensor slices passed the pinned cloud build: 71 exported theorems, every printed type and transitive axiom inspected. Rank-two symmetric matrices/tensors now correspond bijectively to homogeneous quadratic polynomials in three real coordinates, and harmonic quadratics have unique STF matrix representatives. General-rank T01 equivalence remains open. See README.md, theorem-map.json and AUDIT.md for exact coverage. The specifications above retain their mathematical scope; proposed full-group names are not compiled declarations.
+The 21 full group contracts remain open and mapped to the frozen v1.1.6 baseline. The v1.2 pilots and v1.3.7 angular/tensor slices passed the pinned cloud build: 82 exported theorems, every printed type and transitive axiom inspected. Rank-two polynomial equivalence, harmonic/STF correspondence, arbitrary-orthonormal-basis component transformation, trace invariance and PSTF basis independence are proved on Euclidean three-space. General-rank T01 remains open. See README.md, theorem-map.json and AUDIT.md. The specifications above retain their mathematical scope; proposed full-group names are not compiled declarations.
 
 ## Future situation
 
-Continue partial v1.3 with general-rank polarization and trace/PSTF, basis independence and sphere/integration bridges. Implement later milestones in the approved order, retaining the six-part audit and a separate DR ZIP for each exact version increment. All builds remain in the cloud.
+Continue partial v1.3 with general-rank polarization, trace/PSTF, basis compatibility and sphere/integration bridges. Implement later milestones in the approved order, with a six-part audit and separate DR ZIP for every exact version increment. All builds remain in the cloud.
