@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.6 — Homogeneous quadratic equivalence (build pending)
+Version: v1.3.6 — Homogeneous quadratic equivalence
 
 Formal verification code and evidence for:
 
@@ -18,19 +18,19 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete. v1.3 remains open. All 62 exported theorems compile, including eight new polarization and reconstruction statements. Full cloud run [40550048323](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40550048323) passed at `c72d615c806fd4e120e95c52b4f4c137ac1daeac`. Every printed type and transitive axiom report was inspected. Only `propext`, `Classical.choice` and `Quot.sound` occur. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. The previous 54 printed types are unchanged.
+v1.2 is complete. v1.3 remains open. All 71 exported theorems compile, including nine new homogeneous-quadratic equivalence statements. Full cloud run [40553950188](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40553950188) passed at `4da3ce7095e14a7eb1845e97e52d34262059d793`. Every printed type and transitive axiom report was inspected. Only `propext`, `Classical.choice` and `Quot.sound` occur. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. The previous 62 printed types are unchanged.
 
-For continuous symmetric bilinear tensors on any real normed space, polarization recovers T(x,y) from q(x+y), q(x) and q(y), where q(x)=T(x,x). Equality of diagonals therefore implies equality of tensors. With an actual finite basis, equality of coordinate polynomials also implies equality of tensors.
+Every homogeneous degree-two polynomial in three real coordinates, including zero, now has a unique symmetric matrix representation and a unique continuous symmetric bilinear tensor representation on Euclidean three-space. The existing polynomial-evaluation recovery map is proved to be an inverse in both directions. Surjectivity is derived by applying Euler's identity twice: the second formal derivatives are constant, and their coefficients recover the quadratic polynomial. Symmetrization preserves that polynomial, and the earlier polarization theorem supplies uniqueness.
 
-On Euclidean three-space, an explicit polynomial-evaluation formula recovers each symmetric matrix coefficient and reconstructs a symmetric bilinear tensor from its own coordinate polynomial. A nonzero skew-matrix counterexample with zero quadratic polynomial proves that unrestricted matrix injectivity is false. This reconstruction is proved for polynomials already known to arise from symmetric tensors; surjectivity onto every homogeneous degree-two polynomial is still open.
+Within this rank-two model, vanishing formal Laplacian is equivalent to zero trace of the recovered matrix. Every homogeneous harmonic quadratic therefore has a unique independently defined STF matrix representative. This connects the previous rank-two PSTF construction to all homogeneous harmonic quadratics, not only polynomials initially supplied as tensor images.
 
-Earlier arbitrary-rank forward tensor-polynomial, symmetric derivative, rank-two PSTF and matrix–tensor bridges remain verified. General-rank polarization, homogeneous-polynomial surjectivity, arbitrary-rank trace/PSTF, orthonormal-basis trace invariance, intrinsic sphere differentiation and angular integration remain open. No complete primary claim or certificate group is certified.
+Earlier arbitrary-rank forward tensor-polynomial and symmetric derivative bridges remain verified. General-rank polynomial equivalence, trace/PSTF projection, arbitrary-orthonormal-basis trace invariance, intrinsic sphere differentiation and angular integration remain open. No complete primary claim or certificate group is certified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, rank-two PSTF, matrix–tensor and symmetric polynomial reconstruction bridges; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, rank-two PSTF, matrix–tensor and homogeneous quadratic equivalence bridges; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -46,7 +46,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | Forward tensor-polynomial, rank-two PSTF, matrix–tensor bridge and symmetric rank-two polynomial reconstruction compiled; general equivalence open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | Full rank-two homogeneous polynomial correspondence and harmonic/STF matrix correspondence compiled; arbitrary-rank equivalence, trace and integrals open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -135,8 +135,17 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.matrix_from_tensor_polynomial` | CMBLean.Polarization | (23) |
 | `CMBLean.reconstruct_from_tensor_polynomial` | CMBLean.Polarization | (23) |
 | `CMBLean.quadratic_requires_symmetry` | CMBLean.Polarization | (23) |
+| `CMBLean.quadratic_polynomial_homogeneous` | CMBLean.QuadraticEquivalence | (23) |
+| `CMBLean.quadratic_hessian_reconstruction` | CMBLean.QuadraticEquivalence | (23) |
+| `CMBLean.quadratic_symmetrize` | CMBLean.QuadraticEquivalence | (23) |
+| `CMBLean.matrix_from_polynomial_symmetric` | CMBLean.QuadraticEquivalence | (23) |
+| `CMBLean.homogeneous_quadratic_reconstruction` | CMBLean.QuadraticEquivalence | (23) |
+| `CMBLean.homogeneous_quadratic_unique_matrix` | CMBLean.QuadraticEquivalence | (23) |
+| `CMBLean.homogeneous_quadratic_unique_tensor` | CMBLean.QuadraticEquivalence | (23) |
+| `CMBLean.homogeneous_quadratic_harmonic_iff_recovered_trace` | CMBLean.QuadraticEquivalence | (32) |
+| `CMBLean.homogeneous_harmonic_unique_stf` | CMBLean.QuadraticEquivalence | (32) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/polarization/exported-types.json), [axioms](evidence/polarization/axioms.json) and [build log](evidence/polarization/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/quadratic-equivalence/exported-types.json), [axioms](evidence/quadratic-equivalence/axioms.json) and [build log](evidence/quadratic-equivalence/build.log) are retained.
 
 ## Scientific boundary
 
@@ -160,7 +169,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Continue v1.3 with reconstruction of every homogeneous degree-two polynomial, then general-rank polarization and homogeneous-polynomial equivalence. Prove basis-independent trace and independently characterized PSTF projection for general rank. Establish intrinsic sphere differentiation, normalization and angular integration before claiming the general angular reductions. Keep physical/geodesic and infinite-series hypotheses explicit. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
+Continue v1.3 with general-rank polarization and homogeneous-polynomial equivalence; basis-independent trace; independently characterized PSTF projection at all ranks; intrinsic sphere differentiation; and normalization/angular integrals. The full angular reductions require those bridges and explicit physical/geodesic or infinite-series hypotheses. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
 
 ## Contributors
 

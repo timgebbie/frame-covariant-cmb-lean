@@ -1,14 +1,33 @@
-# Six-part audit — v1.3.5
+# Six-part audit — v1.3.6
 
 ## Current situation
 
-All 62 exported statements passed the full cloud build and printed-type/axiom inspection. Rank-two symmetric tensors can now be reconstructed from their own diagonal coordinate polynomials. All eight complete claims and 21 complete groups remain open.
+All 71 exported statements passed the full cloud build and printed-type/axiom inspection. The rank-two symmetric matrix/tensor correspondence now covers every homogeneous quadratic in three real coordinates. Homogeneous harmonic quadratics have unique STF matrix representatives. All eight complete claims and 21 complete groups remain open.
 
 ## Future situation
 
-Prove surjectivity onto every homogeneous degree-two polynomial, then general-rank polarization, trace/PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
+Prove general-rank polarization and polynomial equivalence, basis-independent trace, arbitrary-rank PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
 
 ## Current six-part review
+
+1. Statement fidelity: nine new printed types establish homogeneity of matrix quadratics, reconstruction by constant second-derivative coefficients, invariance under symmetrization, symmetry of the evaluation recovery map, its right-inverse property on homogeneous quadratics, unique symmetric matrix and bilinear tensor representatives, harmonicity/trace equivalence and unique STF matrix representation. They support the rank-two part of T01 and equations (23)/(32); they do not certify complete numbered equations or arbitrary rank.
+2. Explicit hypotheses: all coordinate polynomials have real coefficients in three variables. Recovery and existence require IsHomogeneous 2, allowing zero. Uniqueness is among symmetric matrices or continuous slot-symmetric bilinear tensors on EuclideanSpace ℝ (Fin 3). The harmonic result uses the explicitly defined formal coordinate Laplacian; no sphere eigenvalue or analytic Laplacian identity is asserted. STF means transpose symmetry and zero trace. Every premise is listed in CSV/JSON.
+3. Axioms and holes: run 40553950188 passed the full build and all 71 transitive axiom checks. Reports contain only propext, Classical.choice and Quot.sound. No sorryAx, added axiom, sorry, admit or native_decide occurs in project proof sources. Export declarations, Audit.lean entries and map rows agree. Final sources and pins match the successful artifact. All prior 62 printed types are unchanged. Any failed build iterations are retained without proof credit.
+4. Definitional fidelity: the auxiliary coefficient matrix is half the constant coefficient of each ordered second formal derivative; its definition assumes no reconstruction or symmetry. Two applications of Euler's homogeneous identity prove reconstruction, using the derived degree-zero status of second derivatives. Symmetrization is proved to preserve the quadratic polynomial. The existing concrete evaluation recovery map then yields the canonical symmetric representative. Matrix–tensor equivalence uses actual continuous coordinate projections. Harmonicity uses the previously proved formal-Laplacian/trace identity and the independent IsSTF2 predicate. A full arbitrary-rank PSTF projection or observer-frame covariance is not smuggled into these definitions.
+5. Eight-claim coverage: C1 gains the complete rank-two polynomial bijection and harmonic/STF matrix slice of T01. T01 still requires arbitrary rank, basis independence, general trace identities and sphere normalization/integration. C6 retains finite algebraic support. All eight primary claims and 21 complete groups remain open; README contains the full maps.
+6. Scope limitations: pointwise Euclidean rest-space algebra in the self-contained 1+3 formulation. No global gauge substitution, spacetime/threading transformation, geodesic/Liouville, arbitrary-rank harmonic/PSTF, sphere integration or infinite-series claim is certified. The manuscript and archived baseline are unchanged. These proofs do not validate integral_solution.py.
+
+## Historical v1.3.5 audit
+
+## Historical v1.3.5 situation
+
+All 62 exported statements passed the full cloud build and printed-type/axiom inspection. Rank-two symmetric tensors can now be reconstructed from their own diagonal coordinate polynomials. All eight complete claims and 21 complete groups remain open.
+
+## Historical v1.3.5 next step
+
+Prove surjectivity onto every homogeneous degree-two polynomial, then general-rank polarization, trace/PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
+
+## Historical v1.3.5 six-part review
 
 1. Statement fidelity: eight new printed types establish bilinear polarization, injectivity from diagonals, finite-basis polynomial injectivity, symmetric matrix coefficient recovery, matrix quadratic injectivity, recovery of tensor components, tensor reconstruction from its polynomial, and an explicit counterexample without symmetry. They support T01 and equation (23), not the complete numbered equation. The new inverse is a left inverse on symmetric tensor images; no right inverse for arbitrary homogeneous polynomials is claimed.
 2. Explicit hypotheses: the abstract polarization and diagonal injectivity statements use any real normed space, continuous bilinear maps and ordinary slot symmetry. Polynomial injectivity additionally uses an actual finite basis. Concrete recovery uses EuclideanSpace ℝ (Fin 3) and its standard orthonormal basis. No trace-free or unit-vector premise is needed for this checkpoint. The negative example deliberately omits symmetry. All hypotheses are recorded per theorem in CSV/JSON.
