@@ -38,14 +38,14 @@ theorem basis_change_right (b : OrthonormalBasis (Fin 3) ℝ RestVector) :
     rw [real_inner_comm, rest_basis_inner]
   have h := b.sum_inner_mul_inner (restBasis i) (restBasis j)
   simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, basisChange,
-    rest_basis_inner, hr, restBasis, EuclideanSpace.basisFun_apply,
-    EuclideanSpace.single_apply] using h
+    rest_basis_inner, hr, orthonormal_iff_ite.mp restBasis.orthonormal] using h
 
 theorem tensor_components_change_basis (b : OrthonormalBasis (Fin 3) ℝ RestVector)
     (T : RankTwoTensor) :
     tensorComponentsIn b T = (basisChange b).transpose * tensorMatrix T * basisChange b := by
   ext i j
   have h := congrArg (fun S : RankTwoTensor => S ![b i, b j]) (matrix_tensor_reconstruct T)
+  change matrixTensor (tensorMatrix T) ![b i, b j] = T ![b i, b j] at h
   change T ![b i, b j] = _
   rw [← h, matrix_tensor_apply]
   simp [Matrix.mul_apply, Matrix.transpose_apply, basisChange, Fin.sum_univ_succ] <;> ring
