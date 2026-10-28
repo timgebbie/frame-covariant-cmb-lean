@@ -18,7 +18,8 @@ theorem symmetric_curry_left {n : ℕ}
         intro i
         refine Fin.cases ?_ (fun j => ?_) i <;> simp }
   have h := hT σ (Fin.cons v x)
-  have heq : (fun i => Fin.cons v x (σ i)) = Fin.cons v (fun i => x (s i)) := by
+  have heq : (fun i : Fin (n + 1) => (Fin.cons v x : Fin (n + 1) → V) (σ i)) =
+      (Fin.cons v (fun i : Fin n => x (s i)) : Fin (n + 1) → V) := by
     funext i
     refine Fin.cases ?_ (fun j => ?_) i <;> simp [σ]
   rw [heq] at h
@@ -56,7 +57,7 @@ theorem symmetric_tensor_diagonal_injective {n : ℕ}
     (T S : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ)
     (hT : SlotSymmetric T) (hS : SlotSymmetric S)
     (h : ∀ x : V, diagonal T x = diagonal S x) : T = S := by
-  induction n generalizing T S with
+  induction n with
   | zero =>
       ext v
       rw [rank_zero_diagonal T (0 : V) v, rank_zero_diagonal S (0 : V) v, h]
