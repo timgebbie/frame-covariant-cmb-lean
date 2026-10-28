@@ -37,6 +37,7 @@ theorem basis_change_right (b : OrthonormalBasis (Fin 3) ℝ RestVector) :
   have hr (x : RestVector) (k : Fin 3) : inner (𝕜 := ℝ) x (restBasis k) = x k := by
     rw [real_inner_comm, rest_basis_inner]
   have h := b.sum_inner_mul_inner (restBasis i) (restBasis j)
+  rw [orthonormal_iff_ite.mp restBasis.orthonormal i j] at h
   simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, basisChange,
     rest_basis_inner, hr, orthonormal_iff_ite.mp restBasis.orthonormal] using h
 
