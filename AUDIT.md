@@ -1,14 +1,33 @@
-# Six-part audit — v1.3.8
+# Six-part audit — v1.3.9
 
 ## Current situation
 
-All 88 exported statements passed cloud run 40828605111; every printed type and transitive axiom report was inspected. General-rank symmetric tensor uniqueness from diagonal functions and coordinate polynomials is proved. All eight complete claims and 21 complete groups remain open.
+All 97 exported statements passed cloud run 40830253493; all printed types and transitive axiom reports were inspected. General-rank symmetrisation and unique symmetric representations of products of continuous linear forms are proved. No full primary claim or certificate group is certified.
 
 ## Future situation
 
-Continue v1.3 with existence/reconstruction for arbitrary homogeneous polynomials, general-rank basis-independent trace and the trace–Laplacian identity, independently characterized PSTF projection, intrinsic sphere differentiation and normalization integrals. General-rank injectivity is now proved; it supplies uniqueness for later constructions. Physical observer/threading transformations remain separate obligations. Preserve each exact version and DR ZIP.
+Complete finite-sum/coordinate reconstruction for arbitrary homogeneous polynomials, then general-rank basis-independent trace, the trace–Laplacian identity, PSTF projection and contractions, intrinsic sphere derivatives and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. See PROJECT-FORECAST.md for the provisional hours estimate; it has no proof status.
 
 ## Current six-part review
+
+1. Statement fidelity: nine new statements cover the permutation-average evaluation, symmetry, unchanged diagonal, fixed-point and idempotence identities, uniqueness, equality iff diagonal equality, the product-tensor diagonal and unique symmetric product representation. These support T01/equation (23) infrastructure, not its complete PSTF contraction formula.
+2. Explicit hypotheses: arbitrary real normed V and natural rank including zero. Input tensors are continuous real-valued multilinear maps; symmetry is required only in the fixed-point/unique-representative premises. Product factors are continuous linear forms. No finite dimension, unit direction or trace-free premise is introduced. The exact printed types and per-theorem hypotheses are retained.
+3. Axioms and holes: all 97 axiom reports are within propext, Classical.choice and Quot.sound. No sorryAx or added axioms; supplementary project-source scan rejects sorry, admit, axiom and native_decide. Map/declaration/audit sets match; prior 88 printed types are unchanged; final sources and pins match the successful artifact; all build/audit exit codes are zero. Failed iterations, if any, are retained.
+4. Definitional fidelity: tensorSymmetrize averages the actual tensor over the full finite permutation group, whose cardinal is nonzero even at rank zero. Symmetry is proved by reindexing that sum, not assumed. Diagonal preservation follows because all permutations of a constant tuple agree. Prior general-rank injectivity gives uniqueness and the fixed-point identities. productTensor is a genuine continuous multilinear map formed from multiplication and the given continuous linear forms; symmetrising it constructs the desired unique symmetric representative. No trace removal or PSTF identity is used in these definitions.
+5. Eight-claim coverage: C1/T01 gains general-rank existence for products of linear forms and an explicit symmetrisation operator. Existence for every homogeneous coordinate polynomial, general trace/PSTF and sphere/physical bridges remain open. All eight complete claims and 21 complete groups remain uncertified; coverage tables are retained.
+6. Scope limitations: symmetrisation is not trace removal, and no orthogonal PSTF projection is asserted. Product representatives alone do not establish arbitrary homogeneous-polynomial surjectivity. No sphere integral, photon transport or observer/threading transformation is certified. The frozen manuscript and self-contained 1+3 formulation are unchanged; integral_solution.py is not validated. Forecast hours are planning judgements, not formal results or guaranteed completion times.
+
+## Historical v1.3.8 audit
+
+## Historical v1.3.8 situation
+
+All 88 exported statements passed cloud run 40828605111; every printed type and transitive axiom report was inspected. General-rank symmetric tensor uniqueness from diagonal functions and coordinate polynomials is proved. All eight complete claims and 21 complete groups remain open.
+
+## Historical v1.3.8 next step
+
+Continue v1.3 with existence/reconstruction for arbitrary homogeneous polynomials, general-rank basis-independent trace and the trace–Laplacian identity, independently characterized PSTF projection, intrinsic sphere differentiation and normalization integrals. General-rank injectivity is now proved; it supplies uniqueness for later constructions. Physical observer/threading transformations remain separate obligations. Preserve each exact version and DR ZIP.
+
+## Historical v1.3.8 review
 
 1. Statement fidelity: six new statements establish symmetry after fixing the first slot, the analytic derivative recurrence for positive rank, explicit zero/one-slot diagonal identities, injectivity of the diagonal on symmetric tensors for every natural rank, and injectivity of tensorPolynomial in any finite basis. These support T01 and equation (23); they do not prove its complete PSTF contraction identity.
 2. Explicit hypotheses: V is a real normed vector space; tensors are continuous multilinear real-valued maps. Slot symmetry means invariance under every permutation. Diagonal equality is required at every vector. The polynomial result also requires an actual finite Basis. No finite-dimensional assumption enters diagonal injectivity. No unit-direction, trace-free or PSTF identity is assumed. Exact hypotheses are in the theorem map and printed types.

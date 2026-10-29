@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.8 — General-rank symmetric tensor uniqueness
+Version: v1.3.9 — Symmetrisation and product representations
 
 Formal verification code and evidence for:
 
@@ -18,17 +18,17 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete. v1.3 remains open. All 88 exported theorems compile, including six new general-rank reconstruction statements. Full cloud run [40828605111](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40828605111) passed at `fc17df026d855293bcca27b8a8fae6c50b7d938a`. Every printed type and transitive axiom report was inspected. Only `propext`, `Classical.choice` and `Quot.sound` occur. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. The previous 82 printed types are unchanged.
+v1.2 is complete. v1.3 remains open. All 97 exported theorems compile, including nine new symmetrisation/product-representation statements. Cloud run [40830253493](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40830253493) passed at `a21160026560b10b1ab095c02915c5cefa813620`. Every printed type and transitive axiom report was inspected. Reports contain only `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. The previous 88 printed types are unchanged.
 
-At every natural rank, a continuous symmetric real-valued multilinear tensor on a real normed vector space is uniquely determined by its diagonal. The proof fixes one slot, proves symmetry of the remaining tensor, applies the analytic derivative recurrence, and inducts on rank. Rank zero and rank one are explicitly covered. Equality of the coordinate polynomials in any finite basis consequently implies equality of the symmetric tensors.
+The average over all slot permutations defines a symmetric continuous tensor at every natural rank, including zero. It preserves the diagonal, fixes symmetric tensors, is idempotent, and is the unique symmetric tensor with the original diagonal. Two tensors have the same symmetrisation exactly when their diagonal functions agree.
 
-This establishes general-rank injectivity, not surjectivity onto arbitrary homogeneous polynomials or an explicit general polarization formula. The full rank-two polynomial equivalence, harmonic/STF correspondence, orthonormal-basis trace invariance and basis-independent rank-two PSTF projection remain proved. General-rank polynomial existence, trace/PSTF, intrinsic sphere differentiation and angular integration remain open. No complete primary claim or certificate group is certified.
+A product of any finite family of continuous linear forms now has a constructed unique symmetric tensor representative, including the empty product 1 at rank zero. This is an existence building block. The finite-sum and coordinate reconstruction needed for arbitrary homogeneous-polynomial surjectivity remain open. General-rank trace/PSTF and sphere bridges also remain open; all eight full claims and 21 complete groups remain uncertified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank tensor uniqueness and rank-two polynomial/trace/PSTF bridges; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/product representation and rank-two polynomial/trace/PSTF bridges; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -44,7 +44,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank diagonal/polynomial injectivity and rank-two polynomial/trace/PSTF bridges compiled; general-rank existence, trace/PSTF and integrals open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and product representatives, plus rank-two polynomial/trace/PSTF bridges compiled; full polynomial existence, trace/PSTF and integrals open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -159,8 +159,17 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.rank_one_diagonal` | CMBLean.GeneralReconstruction | (23) |
 | `CMBLean.symmetric_tensor_diagonal_injective` | CMBLean.GeneralReconstruction | (23) |
 | `CMBLean.symmetric_tensor_polynomial_injective` | CMBLean.GeneralReconstruction | (23) |
+| `CMBLean.tensor_symmetrize_apply` | CMBLean.Symmetrization | (23) |
+| `CMBLean.tensor_symmetrize_symmetric` | CMBLean.Symmetrization | (23) |
+| `CMBLean.tensor_symmetrize_diagonal` | CMBLean.Symmetrization | (23) |
+| `CMBLean.tensor_symmetrize_of_symmetric` | CMBLean.Symmetrization | (23) |
+| `CMBLean.tensor_symmetrize_idempotent` | CMBLean.Symmetrization | (23) |
+| `CMBLean.tensor_symmetrize_unique` | CMBLean.Symmetrization | (23) |
+| `CMBLean.tensor_symmetrize_eq_iff_diagonal` | CMBLean.Symmetrization | (23) |
+| `CMBLean.product_tensor_diagonal` | CMBLean.Symmetrization | (23) |
+| `CMBLean.symmetric_product_exists_unique` | CMBLean.Symmetrization | (23) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/general-reconstruction/exported-types.json), [axioms](evidence/general-reconstruction/axioms.json) and [build log](evidence/general-reconstruction/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/symmetrization/exported-types.json), [axioms](evidence/symmetrization/axioms.json) and [build log](evidence/symmetrization/build.log) are retained.
 
 ## Scientific boundary
 
@@ -184,7 +193,9 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Continue v1.3 with existence/reconstruction for arbitrary homogeneous polynomials, general-rank basis-independent trace and the trace–Laplacian identity, independently characterized PSTF projection, intrinsic sphere differentiation and normalization integrals. General-rank injectivity is now proved; it supplies uniqueness for later constructions. Physical observer/threading transformations remain separate obligations. Preserve each exact version and DR ZIP.
+Complete finite-sum/coordinate reconstruction for arbitrary homogeneous polynomials, then general-rank basis-independent trace, the trace–Laplacian identity, PSTF projection and contractions, intrinsic sphere derivatives and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts.
+
+Six milestones remain, counting partial v1.3. The provisional forecast is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. This includes build/debug and audit time, excludes gaps between sessions, and is not a calendar deadline. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the six-milestone breakdown, dependency caveats and re-estimation gates.
 
 ## Contributors
 

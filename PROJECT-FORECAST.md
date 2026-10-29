@@ -1,0 +1,31 @@
+# Provisional completion forecast
+
+Planning date: 29 October 2026. Baseline for the estimate: delivered v1.3.8, with 88 compiled theorems and no complete primary claim certified. v1.3.9 is the next working checkpoint. The original eight-step version policy remains unchanged.
+
+## Current situation
+
+Two milestones (v1.1 specifications and v1.2 pilot environment/proofs) are complete. Six remain, counting the unfinished v1.3. The 21 certificate groups are dependency contracts, not 21 equal-sized tasks; none is yet complete. A theorem count is not a percentage of project completion.
+
+| Milestone | Remaining work | Active project hours |
+|---|---|---:|
+| v1.3 | General polynomial existence; basis-independent trace/Laplacian; independently defined PSTF, contractions and normalisation; sphere differentiation/integration; angular reductions and hierarchy coefficients | 30–60 |
+| v1.4 | Photon boosts, brightness transformation, moving screen and fixed-endpoint covariance; shared kinematic/transport foundations | 40–80 |
+| v1.5 | Scalar spatial connection, conformal normalisation, curvature-potential qualifications | 20–40 |
+| v1.6 | Line-of-sight propagation, source efficiency, endpoint terms, point-mass normalisation and conditional enumeration | 15–30 |
+| v1.7 | Probability/measure foundations for quartic terms, circle moments, ensemble variance and qualified remainder statements | 25–50 |
+| v1.8 | Consolidated statement/definition fidelity audit, complete maps, clean reproduction and final recovery release | 15–25 |
+| **Total** | **Six remaining milestones** | **145–285** |
+
+Communicate this as approximately **150–300 active hours**, with **220 hours as a provisional working budget**, not a measured completion prediction. Expect roughly **30–60 further small proof/recovery checkpoints**, regrouped as necessary; there is no fixed checkpoint quota. This estimate does not assume sub-agents or parallel proof workers.
+
+Hours include active implementation, mathematical review, cloud build/debug cycles, documentation and stage audits. They exclude overnight gaps, pauses between conversations and waiting for user review. No unattended background work or guaranteed calendar deadline is implied. At 10 active hours per week the range is about 15–30 weeks; at 20, about 7.5–15 weeks. Those are arithmetic scenarios, not a commitment to availability.
+
+## Dependencies and uncertainty
+
+This is an engineering judgement based on the remaining contracts, not extrapolation from 88 theorem declarations. Confidence is low until arbitrary-rank PSTF, sphere integration and the physical transport representation are stable. A missing library foundation, a necessary change to a formal statement, or an unsupported scientific premise can take the project beyond 300 hours. Some claims may require explicit qualifications; no forecast guarantees certification of an incorrect or insufficiently specified assertion.
+
+T00 (photon rates and energy-integrated Liouville) is a cross-cutting dependency. Its work must be scheduled before full hierarchy/sign credit in T04/T05; a conditional angular checkpoint cannot close that physical obligation. The v1.3/v1.4 hour split may move accordingly without changing scope or counting the work twice. Infinite expansions, exact finite boosts, retained-order statements and remainder bounds retain their distinct contracts.
+
+## Future situation
+
+Finish the general polynomial/PSTF and sphere foundations, then re-estimate from actual progress. Reforecast at v1.3 closure and after the first physical transport/frame bridge. Keep the current and future situation tables explicit; retain the original contracts and every exact recovery checkpoint. The manuscript remains unchanged and the formulation remains self-contained 1+3 covariant.
