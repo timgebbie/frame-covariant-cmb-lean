@@ -238,3 +238,15 @@ import CMBLean
 
 #print CMBLean.symmetric_product_sum_exists_unique
 #print axioms CMBLean.symmetric_product_sum_exists_unique
+
+#print CMBLean.homogeneous_support_degree
+#print axioms CMBLean.homogeneous_support_degree
+
+#print CMBLean.polynomial_coefficient_expansion
+#print axioms CMBLean.polynomial_coefficient_expansion
+
+#print CMBLean.polynomial_evaluation_expansion
+#print axioms CMBLean.polynomial_evaluation_expansion
+
+#print CMBLean.homogeneous_finite_monomial_expansion
+#print axioms CMBLean.homogeneous_finite_monomial_expansion
