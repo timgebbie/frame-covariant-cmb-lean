@@ -211,3 +211,30 @@ import CMBLean
 
 #print CMBLean.symmetric_product_exists_unique
 #print axioms CMBLean.symmetric_product_exists_unique
+
+#print CMBLean.slot_symmetric_smul
+#print axioms CMBLean.slot_symmetric_smul
+
+#print CMBLean.slot_symmetric_sum
+#print axioms CMBLean.slot_symmetric_sum
+
+#print CMBLean.diagonal_tensor_smul
+#print axioms CMBLean.diagonal_tensor_smul
+
+#print CMBLean.diagonal_tensor_sum
+#print axioms CMBLean.diagonal_tensor_sum
+
+#print CMBLean.tensor_symmetrize_smul
+#print axioms CMBLean.tensor_symmetrize_smul
+
+#print CMBLean.tensor_symmetrize_sum
+#print axioms CMBLean.tensor_symmetrize_sum
+
+#print CMBLean.symmetric_product_sum_symmetric
+#print axioms CMBLean.symmetric_product_sum_symmetric
+
+#print CMBLean.symmetric_product_sum_diagonal
+#print axioms CMBLean.symmetric_product_sum_diagonal
+
+#print CMBLean.symmetric_product_sum_exists_unique
+#print axioms CMBLean.symmetric_product_sum_exists_unique

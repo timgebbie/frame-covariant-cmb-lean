@@ -14,3 +14,5 @@ import CMBLean.OrthonormalBridge
 import CMBLean.GeneralReconstruction
 
 import CMBLean.Symmetrization
+
+import CMBLean.FiniteProductSums
