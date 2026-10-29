@@ -1,14 +1,33 @@
-# Six-part audit — v1.3.9
+# Six-part audit — v1.3.10
 
 ## Current situation
 
-All 97 exported statements passed cloud run 40830253493; all printed types and transitive axiom reports were inspected. General-rank symmetrisation and unique symmetric representations of products of continuous linear forms are proved. No full primary claim or certificate group is certified.
+All 106 exported statements passed run 40865713920, printed-type inspection and axiom review. Unique symmetric representatives of weighted finite product sums are constructed for arbitrary natural rank. No complete primary claim or group is certified.
 
 ## Future situation
 
-Complete finite-sum/coordinate reconstruction for arbitrary homogeneous polynomials, then general-rank basis-independent trace, the trace–Laplacian identity, PSTF projection and contractions, intrinsic sphere derivatives and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. See PROJECT-FORECAST.md for the provisional hours estimate; it has no proof status.
+Prove the coefficient/monomial bridge for arbitrary homogeneous coordinate polynomials, then general-rank basis-independent trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone provisional forecast remains in PROJECT-FORECAST.md; it is not a certification or deadline.
 
 ## Current six-part review
+
+1. Statement fidelity: nine results prove closure of symmetry under scalars/finite sums, linearity of diagonal evaluation and symmetrisation, and symmetry/evaluation/unique existence for the constructed finite product sum. They support T01/equation (23) infrastructure; they do not prove the full PSTF contraction identity or general coordinate-polynomial surjectivity.
+2. Explicit hypotheses: real normed V, continuous real-valued multilinear tensors, natural rank n including zero. All terms in a sum have the same n. The summation type is finite and may be empty; coefficients are arbitrary reals and factors are continuous linear forms. Symmetry premises occur only in closure statements. Exact types and hypotheses are retained in the map.
+3. Axioms and holes: 106 reports contain only propext, Classical.choice and Quot.sound, with no sorryAx or added axioms. Source scans reject sorry, admit, axiom and native_decide. Export, map and audit sets agree; prior 97 printed types are unchanged; final sources and pins match the successful artifact; all build/audit exit codes are zero. Any failed iterations are retained without proof credit.
+4. Definitional fidelity: symmetricProductSum is the actual finite sum of real scalar multiples of the previously constructed symmetrised product tensors. Its diagonal is proved by the actual sum/scalar evaluation laws. Symmetry follows from the proved closure results. Existence uses this constructed witness; uniqueness uses the already proved arbitrary-rank diagonal injectivity. Symmetrisation linearity is derived, not built into an assumed projection. No desired PSTF identity is assumed.
+5. Eight-claim coverage: C1/T01 gains finite-product-sum existence and symmetrisation linearity. The bridge from arbitrary homogeneous polynomial coefficients/monomials remains open, as do general trace/PSTF, sphere and physical transport obligations. All eight claims and 21 full groups remain open; maps are retained.
+6. Scope limitations: a representation theorem for explicitly specified finite products/sums of linear forms. No equivalence with every MvPolynomial.IsHomogeneous input is claimed. No trace removal, sphere integral, Lorentz/frame transformation or physical solution validation is asserted. The manuscript baseline and self-contained 1+3 formulation remain unchanged.
+
+## Historical v1.3.9 audit
+
+## Historical v1.3.9 situation
+
+All 97 exported statements passed cloud run 40830253493; all printed types and transitive axiom reports were inspected. General-rank symmetrisation and unique symmetric representations of products of continuous linear forms are proved. No full primary claim or certificate group is certified.
+
+## Historical v1.3.9 next step
+
+Complete finite-sum/coordinate reconstruction for arbitrary homogeneous polynomials, then general-rank basis-independent trace, the trace–Laplacian identity, PSTF projection and contractions, intrinsic sphere derivatives and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. See PROJECT-FORECAST.md for the provisional hours estimate; it has no proof status.
+
+## Historical v1.3.9 review
 
 1. Statement fidelity: nine new statements cover the permutation-average evaluation, symmetry, unchanged diagonal, fixed-point and idempotence identities, uniqueness, equality iff diagonal equality, the product-tensor diagonal and unique symmetric product representation. These support T01/equation (23) infrastructure, not its complete PSTF contraction formula.
 2. Explicit hypotheses: arbitrary real normed V and natural rank including zero. Input tensors are continuous real-valued multilinear maps; symmetry is required only in the fixed-point/unique-representative premises. Product factors are continuous linear forms. No finite dimension, unit direction or trace-free premise is introduced. The exact printed types and per-theorem hypotheses are retained.

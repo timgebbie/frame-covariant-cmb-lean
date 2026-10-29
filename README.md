@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.9 — Symmetrisation and product representations
+Version: v1.3.10 — Finite product-sum representations
 
 Formal verification code and evidence for:
 
@@ -18,17 +18,17 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete. v1.3 remains open. All 97 exported theorems compile, including nine new symmetrisation/product-representation statements. Cloud run [40830253493](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40830253493) passed at `a21160026560b10b1ab095c02915c5cefa813620`. Every printed type and transitive axiom report was inspected. Reports contain only `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. The previous 88 printed types are unchanged.
+v1.2 is complete. v1.3 remains open. All 106 exported theorems compile, including nine new finite-product-sum statements. Cloud run [40865713920](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40865713920) passed at `87ed33eff6f25f7e242e8a9333b6bfc1c8ed51db`. Every printed type and transitive axiom report was inspected; only `propext`, `Classical.choice` and `Quot.sound` occur. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. All 97 prior printed types are unchanged.
 
-The average over all slot permutations defines a symmetric continuous tensor at every natural rank, including zero. It preserves the diagonal, fixes symmetric tensors, is idempotent, and is the unique symmetric tensor with the original diagonal. Two tensors have the same symmetrisation exactly when their diagonal functions agree.
+A weighted finite sum of products of n continuous linear forms now has an explicitly constructed unique symmetric continuous n-linear tensor representative. The finite index type may be empty and n may be zero. Slot symmetry and diagonal evaluation are proved compatible with finite sums/scalars; the existing permutation symmetrisation is proved to commute with them.
 
-A product of any finite family of continuous linear forms now has a constructed unique symmetric tensor representative, including the empty product 1 at rank zero. This is an existence building block. The finite-sum and coordinate reconstruction needed for arbitrary homogeneous-polynomial surjectivity remain open. General-rank trace/PSTF and sphere bridges also remain open; all eight full claims and 21 complete groups remain uncertified.
+The remaining polynomial-existence obligation is to connect every homogeneous coordinate polynomial to this product-sum construction through its coefficients and monomials. That bridge is not inferred from the function representation alone. General-rank trace/PSTF and sphere/physical bridges remain open. All eight full claims and 21 complete groups remain uncertified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/product representation and rank-two polynomial/trace/PSTF bridges; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/finite product-sum representation and rank-two polynomial/trace/PSTF bridges; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -44,7 +44,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and product representatives, plus rank-two polynomial/trace/PSTF bridges compiled; full polynomial existence, trace/PSTF and integrals open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; full polynomial existence, trace/PSTF and integrals open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -168,8 +168,17 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.tensor_symmetrize_eq_iff_diagonal` | CMBLean.Symmetrization | (23) |
 | `CMBLean.product_tensor_diagonal` | CMBLean.Symmetrization | (23) |
 | `CMBLean.symmetric_product_exists_unique` | CMBLean.Symmetrization | (23) |
+| `CMBLean.slot_symmetric_smul` | CMBLean.FiniteProductSums | (23) |
+| `CMBLean.slot_symmetric_sum` | CMBLean.FiniteProductSums | (23) |
+| `CMBLean.diagonal_tensor_smul` | CMBLean.FiniteProductSums | (23) |
+| `CMBLean.diagonal_tensor_sum` | CMBLean.FiniteProductSums | (23) |
+| `CMBLean.tensor_symmetrize_smul` | CMBLean.FiniteProductSums | (23) |
+| `CMBLean.tensor_symmetrize_sum` | CMBLean.FiniteProductSums | (23) |
+| `CMBLean.symmetric_product_sum_symmetric` | CMBLean.FiniteProductSums | (23) |
+| `CMBLean.symmetric_product_sum_diagonal` | CMBLean.FiniteProductSums | (23) |
+| `CMBLean.symmetric_product_sum_exists_unique` | CMBLean.FiniteProductSums | (23) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/symmetrization/exported-types.json), [axioms](evidence/symmetrization/axioms.json) and [build log](evidence/symmetrization/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/finite-product-sums/exported-types.json), [axioms](evidence/finite-product-sums/axioms.json) and [build log](evidence/finite-product-sums/build.log) are retained.
 
 ## Scientific boundary
 
@@ -193,7 +202,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Complete finite-sum/coordinate reconstruction for arbitrary homogeneous polynomials, then general-rank basis-independent trace, the trace–Laplacian identity, PSTF projection and contractions, intrinsic sphere derivatives and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts.
+Complete the coefficient/monomial bridge from arbitrary homogeneous coordinate polynomials to the verified finite product-sum construction, then general-rank basis-independent trace, the trace–Laplacian identity, PSTF projection and contractions, intrinsic sphere derivatives and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts.
 
 Six milestones remain, counting partial v1.3. The provisional forecast is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. This includes build/debug and audit time, excludes gaps between sessions, and is not a calendar deadline. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the six-milestone breakdown, dependency caveats and re-estimation gates.
 
