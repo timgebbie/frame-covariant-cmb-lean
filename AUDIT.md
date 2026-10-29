@@ -1,14 +1,37 @@
-# Six-part audit — v1.3.10
+# Six-part audit — v1.3.11
 
 ## Current situation
 
-All 106 exported statements passed run 40865713920, printed-type inspection and axiom review. Unique symmetric representatives of weighted finite product sums are constructed for arbitrary natural rank. No complete primary claim or group is certified.
+v1.2 is complete; v1.3 remains open. All 110 exported theorems passed cloud run [40868646201](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40868646201) at `5997b7e98df174226aee5e52b859ee738c6b4acc`. The prior 106 printed types are unchanged. Every transitive axiom report contains only propext, Classical.choice and Quot.sound; all build/audit exit codes are zero and final proof sources match the successful artifact.
+
+Four new statements establish exact coefficient and evaluation expansions and show that every supported monomial of a homogeneous polynomial has degree n. The finite support supplies the family explicitly, including the zero polynomial. Coordinate dimension and degree may be zero. These are applications of pinned mathlib results, not new mathematical claims.
+
+The next obligation is to turn each monomial's powers into exactly n continuous linear factors and assemble the verified symmetric representatives. General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open. All eight full claims and 21 complete groups remain uncertified.
 
 ## Future situation
 
-Prove the coefficient/monomial bridge for arbitrary homogeneous coordinate polynomials, then general-rank basis-independent trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone provisional forecast remains in PROJECT-FORECAST.md; it is not a certification or deadline.
+For each supported exponent m, use the finite slot type Σ i : Fin d, Fin (m i), prove its cardinality is n, and reindex its coordinate factors by Fin n. Prove the product equals ∏ i, x i ^ m i. This will allow the support-indexed weighted sum to use the verified symmetricProductSum construction. Convert degree-n monomial powers into n continuous linear slots, then assemble the general homogeneous polynomial representative. Continue with general trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone forecast remains provisional.
 
 ## Current six-part review
+
+1. Statement fidelity: four coordinate-polynomial support and expansion results support T01/equation (23). They do not prove the PSTF contraction or full polynomial-to-tensor surjectivity.
+2. Explicit hypotheses: real coefficients and finite coordinate type Fin d, with d possibly zero. Degree n may be zero. Homogeneity is required only for supported-degree and the combined finite-family theorem. No nonzero-polynomial assumption; the zero polynomial has empty support.
+3. Axioms and holes: all 110 exports match maps and Audit.lean; allowed foundational axioms only. All 106 earlier types are unchanged. The audit gate now derives the export set from source and requires exact agreement with the map and Audit.lean. Local checks accept the complete 110-entry set and reject missing map entries, duplicate map entries and missing audit reports. The initial run 40867888592 compiled all statements but its legacy checker covered only 106; its raw evidence is retained in initial-run and superseded by the final full-coverage run. Source scan rejects sorry, admit, added axiom and native_decide. Final proof sources and dependency pins match the successful artifact; all five exit codes are zero.
+4. Definitional fidelity: the witness is p.support with coefficient function coeff m p. Polynomial reconstruction uses support_sum_monomial_coeff; evaluation uses eval_eq'; supported degree follows by contradicting coefficient vanishing away from degree n. These pinned mathlib applications are recorded explicitly. No tensor representation or PSTF property is assumed.
+5. Eight-claim coverage: C1/T01 gains finite homogeneous monomial expansion. No full claim or group closes; all eight claims and 21 contracts remain open.
+6. Scope limitations: powers are not yet enumerated into n linear slots. Full general-rank tensor existence, trace/PSTF, sphere integration and physical transport remain open. Frozen manuscript and self-contained 1+3 formulation are unchanged.
+
+## Historical v1.3.10 audit
+
+## Historical v1.3.10 situation
+
+All 106 exported statements passed run 40865713920, printed-type inspection and axiom review. Unique symmetric representatives of weighted finite product sums are constructed for arbitrary natural rank. No complete primary claim or group is certified.
+
+## Historical v1.3.10 next step
+
+Prove the coefficient/monomial bridge for arbitrary homogeneous coordinate polynomials, then general-rank basis-independent trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone provisional forecast remains in PROJECT-FORECAST.md; it is not a certification or deadline.
+
+## Historical v1.3.10 review
 
 1. Statement fidelity: nine results prove closure of symmetry under scalars/finite sums, linearity of diagonal evaluation and symmetrisation, and symmetry/evaluation/unique existence for the constructed finite product sum. They support T01/equation (23) infrastructure; they do not prove the full PSTF contraction identity or general coordinate-polynomial surjectivity.
 2. Explicit hypotheses: real normed V, continuous real-valued multilinear tensors, natural rank n including zero. All terms in a sum have the same n. The summation type is finite and may be empty; coefficients are arbitrary reals and factors are continuous linear forms. Symmetry premises occur only in closure statements. Exact types and hypotheses are retained in the map.

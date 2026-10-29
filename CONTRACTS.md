@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.10
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.11
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-All 21 full contracts remain open. There are 106 compiled/audited exports. Finite product-sum existence and symmetrisation linearity support T01; full coordinate-polynomial surjectivity remains open. The group specifications are unchanged.
+110 exported statements compile and pass axiom inspection. Finite homogeneous monomial expansion supports T01. All 21 full contracts remain open; specifications are unchanged.
 
 ## Future situation
 
-Prove the coefficient/monomial bridge for arbitrary homogeneous coordinate polynomials, then general-rank basis-independent trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone provisional forecast remains in PROJECT-FORECAST.md; it is not a certification or deadline.
+For each supported exponent m, use the finite slot type Σ i : Fin d, Fin (m i), prove its cardinality is n, and reindex its coordinate factors by Fin n. Prove the product equals ∏ i, x i ^ m i. This will allow the support-indexed weighted sum to use the verified symmetricProductSum construction. Convert degree-n monomial powers into n continuous linear slots, then assemble the general homogeneous polynomial representative. Continue with general trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone forecast remains provisional.
