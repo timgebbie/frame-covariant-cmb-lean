@@ -184,3 +184,30 @@ import CMBLean
 
 #print CMBLean.symmetric_tensor_polynomial_injective
 #print axioms CMBLean.symmetric_tensor_polynomial_injective
+
+#print CMBLean.tensor_symmetrize_apply
+#print axioms CMBLean.tensor_symmetrize_apply
+
+#print CMBLean.tensor_symmetrize_symmetric
+#print axioms CMBLean.tensor_symmetrize_symmetric
+
+#print CMBLean.tensor_symmetrize_diagonal
+#print axioms CMBLean.tensor_symmetrize_diagonal
+
+#print CMBLean.tensor_symmetrize_of_symmetric
+#print axioms CMBLean.tensor_symmetrize_of_symmetric
+
+#print CMBLean.tensor_symmetrize_idempotent
+#print axioms CMBLean.tensor_symmetrize_idempotent
+
+#print CMBLean.tensor_symmetrize_unique
+#print axioms CMBLean.tensor_symmetrize_unique
+
+#print CMBLean.tensor_symmetrize_eq_iff_diagonal
+#print axioms CMBLean.tensor_symmetrize_eq_iff_diagonal
+
+#print CMBLean.product_tensor_diagonal
+#print axioms CMBLean.product_tensor_diagonal
+
+#print CMBLean.symmetric_product_exists_unique
+#print axioms CMBLean.symmetric_product_exists_unique

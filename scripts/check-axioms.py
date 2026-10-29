@@ -5,6 +5,7 @@ names=['screen_tangent', 'screen_of_tangent', 'screen_idempotent', 'screen_radia
 names += ['quadratic_polynomial_homogeneous', 'quadratic_hessian_reconstruction', 'quadratic_symmetrize', 'matrix_from_polynomial_symmetric', 'homogeneous_quadratic_reconstruction', 'homogeneous_quadratic_unique_matrix', 'homogeneous_quadratic_unique_tensor', 'homogeneous_quadratic_harmonic_iff_recovered_trace', 'homogeneous_harmonic_unique_stf']
 names += ['rest_basis_inner', 'basis_change_left', 'basis_change_right', 'tensor_components_change_basis', 'tensor_components_reconstruct', 'tensor_trace_basis_independent', 'tensor_components_symmetric_iff', 'tensor_components_stf_iff', 'tensor_from_basis_components', 'tensor_pstf_components', 'tensor_pstf_basis_independent']
 names += ['symmetric_curry_left', 'symmetric_diagonal_curry', 'rank_zero_diagonal', 'rank_one_diagonal', 'symmetric_tensor_diagonal_injective', 'symmetric_tensor_polynomial_injective']
+names += ['tensor_symmetrize_apply', 'tensor_symmetrize_symmetric', 'tensor_symmetrize_diagonal', 'tensor_symmetrize_of_symmetric', 'tensor_symmetrize_idempotent', 'tensor_symmetrize_unique', 'tensor_symmetrize_eq_iff_diagonal', 'product_tensor_diagonal', 'symmetric_product_exists_unique']
 text=Path('evidence/types-and-axioms.log').read_text()
 allowed={'propext','Classical.choice','Quot.sound'}
 report={}
