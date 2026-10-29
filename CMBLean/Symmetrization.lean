@@ -24,7 +24,7 @@ theorem tensor_symmetrize_symmetric {n : ℕ}
   rw [tensor_symmetrize_apply, tensor_symmetrize_apply]
   congr 1
   change (∑ p : Equiv.Perm (Fin n), T (fun i => x ((s * p) i))) = _
-  exact (Equiv.mulLeft s).sum_comp (fun p : Equiv.Perm (Fin n) => T (fun i => x (p i)))
+  exact Equiv.sum_comp (Equiv.mulLeft s) (fun p : Equiv.Perm (Fin n) => T (fun i => x (p i)))
 
 theorem tensor_symmetrize_diagonal {n : ℕ}
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ) (x : V) :
