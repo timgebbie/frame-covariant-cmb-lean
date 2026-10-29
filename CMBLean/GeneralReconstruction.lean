@@ -68,6 +68,7 @@ theorem symmetric_tensor_diagonal_injective {n : ℕ}
           (symmetric_curry_left T hT v) (symmetric_curry_left S hS v)
         intro x
         have hd := congrArg (fun f : V → ℝ => (fderiv ℝ f x) v) hf
+        change (fderiv ℝ (diagonal T) x) v = (fderiv ℝ (diagonal S) x) v at hd
         rw [symmetric_diagonal_curry T hT, symmetric_diagonal_curry S hS] at hd
         simp only [nsmul_eq_mul] at hd
         exact mul_left_cancel₀ (by positivity : ((n + 1 : ℕ) : ℝ) ≠ 0) hd
