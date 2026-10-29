@@ -1,14 +1,33 @@
-# Six-part audit — v1.3.7
+# Six-part audit — v1.3.8
 
 ## Current situation
 
-All 82 exported statements passed the full cloud build and printed-type/axiom inspection. Rank-two tensor components, trace and the constructed PSTF projection now have a proved arbitrary-orthonormal-basis bridge. All eight complete claims and 21 complete groups remain open.
+All 88 exported statements passed cloud run 40828605111; every printed type and transitive axiom report was inspected. General-rank symmetric tensor uniqueness from diagonal functions and coordinate polynomials is proved. All eight complete claims and 21 complete groups remain open.
 
 ## Future situation
 
-Prove general-rank polynomial equivalence, trace/PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
+Continue v1.3 with existence/reconstruction for arbitrary homogeneous polynomials, general-rank basis-independent trace and the trace–Laplacian identity, independently characterized PSTF projection, intrinsic sphere differentiation and normalization integrals. General-rank injectivity is now proved; it supplies uniqueness for later constructions. Physical observer/threading transformations remain separate obligations. Preserve each exact version and DR ZIP.
 
 ## Current six-part review
+
+1. Statement fidelity: six new statements establish symmetry after fixing the first slot, the analytic derivative recurrence for positive rank, explicit zero/one-slot diagonal identities, injectivity of the diagonal on symmetric tensors for every natural rank, and injectivity of tensorPolynomial in any finite basis. These support T01 and equation (23); they do not prove its complete PSTF contraction identity.
+2. Explicit hypotheses: V is a real normed vector space; tensors are continuous multilinear real-valued maps. Slot symmetry means invariance under every permutation. Diagonal equality is required at every vector. The polynomial result also requires an actual finite Basis. No finite-dimensional assumption enters diagonal injectivity. No unit-direction, trace-free or PSTF identity is assumed. Exact hypotheses are in the theorem map and printed types.
+3. Axioms and holes: all 88 reports use only propext, Classical.choice and Quot.sound; no sorryAx or other added axioms. Supplementary source scan rejects sorry, admit, axiom and native_decide. The map, exported declarations and Audit.lean agree. Prior 82 printed types are unchanged; sources and pinned dependencies match the successful artifact. Build/audit exit codes are zero. Any failed iterations are retained without proof credit.
+4. Definitional fidelity: curryLeft is mathlib's actual continuous multilinear contraction. A permutation of the remaining slots is explicitly lifted to fix the first slot, proving symmetry inheritance. The existing analytic Frechet derivative formula gives (n+1) times the lower-rank diagonal. Over the reals that nonzero rank factor cancels. Induction, with an explicit empty-tuple base, proves equality of all tensor values. The coordinate result uses the previously proved evaluation identity for an actual basis. No desired uniqueness or reconstruction identity is introduced as an assumption.
+5. Eight-claim coverage: C1 gains arbitrary-rank injectivity under T01. General-rank surjectivity, trace/PSTF and sphere/physical bridges remain open. C6 retains its earlier algebraic support. No complete primary claim or complete certificate group is certified; README retains all coverage tables.
+6. Scope limitations: uniqueness of existing symmetric continuous tensors. There is no newly constructed tensor for an arbitrary homogeneous polynomial, no explicit all-rank polarization formula, no arbitrary-rank trace/PSTF theorem, no sphere integration, and no physical observer/threading transformation. The self-contained 1+3 formulation and immutable manuscript are unchanged. These proofs do not validate integral_solution.py.
+
+## Historical v1.3.7 audit
+
+## Historical v1.3.7 situation
+
+All 82 exported statements passed the full cloud build and printed-type/axiom inspection. Rank-two tensor components, trace and the constructed PSTF projection now have a proved arbitrary-orthonormal-basis bridge. All eight complete claims and 21 complete groups remain open.
+
+## Historical v1.3.7 next step
+
+Prove general-rank polynomial equivalence, trace/PSTF and sphere/physical bridges. No integral_solution.py validation is implied.
+
+## Historical v1.3.7 review
 
 1. Statement fidelity: 11 new printed types establish the standard coordinate/inner-product identity, both orthogonality identities for actual basis-change matrices, tensor component transformation and reconstruction, trace invariance, symmetry/STF equivalences, reconstruction as a tensor, component compatibility of tensorPSTF2 and basis independence of that projection. These support rank-two T01 and equations (23)/(32), not the complete numbered equations or arbitrary rank.
 2. Explicit hypotheses: vectors lie in EuclideanSpace ℝ (Fin 3); tensors are continuous real bilinear forms; b is an actual OrthonormalBasis (Fin 3) ℝ RestVector. No orientation restriction or tensor symmetry is imposed on the transformation, trace or projection results. The symmetry and STF theorems state equivalences rather than assuming the conclusion. Exact hypotheses are listed in CSV/JSON.

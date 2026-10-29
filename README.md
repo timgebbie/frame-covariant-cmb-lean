@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.7 — Orthonormal basis and PSTF bridge
+Version: v1.3.8 — General-rank symmetric tensor uniqueness
 
 Formal verification code and evidence for:
 
@@ -18,19 +18,17 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete. v1.3 remains open. All 82 exported theorems compile, including 11 new orthonormal-basis bridge statements. Full cloud run [40657318974](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40657318974) passed at `c4059418c90be87e5efe5991c8811ea36696e30b`. Every printed type and transitive axiom report was inspected. Only `propext`, `Classical.choice` and `Quot.sound` occur. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. The previous 71 printed types are unchanged.
+v1.2 is complete. v1.3 remains open. All 88 exported theorems compile, including six new general-rank reconstruction statements. Full cloud run [40828605111](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40828605111) passed at `fc17df026d855293bcca27b8a8fae6c50b7d938a`. Every printed type and transitive axiom report was inspected. Only `propext`, `Classical.choice` and `Quot.sound` occur. No `sorry`, `admit`, added `axiom` or `native_decide` occurs in project Lean source. The previous 82 printed types are unchanged.
 
-For any actual orthonormal basis b of Euclidean three-space, its basis-vector columns form a matrix U whose two orthogonality identities are proved. The components of any continuous bilinear tensor transform as UᵀAU, and reconstruction recovers the original tensor. Summing the diagonal contractions in b gives the same tensor trace as the standard basis, without requiring tensor symmetry.
+At every natural rank, a continuous symmetric real-valued multilinear tensor on a real normed vector space is uniquely determined by its diagonal. The proof fixes one slot, proves symmetry of the remaining tensor, applies the analytic derivative recurrence, and inducts on rank. Rank zero and rank one are explicitly covered. Equality of the coordinate polynomials in any finite basis consequently implies equality of the symmetric tensors.
 
-Component symmetry and trace-freeness now agree with slot symmetry and tensor trace in every such basis. The independently constructed rank-two PSTF projection commutes with taking components, and projecting in any orthonormal basis then reconstructing gives the same actual tensor. These are changes of orthonormal coordinates within one rest space, not Lorentz boosts or changes of threading.
-
-Earlier rank-two homogeneous polynomial equivalence and harmonic/STF correspondence remain verified, as do the arbitrary-rank forward polynomial and symmetric derivative statements. General-rank polynomial equivalence, trace/PSTF, intrinsic sphere differentiation and angular integration remain open. No complete primary claim or certificate group is certified.
+This establishes general-rank injectivity, not surjectivity onto arbitrary homogeneous polynomials or an explicit general polarization formula. The full rank-two polynomial equivalence, harmonic/STF correspondence, orthonormal-basis trace invariance and basis-independent rank-two PSTF projection remain proved. General-rank polynomial existence, trace/PSTF, intrinsic sphere differentiation and angular integration remain open. No complete primary claim or certificate group is certified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, rank-two polynomial equivalence, basis-independent trace and PSTF bridges; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank tensor uniqueness and rank-two polynomial/trace/PSTF bridges; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -46,7 +44,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | Rank-two polynomial and harmonic/STF correspondence, orthonormal-basis trace invariance and PSTF basis independence compiled; arbitrary rank and integrals open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank diagonal/polynomial injectivity and rank-two polynomial/trace/PSTF bridges compiled; general-rank existence, trace/PSTF and integrals open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -155,8 +153,14 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.tensor_from_basis_components` | CMBLean.OrthonormalBridge | (23) |
 | `CMBLean.tensor_pstf_components` | CMBLean.OrthonormalBridge | (32) |
 | `CMBLean.tensor_pstf_basis_independent` | CMBLean.OrthonormalBridge | (32) |
+| `CMBLean.symmetric_curry_left` | CMBLean.GeneralReconstruction | (23) |
+| `CMBLean.symmetric_diagonal_curry` | CMBLean.GeneralReconstruction | (23) |
+| `CMBLean.rank_zero_diagonal` | CMBLean.GeneralReconstruction | (23) |
+| `CMBLean.rank_one_diagonal` | CMBLean.GeneralReconstruction | (23) |
+| `CMBLean.symmetric_tensor_diagonal_injective` | CMBLean.GeneralReconstruction | (23) |
+| `CMBLean.symmetric_tensor_polynomial_injective` | CMBLean.GeneralReconstruction | (23) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/orthonormal-bridge/exported-types.json), [axioms](evidence/orthonormal-bridge/axioms.json) and [build log](evidence/orthonormal-bridge/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/general-reconstruction/exported-types.json), [axioms](evidence/general-reconstruction/axioms.json) and [build log](evidence/general-reconstruction/build.log) are retained.
 
 ## Scientific boundary
 
@@ -166,7 +170,7 @@ A kernel-checked theorem certifies its formal statement under its recorded hypot
 
 | Path | Contents |
 |---|---|
-| `CMBLean/` | Pilot, screen, analytic derivative, tensor-polynomial and rank-two PSTF proofs |
+| `CMBLean/` | Pilot, screen, analytic derivative, general-rank tensor uniqueness, tensor-polynomial and rank-two PSTF proofs |
 | `Audit.lean` | Printed types and transitive axioms for every exported theorem |
 | `theorem-map.csv` / `.json` | Theorem-to-equation map, hypotheses and limitations |
 | `CONTRACTS.md` | Specifications for the 21 full certificate groups |
@@ -180,7 +184,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Continue v1.3 with general-rank polarization and homogeneous-polynomial equivalence, arbitrary-rank trace and independently characterized PSTF projection, intrinsic sphere differentiation, and normalization/angular integrals. Extend the proved rank-two orthonormal-basis bridge to those general-rank constructions. Physical observer/threading transformations remain separate later contracts. Preserve exact releases and DR ZIPs at each increment; request the latest bundle if unavailable on a cold start.
+Continue v1.3 with existence/reconstruction for arbitrary homogeneous polynomials, general-rank basis-independent trace and the trace–Laplacian identity, independently characterized PSTF projection, intrinsic sphere differentiation and normalization integrals. General-rank injectivity is now proved; it supplies uniqueness for later constructions. Physical observer/threading transformations remain separate obligations. Preserve each exact version and DR ZIP.
 
 ## Contributors
 
