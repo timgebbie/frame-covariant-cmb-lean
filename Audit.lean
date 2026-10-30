@@ -387,3 +387,34 @@ import CMBLean
 #print axioms CMBLean.coordinate_pstf_plain_product
 #print CMBLean.coordinate_pstf_low_rank
 #print axioms CMBLean.coordinate_pstf_low_rank
+
+#print CMBLean.tensor_from_coordinates_apply
+#print axioms CMBLean.tensor_from_coordinates_apply
+#print CMBLean.tensor_coordinate_expansion
+#print axioms CMBLean.tensor_coordinate_expansion
+#print CMBLean.tensor_coordinates_from_coordinates
+#print axioms CMBLean.tensor_coordinates_from_coordinates
+#print CMBLean.tensor_from_coordinates_reconstruct
+#print axioms CMBLean.tensor_from_coordinates_reconstruct
+#print CMBLean.tensor_coordinates_injective
+#print axioms CMBLean.tensor_coordinates_injective
+#print CMBLean.tensor_coordinates_change_basis
+#print axioms CMBLean.tensor_coordinates_change_basis
+#print CMBLean.tensor_coordinates_symmetric_iff
+#print axioms CMBLean.tensor_coordinates_symmetric_iff
+#print CMBLean.tensor_pstf_in_components
+#print axioms CMBLean.tensor_pstf_in_components
+#print CMBLean.tensor_pstf_in_symmetric
+#print axioms CMBLean.tensor_pstf_in_symmetric
+#print CMBLean.tensor_pstf_in_idempotent
+#print axioms CMBLean.tensor_pstf_in_idempotent
+#print CMBLean.tensor_pstf_in_add
+#print axioms CMBLean.tensor_pstf_in_add
+#print CMBLean.tensor_pstf_in_smul
+#print axioms CMBLean.tensor_pstf_in_smul
+#print CMBLean.tensor_pstf_in_low_rank
+#print axioms CMBLean.tensor_pstf_in_low_rank
+#print CMBLean.tensor_pstf_in_trace_zero
+#print axioms CMBLean.tensor_pstf_in_trace_zero
+#print CMBLean.tensor_pstf_in_trace_any_basis
+#print axioms CMBLean.tensor_pstf_in_trace_any_basis

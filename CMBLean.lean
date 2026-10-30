@@ -26,3 +26,4 @@ import CMBLean.MetricTrace
 import CMBLean.TraceLaplacian
 import CMBLean.PolynomialCalculus
 import CMBLean.CoordinatePSTF
+import CMBLean.TensorCoordinates
