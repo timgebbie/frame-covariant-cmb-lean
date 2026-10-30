@@ -268,3 +268,21 @@ import CMBLean
 
 #print CMBLean.homogeneous_unique_coordinate_polynomial_tensor
 #print axioms CMBLean.homogeneous_unique_coordinate_polynomial_tensor
+
+#print CMBLean.tensor_pullback_apply
+#print axioms CMBLean.tensor_pullback_apply
+
+#print CMBLean.tensor_pullback_diagonal
+#print axioms CMBLean.tensor_pullback_diagonal
+
+#print CMBLean.tensor_pullback_symmetric
+#print axioms CMBLean.tensor_pullback_symmetric
+
+#print CMBLean.homogeneous_unique_basis_diagonal_tensor
+#print axioms CMBLean.homogeneous_unique_basis_diagonal_tensor
+
+#print CMBLean.homogeneous_unique_basis_polynomial_tensor
+#print axioms CMBLean.homogeneous_unique_basis_polynomial_tensor
+
+#print CMBLean.basis_polynomial_representatives_agree
+#print axioms CMBLean.basis_polynomial_representatives_agree
