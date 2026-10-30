@@ -250,3 +250,21 @@ import CMBLean
 
 #print CMBLean.homogeneous_finite_monomial_expansion
 #print axioms CMBLean.homogeneous_finite_monomial_expansion
+
+#print CMBLean.monomial_slot_card
+#print axioms CMBLean.monomial_slot_card
+
+#print CMBLean.monomial_slot_product
+#print axioms CMBLean.monomial_slot_product
+
+#print CMBLean.monomial_fin_factors
+#print axioms CMBLean.monomial_fin_factors
+
+#print CMBLean.homogeneous_coordinate_products
+#print axioms CMBLean.homogeneous_coordinate_products
+
+#print CMBLean.homogeneous_unique_coordinate_tensor
+#print axioms CMBLean.homogeneous_unique_coordinate_tensor
+
+#print CMBLean.homogeneous_unique_coordinate_polynomial_tensor
+#print axioms CMBLean.homogeneous_unique_coordinate_polynomial_tensor
