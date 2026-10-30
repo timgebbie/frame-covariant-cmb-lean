@@ -11,7 +11,11 @@ abbrev MonomialSlots {d : ℕ} (m : Fin d →₀ ℕ) := Σ i : Fin d, Fin (m i)
 theorem monomial_slot_card {d : ℕ} (m : Fin d →₀ ℕ) :
     Fintype.card (MonomialSlots m) = m.degree := by
   classical
-  simp [MonomialSlots, Fintype.card_sigma, Finsupp.degree, Finsupp.sum_fintype]
+  rw [show Fintype.card (MonomialSlots m) = ∑ i : Fin d, m i by
+    simp [MonomialSlots, Fintype.card_sigma]]
+  change (∑ i : Fin d, m i) = ∑ i ∈ m.support, m i
+  exact (Finset.sum_subset (Finset.subset_univ m.support)
+    (fun i _ hi => Finsupp.not_mem_support_iff.mp hi)).symm
 
 theorem monomial_slot_product {d : ℕ} (m : Fin d →₀ ℕ) (x : Fin d → ℝ) :
     (∏ s : MonomialSlots m, x s.1) = ∏ i : Fin d, x i ^ m i := by
@@ -40,7 +44,9 @@ theorem homogeneous_coordinate_products {d n : ℕ} (p : MvPolynomial (Fin d) �
   intro x
   calc
     eval x p = ∑ m : p.support, coeff m.val p * ∏ i : Fin d, x i ^ m.val i := by
-      simpa only [Finset.sum_coe_sort] using polynomial_evaluation_expansion p x
+      exact (polynomial_evaluation_expansion p x).trans
+        (Finset.sum_coe_sort p.support
+          (fun m => coeff m p * ∏ i : Fin d, x i ^ m i)).symm
     _ = _ := by
       apply Finset.sum_congr rfl
       intro m _
