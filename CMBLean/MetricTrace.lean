@@ -51,7 +51,7 @@ theorem tensor_metric_trace_basis_independent {n d e : ℕ}
     tensorMetricTrace b T = tensorMetricTrace c T := by
   let B : V →L[ℝ] V →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ :=
     (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => V) ℝ
-      ).toContinuousLinearMap.comp T.curryLeft
+      ).toLinearIsometry.toContinuousLinearMap.comp T.curryLeft
   exact orthonormal_bilinear_contraction B b c
 
 theorem tensor_metric_trace_diagonal {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V)
