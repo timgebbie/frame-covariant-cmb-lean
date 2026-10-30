@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.16
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.17
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-All 21 full group contracts remain open. There are 148 compiled and audited exported theorems. Formal and analytic polynomial derivatives and Laplacians now agree; formal harmonicity and unique trace-free homogeneous tensor representation support T01, with degree-zero/one harmonicity explicit. General PSTF and sphere/physical obligations remain open. Full group names above remain specifications rather than compiled declarations.
+All 21 full group contracts remain open. There are 159 compiled and audited exported theorems. The all-rank coordinate STF orthogonal projection and its plain-product contraction support T01. General tensor/basis transport, explicit raising coefficients, sphere and physical obligations remain open. Full group names above remain specifications rather than compiled declarations.
 
 ## Future situation
 
-Independently construct the arbitrary-rank PSTF projection and prove its contraction identities, followed by intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05. The six-milestone forecast remains provisional.
+Transport the coordinate STF projection to continuous multilinear tensors and prove independence under actual orthonormal basis changes, including compatibility with the earlier rank-two construction. Then derive the explicit all-rank contraction/raising identities and intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.

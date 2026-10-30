@@ -12,8 +12,8 @@
     "definition_restrictions": "Arithmetic of a displayed Table I row only; no PSTF derivation",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Arithmetic of a displayed Table I row only; no PSTF derivation"
   },
   {
@@ -29,8 +29,8 @@
     "definition_restrictions": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge"
   },
   {
@@ -46,8 +46,8 @@
     "definition_restrictions": "Finite coefficient before averaging; no analytic expansion bound",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Finite coefficient before averaging; no analytic expansion bound"
   },
   {
@@ -63,8 +63,8 @@
     "definition_restrictions": "Moment substitution only; no proof these are circle averages",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Moment substitution only; no proof these are circle averages"
   },
   {
@@ -80,8 +80,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -97,8 +97,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -114,8 +114,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -131,8 +131,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -148,8 +148,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -165,8 +165,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -182,8 +182,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -199,8 +199,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -216,8 +216,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -233,8 +233,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -250,8 +250,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -267,8 +267,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -284,8 +284,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -301,8 +301,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -318,8 +318,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -335,8 +335,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -352,8 +352,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -369,8 +369,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -386,8 +386,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -403,8 +403,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -420,8 +420,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -437,8 +437,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -454,8 +454,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -471,8 +471,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -488,8 +488,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -505,8 +505,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -522,8 +522,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -539,8 +539,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -556,8 +556,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -573,8 +573,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -590,8 +590,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -607,8 +607,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -624,8 +624,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -641,8 +641,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -658,8 +658,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -675,8 +675,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -692,8 +692,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -709,8 +709,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -726,8 +726,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -743,8 +743,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -760,8 +760,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -777,8 +777,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -794,8 +794,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -811,8 +811,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -828,8 +828,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -845,8 +845,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -862,8 +862,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -879,8 +879,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -896,8 +896,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -913,8 +913,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -930,8 +930,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -947,8 +947,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -964,8 +964,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -981,8 +981,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -998,8 +998,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1015,8 +1015,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1032,8 +1032,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1049,8 +1049,8 @@
     "definition_restrictions": "Nonzero skew-matrix counterexample demonstrates failure of injectivity without symmetry; not a positive reconstruction theorem.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1066,8 +1066,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1083,8 +1083,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1100,8 +1100,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1117,8 +1117,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1134,8 +1134,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1151,8 +1151,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1168,8 +1168,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1185,8 +1185,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1202,8 +1202,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1219,8 +1219,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1236,8 +1236,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1253,8 +1253,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1270,8 +1270,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1287,8 +1287,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1304,8 +1304,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1321,8 +1321,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1338,8 +1338,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1355,8 +1355,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1372,8 +1372,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1389,8 +1389,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1406,8 +1406,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1423,8 +1423,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1440,8 +1440,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1457,8 +1457,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1474,8 +1474,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1491,8 +1491,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1508,8 +1508,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1525,8 +1525,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1542,8 +1542,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1559,8 +1559,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1576,8 +1576,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1593,8 +1593,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1610,8 +1610,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1627,8 +1627,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1644,8 +1644,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1661,8 +1661,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1678,8 +1678,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1695,8 +1695,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1712,8 +1712,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1729,8 +1729,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1746,8 +1746,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1763,8 +1763,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1780,8 +1780,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1797,8 +1797,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1814,8 +1814,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1831,8 +1831,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1848,8 +1848,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1865,8 +1865,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1882,8 +1882,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1899,8 +1899,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1916,8 +1916,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1933,8 +1933,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1950,8 +1950,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1967,8 +1967,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1984,8 +1984,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2001,8 +2001,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2018,8 +2018,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2035,8 +2035,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2052,8 +2052,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2069,8 +2069,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2086,8 +2086,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2103,8 +2103,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2120,8 +2120,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2137,8 +2137,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2154,8 +2154,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2171,8 +2171,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2188,8 +2188,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2205,8 +2205,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2222,8 +2222,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2239,8 +2239,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2256,8 +2256,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2273,8 +2273,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2290,8 +2290,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2307,8 +2307,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2324,8 +2324,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2341,8 +2341,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2358,8 +2358,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2375,8 +2375,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2392,8 +2392,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2409,8 +2409,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2426,8 +2426,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2443,8 +2443,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2460,8 +2460,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2477,8 +2477,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2494,8 +2494,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2511,8 +2511,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/polynomial-calculus/build.log",
-    "axiom_report": "evidence/polynomial-calculus/axioms.json",
+    "build_log": "evidence/coordinate-pstf/build.log",
+    "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2523,11 +2523,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_stf",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "The independently constructed orthogonal projection has permutation symmetry and zero metric trace in every pair of distinct slots.",
+    "explicit_hypotheses": "Real Euclidean component array of natural rank n and dimension d, both possibly zero. No symmetry or trace-free premise on the input.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2540,11 +2540,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_add",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "The coordinate STF projection preserves addition.",
+    "explicit_hypotheses": "Two arbitrary real component arrays of the same natural rank and dimension.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2557,11 +2557,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_smul",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "The coordinate STF projection preserves real scalar multiplication.",
+    "explicit_hypotheses": "An arbitrary real scalar and real component array of natural rank and dimension.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2574,11 +2574,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_fixed_iff",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "A component array is fixed by the projection exactly when it is symmetric and every distinct-pair metric trace is zero.",
+    "explicit_hypotheses": "Arbitrary real component array; symmetry means every slot permutation; trace-freeness means the actual sum over repeated coordinate values in every distinct slot pair.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2591,11 +2591,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_idempotent",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "Applying the coordinate STF projection twice gives the same array as applying it once.",
+    "explicit_hypotheses": "Arbitrary real component array of natural rank and dimension, including rank/dimension zero.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2608,11 +2608,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_residual_orthogonal",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "The difference between an input and its projection is orthogonal to every symmetric trace-free component array.",
+    "explicit_hypotheses": "Arbitrary real input array A; comparison array S must be symmetric and trace-free in every distinct slot pair; equal rank and dimension.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2625,11 +2625,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_unique",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "A symmetric trace-free component array with residual orthogonal to every STF array is uniquely the constructed projection of the input.",
+    "explicit_hypotheses": "Real arrays A,S of equal rank/dimension; S symmetric and trace-free; residual A-S orthogonal to every symmetric trace-free array. No projection identity is assumed.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2642,11 +2642,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_self_adjoint",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "The coordinate STF projection is self-adjoint for the Euclidean component-contraction inner product.",
+    "explicit_hypotheses": "Two arbitrary real component arrays of equal natural rank and dimension.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2659,11 +2659,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_contraction",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "Contracting an STF coefficient array with a projected array equals contracting it with the original array.",
+    "explicit_hypotheses": "Arbitrary real array A and symmetric trace-free real coefficient array S of equal rank and dimension; contraction sums over every complete coordinate tuple.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2676,11 +2676,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_plain_product",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "An STF coefficient contracts equally with the projected plain vector product and the plain product itself.",
+    "explicit_hypotheses": "Real symmetric trace-free coefficient array S of natural rank n and dimension d; arbitrary real coordinate vector e. No unit-vector hypothesis; rank zero uses the empty product.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
@@ -2693,11 +2693,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "coordinate_pstf_low_rank",
-    "explicit_hypotheses": "Natural rank n and dimension d; real Euclidean component arrays indexed by Fin n -> Fin d; symmetry under every slot permutation and vanishing of all distinct-pair traces where stated. Low-rank identity assumes n <= 1.",
+    "statement_scope": "The coordinate STF projection is the identity at ranks zero and one.",
+    "explicit_hypotheses": "Natural rank n satisfying n <= 1; arbitrary real component array; arbitrary finite dimension including zero.",
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/coordinate-pstf/build.log",
     "axiom_report": "evidence/coordinate-pstf/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."

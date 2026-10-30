@@ -1,6 +1,31 @@
-# Six-part audit — v1.3.16
+# Six-part audit — v1.3.17
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 159 exported theorems passed cloud run [41068591129](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41068591129) at 31279d716522fd13cb032a40fb11ec8130022493. The previous 148 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+An all-rank coordinate STF projection is now constructed as the orthogonal projection onto an independently defined subspace of real component arrays. That subspace requires invariance under every slot permutation and zero actual metric contraction in every pair of distinct slots. The Euclidean inner product is the full component contraction. Rank and dimension may be zero.
+
+The projection is linear, self-adjoint and idempotent; its fixed points are exactly the symmetric trace-free arrays. Its residual is orthogonal to every STF array, which uniquely characterizes the projection. Contracting an STF coefficient with a projected array equals contraction with the original array. Specializing the latter to a plain vector product proves the finite-coordinate form of the contraction used in equation (23). No unit-vector hypothesis is required. At ranks zero and one the projection is the identity.
+
+Transport to the existing continuous multilinear tensors, independence under actual orthonormal basis changes, agreement with the earlier rank-two construction, explicit raising coefficients, sphere analysis and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
+
+## Future situation
+
+Transport the coordinate STF projection to continuous multilinear tensors and prove independence under actual orthonormal basis changes, including compatibility with the earlier rank-two construction. Then derive the explicit all-rank contraction/raising identities and intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+
+## Current six-part review
+
+1. Statement fidelity: eleven results establish the coordinate projection's STF output, real linearity, fixed-point characterization, idempotence, orthogonal residual, uniqueness, self-adjointness, contraction preservation, plain-product contraction and rank-zero/one identity. The plain-product result supports the finite-coordinate content of equation (23). The full tensor and sphere certificates remain open.
+2. Explicit hypotheses: real component arrays indexed by all functions Fin n -> Fin d, with the actual Euclidean component inner product. Rank n and dimension d are natural and may be zero. Symmetry is invariance under every slot permutation. Trace-freeness is vanishing of sums over equal coordinate values in every pair of distinct slots, for every choice of the other coordinates. Input arrays need not be symmetric or trace-free. Coefficient arrays must be STF in the contraction results. The vector in the plain product is arbitrary; the low-rank theorem requires n <= 1.
+3. Axioms and holes: all 159 declarations match both maps and Audit.lean; transitive axiom reports contain only propext, Classical.choice and Quot.sound. All prior 148 printed types are unchanged. Final proofs and dependency pins match the successful artifact; all five exit codes are zero. Source scans reject sorry, admit, added axiom and native_decide. The baseline ZIP, every manifest entry, workspace identity and all 115 baseline Git blobs were verified. Failed iterations, if any, are retained without proof credit: [].
+4. Definitional fidelity: the STF subspace is built by proving closure under zero, addition and real scalar multiplication of the independent permutation and trace constraints. The finite-dimensional Hilbert projection theorem supplies the actual orthogonal projection; no desired PSTF contraction equality is included in the definition. Contraction preservation follows from the proved orthogonality of the residual, with the Euclidean inner product expanded into a full component sum. The plain product is the actual product of coordinate entries, including the empty product. The low-rank identity follows because no distinct pair of slots exists and all slot permutations are trivial.
+5. Eight-claim coverage: C1/T01 gains an independently defined all-rank coordinate STF projector and the corresponding plain-product contraction identity. It does not yet identify that projector with the manuscript's basis-independent spatial tensor operation. All eight full claims and 21 complete groups remain open. The explicit raising relation and sphere integrals are not established here.
+6. Scope limitations: this checkpoint concerns finite real component arrays. Actual multilinear tensor transport, orthonormal-basis covariance, agreement with the earlier rank-two tensor projection and explicit raising coefficients are separate obligations. No sphere measure, infinite brightness expansion, photon/Liouville transport or observer/threading transformation is certified. The immutable manuscript and strict self-contained 1+3 formulation remain unchanged; integral_solution.py is outside scope.
+
+## Historical v1.3.16 audit
+
+## Historical v1.3.16 situation
 
 v1.2 is complete; v1.3 remains open. All 148 exported theorems passed cloud run [41066514664](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41066514664) at 70bfa12c56a34e279dc0d760934a96710b0998bd. The previous 137 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -10,11 +35,11 @@ For symmetric tensors of rank m at least two, the formal polynomial Laplacian eq
 
 General PSTF projection, sphere analysis and physical transformations remain separate obligations. All eight full claims and 21 complete certificate groups remain uncertified.
 
-## Future situation
+## Historical v1.3.16 next step
 
 Independently construct the arbitrary-rank PSTF projection and prove its contraction identities, followed by intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05. The six-milestone forecast remains provisional.
 
-## Current six-part review
+## Historical v1.3.16 review
 
 1. Statement fidelity: eleven results establish the formal/analytic derivative bridge, agreement with the existing three-coordinate Laplacian, low-degree harmonicity, tensor polynomial evaluation, the formal trace-Laplacian identity and formally harmonic homogeneous tensor representation. These support T01 and the derivative infrastructure of T02; general PSTF and sphere identities remain open.
 2. Explicit hypotheses: the generic derivative theorem uses arbitrary continuous real linear coordinate forms on a real normed space. Metric statements use actual finite orthonormal bases on a real inner-product space. The all-polynomial Laplacian bridge requires no homogeneity. Tensor trace statements use symmetric input tensors of rank n+2. Unique representation requires homogeneity of that degree and formal polynomial harmonicity. Degree zero/one and dimension zero are explicitly allowed; no physical or sphere premise enters.

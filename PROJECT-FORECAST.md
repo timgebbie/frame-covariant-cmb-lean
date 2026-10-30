@@ -35,3 +35,7 @@ Finish the general polynomial/PSTF and sphere foundations, then re-estimate from
 Approximate overall work completion: 20%, with a broad 15–25% planning range and low confidence. This is a judgment about delivered infrastructure and remaining mathematical/physical obligations, not a theorem-count ratio, measured earned-value figure or certification percentage. Specifications and the pilot environment are complete; general tensor-polynomial representation, metric trace and formal/analytic harmonic correspondence are now established. Arbitrary-rank PSTF, sphere analysis, transport/observer transformations and most scientific claim closures remain ahead. Full primary claims certified: 0/8; complete certificate groups: 0/21.
 
 Six milestones remain, including partial v1.3. The original 150–300 active-hour range and 220-hour working budget above are historical estimates from v1.3.8; they have not been freshly measured or reduced by checkpoint count. Re-estimate at v1.3 closure and the first physical transport bridge. Progress is consistent with the staged plan, but does not establish a calendar completion date.
+
+## Checkpoint update — v1.3.17
+
+The all-rank finite-coordinate STF projection and plain-product contraction are established. General tensor/basis transport and raising coefficients remain. The rough 20% overall work estimate (15–25% range) is unchanged; one supporting checkpoint does not justify a more precise percentage. All eight full claims and 21 complete groups remain open. The historical hours estimate is not freshly revised.
