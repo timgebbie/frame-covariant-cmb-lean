@@ -24,3 +24,4 @@ import CMBLean.MonomialSlots
 import CMBLean.BasisTransport
 import CMBLean.MetricTrace
 import CMBLean.TraceLaplacian
+import CMBLean.PolynomialCalculus

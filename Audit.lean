@@ -331,3 +331,36 @@ import CMBLean
 
 #print CMBLean.homogeneous_harmonic_unique_tracefree_tensor
 #print axioms CMBLean.homogeneous_harmonic_unique_tracefree_tensor
+
+#print CMBLean.polynomial_linear_eval_hasFDerivAt
+#print axioms CMBLean.polynomial_linear_eval_hasFDerivAt
+
+#print CMBLean.coordinate_laplacian_three
+#print axioms CMBLean.coordinate_laplacian_three
+
+#print CMBLean.coordinate_laplacian_degree_zero
+#print axioms CMBLean.coordinate_laplacian_degree_zero
+
+#print CMBLean.coordinate_laplacian_degree_one
+#print axioms CMBLean.coordinate_laplacian_degree_one
+
+#print CMBLean.tensor_polynomial_inner_eval
+#print axioms CMBLean.tensor_polynomial_inner_eval
+
+#print CMBLean.polynomial_basis_directional_derivative
+#print axioms CMBLean.polynomial_basis_directional_derivative
+
+#print CMBLean.polynomial_basis_laplacian
+#print axioms CMBLean.polynomial_basis_laplacian
+
+#print CMBLean.tensor_polynomial_coordinate_laplacian
+#print axioms CMBLean.tensor_polynomial_coordinate_laplacian
+
+#print CMBLean.tensor_formal_harmonic_iff_trace
+#print axioms CMBLean.tensor_formal_harmonic_iff_trace
+
+#print CMBLean.homogeneous_formal_harmonic_unique_tensor
+#print axioms CMBLean.homogeneous_formal_harmonic_unique_tensor
+
+#print CMBLean.polynomial_basis_harmonic_low_degree
+#print axioms CMBLean.polynomial_basis_harmonic_low_degree
