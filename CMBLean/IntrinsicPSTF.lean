@@ -70,6 +70,7 @@ theorem tensor_coordinates_tracefree_iff {n d : ℕ}
   · intro hz i j hij a
     obtain ⟨s, hs0, hs1⟩ := pair_permutation
       (0 : Fin (n + 2)) (Fin.succ (0 : Fin (n + 1))) i j (by simp) hij
+    have hs1' : s (1 : Fin (n + 2)) = j := by simpa using hs1
     let x : Fin n → V := fun l => b (a (s l.succ.succ))
     have he (k : Fin d) :
         T (fun l => b ((Function.update (Function.update a i k) j k) l)) =
@@ -79,13 +80,21 @@ theorem tensor_coordinates_tracefree_iff {n d : ℕ}
       funext l
       refine Fin.cases ?_ (fun m => Fin.cases ?_ (fun q => ?_) m) l
       · simp [hs0, Function.update, hij]
-      · simp [hs1, Function.update]
+      · simp [hs1', Function.update]
       · have h0 : s q.succ.succ ≠ i := by
           rw [← hs0]
-          exact s.injective.ne (by simp)
+          exact s.injective.ne (by
+            intro he
+            have hv := congrArg Fin.val he
+            simp only [Fin.val_succ, Fin.val_zero] at hv
+            omega)
         have h1 : s q.succ.succ ≠ j := by
           rw [← hs1]
-          exact s.injective.ne (by simp)
+          exact s.injective.ne (by
+            intro he
+            have hv := congrArg Fin.val he
+            simp only [Fin.val_succ, Fin.val_zero] at hv
+            omega)
         simp [x, Function.update, h0, h1]
     change (∑ k : Fin d, T (fun l => b ((Function.update (Function.update a i k) j k) l))) = 0
     simp_rw [he]
@@ -107,7 +116,7 @@ theorem tensor_coordinates_stf_basis_iff {n d e : ℕ}
     | zero => intro i; exact Fin.elim0 i
     | succ n =>
       cases n with
-      | zero => intro i j hij; exact False.elim (hij (Subsingleton.elim i j))
+      | zero => intro i j hij; exact False.elim (hij (Fin.ext (by omega)))
       | succ n =>
         apply (tensor_coordinates_tracefree_iff c T hs).2
         rw [← tensor_metric_trace_basis_independent b c]
@@ -171,8 +180,10 @@ theorem tensor_pstf_contraction {n d e : ℕ}
     (hS : tensorPSTFIn b S = S) :
     tensorPairing c (tensorPSTFIn b T) S = tensorPairing c T S := by
   have h := tensor_pstf_residual_orthogonal b c T S hS
-  simp only [tensorPairing, tensorCoordinates, ContinuousMultilinearMap.sub_apply,
-    WithLp.equiv_symm_apply, sub_mul, Finset.sum_sub_distrib] at h ⊢
+  simp only [tensor_pairing_eq_inner] at h ⊢
+  change inner (𝕜 := ℝ) (tensorCoordinates c T - tensorCoordinates c (tensorPSTFIn b T))
+    (tensorCoordinates c S) = 0 at h
+  rw [inner_sub_left] at h
   exact (sub_eq_zero.mp h).symm
 
 end CMBLean
