@@ -156,18 +156,19 @@ theorem tensor_pstf_in_trace_zero {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ 
       ext a
       change tensorMetricTrace b (tensorPSTFIn b T) (fun i => b (a i)) = 0
       rw [tensor_metric_trace_apply]
+      let seed : Fin (n + 2) → Fin (d + 1) := Fin.cons 0 (Fin.cons 0 a)
       have h := (coordinate_pstf_stf (tensorCoordinates b T)).2
-        (0 : Fin (n + 2)) 1 (by decide) (Fin.cons 0 (Fin.cons 0 a))
+        (0 : Fin (n + 2)) (Fin.succ (0 : Fin (n + 1))) (by simp) seed
       rw [← tensor_pstf_in_components b T] at h
       change (∑ k : Fin (d + 1), tensorPSTFIn b T (fun i =>
-        b ((Function.update (Function.update (Fin.cons 0 (Fin.cons 0 a)) 0 k) 1 k) i))) = 0 at h
+        b ((Function.update (Function.update seed 0 k) (Fin.succ (0 : Fin (n + 1))) k) i))) = 0 at h
       convert h using 1
       apply Finset.sum_congr rfl
       intro k hk
       congr 1
       funext i
       refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun l => ?_) j) i <;>
-        simp [Function.update, Fin.ext_iff]
+        simp [seed, Function.update, Fin.ext_iff]
 
 theorem tensor_pstf_in_trace_any_basis {n d e : ℕ}
     (b : OrthonormalBasis (Fin d) ℝ V) (c : OrthonormalBasis (Fin e) ℝ V)
