@@ -1,6 +1,29 @@
-# Six-part audit — v1.3.11
+# Six-part audit — v1.3.12
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 116 exported theorems passed cloud run [41012646943](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41012646943) at `31bf3bbc41c2958189f1b32ac7d76e538a72cebd`. The previous 110 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final sources match the successful artifact and all five build/audit exit codes are zero.
+
+The general homogeneous coordinate-polynomial existence bridge is now proved. For every real homogeneous polynomial of degree n in Fin d coordinates, a unique symmetric continuous n-linear tensor is constructed on the coordinate space Fin d → ℝ. Both its diagonal evaluation and its tensorPolynomial in the standard coordinate basis recover the input polynomial. Dimension d and degree n may be zero; the zero polynomial is included.
+
+The construction uses one slot per coordinate occurrence, proves the slot count and product identity, reindexes by Fin n, and applies the verified finite product-sum construction. This establishes symmetric polynomial representation, not trace-freeness or a full PSTF identity. All eight full claims and 21 complete groups remain uncertified.
+
+## Future situation
+
+Transport the coordinate construction to arbitrary finite-dimensional normed rest spaces and chosen bases, then establish general-rank basis-independent trace/Laplacian, independently characterized PSTF, contractions and sphere/physical bridges. The six-milestone forecast remains provisional.
+
+## Current six-part review
+
+1. Statement fidelity: six results establish monomial slot cardinality, slot product evaluation, reindexing to Fin n, finite homogeneous coordinate products and unique symmetric tensor existence for both diagonal and polynomial equality. They support T01/equation (23) infrastructure; the full PSTF contraction is not certified.
+2. Explicit hypotheses: real coefficients, finite coordinate dimension d, natural rank n; both may be zero. Homogeneity is required for the three polynomial construction statements; monomial_fin_factors requires degree n. The tensor domain is Fin d → ℝ with its normed-space structure and the standard coordinate basis. No nonzero polynomial or positive-dimension assumption.
+3. Axioms and holes: all 116 declarations match the maps and audit, foundational axioms only; previous 110 types unchanged. Sources and pins match the successful artifact, all five exit codes zero. Source scan rejects sorry, admit, added axiom and native_decide. Failed attempts, if any, are retained without certification credit.
+4. Definitional fidelity: MonomialSlots m is the dependent pair type Σ i : Fin d, Fin (m i). Its cardinality and product are proved, not assumed. A finite equivalence supplies Fin n labels. Coordinate projections are continuous linear forms. The earlier explicitly constructed symmetric product sum supplies existence; earlier arbitrary-rank diagonal injectivity supplies uniqueness. Polynomial equality follows from evaluation, the standard basis and polynomial extensionality. The construction is noncomputable, using Classical.choice; no executable coefficient algorithm is claimed.
+5. Eight-claim coverage: C1/T01 gains general homogeneous coordinate-polynomial representation. Arbitrary-space transport, general trace/PSTF, sphere and physical obligations remain open. No complete claim or group closes.
+6. Scope limitations: symmetry is distinct from trace-freeness. This checkpoint proves polynomial representation in a real finite coordinate space, not an intrinsic rest-space metric/PSTF identification, sphere integral, transport equation or observer transformation. Manuscript and strict self-contained 1+3 formulation remain unchanged.
+
+## Historical v1.3.11 audit
+
+## Historical v1.3.11 situation
 
 v1.2 is complete; v1.3 remains open. All 110 exported theorems passed cloud run [40868646201](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/40868646201) at `5997b7e98df174226aee5e52b859ee738c6b4acc`. The prior 106 printed types are unchanged. Every transitive axiom report contains only propext, Classical.choice and Quot.sound; all build/audit exit codes are zero and final proof sources match the successful artifact.
 
@@ -8,11 +31,11 @@ Four new statements establish exact coefficient and evaluation expansions and sh
 
 The next obligation is to turn each monomial's powers into exactly n continuous linear factors and assemble the verified symmetric representatives. General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open. All eight full claims and 21 complete groups remain uncertified.
 
-## Future situation
+## Historical v1.3.11 next step
 
 For each supported exponent m, use the finite slot type Σ i : Fin d, Fin (m i), prove its cardinality is n, and reindex its coordinate factors by Fin n. Prove the product equals ∏ i, x i ^ m i. This will allow the support-indexed weighted sum to use the verified symmetricProductSum construction. Convert degree-n monomial powers into n continuous linear slots, then assemble the general homogeneous polynomial representative. Continue with general trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone forecast remains provisional.
 
-## Current six-part review
+## Historical v1.3.11 review
 
 1. Statement fidelity: four coordinate-polynomial support and expansion results support T01/equation (23). They do not prove the PSTF contraction or full polynomial-to-tensor surjectivity.
 2. Explicit hypotheses: real coefficients and finite coordinate type Fin d, with d possibly zero. Degree n may be zero. Homogeneity is required only for supported-degree and the combined finite-family theorem. No nonzero-polynomial assumption; the zero polynomial has empty support.
