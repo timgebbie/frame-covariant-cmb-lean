@@ -307,3 +307,27 @@ import CMBLean
 
 #print CMBLean.tensor_metric_trace_smul
 #print axioms CMBLean.tensor_metric_trace_smul
+
+#print CMBLean.symmetric_tensor_dom_permute
+#print axioms CMBLean.symmetric_tensor_dom_permute
+
+#print CMBLean.symmetric_diagonal_second_derivative
+#print axioms CMBLean.symmetric_diagonal_second_derivative
+
+#print CMBLean.tensor_metric_trace_dom_permute
+#print axioms CMBLean.tensor_metric_trace_dom_permute
+
+#print CMBLean.tensor_metric_trace_permuted_apply
+#print axioms CMBLean.tensor_metric_trace_permuted_apply
+
+#print CMBLean.diagonal_laplacian_eq_trace
+#print axioms CMBLean.diagonal_laplacian_eq_trace
+
+#print CMBLean.diagonal_laplacian_basis_independent
+#print axioms CMBLean.diagonal_laplacian_basis_independent
+
+#print CMBLean.tensor_metric_trace_zero_iff_laplacian
+#print axioms CMBLean.tensor_metric_trace_zero_iff_laplacian
+
+#print CMBLean.homogeneous_harmonic_unique_tracefree_tensor
+#print axioms CMBLean.homogeneous_harmonic_unique_tracefree_tensor
