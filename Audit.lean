@@ -364,3 +364,26 @@ import CMBLean
 
 #print CMBLean.polynomial_basis_harmonic_low_degree
 #print axioms CMBLean.polynomial_basis_harmonic_low_degree
+
+#print CMBLean.coordinate_pstf_stf
+#print axioms CMBLean.coordinate_pstf_stf
+#print CMBLean.coordinate_pstf_add
+#print axioms CMBLean.coordinate_pstf_add
+#print CMBLean.coordinate_pstf_smul
+#print axioms CMBLean.coordinate_pstf_smul
+#print CMBLean.coordinate_pstf_fixed_iff
+#print axioms CMBLean.coordinate_pstf_fixed_iff
+#print CMBLean.coordinate_pstf_idempotent
+#print axioms CMBLean.coordinate_pstf_idempotent
+#print CMBLean.coordinate_pstf_residual_orthogonal
+#print axioms CMBLean.coordinate_pstf_residual_orthogonal
+#print CMBLean.coordinate_pstf_unique
+#print axioms CMBLean.coordinate_pstf_unique
+#print CMBLean.coordinate_pstf_self_adjoint
+#print axioms CMBLean.coordinate_pstf_self_adjoint
+#print CMBLean.coordinate_pstf_contraction
+#print axioms CMBLean.coordinate_pstf_contraction
+#print CMBLean.coordinate_pstf_plain_product
+#print axioms CMBLean.coordinate_pstf_plain_product
+#print CMBLean.coordinate_pstf_low_rank
+#print axioms CMBLean.coordinate_pstf_low_rank
