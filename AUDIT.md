@@ -1,6 +1,31 @@
-# Six-part audit — v1.3.17
+# Six-part audit — v1.3.18
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 174 exported theorems passed cloud run [41071432067](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41071432067) at f1b387bddf5de77a9072daac9d544108a832caa3. The previous 159 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+Every continuous real-valued multilinear tensor now has a proved full component expansion in an actual finite orthonormal basis. Reconstruction is the explicit sum of component coefficients times products of continuous inner-product coordinate forms. Extraction and reconstruction are inverse linear maps, without a symmetry assumption. The all-rank component transformation law between two actual orthonormal bases is proved, as is equivalence of component symmetry and tensor slot symmetry. Rank and dimension may be zero.
+
+The coordinate STF projection is transported through this linear equivalence to actual continuous multilinear tensors in a chosen orthonormal basis. It is real-linear, symmetric and idempotent, and is the identity at ranks zero and one. For input rank at least two its actual metric trace vanishes in the construction basis and in every other orthonormal basis.
+
+Independence of the projected tensor from the construction basis is not yet proved. It remains distinct from the established component basis-change formula and basis independence of trace vanishing. Agreement with the earlier rank-two projection, explicit raising coefficients, sphere analysis and physical transformations also remain open. All eight full claims and 21 complete certificate groups remain uncertified.
+
+## Future situation
+
+Prove that the transported STF projection is independent of the actual orthonormal construction basis, and establish compatibility with the earlier rank-two projection. Then derive explicit all-rank contraction/raising identities and intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+
+## Current six-part review
+
+1. Statement fidelity: fifteen results establish evaluation and full component expansion, both reconstruction identities, component injectivity, the all-rank component basis-change law, symmetry equivalence, and the components, symmetry, idempotence, linearity, low-rank identity and metric trace-zero properties of the transported projection. These support T01. No equality of projections constructed in different bases is asserted.
+2. Explicit hypotheses: real inner-product V supplied with actual finite orthonormal bases. Input tensors are arbitrary continuous real-valued multilinear maps, including nonsymmetric maps. Rank and dimension may be zero. Basis change allows separately indexed actual bases. Trace statements use input rank n+2 and output rank n; the low-rank identity assumes n <= 1. No unit-vector, sphere, curvature, transport or observer premise is introduced.
+3. Axioms and holes: all 174 declarations match both maps and Audit.lean. Only propext, Classical.choice and Quot.sound occur; all prior 159 printed types are unchanged. Final proofs and dependency pins match the passing artifact, and all five exit codes are zero. Source scans reject sorry, admit, added axiom and native_decide. The baseline archive was found truncated locally and in its saved copy. All 249 manifest files and all 120 Git blobs remained intact; reconstruction reproduced the exact original ZIP SHA-256. The saved release was repaired and a fresh download verified byte-for-byte before reuse. Failed build iterations, if any, retain original artifacts and logs without proof credit: [{'sha256': 'e8baba8e275cbd6845a88d51afae8512e17e3055a127b1f2af8e2e375ea7af4c', 'id': 12984329332, 'run_id': 41070838031, 'job_id': 124114178059, 'source_commit': '09b3557dd516f2899f35501ab978cbe32c60c703'}].
+4. Definitional fidelity: extraction evaluates the actual tensor on every basis tuple. Reconstruction is a finite sum of genuine continuous multilinear product tensors built from innerSL coordinate forms. Multilinearity and actual orthonormal expansions prove reconstruction; products of Kronecker deltas prove recovery of component arrays. These inverse maps form a linear equivalence. The tensor projector is the conjugate of the independently constructed coordinate STF projector by this equivalence. Its first-pair metric trace is zero because the coordinate trace constraint sums exactly those repeated basis components; injectivity lifts the component statement to tensor equality. The previously proved metric-trace basis independence transfers trace vanishing to other bases.
+5. Eight-claim coverage: C1/T01 gains exact all-rank tensor/component transport and a genuine symmetric trace-free tensor-valued projection in a chosen basis. All eight full claims and 21 complete groups remain open. Projector basis independence, compatibility with rank two, explicit raising coefficients and sphere integrals are still required.
+6. Scope limitations: the basis-change formula is a component transformation theorem. Trace vanishing in every basis is a trace theorem. Neither alone proves that the projected tensor is independent of the basis used to construct it. The fixed-point equivalence with the intrinsic tensor STF condition and rank-two compatibility remain to be established. No sphere measure, infinite brightness expansion, photon/Liouville transport or observer/threading transformation is certified. The frozen manuscript and strict self-contained 1+3 formulation remain unchanged; integral_solution.py is outside scope.
+
+## Historical v1.3.17 audit
+
+## Historical v1.3.17 situation
 
 v1.2 is complete; v1.3 remains open. All 159 exported theorems passed cloud run [41068591129](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41068591129) at 31279d716522fd13cb032a40fb11ec8130022493. The previous 148 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -10,11 +35,11 @@ The projection is linear, self-adjoint and idempotent; its fixed points are exac
 
 Transport to the existing continuous multilinear tensors, independence under actual orthonormal basis changes, agreement with the earlier rank-two construction, explicit raising coefficients, sphere analysis and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
 
-## Future situation
+## Historical v1.3.17 next step
 
 Transport the coordinate STF projection to continuous multilinear tensors and prove independence under actual orthonormal basis changes, including compatibility with the earlier rank-two construction. Then derive the explicit all-rank contraction/raising identities and intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
 
-## Current six-part review
+## Historical v1.3.17 review
 
 1. Statement fidelity: eleven results establish the coordinate projection's STF output, real linearity, fixed-point characterization, idempotence, orthogonal residual, uniqueness, self-adjointness, contraction preservation, plain-product contraction and rank-zero/one identity. The plain-product result supports the finite-coordinate content of equation (23). The full tensor and sphere certificates remain open.
 2. Explicit hypotheses: real component arrays indexed by all functions Fin n -> Fin d, with the actual Euclidean component inner product. Rank n and dimension d are natural and may be zero. Symmetry is invariance under every slot permutation. Trace-freeness is vanishing of sums over equal coordinate values in every pair of distinct slots, for every choice of the other coordinates. Input arrays need not be symmetric or trace-free. Coefficient arrays must be STF in the contraction results. The vector in the plain product is arbitrary; the low-rank theorem requires n <= 1.

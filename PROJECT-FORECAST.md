@@ -39,3 +39,7 @@ Six milestones remain, including partial v1.3. The original 150–300 active-hou
 ## Checkpoint update — v1.3.17
 
 The all-rank finite-coordinate STF projection and plain-product contraction are established. General tensor/basis transport and raising coefficients remain. The rough 20% overall work estimate (15–25% range) is unchanged; one supporting checkpoint does not justify a more precise percentage. All eight full claims and 21 complete groups remain open. The historical hours estimate is not freshly revised.
+
+## Checkpoint update — v1.3.18
+
+All-rank component reconstruction and tensor transport of the STF projection are established. Projector basis independence, rank-two compatibility and raising coefficients remain. The rough 20% overall work estimate (15–25% range) remains unchanged; the historical hours forecast is not freshly revised. All eight full claims and 21 complete groups remain open.
