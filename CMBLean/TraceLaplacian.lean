@@ -2,7 +2,10 @@ import CMBLean.MetricTrace
 
 noncomputable section
 namespace CMBLean
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+variable {V : Type*} [NormedAddCommGroup V]
+
+section Normed
+variable [NormedSpace ℝ V]
 
 theorem symmetric_tensor_dom_permute {n : ℕ}
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ)
@@ -24,6 +27,8 @@ theorem symmetric_diagonal_second_derivative {n : ℕ}
   rw [ContinuousLinearMap.smul_apply, smul_eq_mul,
     symmetric_diagonal_curry _ (symmetric_curry_left T hT v)]
   simp only [nsmul_eq_mul, diagonal, ContinuousMultilinearMap.curryLeft_apply, mul_assoc]
+
+end Normed
 
 section Inner
 variable [InnerProductSpace ℝ V]
