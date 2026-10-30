@@ -418,3 +418,27 @@ import CMBLean
 #print axioms CMBLean.tensor_pstf_in_trace_zero
 #print CMBLean.tensor_pstf_in_trace_any_basis
 #print axioms CMBLean.tensor_pstf_in_trace_any_basis
+
+#print CMBLean.tensor_pairing_basis_independent
+#print axioms CMBLean.tensor_pairing_basis_independent
+
+#print CMBLean.tensor_pairing_eq_inner
+#print axioms CMBLean.tensor_pairing_eq_inner
+
+#print CMBLean.tensor_coordinates_tracefree_iff
+#print axioms CMBLean.tensor_coordinates_tracefree_iff
+
+#print CMBLean.tensor_coordinates_stf_basis_iff
+#print axioms CMBLean.tensor_coordinates_stf_basis_iff
+
+#print CMBLean.tensor_pstf_in_basis_independent
+#print axioms CMBLean.tensor_pstf_in_basis_independent
+
+#print CMBLean.tensor_pstf_in_fixed_iff
+#print axioms CMBLean.tensor_pstf_in_fixed_iff
+
+#print CMBLean.tensor_pstf_residual_orthogonal
+#print axioms CMBLean.tensor_pstf_residual_orthogonal
+
+#print CMBLean.tensor_pstf_contraction
+#print axioms CMBLean.tensor_pstf_contraction
