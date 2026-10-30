@@ -15,7 +15,7 @@ theorem polynomial_linear_eval_hasFDerivAt {d : ℕ} (p : MvPolynomial (Fin d) �
       (∑ i, eval (fun j => L j x) (pderiv i p) • L i) x := by
   classical
   induction p using MvPolynomial.induction_on with
-  | C a => simpa using (hasFDerivAt_const x a (𝕜 := ℝ))
+  | C a => simpa using (hasFDerivAt_const a x (𝕜 := ℝ))
   | add p q hp hq =>
       simpa only [map_add, add_smul, Finset.sum_add_distrib] using hp.add hq
   | mul_X p j hp =>
@@ -30,8 +30,10 @@ theorem polynomial_linear_eval_hasFDerivAt {d : ℕ} (p : MvPolynomial (Fin d) �
           eval (fun k => L k x) p • L j +
             L j x • (∑ i, eval (fun k => L k x) (pderiv i p) • L i) := by
         ext v
-        simp [pderiv_mul, hx, ContinuousLinearMap.sum_apply,
-          ContinuousLinearMap.smul_apply, smul_eq_mul, Finset.sum_add_distrib,
+        simp only [pderiv_mul, map_add, map_mul, eval_X, hx,
+          ContinuousLinearMap.sum_apply, ContinuousLinearMap.add_apply,
+          ContinuousLinearMap.smul_apply, smul_eq_mul]
+        simp [Finset.sum_add_distrib, Finset.sum_mul,
           Finset.mul_sum, add_mul, mul_add, mul_comm, mul_left_comm, mul_assoc]
       rw [hd]
       simpa only [eval_mul, eval_X] using hp.mul (L j).hasFDerivAt
@@ -57,7 +59,9 @@ theorem coordinate_laplacian_degree_one {d : ℕ} (p : MvPolynomial (Fin d) ℝ)
     totalDegree_eq_zero_iff_eq_C.mp
       ((totalDegree_zero_iff_isHomogeneous (Fin d)).mpr hp.pderiv)
   unfold coordinateLaplacian
-  simp_rw [hc]
+  apply Finset.sum_eq_zero
+  intro i hi
+  rw [hc i]
   simp
 
 section Inner
@@ -140,9 +144,11 @@ theorem homogeneous_formal_harmonic_unique_tensor {n d : ℕ}
   have hf : (fun y => eval (b.toBasis.repr y) p) = basisPolynomial b p := by
     funext y
     unfold basisPolynomial
-    congr 1
-    funext i
-    simp only [b.coe_toBasis_repr_apply, b.repr_apply_apply]
+    have hcoord : (b.toBasis.repr y : Fin d → ℝ) =
+        (fun i => inner (𝕜 := ℝ) (b i) y) := by
+      funext i
+      simp only [b.coe_toBasis_repr_apply, b.repr_apply_apply]
+    rw [hcoord]
   intro x
   rw [hf, polynomial_basis_laplacian, hh]
   simp [basisPolynomial]
