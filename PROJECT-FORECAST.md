@@ -29,3 +29,9 @@ T00 (photon rates and energy-integrated Liouville) is a cross-cutting dependency
 ## Future situation
 
 Finish the general polynomial/PSTF and sphere foundations, then re-estimate from actual progress. Reforecast at v1.3 closure and after the first physical transport/frame bridge. Keep the current and future situation tables explicit; retain the original contracts and every exact recovery checkpoint. The manuscript remains unchanged and the formulation remains self-contained 1+3 covariant.
+
+## Status update — 30 October 2026, v1.3.16
+
+Approximate overall work completion: 20%, with a broad 15–25% planning range and low confidence. This is a judgment about delivered infrastructure and remaining mathematical/physical obligations, not a theorem-count ratio, measured earned-value figure or certification percentage. Specifications and the pilot environment are complete; general tensor-polynomial representation, metric trace and formal/analytic harmonic correspondence are now established. Arbitrary-rank PSTF, sphere analysis, transport/observer transformations and most scientific claim closures remain ahead. Full primary claims certified: 0/8; complete certificate groups: 0/21.
+
+Six milestones remain, including partial v1.3. The original 150–300 active-hour range and 220-hour working budget above are historical estimates from v1.3.8; they have not been freshly measured or reduced by checkpoint count. Re-estimate at v1.3 closure and the first physical transport bridge. Progress is consistent with the staged plan, but does not establish a calendar completion date.

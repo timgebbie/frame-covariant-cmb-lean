@@ -1,6 +1,31 @@
-# Six-part audit — v1.3.15
+# Six-part audit — v1.3.16
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 148 exported theorems passed cloud run [41066514664](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41066514664) at 70bfa12c56a34e279dc0d760934a96710b0998bd. The previous 137 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+Formal polynomial partial derivatives are now linked to actual Frechet derivatives. The derivative theorem first treats arbitrary continuous linear coordinate forms. In an actual finite orthonormal basis it proves that the analytic basis Laplacian equals evaluation of the formal coordinate Laplacian for every real polynomial, without a homogeneity restriction.
+
+For symmetric tensors of rank m at least two, the formal polynomial Laplacian equals m(m-1) times the polynomial of the metric trace. Formal harmonicity is equivalent to trace-freeness. Every formally harmonic homogeneous polynomial of degree at least two has a unique symmetric trace-free tensor representative. Degree-zero and degree-one homogeneous polynomials have zero formal and analytic Laplacians. The zero polynomial and zero-dimensional space are included.
+
+General PSTF projection, sphere analysis and physical transformations remain separate obligations. All eight full claims and 21 complete certificate groups remain uncertified.
+
+## Future situation
+
+Independently construct the arbitrary-rank PSTF projection and prove its contraction identities, followed by intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05. The six-milestone forecast remains provisional.
+
+## Current six-part review
+
+1. Statement fidelity: eleven results establish the formal/analytic derivative bridge, agreement with the existing three-coordinate Laplacian, low-degree harmonicity, tensor polynomial evaluation, the formal trace-Laplacian identity and formally harmonic homogeneous tensor representation. These support T01 and the derivative infrastructure of T02; general PSTF and sphere identities remain open.
+2. Explicit hypotheses: the generic derivative theorem uses arbitrary continuous real linear coordinate forms on a real normed space. Metric statements use actual finite orthonormal bases on a real inner-product space. The all-polynomial Laplacian bridge requires no homogeneity. Tensor trace statements use symmetric input tensors of rank n+2. Unique representation requires homogeneity of that degree and formal polynomial harmonicity. Degree zero/one and dimension zero are explicitly allowed; no physical or sphere premise enters.
+3. Axioms and holes: all 148 declarations match both theorem maps and Audit.lean; only propext, Classical.choice and Quot.sound occur. All previous 137 printed types are unchanged. Final proof sources and dependency pins match the passing artifact; all five exit codes are zero. Source scans reject sorry, admit, added axiom and native_decide. Baseline recovery and workspace identities were verified. Failed iterations, retained with original source, artifacts and logs without proof credit: [{'sha256': '7a7f349f86df3cf8afd64fc17d4e80295f163de7d0e8b943ec79f49c52e9c72e', 'id': 12981998682, 'run_id': 41065171439, 'job_id': 124094338658, 'source_commit': 'ebc3101ffc3c5b763a00433b993dbd8b0f303479'}, {'sha256': 'f1c2ca23a097cd321e6d933d42a879e044ded07547d439f1b0a3e8bddbb54843', 'id': 12982238879, 'run_id': 41065860241, 'job_id': 124096964655, 'source_commit': 'a523973504d3d676759500eb0d104600bcc91157'}].
+4. Definitional fidelity: coordinateLaplacian is the finite sum of actual MvPolynomial second partial derivatives. basisPolynomial evaluates actual orthonormal coordinates. The Frechet derivative formula is proved by polynomial induction using constant, sum and product derivative rules. Orthonormality isolates the coordinate direction; applying the formula twice proves the analytic Laplacian bridge. Polynomial extensionality and coordinate surjectivity transfer the independently proved analytic trace identity into polynomial equality. Trace-free equivalence and unique representation use those proved bridges; they are not assumed by definition.
+5. Eight-claim coverage: C1/T01 gains the formal/analytic interface and formally harmonic homogeneous tensor representation; T02 gains derivative infrastructure. All eight full claims and 21 complete groups remain open. Supporting polynomial results do not close arbitrary-rank PSTF, angular hierarchy or physical transport obligations.
+6. Scope limitations: this is ambient finite-dimensional real polynomial calculus. It is not intrinsic sphere calculus, a sphere integration/normalization theorem, a general PSTF projection or an observer/threading transformation. Smoothness is proved through polynomial differentiation; no harmonicity claim is made for arbitrary nonsmooth functions under the total fderiv operator. The frozen manuscript and strict self-contained 1+3 formulation are unchanged; integral_solution.py is outside scope.
+
+## Historical v1.3.15 audit
+
+## Historical v1.3.15 situation
 
 v1.2 is complete; v1.3 remains open. All 137 exported theorems passed cloud run [41061408233](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41061408233) at 9bb392e084846b7abbded6f25aea0f989fc65cf4. The previous 129 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -10,11 +35,11 @@ Symmetric tensors and their metric traces are unchanged by slot permutations; th
 
 These are analytic tensor-polynomial results. Identification with the formal MvPolynomial partial-derivative Laplacian, explicit low-degree analytic cases, general PSTF projection, sphere analysis and physical transformations remain separate obligations. All eight full claims and 21 complete groups remain uncertified.
 
-## Future situation
+## Historical v1.3.15 next step
 
 Connect formal coordinate-polynomial partial derivatives to the analytic Laplacian and record the degree-zero/one harmonic cases. Then independently construct the arbitrary-rank PSTF projection and prove its contraction identities, followed by intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. The six-milestone forecast remains provisional.
 
-## Current six-part review
+## Historical v1.3.15 review
 
 1. Statement fidelity: eight results establish symmetric slot-permutation invariance, the analytic second-derivative contraction, trace invariance under slot permutation and its evaluation with transported remaining slots, analytic trace–Laplacian equality, basis independence, trace-free iff analytically harmonic, and unique trace-free representation of homogeneous analytically harmonic polynomials. These support T01 and the derivative infrastructure of T02; full PSTF and sphere identities remain open.
 2. Explicit hypotheses: continuous real-valued multilinear tensors on real normed spaces, with full slot symmetry. Second-derivative and trace results use input rank n+2 for natural n. Metric statements require an actual finite orthonormal basis in a real inner-product space. The trace-free equivalence requires Laplacian vanishing at every vector. Polynomial existence additionally requires homogeneity of degree n+2 and analytic harmonicity of the evaluated coordinate polynomial. Zero dimension and zero polynomial are allowed. No sphere/unit-vector, physical transport or assumed PSTF identity enters.

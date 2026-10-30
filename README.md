@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.15 — Analytic trace–Laplacian bridge
+Version: v1.3.16 — Formal and analytic polynomial calculus
 
 Formal verification code and evidence for:
 
@@ -18,19 +18,19 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete; v1.3 remains open. All 137 exported theorems passed cloud run [41061408233](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41061408233) at 9bb392e084846b7abbded6f25aea0f989fc65cf4. The previous 129 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+v1.2 is complete; v1.3 remains open. All 148 exported theorems passed cloud run [41066514664](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41066514664) at 70bfa12c56a34e279dc0d760934a96710b0998bd. The previous 137 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
-The analytic trace–Laplacian bridge is proved for every symmetric input rank m at least two: the Laplacian of the diagonal polynomial equals m(m−1) times the diagonal of its metric trace. The Laplacian is defined independently by a finite sum of actual iterated Frechet derivatives in an orthonormal basis. The second-directional-derivative formula and basis independence are proved. Metric trace vanishes exactly when this analytic Laplacian vanishes at every vector.
+Formal polynomial partial derivatives are now linked to actual Frechet derivatives. The derivative theorem first treats arbitrary continuous linear coordinate forms. In an actual finite orthonormal basis it proves that the analytic basis Laplacian equals evaluation of the formal coordinate Laplacian for every real polynomial, without a homogeneity restriction.
 
-Symmetric tensors and their metric traces are unchanged by slot permutations; the evaluation theorem transports the remaining tuple with the permuted contracted pair. Every homogeneous coordinate polynomial of degree at least two whose analytic Laplacian vanishes has a unique symmetric trace-free representative in the chosen orthonormal basis. The zero polynomial and zero-dimensional space are included.
+For symmetric tensors of rank m at least two, the formal polynomial Laplacian equals m(m-1) times the polynomial of the metric trace. Formal harmonicity is equivalent to trace-freeness. Every formally harmonic homogeneous polynomial of degree at least two has a unique symmetric trace-free tensor representative. Degree-zero and degree-one homogeneous polynomials have zero formal and analytic Laplacians. The zero polynomial and zero-dimensional space are included.
 
-These are analytic tensor-polynomial results. Identification with the formal MvPolynomial partial-derivative Laplacian, explicit low-degree analytic cases, general PSTF projection, sphere analysis and physical transformations remain separate obligations. All eight full claims and 21 complete groups remain uncertified.
+General PSTF projection, sphere analysis and physical transformations remain separate obligations. All eight full claims and 21 complete certificate groups remain uncertified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, analytic Laplacian/harmonic correspondence and rank-two PSTF bridges; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases and rank-two PSTF bridges; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -46,7 +46,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and analytic trace–Laplacian/harmonic correspondence compiled; formal derivative/PSTF and integral bridges open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; general PSTF and integral bridges open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -210,8 +210,19 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.diagonal_laplacian_basis_independent` | CMBLean.TraceLaplacian | (23) |
 | `CMBLean.tensor_metric_trace_zero_iff_laplacian` | CMBLean.TraceLaplacian | (23) |
 | `CMBLean.homogeneous_harmonic_unique_tracefree_tensor` | CMBLean.TraceLaplacian | (23) |
+| `CMBLean.polynomial_linear_eval_hasFDerivAt` | CMBLean.PolynomialCalculus | (25) |
+| `CMBLean.coordinate_laplacian_three` | CMBLean.PolynomialCalculus | (23) |
+| `CMBLean.coordinate_laplacian_degree_zero` | CMBLean.PolynomialCalculus | (23) |
+| `CMBLean.coordinate_laplacian_degree_one` | CMBLean.PolynomialCalculus | (23) |
+| `CMBLean.tensor_polynomial_inner_eval` | CMBLean.PolynomialCalculus | (23) |
+| `CMBLean.polynomial_basis_directional_derivative` | CMBLean.PolynomialCalculus | (25) |
+| `CMBLean.polynomial_basis_laplacian` | CMBLean.PolynomialCalculus | (23) |
+| `CMBLean.tensor_polynomial_coordinate_laplacian` | CMBLean.PolynomialCalculus | (23) |
+| `CMBLean.tensor_formal_harmonic_iff_trace` | CMBLean.PolynomialCalculus | (23) |
+| `CMBLean.homogeneous_formal_harmonic_unique_tensor` | CMBLean.PolynomialCalculus | (23) |
+| `CMBLean.polynomial_basis_harmonic_low_degree` | CMBLean.PolynomialCalculus | (23) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/trace-laplacian/exported-types.json), [axioms](evidence/trace-laplacian/axioms.json) and [build log](evidence/trace-laplacian/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/polynomial-calculus/exported-types.json), [axioms](evidence/polynomial-calculus/axioms.json) and [build log](evidence/polynomial-calculus/build.log) are retained.
 
 ## Scientific boundary
 
@@ -235,7 +246,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Connect formal coordinate-polynomial partial derivatives to the analytic Laplacian and record the degree-zero/one harmonic cases. Then independently construct the arbitrary-rank PSTF projection and prove its contraction identities, followed by intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. The six-milestone forecast remains provisional.
+Independently construct the arbitrary-rank PSTF projection and prove its contraction identities, followed by intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05. The six-milestone forecast remains provisional.
 
 Six milestones remain, counting partial v1.3. The provisional forecast is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. This includes build/debug and audit time, excludes gaps between sessions, and is not a calendar deadline. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the six-milestone breakdown, dependency caveats and re-estimation gates.
 
