@@ -1,0 +1,50 @@
+⚠ [2800/2824] Built CMBLean.Coefficient
+warning: ././././CMBLean/Coefficient.lean:12:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2808/2922] Built CMBLean.Quartic
+warning: ././././CMBLean/Quartic.lean:25:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3052/3213] Built CMBLean.Euler
+✔ [6656/6678] Built CMBLean.Angular
+✔ [6657/6678] Built CMBLean.Diagonal
+✔ [6658/6678] Built CMBLean.Symmetry
+✔ [6659/6678] Built CMBLean.TensorPolynomial
+✔ [6660/6678] Built CMBLean.GeneralReconstruction
+✔ [6661/6678] Built CMBLean.Symmetrization
+⚠ [6662/6678] Built CMBLean.PSTF2
+warning: ././././CMBLean/PSTF2.lean:24:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:28:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:36:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:80:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:129:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CMBLean/PSTF2.lean:136:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6663/6678] Built CMBLean.FiniteProductSums
+⚠ [6664/6678] Built CMBLean.MatrixBridge
+warning: ././././CMBLean/MatrixBridge.lean:51:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6665/6678] Built CMBLean.MonomialExpansion
+⚠ [6666/6678] Built CMBLean.Polarization
+warning: ././././CMBLean/Polarization.lean:102:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6667/6678] Built CMBLean.QuadraticEquivalence
+warning: ././././CMBLean/QuadraticEquivalence.lean:65:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6668/6678] Built CMBLean.OrthonormalBridge
+warning: ././././CMBLean/OrthonormalBridge.lean:52:82: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6669/6678] Built CMBLean.MonomialSlots
+✔ [6670/6678] Built CMBLean.BasisTransport
+✔ [6671/6678] Built CMBLean.MetricTrace
+✔ [6672/6678] Built CMBLean.TraceLaplacian
+✔ [6673/6678] Built CMBLean.PolynomialCalculus
+✔ [6674/6678] Built CMBLean.CoordinatePSTF
+✔ [6675/6678] Built CMBLean.TensorCoordinates
+✔ [6676/6678] Built CMBLean.IntrinsicPSTF
+✔ [6677/6678] Built CMBLean
+Build completed successfully.

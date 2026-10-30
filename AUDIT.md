@@ -1,6 +1,31 @@
-# Six-part audit — v1.3.18
+# Six-part audit — v1.3.19
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 182 exported theorems passed cloud run [41074985869](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41074985869) at 8b66960b93527f04aea948a326e4fb0db14e1e67. The previous 174 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+The all-rank tensor STF projection is now proved independent of the actual finite orthonormal basis used to construct it. Complete component contraction of arbitrary tensors is basis-independent. For symmetric tensors of rank n+2, the every-pair component trace-free condition is equivalent to vanishing actual metric trace. These establish basis independence of the STF subspace, and orthogonal-projection uniqueness proves equality of the projected tensors.
+
+At rank n+2 the tensors fixed by the projector are exactly the slot-symmetric tensors with vanishing metric trace. The rank-zero and rank-one identity from v1.3.18 covers the low-rank cases. The residual is orthogonal to every fixed tensor, and projection preserves contraction against such tensors in every orthonormal basis. Natural rank and dimensions may be zero; no sphere or physical hypotheses are assumed.
+
+Agreement with the earlier rank-two construction, explicit raising coefficients, sphere analysis and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
+
+## Future situation
+
+Establish agreement of the intrinsic all-rank projection with the earlier rank-two construction. Then derive explicit all-rank contraction/raising identities and intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+
+## Current six-part review
+
+1. Statement fidelity: eight new exported results establish basis-independent complete tensor contraction, its component inner-product representation, equivalence of all-pair component trace vanishing with actual metric trace for symmetric tensors, basis-independent STF membership, equality of projections constructed in different bases, the intrinsic fixed-point criterion, residual orthogonality and contraction preservation.
+2. Explicit hypotheses: actual finite orthonormal bases in a real inner-product space. Input tensors are continuous real-valued multilinear maps. General-rank statements include ranks zero and one and dimension zero. Trace equivalence assumes rank n+2 and SlotSymmetric T; fixed-point equivalence uses rank n+2 and includes symmetry in its conclusion. Residual/contraction statements assume S is fixed by the projection; this is characterized intrinsically by the independent theorem, not introduced as a definition of STF.
+3. Axioms and holes: all 182 exports match both maps and Audit.lean. Only propext, Classical.choice and Quot.sound occur transitively, including private supporting lemmas. All previous 174 printed types are unchanged. Final proof sources and dependency pins match the passing artifact; five exit codes are zero. Source scans reject sorry, admit, added axiom and native_decide. The v1.3.18 archive CRC and every manifest entry were verified before creating the isolated working copy. Failed iterations retain original artifacts and logs, without proof credit: [{'sha256': 'b7fd9e02f2bfb31b794f10599cf67439cf34cc29f47308b5407b239b7d7260bc', 'id': 12986398124, 'run_id': 41074160745, 'job_id': 124125760353, 'source_commit': 'f5c067ab2a9805b0dedfde8cc3dbbabbb552a245'}].
+4. Definitional fidelity: tensorPairing is the complete finite sum of products of actual components. Multilinear reconstruction, symmetry of the real inner product and finite-sum interchange prove basis independence, without imposing a new norm on the multilinear-map space. An explicit slot permutation carries any two distinct slots to the first pair, proving the trace-free equivalence for symmetric tensors. Intrinsic symmetry and previously proved metric-trace basis independence establish basis-independent STF membership. Residual orthogonality is transported by the proved pairing invariance; uniqueness of the independently defined coordinate orthogonal projection then gives equality of the actual projected tensors.
+5. Eight-claim coverage: C1/T01 gains a basis-independent tensor STF projector and its intrinsic fixed-point and contraction properties. All eight full claims and 21 complete groups remain open. Rank-two compatibility, explicit raising coefficients and sphere integration are still required.
+6. Scope limitations: no explicit general-rank trace-subtraction coefficient formula, sphere measure, infinite brightness expansion, photon/Liouville transport or observer/threading transformation is certified. Agreement with the independently developed rank-two projector remains to be checked. The manuscript and strict self-contained 1+3 formulation are unchanged; integral_solution.py remains outside scope.
+
+## Historical v1.3.18 audit
+
+## Historical v1.3.18 situation
 
 v1.2 is complete; v1.3 remains open. All 174 exported theorems passed cloud run [41071432067](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41071432067) at f1b387bddf5de77a9072daac9d544108a832caa3. The previous 159 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -10,11 +35,11 @@ The coordinate STF projection is transported through this linear equivalence to 
 
 Independence of the projected tensor from the construction basis is not yet proved. It remains distinct from the established component basis-change formula and basis independence of trace vanishing. Agreement with the earlier rank-two projection, explicit raising coefficients, sphere analysis and physical transformations also remain open. All eight full claims and 21 complete certificate groups remain uncertified.
 
-## Future situation
+## Historical v1.3.18 next step
 
 Prove that the transported STF projection is independent of the actual orthonormal construction basis, and establish compatibility with the earlier rank-two projection. Then derive explicit all-rank contraction/raising identities and intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
 
-## Current six-part review
+## Historical v1.3.18 review
 
 1. Statement fidelity: fifteen results establish evaluation and full component expansion, both reconstruction identities, component injectivity, the all-rank component basis-change law, symmetry equivalence, and the components, symmetry, idempotence, linearity, low-rank identity and metric trace-zero properties of the transported projection. These support T01. No equality of projections constructed in different bases is asserted.
 2. Explicit hypotheses: real inner-product V supplied with actual finite orthonormal bases. Input tensors are arbitrary continuous real-valued multilinear maps, including nonsymmetric maps. Rank and dimension may be zero. Basis change allows separately indexed actual bases. Trace statements use input rank n+2 and output rank n; the low-rank identity assumes n <= 1. No unit-vector, sphere, curvature, transport or observer premise is introduced.
