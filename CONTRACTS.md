@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.14
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.15
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-All 21 full group contracts remain open. There are 129 compiled and audited exported theorems. General-rank first-pair metric trace and orthonormal-basis independence now support T01, alongside general polynomial representation and earlier rank-two PSTF results. The general trace–Laplacian and arbitrary-rank PSTF bridges remain open. Full group names above remain specifications rather than compiled declarations.
+All 21 full group contracts remain open. There are 137 compiled and audited exported theorems. General-rank analytic trace–Laplacian and trace-free/harmonic correspondence, slot-permutation invariance and homogeneous harmonic tensor representation now support T01. Formal polynomial derivative identification and arbitrary-rank PSTF construction remain open. Full group names above remain specifications rather than compiled declarations.
 
 ## Future situation
 
-Prove agreement of contractions in arbitrary slot pairs for symmetric tensors and the general trace–Laplacian relation, then use injectivity to establish trace-free iff harmonic. Independently characterize PSTF projection and its contractions, followed by intrinsic sphere differentiation, normalization integrals and physical transport/observer bridges. The six-milestone forecast remains provisional.
+Connect formal coordinate-polynomial partial derivatives to the analytic Laplacian and record the degree-zero/one harmonic cases. Then independently construct the arbitrary-rank PSTF projection and prove its contraction identities, followed by intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. The six-milestone forecast remains provisional.

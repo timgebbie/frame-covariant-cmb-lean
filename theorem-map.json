@@ -12,8 +12,8 @@
     "definition_restrictions": "Arithmetic of a displayed Table I row only; no PSTF derivation",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Arithmetic of a displayed Table I row only; no PSTF derivation"
   },
   {
@@ -29,8 +29,8 @@
     "definition_restrictions": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge"
   },
   {
@@ -46,8 +46,8 @@
     "definition_restrictions": "Finite coefficient before averaging; no analytic expansion bound",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Finite coefficient before averaging; no analytic expansion bound"
   },
   {
@@ -63,8 +63,8 @@
     "definition_restrictions": "Moment substitution only; no proof these are circle averages",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Moment substitution only; no proof these are circle averages"
   },
   {
@@ -80,8 +80,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -97,8 +97,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -114,8 +114,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -131,8 +131,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -148,8 +148,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -165,8 +165,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -182,8 +182,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -199,8 +199,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -216,8 +216,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -233,8 +233,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -250,8 +250,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -267,8 +267,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -284,8 +284,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -301,8 +301,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -318,8 +318,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -335,8 +335,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -352,8 +352,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -369,8 +369,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -386,8 +386,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -403,8 +403,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -420,8 +420,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -437,8 +437,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -454,8 +454,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -471,8 +471,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -488,8 +488,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -505,8 +505,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -522,8 +522,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -539,8 +539,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -556,8 +556,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -573,8 +573,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -590,8 +590,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -607,8 +607,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -624,8 +624,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -641,8 +641,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -658,8 +658,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -675,8 +675,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -692,8 +692,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -709,8 +709,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -726,8 +726,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -743,8 +743,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -760,8 +760,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -777,8 +777,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -794,8 +794,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -811,8 +811,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -828,8 +828,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -845,8 +845,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -862,8 +862,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -879,8 +879,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -896,8 +896,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -913,8 +913,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -930,8 +930,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -947,8 +947,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -964,8 +964,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -981,8 +981,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -998,8 +998,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1015,8 +1015,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1032,8 +1032,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1049,8 +1049,8 @@
     "definition_restrictions": "Nonzero skew-matrix counterexample demonstrates failure of injectivity without symmetry; not a positive reconstruction theorem.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1066,8 +1066,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1083,8 +1083,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1100,8 +1100,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1117,8 +1117,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1134,8 +1134,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1151,8 +1151,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1168,8 +1168,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1185,8 +1185,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1202,8 +1202,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1219,8 +1219,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1236,8 +1236,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1253,8 +1253,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1270,8 +1270,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1287,8 +1287,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1304,8 +1304,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1321,8 +1321,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1338,8 +1338,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1355,8 +1355,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1372,8 +1372,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1389,8 +1389,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1406,8 +1406,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1423,8 +1423,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1440,8 +1440,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1457,8 +1457,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1474,8 +1474,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1491,8 +1491,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1508,8 +1508,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1525,8 +1525,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1542,8 +1542,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1559,8 +1559,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1576,8 +1576,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1593,8 +1593,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1610,8 +1610,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1627,8 +1627,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1644,8 +1644,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1661,8 +1661,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1678,8 +1678,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1695,8 +1695,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1712,8 +1712,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1729,8 +1729,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1746,8 +1746,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1763,8 +1763,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1780,8 +1780,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1797,8 +1797,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1814,8 +1814,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1831,8 +1831,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1848,8 +1848,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1865,8 +1865,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1882,8 +1882,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1899,8 +1899,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1916,8 +1916,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1933,8 +1933,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1950,8 +1950,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1967,8 +1967,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1984,8 +1984,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2001,8 +2001,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2018,8 +2018,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2035,8 +2035,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2052,8 +2052,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2069,8 +2069,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2086,8 +2086,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2103,8 +2103,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2120,8 +2120,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2137,8 +2137,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2154,8 +2154,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2171,8 +2171,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2188,8 +2188,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/metric-trace/build.log",
-    "axiom_report": "evidence/metric-trace/axioms.json",
+    "build_log": "evidence/trace-laplacian/build.log",
+    "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2200,11 +2200,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "symmetric_tensor_dom_permute",
-    "explicit_hypotheses": "Continuous real-valued multilinear tensors; slot symmetry. For metric statements: real inner-product space and actual finite orthonormal basis. Rank n+2 where second derivatives and trace occur.",
+    "statement_scope": "A slot-symmetric continuous multilinear tensor is unchanged by every domain-slot permutation.",
+    "explicit_hypotheses": "Real normed V; natural rank n including zero; continuous real-valued multilinear tensor T; SlotSymmetric T; arbitrary permutation of Fin n.",
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/trace-laplacian/build.log",
     "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
@@ -2217,11 +2217,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "symmetric_diagonal_second_derivative",
-    "explicit_hypotheses": "Continuous real-valued multilinear tensors; slot symmetry. For metric statements: real inner-product space and actual finite orthonormal basis. Rank n+2 where second derivatives and trace occur.",
+    "statement_scope": "The iterated Frechet derivative of a symmetric rank n+2 tensor diagonal in fixed directions v,w equals (n+2)(n+1) times the double contraction.",
+    "explicit_hypotheses": "Real normed V; natural n including zero; continuous real-valued rank n+2 tensor T; SlotSymmetric T; arbitrary x,v,w. No inner product, finite dimension or unit-vector premise.",
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/trace-laplacian/build.log",
     "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
@@ -2234,11 +2234,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "tensor_metric_trace_dom_permute",
-    "explicit_hypotheses": "Continuous real-valued multilinear tensors; slot symmetry. For metric statements: real inner-product space and actual finite orthonormal basis. Rank n+2 where second derivatives and trace occur.",
+    "statement_scope": "Metric trace of a symmetric tensor is unchanged after any permutation of its input slots.",
+    "explicit_hypotheses": "Real inner-product V; actual finite orthonormal basis; continuous real-valued rank n+2 tensor T; SlotSymmetric T; arbitrary permutation of Fin (n+2).",
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/trace-laplacian/build.log",
     "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
@@ -2251,11 +2251,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "tensor_metric_trace_permuted_apply",
-    "explicit_hypotheses": "Continuous real-valued multilinear tensors; slot symmetry. For metric statements: real inner-product space and actual finite orthonormal basis. Rank n+2 where second derivatives and trace occur.",
+    "statement_scope": "The sum contracting repeated basis vectors in a permuted slot pair equals the metric trace, with the remaining tuple transported by the same permutation.",
+    "explicit_hypotheses": "Real inner-product V; actual finite orthonormal basis; continuous real-valued rank n+2 tensor T; SlotSymmetric T; arbitrary permutation of all n+2 slots and arbitrary remaining Fin n tuple.",
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/trace-laplacian/build.log",
     "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
@@ -2268,11 +2268,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "diagonal_laplacian_eq_trace",
-    "explicit_hypotheses": "Continuous real-valued multilinear tensors; slot symmetry. For metric statements: real inner-product space and actual finite orthonormal basis. Rank n+2 where second derivatives and trace occur.",
+    "statement_scope": "Analytic Laplacian of a symmetric rank n+2 tensor diagonal equals (n+2)(n+1) times the diagonal of its metric trace.",
+    "explicit_hypotheses": "Real inner-product V; actual finite orthonormal basis; continuous real-valued rank n+2 tensor T; SlotSymmetric T; arbitrary evaluation vector. Natural n and dimension may be zero.",
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/trace-laplacian/build.log",
     "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
@@ -2285,11 +2285,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "diagonal_laplacian_basis_independent",
-    "explicit_hypotheses": "Continuous real-valued multilinear tensors; slot symmetry. For metric statements: real inner-product space and actual finite orthonormal basis. Rank n+2 where second derivatives and trace occur.",
+    "statement_scope": "Analytic Laplacian of a symmetric tensor diagonal is independent of the finite orthonormal basis.",
+    "explicit_hypotheses": "Real inner-product V; two actual finite orthonormal bases; continuous real-valued rank n+2 tensor T; SlotSymmetric T; arbitrary evaluation vector.",
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/trace-laplacian/build.log",
     "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
@@ -2302,11 +2302,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "tensor_metric_trace_zero_iff_laplacian",
-    "explicit_hypotheses": "Continuous real-valued multilinear tensors; slot symmetry. For metric statements: real inner-product space and actual finite orthonormal basis. Rank n+2 where second derivatives and trace occur.",
+    "statement_scope": "Metric trace vanishes exactly when the analytic Laplacian of the symmetric tensor diagonal vanishes at every vector.",
+    "explicit_hypotheses": "Real inner-product V; actual finite orthonormal basis; continuous real-valued rank n+2 tensor T; SlotSymmetric T. Global vanishing of the analytic Laplacian is required; vanishing at one vector is insufficient.",
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/trace-laplacian/build.log",
     "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
@@ -2319,11 +2319,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "homogeneous_harmonic_unique_tracefree_tensor",
-    "explicit_hypotheses": "Continuous real-valued multilinear tensors; slot symmetry. For metric statements: real inner-product space and actual finite orthonormal basis. Rank n+2 where second derivatives and trace occur.",
+    "statement_scope": "Every analytically harmonic homogeneous coordinate polynomial of degree n+2 has a unique symmetric trace-free continuous tensor representative in the chosen orthonormal basis.",
+    "explicit_hypotheses": "Real inner-product V; actual finite orthonormal basis b; real polynomial p homogeneous of degree n+2; the analytic basisLaplacian of y -> eval(b.toBasis.repr y,p) vanishes at every vector. Natural n and dimension may be zero; zero polynomial allowed.",
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
-    "proof_status": "PENDING BUILD",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/trace-laplacian/build.log",
     "axiom_report": "evidence/trace-laplacian/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."

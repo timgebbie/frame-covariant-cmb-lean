@@ -1,6 +1,31 @@
-# Six-part audit — v1.3.14
+# Six-part audit — v1.3.15
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 137 exported theorems passed cloud run [41061408233](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41061408233) at 9bb392e084846b7abbded6f25aea0f989fc65cf4. The previous 129 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+The analytic trace–Laplacian bridge is proved for every symmetric input rank m at least two: the Laplacian of the diagonal polynomial equals m(m−1) times the diagonal of its metric trace. The Laplacian is defined independently by a finite sum of actual iterated Frechet derivatives in an orthonormal basis. The second-directional-derivative formula and basis independence are proved. Metric trace vanishes exactly when this analytic Laplacian vanishes at every vector.
+
+Symmetric tensors and their metric traces are unchanged by slot permutations; the evaluation theorem transports the remaining tuple with the permuted contracted pair. Every homogeneous coordinate polynomial of degree at least two whose analytic Laplacian vanishes has a unique symmetric trace-free representative in the chosen orthonormal basis. The zero polynomial and zero-dimensional space are included.
+
+These are analytic tensor-polynomial results. Identification with the formal MvPolynomial partial-derivative Laplacian, explicit low-degree analytic cases, general PSTF projection, sphere analysis and physical transformations remain separate obligations. All eight full claims and 21 complete groups remain uncertified.
+
+## Future situation
+
+Connect formal coordinate-polynomial partial derivatives to the analytic Laplacian and record the degree-zero/one harmonic cases. Then independently construct the arbitrary-rank PSTF projection and prove its contraction identities, followed by intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. The six-milestone forecast remains provisional.
+
+## Current six-part review
+
+1. Statement fidelity: eight results establish symmetric slot-permutation invariance, the analytic second-derivative contraction, trace invariance under slot permutation and its evaluation with transported remaining slots, analytic trace–Laplacian equality, basis independence, trace-free iff analytically harmonic, and unique trace-free representation of homogeneous analytically harmonic polynomials. These support T01 and the derivative infrastructure of T02; full PSTF and sphere identities remain open.
+2. Explicit hypotheses: continuous real-valued multilinear tensors on real normed spaces, with full slot symmetry. Second-derivative and trace results use input rank n+2 for natural n. Metric statements require an actual finite orthonormal basis in a real inner-product space. The trace-free equivalence requires Laplacian vanishing at every vector. Polynomial existence additionally requires homogeneity of degree n+2 and analytic harmonicity of the evaluated coordinate polynomial. Zero dimension and zero polynomial are allowed. No sphere/unit-vector, physical transport or assumed PSTF identity enters.
+3. Axioms and holes: all 137 declarations match both theorem maps and Audit.lean. Only propext, Classical.choice and Quot.sound occur; all previous 129 printed types are unchanged. Proof sources and pinned dependencies match the passing artifact; all five exit codes are zero. Source scans exclude sorry, admit, added axiom and native_decide. The baseline archive, its manifest, workspace files and committed Git blobs were checked. Initial run 41060180425 failed because an independent NormedSpace instance conflicted with the structure supplied by InnerProductSpace. The corrected source scopes the independent instance to the non-metric section. The second run 41060801565 required an explicit constant vector codomain on a permuted Fin.cons tuple. Both failed runs retain original logs, source and artifacts without certification credit.
+4. Definitional fidelity: basisLaplacian is a sum of actual iterated Frechet derivatives along basis vectors. It is not defined by tensor trace. The first-derivative recurrence is differentiated using actual differentiability of a lower-rank tensor diagonal, giving the nonzero rank factor. Summing the diagonal second derivatives gives the existing independently constructed metric trace. Basis independence follows from the proved trace basis independence. Injectivity on symmetric tensors turns global diagonal vanishing into trace-tensor vanishing; the rank factor is proved nonzero. Polynomial representation uses the earlier unique tensor representative and the exact coordinate evaluation identity.
+5. Eight-claim coverage: C1/T01 gains an analytic trace/harmonic correspondence and a unique trace-free representative for homogeneous analytic-harmonic polynomial functions of degree at least two. The mathematical contracted-pair result is expressed by every slot permutation, with remaining slots transported accordingly. All eight primary claims and 21 complete groups remain open. The formal polynomial derivative interface, arbitrary-rank PSTF, sphere and physical obligations remain.
+6. Scope limitations: fderiv is a total Lean operator, so the new generic basisLaplacian definition alone is not a harmonicity criterion for arbitrary nonsmooth functions. All harmonicity theorems here concern smooth tensor-polynomial functions. Formal MvPolynomial partial derivatives are not yet identified with this analytic operator. Explicit degree-zero/one Laplacian results remain to be recorded. No arbitrary-rank PSTF projection, sphere Laplacian/integral or Lorentz/observer transformation is certified. The immutable manuscript and strict self-contained 1+3 formulation remain unchanged; integral_solution.py is outside scope.
+
+## Historical v1.3.14 audit
+
+## Historical v1.3.14 situation
 
 v1.2 is complete; v1.3 remains open. All 129 exported theorems passed cloud run [41058875301](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41058875301) at ad956bf47e53f6d65b98d0e70d66ab21b3d27ded. The previous 122 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -8,11 +33,11 @@ General-rank metric trace is now constructed as a continuous multilinear tensor 
 
 The basis-independence proof uses actual orthonormal expansions for a continuous bilinear map into a real normed space. Applying it to the first two curried tensor slots proves equality of the resulting tensors, rather than only equality of selected components. The trace–Laplacian bridge, arbitrary slot-pair identification, general PSTF projection and sphere/physical obligations remain open. All eight full claims and 21 complete groups remain uncertified.
 
-## Future situation
+## Historical v1.3.14 next step
 
 Prove agreement of contractions in arbitrary slot pairs for symmetric tensors and the general trace–Laplacian relation, then use injectivity to establish trace-free iff harmonic. Independently characterize PSTF projection and its contractions, followed by intrinsic sphere differentiation, normalization integrals and physical transport/observer bridges. The six-milestone forecast remains provisional.
 
-## Current six-part review
+## Historical v1.3.14 review
 
 1. Statement fidelity: seven statements establish orthonormal-basis independence for continuous bilinear contraction, actual tensor metric-trace evaluation, symmetry preservation, basis independence, diagonal evaluation and real linearity. These support the trace portion of T01. The general trace–Laplacian and PSTF identities are not certified.
 2. Explicit hypotheses: V has a real inner product and an actual finite orthonormal basis. Tensor input rank is n+2, output rank n; n and basis dimension may be zero. All tensors are continuous and real-valued. Only symmetry preservation requires SlotSymmetric T. The bilinear basis-independence lemma allows any real normed codomain and does not require a symmetric bilinear map. Supplying a finite basis entails finite dimensionality; it is not an unrecorded assumption.
