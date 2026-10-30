@@ -22,3 +22,4 @@ import CMBLean.MonomialExpansion
 import CMBLean.MonomialSlots
 
 import CMBLean.BasisTransport
+import CMBLean.MetricTrace

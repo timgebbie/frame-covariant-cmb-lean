@@ -286,3 +286,24 @@ import CMBLean
 
 #print CMBLean.basis_polynomial_representatives_agree
 #print axioms CMBLean.basis_polynomial_representatives_agree
+
+#print CMBLean.orthonormal_bilinear_contraction
+#print axioms CMBLean.orthonormal_bilinear_contraction
+
+#print CMBLean.tensor_metric_trace_apply
+#print axioms CMBLean.tensor_metric_trace_apply
+
+#print CMBLean.tensor_metric_trace_symmetric
+#print axioms CMBLean.tensor_metric_trace_symmetric
+
+#print CMBLean.tensor_metric_trace_basis_independent
+#print axioms CMBLean.tensor_metric_trace_basis_independent
+
+#print CMBLean.tensor_metric_trace_diagonal
+#print axioms CMBLean.tensor_metric_trace_diagonal
+
+#print CMBLean.tensor_metric_trace_add
+#print axioms CMBLean.tensor_metric_trace_add
+
+#print CMBLean.tensor_metric_trace_smul
+#print axioms CMBLean.tensor_metric_trace_smul
