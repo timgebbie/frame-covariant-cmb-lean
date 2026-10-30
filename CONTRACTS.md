@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.13
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.14
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-All 21 full group contracts remain open. There are 122 compiled and audited exported theorems. General homogeneous polynomial representation in any chosen finite basis now supports T01, alongside earlier rank-two polynomial, metric trace and PSTF bridges. Full group names above remain specifications rather than compiled declarations.
+All 21 full group contracts remain open. There are 129 compiled and audited exported theorems. General-rank first-pair metric trace and orthonormal-basis independence now support T01, alongside general polynomial representation and earlier rank-two PSTF results. The general trace–Laplacian and arbitrary-rank PSTF bridges remain open. Full group names above remain specifications rather than compiled declarations.
 
 ## Future situation
 
-Establish general-rank metric trace by orthonormal-basis contraction, prove basis independence and the trace–Laplacian relation, then independently characterize PSTF projection and its contractions. Intrinsic sphere derivatives, normalization integrals and physical transport/observer bridges follow under their recorded contracts. The six-milestone forecast remains provisional.
+Prove agreement of contractions in arbitrary slot pairs for symmetric tensors and the general trace–Laplacian relation, then use injectivity to establish trace-free iff harmonic. Independently characterize PSTF projection and its contractions, followed by intrinsic sphere differentiation, normalization integrals and physical transport/observer bridges. The six-milestone forecast remains provisional.

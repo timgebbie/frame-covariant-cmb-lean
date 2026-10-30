@@ -1,6 +1,29 @@
-# Six-part audit — v1.3.13
+# Six-part audit — v1.3.14
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 129 exported theorems passed cloud run [41058875301](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41058875301) at ad956bf47e53f6d65b98d0e70d66ab21b3d27ded. The previous 122 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+General-rank metric trace is now constructed as a continuous multilinear tensor by summing contractions of the first two slots over an actual finite orthonormal basis. Basis independence is proved without requiring slot symmetry. A symmetric input has a symmetric trace; evaluation, diagonal evaluation, additivity and real scalar linearity are proved. For input rank n+2 the output has rank n, including a scalar-valued zero-slot tensor at input rank two. The finite dimension may be zero.
+
+The basis-independence proof uses actual orthonormal expansions for a continuous bilinear map into a real normed space. Applying it to the first two curried tensor slots proves equality of the resulting tensors, rather than only equality of selected components. The trace–Laplacian bridge, arbitrary slot-pair identification, general PSTF projection and sphere/physical obligations remain open. All eight full claims and 21 complete groups remain uncertified.
+
+## Future situation
+
+Prove agreement of contractions in arbitrary slot pairs for symmetric tensors and the general trace–Laplacian relation, then use injectivity to establish trace-free iff harmonic. Independently characterize PSTF projection and its contractions, followed by intrinsic sphere differentiation, normalization integrals and physical transport/observer bridges. The six-milestone forecast remains provisional.
+
+## Current six-part review
+
+1. Statement fidelity: seven statements establish orthonormal-basis independence for continuous bilinear contraction, actual tensor metric-trace evaluation, symmetry preservation, basis independence, diagonal evaluation and real linearity. These support the trace portion of T01. The general trace–Laplacian and PSTF identities are not certified.
+2. Explicit hypotheses: V has a real inner product and an actual finite orthonormal basis. Tensor input rank is n+2, output rank n; n and basis dimension may be zero. All tensors are continuous and real-valued. Only symmetry preservation requires SlotSymmetric T. The bilinear basis-independence lemma allows any real normed codomain and does not require a symmetric bilinear map. Supplying a finite basis entails finite dimensionality; it is not an unrecorded assumption.
+3. Axioms and holes: all 129 exported declarations match both maps and Audit.lean. Only propext, Classical.choice and Quot.sound occur; all previous 122 printed types are unchanged. Sources and pins match the passing artifact and all five exit codes are zero. The source scan excludes sorry, admit, added axiom and native_decide. The v1.3.13 recovery archive, every manifest entry and all baseline Git blobs were verified. Initial run 41058271518 failed because field notation selected a finite-dimensional conversion of the currying equivalence. The correction uses the existing continuous linear isometry; theorem statements are unchanged. Its original logs, source and artifact are retained without proof credit.
+4. Definitional fidelity: tensorMetricTrace is the finite sum of actual double curryLeft contractions. Its codomain is the space of continuous multilinear maps in the remaining n slots. Basis independence follows by expanding one slot in the second orthonormal basis, interchanging finite sums and reconstructing the other vector in the first basis. Real inner-product symmetry is used explicitly. The continuous currying equivalence supplies the tensor-valued bilinear map; no desired trace equality is assumed. Symmetry follows by two proved fixed-slot symmetry reductions and finite-sum closure.
+5. Eight-claim coverage: C1/T01 gains basis-independent first-pair metric trace for every input rank at least two. General polynomial representation remains available from v1.3.13. All eight primary claims and 21 full groups remain open. Harmonic/STF identification, arbitrary-rank PSTF, sphere and physical obligations remain.
+6. Scope limitations: the metric is the positive-definite spatial inner product, not the spacetime Lorentzian metric. Independence of the contracted slot pair for symmetric tensors remains to be stated and proved. No general trace–Laplacian identity, trace-free/harmonic equivalence, arbitrary-rank PSTF projection, sphere integral or observer/threading transformation is asserted. The frozen manuscript and strict self-contained 1+3 formulation remain unchanged; integral_solution.py remains outside proof scope.
+
+## Historical v1.3.13 audit
+
+## Historical v1.3.13 situation
 
 v1.2 is complete; v1.3 remains open. All 122 exported theorems passed cloud run [41014592300](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41014592300) at 15a3027023f6f0c8eddeb2f8f307d4910449c1f8. The previous 116 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -8,11 +31,11 @@ Homogeneous polynomial representation now extends to any real normed vector spac
 
 The construction pulls the coordinate tensor back through the basis's continuous coordinate equivalence. Pullback evaluation and preservation of symmetry are proved. Two symmetric tensors agree exactly when their polynomial representations in two chosen finite bases evaluate equally at every vector. This is algebraic basis compatibility; physical observer/threading transformations retain their separate contracts. All eight full claims and 21 complete groups remain uncertified.
 
-## Future situation
+## Historical v1.3.13 next step
 
 Establish general-rank metric trace by orthonormal-basis contraction, prove basis independence and the trace–Laplacian relation, then independently characterize PSTF projection and its contractions. Intrinsic sphere derivatives, normalization integrals and physical transport/observer bridges follow under their recorded contracts. The six-milestone forecast remains provisional.
 
-## Current six-part review
+## Historical v1.3.13 review
 
 1. Statement fidelity: six results prove slotwise pullback evaluation, diagonal evaluation and symmetry preservation, unique symmetric tensor representation of homogeneous polynomials in any chosen finite basis, and equality of symmetric tensors from evaluations in two bases. They support T01/equation (23) representation infrastructure. Full PSTF contraction remains unproved.
 2. Explicit hypotheses: real normed spaces, continuous real-valued multilinear tensors and natural rank including zero. Pullback requires a continuous linear map; symmetry preservation requires a symmetric input. Reconstruction requires an actual finite basis and a homogeneous real polynomial. The finite basis supplies finite dimensionality. The two-basis agreement theorem compares symmetric tensors on the same space at every vector. No orthonormality, inner product, positive dimension, nonzero polynomial, unit vector or trace-free premise is required.
