@@ -34,7 +34,7 @@ theorem polynomial_linear_eval_hasFDerivAt {d : â„•} (p : MvPolynomial (Fin d) â
           ContinuousLinearMap.sum_apply, ContinuousLinearMap.add_apply,
           ContinuousLinearMap.smul_apply, smul_eq_mul]
         simp [Finset.sum_add_distrib, Finset.sum_mul,
-          Finset.mul_sum, add_mul, mul_add, mul_comm, mul_left_comm, mul_assoc]
+          Finset.mul_sum, add_mul, mul_add, mul_comm, mul_left_comm, mul_assoc, add_comm]
       rw [hd]
       simpa only [eval_mul, eval_X] using hp.mul (L j).hasFDerivAt
 end Normed
