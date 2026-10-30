@@ -51,7 +51,7 @@ theorem tensor_metric_trace_permuted_apply {n d : ℕ}
     (b : OrthonormalBasis (Fin d) ℝ V)
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => V) ℝ)
     (hT : SlotSymmetric T) (s : Equiv.Perm (Fin (n + 2))) (x : Fin n → V) :
-    (∑ i, T (fun j => (Fin.cons (b i) (Fin.cons (b i) x)) (s j))) =
+    (∑ i, T (fun j => (Fin.cons (b i) (Fin.cons (b i) x) : Fin (n + 2) → V) (s j))) =
       tensorMetricTrace b T x := by
   rw [tensor_metric_trace_apply]
   apply Finset.sum_congr rfl
