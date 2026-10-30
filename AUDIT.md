@@ -1,6 +1,29 @@
-# Six-part audit — v1.3.12
+# Six-part audit — v1.3.13
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 122 exported theorems passed cloud run [41014592300](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41014592300) at 15a3027023f6f0c8eddeb2f8f307d4910449c1f8. The previous 116 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+Homogeneous polynomial representation now extends to any real normed vector space supplied with a finite basis. Every homogeneous polynomial of degree n in that basis has a unique symmetric continuous n-linear representative, both by diagonal evaluation and by tensorPolynomial equality. The dimension and rank may be zero, and the zero polynomial is included. Orthonormality is not required.
+
+The construction pulls the coordinate tensor back through the basis's continuous coordinate equivalence. Pullback evaluation and preservation of symmetry are proved. Two symmetric tensors agree exactly when their polynomial representations in two chosen finite bases evaluate equally at every vector. This is algebraic basis compatibility; physical observer/threading transformations retain their separate contracts. All eight full claims and 21 complete groups remain uncertified.
+
+## Future situation
+
+Establish general-rank metric trace by orthonormal-basis contraction, prove basis independence and the trace–Laplacian relation, then independently characterize PSTF projection and its contractions. Intrinsic sphere derivatives, normalization integrals and physical transport/observer bridges follow under their recorded contracts. The six-milestone forecast remains provisional.
+
+## Current six-part review
+
+1. Statement fidelity: six results prove slotwise pullback evaluation, diagonal evaluation and symmetry preservation, unique symmetric tensor representation of homogeneous polynomials in any chosen finite basis, and equality of symmetric tensors from evaluations in two bases. They support T01/equation (23) representation infrastructure. Full PSTF contraction remains unproved.
+2. Explicit hypotheses: real normed spaces, continuous real-valued multilinear tensors and natural rank including zero. Pullback requires a continuous linear map; symmetry preservation requires a symmetric input. Reconstruction requires an actual finite basis and a homogeneous real polynomial. The finite basis supplies finite dimensionality. The two-basis agreement theorem compares symmetric tensors on the same space at every vector. No orthonormality, inner product, positive dimension, nonzero polynomial, unit vector or trace-free premise is required.
+3. Axioms and holes: all 122 exported declarations match maps and Audit.lean. Only propext, Classical.choice and Quot.sound occur; all previous 116 printed types are unchanged. Sources and pins match the passing artifact; all five exit codes are zero. The source scan excludes sorry, admit, added axiom and native_decide. The restored v1.3.12 archive and every manifest entry were verified; the restored source repository matches every blob in the source commit's Git tree. No failed v1.3.13 run occurred; historical failed-run evidence remains in the unchanged previous bundle.
+4. Definitional fidelity: tensorPullback is mathlib's actual compContinuousLinearMap applied to every slot. The coordinate tensor from v1.3.12 is pulled back through Basis.equivFunL. The diagonal identity follows from the proved pullback evaluation law. Polynomial equality uses actual basis coordinates, polynomial extensionality and the inverse coordinate equivalence. Existing arbitrary-rank diagonal/polynomial injectivity gives uniqueness. Two-basis agreement reduces both evaluations to the same intrinsic diagonal. Classical noncomputable existence is retained; no executable coefficient algorithm or metric identity is claimed.
+5. Eight-claim coverage: C1/T01 gains general homogeneous polynomial representation on any real normed space with a finite basis. All eight primary claims and 21 full certificate groups remain open. General metric trace, trace/harmonic correspondence, PSTF, sphere and physical obligations remain.
+6. Scope limitations: changing a mathematical basis is distinct from a physical observer/threading transformation. This checkpoint supplies no Lorentz transformation, metric trace, trace-removal projection, sphere integral or transport solution. The frozen manuscript and strict self-contained 1+3 formulation are unchanged; integral_solution.py is outside proof scope.
+
+## Historical v1.3.12 audit
+
+## Historical v1.3.12 situation
 
 v1.2 is complete; v1.3 remains open. All 116 exported theorems passed cloud run [41012646943](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41012646943) at `31bf3bbc41c2958189f1b32ac7d76e538a72cebd`. The previous 110 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final sources match the successful artifact and all five build/audit exit codes are zero.
 
@@ -8,11 +31,11 @@ The general homogeneous coordinate-polynomial existence bridge is now proved. Fo
 
 The construction uses one slot per coordinate occurrence, proves the slot count and product identity, reindexes by Fin n, and applies the verified finite product-sum construction. This establishes symmetric polynomial representation, not trace-freeness or a full PSTF identity. All eight full claims and 21 complete groups remain uncertified.
 
-## Future situation
+## Historical v1.3.12 next step
 
 Transport the coordinate construction to arbitrary finite-dimensional normed rest spaces and chosen bases, then establish general-rank basis-independent trace/Laplacian, independently characterized PSTF, contractions and sphere/physical bridges. The six-milestone forecast remains provisional.
 
-## Current six-part review
+## Historical v1.3.12 review
 
 1. Statement fidelity: six results establish monomial slot cardinality, slot product evaluation, reindexing to Fin n, finite homogeneous coordinate products and unique symmetric tensor existence for both diagonal and polynomial equality. They support T01/equation (23) infrastructure; the full PSTF contraction is not certified.
 2. Explicit hypotheses: real coefficients, finite coordinate dimension d, natural rank n; both may be zero. Homogeneity is required for the three polynomial construction statements; monomial_fin_factors requires degree n. The tensor domain is Fin d → ℝ with its normed-space structure and the standard coordinate basis. No nonzero polynomial or positive-dimension assumption.

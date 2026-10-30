@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.12
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.13
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-116 exported statements compile and pass full axiom review. General homogeneous coordinate-polynomial representation supports T01. All 21 full contracts remain open; specifications are unchanged.
+All 21 full group contracts remain open. There are 122 compiled and audited exported theorems. General homogeneous polynomial representation in any chosen finite basis now supports T01, alongside earlier rank-two polynomial, metric trace and PSTF bridges. Full group names above remain specifications rather than compiled declarations.
 
 ## Future situation
 
-Transport the coordinate construction to arbitrary finite-dimensional normed rest spaces and chosen bases, then establish general-rank basis-independent trace/Laplacian, independently characterized PSTF, contractions and sphere/physical bridges. The six-milestone forecast remains provisional.
+Establish general-rank metric trace by orthonormal-basis contraction, prove basis independence and the trace–Laplacian relation, then independently characterize PSTF projection and its contractions. Intrinsic sphere derivatives, normalization integrals and physical transport/observer bridges follow under their recorded contracts. The six-milestone forecast remains provisional.
