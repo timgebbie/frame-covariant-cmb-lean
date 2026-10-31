@@ -442,3 +442,30 @@ import CMBLean
 
 #print CMBLean.tensor_pstf_contraction
 #print axioms CMBLean.tensor_pstf_contraction
+
+#print CMBLean.tensor_rank_two_coordinates
+#print axioms CMBLean.tensor_rank_two_coordinates
+
+#print CMBLean.tensor_rank_two_pairing
+#print axioms CMBLean.tensor_rank_two_pairing
+
+#print CMBLean.tensor_rank_two_metric_trace
+#print axioms CMBLean.tensor_rank_two_metric_trace
+
+#print CMBLean.tensor_rank_two_trace_zero_iff
+#print axioms CMBLean.tensor_rank_two_trace_zero_iff
+
+#print CMBLean.tensor_rank_two_stf_iff
+#print axioms CMBLean.tensor_rank_two_stf_iff
+
+#print CMBLean.tensor_pstf_rank_two_agrees
+#print axioms CMBLean.tensor_pstf_rank_two_agrees
+
+#print CMBLean.tensor_pstf_rank_two_components
+#print axioms CMBLean.tensor_pstf_rank_two_components
+
+#print CMBLean.matrix_tensor_pstf_apply
+#print axioms CMBLean.matrix_tensor_pstf_apply
+
+#print CMBLean.tensor_pstf_rank_two_apply
+#print axioms CMBLean.tensor_pstf_rank_two_apply
