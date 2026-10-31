@@ -47,3 +47,7 @@ All-rank component reconstruction and tensor transport of the STF projection are
 ## Checkpoint update — v1.3.19
 
 Basis independence of the all-rank tensor STF projection and its intrinsic fixed-point characterization are established. Rank-two compatibility and raising coefficients remain. The rough 20% overall work estimate (15–25% range) remains unchanged; the historical hours forecast is not freshly revised. All eight full claims and 21 complete groups remain open.
+
+## Checkpoint update — v1.3.20 (31 October 2026)
+
+Rank-two compatibility and the explicit metric-subtraction formula are established. General raising coefficients, sphere calculus and normalization integrals remain. The rough overall work estimate remains 20% (broad 15–25% range, low confidence). The historical active-hours forecast is not freshly revised. All eight full claims and 21 complete groups remain open.

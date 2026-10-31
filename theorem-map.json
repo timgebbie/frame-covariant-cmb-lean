@@ -12,8 +12,8 @@
     "definition_restrictions": "Arithmetic of a displayed Table I row only; no PSTF derivation",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Arithmetic of a displayed Table I row only; no PSTF derivation"
   },
   {
@@ -29,8 +29,8 @@
     "definition_restrictions": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Euler identity only; no tensor, sphere derivative, or infinite-sum bridge"
   },
   {
@@ -46,8 +46,8 @@
     "definition_restrictions": "Finite coefficient before averaging; no analytic expansion bound",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Finite coefficient before averaging; no analytic expansion bound"
   },
   {
@@ -63,8 +63,8 @@
     "definition_restrictions": "Moment substitution only; no proof these are circle averages",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Moment substitution only; no proof these are circle averages"
   },
   {
@@ -80,8 +80,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -97,8 +97,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -114,8 +114,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -131,8 +131,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -148,8 +148,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -165,8 +165,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -182,8 +182,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -199,8 +199,8 @@
     "definition_restrictions": "No PSTF representation, analytic derivative, sphere restriction, or infinite series bridge",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T02 supporting infrastructure only; complete T01-T05 and C1 remain open"
   },
   {
@@ -216,8 +216,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -233,8 +233,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -250,8 +250,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -267,8 +267,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -284,8 +284,8 @@
     "definition_restrictions": "No symmetric-slot reduction, coordinate-polynomial equivalence, PSTF bridge or intrinsic sphere quotient",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic ambient derivative only; T01 and full T02 open"
   },
   {
@@ -301,8 +301,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -318,8 +318,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -335,8 +335,8 @@
     "definition_restrictions": "Ordinary slot symmetry; no trace-free or PSTF correspondence assumed",
     "normalisation_bridge": "not established",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No polynomial reconstruction, trace, sphere quotient or PSTF normalisation"
   },
   {
@@ -352,8 +352,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -369,8 +369,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -386,8 +386,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -403,8 +403,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -420,8 +420,8 @@
     "definition_restrictions": "Explicit finite coordinate expansion; evaluation and homogeneity proved. Basis compatibility concerns evaluated values. No polarization injectivity or surjectivity/reconstruction theorem yet.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Arbitrary finite-rank forward tensor-to-polynomial bridge only; full T01 open."
   },
   {
@@ -437,8 +437,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -454,8 +454,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -471,8 +471,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -488,8 +488,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -505,8 +505,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -522,8 +522,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -539,8 +539,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -556,8 +556,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -573,8 +573,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -590,8 +590,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -607,8 +607,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "Derived rank-two norm 2/3 for unit input; no general beta_n or sphere integral.",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -624,8 +624,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -641,8 +641,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -658,8 +658,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -675,8 +675,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -692,8 +692,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -709,8 +709,8 @@
     "definition_restrictions": "Euclidean rest-space rank-two matrices. Independent symmetry and trace conditions; explicit construction proved to satisfy the unique orthogonal projection property. Orthogonal matrix equivariance proved. No arbitrary-rank PSTF or spacetime construction.",
     "normalisation_bridge": "not established at arbitrary rank",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two supporting T01 case only; general rank, angular integration and analytic/sphere bridges open."
   },
   {
@@ -726,8 +726,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -743,8 +743,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -760,8 +760,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -777,8 +777,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -794,8 +794,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -811,8 +811,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -828,8 +828,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -845,8 +845,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -862,8 +862,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -879,8 +879,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -896,8 +896,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -913,8 +913,8 @@
     "definition_restrictions": "EuclideanSpace real Fin 3; continuous bilinear tensors; standard orthonormal basis; no arbitrary-rank reconstruction",
     "normalisation_bridge": "Uses independently constructed rank-two matrix projection; no arbitrary-rank normalization",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; general T01/T02 and all primary claims open"
   },
   {
@@ -930,8 +930,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -947,8 +947,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -964,8 +964,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -981,8 +981,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -998,8 +998,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1015,8 +1015,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1032,8 +1032,8 @@
     "definition_restrictions": "Symmetry is explicit; rank-two inverse on tensor images. Surjectivity onto all degree-two homogeneous polynomials is proved separately in QuadraticEquivalence; arbitrary-rank reconstruction remains open.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1049,8 +1049,8 @@
     "definition_restrictions": "Nonzero skew-matrix counterexample demonstrates failure of injectivity without symmetry; not a positive reconstruction theorem.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank two only; full T01 and all primary claims open"
   },
   {
@@ -1066,8 +1066,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1083,8 +1083,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1100,8 +1100,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1117,8 +1117,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1134,8 +1134,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1151,8 +1151,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1168,8 +1168,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1185,8 +1185,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1202,8 +1202,8 @@
     "definition_restrictions": "Real three-coordinate homogeneous polynomials of degree two; arbitrary-rank equivalence and physical observer transformations remain open",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 support only; full T01 and all eight primary claims remain open"
   },
   {
@@ -1219,8 +1219,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1236,8 +1236,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1253,8 +1253,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1270,8 +1270,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1287,8 +1287,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1304,8 +1304,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1321,8 +1321,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1338,8 +1338,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1355,8 +1355,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1372,8 +1372,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1389,8 +1389,8 @@
     "definition_restrictions": "Orthonormal bases of EuclideanSpace real Fin 3; continuous bilinear tensors; not Lorentz/threading transformations or arbitrary tensor rank",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two T01 basis-independence support only; full T01 and all eight claims remain open"
   },
   {
@@ -1406,8 +1406,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1423,8 +1423,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1440,8 +1440,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1457,8 +1457,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1474,8 +1474,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1491,8 +1491,8 @@
     "definition_restrictions": "Existing continuous multilinear tensors and ordinary slot permutation symmetry; no PSTF assumptions.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Injectivity only, not surjectivity, trace/PSTF or sphere bridge."
   },
   {
@@ -1508,8 +1508,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1525,8 +1525,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1542,8 +1542,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1559,8 +1559,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1576,8 +1576,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1593,8 +1593,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1610,8 +1610,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1627,8 +1627,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1644,8 +1644,8 @@
     "definition_restrictions": "tensorSymmetrize is the arithmetic average over every slot permutation. productTensor uses the product multilinear map composed with the given continuous linear forms. Neither is a PSTF projection.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "No arbitrary homogeneous-polynomial surjectivity, general trace/PSTF or sphere certificate."
   },
   {
@@ -1661,8 +1661,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1678,8 +1678,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1695,8 +1695,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1712,8 +1712,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1729,8 +1729,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1746,8 +1746,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1763,8 +1763,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1780,8 +1780,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1797,8 +1797,8 @@
     "definition_restrictions": "symmetricProductSum is a finite linear combination of explicitly symmetrised product tensors.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Full homogeneous-polynomial coefficient expansion, general trace/PSTF and sphere bridges remain open."
   },
   {
@@ -1814,8 +1814,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1831,8 +1831,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1848,8 +1848,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1865,8 +1865,8 @@
     "definition_restrictions": "Finite coefficient expansion in coordinate monomials; no enumeration of powers into n slots or tensor existence from arbitrary homogeneous input.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General polynomial-to-tensor existence, trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1882,8 +1882,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1899,8 +1899,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1916,8 +1916,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1933,8 +1933,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1950,8 +1950,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1967,8 +1967,8 @@
     "definition_restrictions": "Symmetric continuous multilinear tensors on the real coordinate space Fin d -> Real. No trace-free premise or metric-dependent PSTF identity.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General homogeneous coordinate-polynomial representation only; trace/PSTF and sphere/physical bridges remain open."
   },
   {
@@ -1984,8 +1984,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2001,8 +2001,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2018,8 +2018,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2035,8 +2035,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2052,8 +2052,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2069,8 +2069,8 @@
     "definition_restrictions": "tensorPullback is actual compContinuousLinearMap in every slot. Reconstruction uses the continuous coordinate equivalence of the chosen finite basis. No metric, orthonormality, trace-free or physical frame-map identification is assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "General symmetric polynomial representation and compatibility only; general trace/PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2086,8 +2086,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2103,8 +2103,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2120,8 +2120,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2137,8 +2137,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2154,8 +2154,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2171,8 +2171,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2188,8 +2188,8 @@
     "definition_restrictions": "Actual sum of first-two-slot contractions through curryLeft; no trace identity or PSTF identity assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Metric trace and basis independence only; trace\u2013Laplacian, arbitrary slot-pair identification, PSTF, sphere and physical bridges remain open."
   },
   {
@@ -2205,8 +2205,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2222,8 +2222,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2239,8 +2239,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2256,8 +2256,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2273,8 +2273,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2290,8 +2290,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2307,8 +2307,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2324,8 +2324,8 @@
     "definition_restrictions": "Laplacian defined by actual iterated Frechet derivatives, not tensor trace. Permutation of contracted slots transports the remaining tuple.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Analytic tensor-polynomial Laplacian and trace-free equivalence for ranks at least two; formal MvPolynomial derivative bridge, general PSTF projection, sphere and physical bridges remain open."
   },
   {
@@ -2341,8 +2341,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2358,8 +2358,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2375,8 +2375,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2392,8 +2392,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2409,8 +2409,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2426,8 +2426,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2443,8 +2443,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2460,8 +2460,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2477,8 +2477,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2494,8 +2494,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2511,8 +2511,8 @@
     "definition_restrictions": "Formal coordinateLaplacian is the sum of actual MvPolynomial second partial derivatives. Analytic equality is proved by polynomial induction and differentiation, not assumed.",
     "normalisation_bridge": "No new sphere-normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Ambient finite-polynomial calculus and harmonic tensor representation only. General PSTF projection/contraction, intrinsic sphere analysis, differentiation of an infinite brightness expansion and physical bridges remain open; no full numbered equation is certified."
   },
   {
@@ -2528,8 +2528,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2545,8 +2545,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2562,8 +2562,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2579,8 +2579,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2596,8 +2596,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2613,8 +2613,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2630,8 +2630,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2647,8 +2647,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2664,8 +2664,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2681,8 +2681,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2698,8 +2698,8 @@
     "definition_restrictions": "Orthogonal projection onto the subspace independently defined by permutation symmetry and actual coordinate metric contractions. Contraction preservation is derived from residual orthogonality.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank finite-coordinate STF projection; tensor transport, orthonormal-basis independence, explicit raising/contraction coefficients, sphere analysis and physical bridges remain open."
   },
   {
@@ -2715,8 +2715,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2732,8 +2732,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2749,8 +2749,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2766,8 +2766,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2783,8 +2783,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2800,8 +2800,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2817,8 +2817,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2834,8 +2834,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2851,8 +2851,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2868,8 +2868,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2885,8 +2885,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2902,8 +2902,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2919,8 +2919,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2936,8 +2936,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2953,8 +2953,8 @@
     "definition_restrictions": "Component extraction evaluates the actual tensor on basis tuples. Reconstruction is the finite sum of products of actual continuous inner-product coordinate forms. The projection is transported through the proved linear equivalence.",
     "normalisation_bridge": "No sphere normalization result",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "All-rank component/tensor reconstruction, component basis-change law and projection in a chosen orthonormal basis. Independence of the projected tensor from that basis, rank-two compatibility, explicit raising coefficients, sphere and physical bridges remain open."
   },
   {
@@ -2970,8 +2970,8 @@
     "definition_restrictions": "Actual component contraction and independently specified STF subspace; no physical transport or sphere integration.",
     "normalisation_bridge": "Full finite component contraction; sphere normalization remains open",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T01 support; rank-two compatibility, raising coefficients and sphere calculus still open."
   },
   {
@@ -2987,8 +2987,8 @@
     "definition_restrictions": "Actual component contraction and independently specified STF subspace; no physical transport or sphere integration.",
     "normalisation_bridge": "Full finite component contraction; sphere normalization remains open",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T01 support; rank-two compatibility, raising coefficients and sphere calculus still open."
   },
   {
@@ -3004,8 +3004,8 @@
     "definition_restrictions": "Actual component contraction and independently specified STF subspace; no physical transport or sphere integration.",
     "normalisation_bridge": "Full finite component contraction; sphere normalization remains open",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T01 support; rank-two compatibility, raising coefficients and sphere calculus still open."
   },
   {
@@ -3021,8 +3021,8 @@
     "definition_restrictions": "Actual component contraction and independently specified STF subspace; no physical transport or sphere integration.",
     "normalisation_bridge": "Full finite component contraction; sphere normalization remains open",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T01 support; rank-two compatibility, raising coefficients and sphere calculus still open."
   },
   {
@@ -3038,8 +3038,8 @@
     "definition_restrictions": "Actual component contraction and independently specified STF subspace; no physical transport or sphere integration.",
     "normalisation_bridge": "Full finite component contraction; sphere normalization remains open",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T01 support; rank-two compatibility, raising coefficients and sphere calculus still open."
   },
   {
@@ -3055,8 +3055,8 @@
     "definition_restrictions": "Actual component contraction and independently specified STF subspace; no physical transport or sphere integration.",
     "normalisation_bridge": "Full finite component contraction; sphere normalization remains open",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T01 support; rank-two compatibility, raising coefficients and sphere calculus still open."
   },
   {
@@ -3072,8 +3072,8 @@
     "definition_restrictions": "Actual component contraction and independently specified STF subspace; no physical transport or sphere integration.",
     "normalisation_bridge": "Full finite component contraction; sphere normalization remains open",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T01 support; rank-two compatibility, raising coefficients and sphere calculus still open."
   },
   {
@@ -3089,8 +3089,8 @@
     "definition_restrictions": "Actual component contraction and independently specified STF subspace; no physical transport or sphere integration.",
     "normalisation_bridge": "Full finite component contraction; sphere normalization remains open",
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
-    "build_log": "evidence/intrinsic-pstf/build.log",
-    "axiom_report": "evidence/intrinsic-pstf/axioms.json",
+    "build_log": "evidence/pstf-compatibility/build.log",
+    "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "T01 support; rank-two compatibility, raising coefficients and sphere calculus still open."
   },
   {
@@ -3101,11 +3101,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: tensor_rank_two_coordinates",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "The general component array at rank two agrees with the earlier matrix component extraction.",
+    "explicit_hypotheses": "Euclidean 3-dimensional real rest space; actual orthonormal basis b; arbitrary continuous real-valued rank-two tensors. Arbitrary coordinate tuple a : Fin 2 -> Fin 3; no symmetry assumption.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."
@@ -3118,11 +3118,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: tensor_rank_two_pairing",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "Complete all-rank component contraction at rank two equals the earlier matrix trace pairing.",
+    "explicit_hypotheses": "Euclidean 3-dimensional real rest space; actual orthonormal basis b; arbitrary continuous real-valued rank-two tensors. Arbitrary tensors T and S; no symmetry, trace or unit-vector assumptions.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."
@@ -3135,11 +3135,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: tensor_rank_two_metric_trace",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "The rank-zero tensor produced by the general metric trace evaluates to the earlier scalar rank-two trace.",
+    "explicit_hypotheses": "Euclidean 3-dimensional real rest space; actual orthonormal basis b; arbitrary continuous real-valued rank-two tensors. Arbitrary empty vector tuple x : Fin 0 -> RestVector; no symmetry assumption.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."
@@ -3152,11 +3152,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: tensor_rank_two_trace_zero_iff",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "Zero general metric trace at rank two is equivalent to zero earlier scalar rank-two trace.",
+    "explicit_hypotheses": "Euclidean 3-dimensional real rest space; actual orthonormal basis b; arbitrary continuous real-valued rank-two tensors. No symmetry assumption.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."
@@ -3169,11 +3169,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: tensor_rank_two_stf_iff",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "The all-rank coordinate STF condition at rank two agrees with actual slot symmetry and zero earlier scalar trace.",
+    "explicit_hypotheses": "Euclidean 3-dimensional real rest space; actual orthonormal basis b; arbitrary continuous real-valued rank-two tensors. Symmetry is part of the equivalence, not an assumed input condition.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."
@@ -3186,11 +3186,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: tensor_pstf_rank_two_agrees",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "The independently constructed all-rank STF projector agrees with the earlier explicit rank-two tensor projector.",
+    "explicit_hypotheses": "Euclidean 3-dimensional real rest space; actual orthonormal basis b; arbitrary continuous real-valued rank-two tensors. Arbitrary input tensor T, including nonsymmetric tensors; no unit-vector assumption.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."
@@ -3203,11 +3203,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: tensor_pstf_rank_two_components",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "Components of the all-rank projected tensor obey the earlier explicit matrix STF formula in every actual orthonormal basis.",
+    "explicit_hypotheses": "Euclidean 3-dimensional real rest space; actual orthonormal basis b; arbitrary continuous real-valued rank-two tensors. Arbitrary input tensor T; components are evaluated in construction basis b, whose choice is already proved immaterial.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."
@@ -3220,11 +3220,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: matrix_tensor_pstf_apply",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "The matrix projector, interpreted as a bilinear tensor, equals half-symmetrization minus one-third trace times the rest-space metric.",
+    "explicit_hypotheses": "Arbitrary real 3x3 matrix A and vector tuple x : Fin 2 -> EuclideanSpace Real (Fin 3); neither symmetry nor unit lengths are assumed.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."
@@ -3237,11 +3237,11 @@
     "paper_label": "eq:plain",
     "equation_number": "23",
     "claim_id": "C1",
-    "statement_scope": "Rank-two compatibility bridge: tensor_pstf_rank_two_apply",
-    "explicit_hypotheses": "Actual orthonormal basis of Euclidean 3-dimensional real rest space; arbitrary continuous bilinear tensors or real 3x3 matrix, and arbitrary vector tuple as displayed. No symmetry or unit-vector hypothesis unless inside an equivalence.",
+    "statement_scope": "The all-rank tensor projector at rank two evaluates as half-symmetrization minus one-third scalar trace times the actual rest-space metric.",
+    "explicit_hypotheses": "Euclidean 3-dimensional real rest space; actual orthonormal basis b; arbitrary continuous real-valued rank-two tensors. Arbitrary vector tuple x; neither symmetry nor unit lengths are assumed. Dimension three supplies the coefficient 1/3.",
     "definition_restrictions": "Links the independently constructed all-rank orthogonal projector and earlier explicit matrix STF projector.",
     "normalisation_bridge": "Exact half-symmetrization and one-third trace subtraction at rank two in three spatial dimensions; sphere normalization remains open.",
-    "proof_status": "PENDING cloud build and printed type/axiom audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/pstf-compatibility/build.log",
     "axiom_report": "evidence/pstf-compatibility/axioms.json",
     "coverage_limits": "Rank-two compatibility only; general raising coefficients, sphere calculus and physical transformations remain open."

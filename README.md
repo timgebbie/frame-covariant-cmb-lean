@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.19 — Intrinsic all-rank STF projection
+Version: v1.3.20 — Rank-two STF compatibility
 
 Formal verification code and evidence for:
 
@@ -18,19 +18,19 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete; v1.3 remains open. All 182 exported theorems passed cloud run [41074985869](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41074985869) at 8b66960b93527f04aea948a326e4fb0db14e1e67. The previous 174 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+v1.2 is complete; v1.3 remains open. All 191 exported theorems passed cloud run [41174698472](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41174698472) at fae418a33d7365738b49bf1ee7cee625f0022268. All previous 182 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur transitively. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
-The all-rank tensor STF projection is now proved independent of the actual finite orthonormal basis used to construct it. Complete component contraction of arbitrary tensors is basis-independent. For symmetric tensors of rank n+2, the every-pair component trace-free condition is equivalent to vanishing actual metric trace. These establish basis independence of the STF subspace, and orthogonal-projection uniqueness proves equality of the projected tensors.
+The intrinsic all-rank STF projector is now proved to agree at rank two with the earlier independently constructed three-dimensional matrix projector. General component extraction, complete tensor contraction and metric trace are linked exactly to the earlier matrix components, matrix trace pairing and scalar trace. The rank-zero output of the metric trace is treated as an actual zero-slot multilinear tensor; its value is the earlier scalar trace.
 
-At rank n+2 the tensors fixed by the projector are exactly the slot-symmetric tensors with vanishing metric trace. The rank-zero and rank-one identity from v1.3.18 covers the low-rank cases. The residual is orthogonal to every fixed tensor, and projection preserves contraction against such tensors in every orthonormal basis. Natural rank and dimensions may be zero; no sphere or physical hypotheses are assumed.
+For an arbitrary rank-two tensor and arbitrary vector tuple, the projector is one-half of the sum of the tensor and its transpose, minus one-third of its scalar trace times the actual rest-space inner product. No input symmetry or unit-vector assumption is used. The coefficient 1/3 comes from the three-dimensional rest space. Equality of the two projectors follows from their independent STF range and residual-orthogonality properties via the earlier matrix uniqueness theorem.
 
-Agreement with the earlier rank-two construction, explicit raising coefficients, sphere analysis and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
+Basis independence, intrinsic fixed-point characterization and all-rank contraction remain established. Explicit general-rank raising coefficients, intrinsic sphere calculus, normalization integrals and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, plus rank-two tensor PSTF bridges; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -46,7 +46,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility, raising coefficients and integrals open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; general raising coefficients and integrals open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -255,8 +255,17 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.tensor_pstf_in_fixed_iff` | CMBLean.IntrinsicPSTF | (23) |
 | `CMBLean.tensor_pstf_residual_orthogonal` | CMBLean.IntrinsicPSTF | (23) |
 | `CMBLean.tensor_pstf_contraction` | CMBLean.IntrinsicPSTF | (23) |
+| `CMBLean.tensor_rank_two_coordinates` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.tensor_rank_two_pairing` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.tensor_rank_two_metric_trace` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.tensor_rank_two_trace_zero_iff` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.tensor_rank_two_stf_iff` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.tensor_pstf_rank_two_agrees` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.tensor_pstf_rank_two_components` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.matrix_tensor_pstf_apply` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.tensor_pstf_rank_two_apply` | CMBLean.PSTFCompatibility | (23) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/intrinsic-pstf/exported-types.json), [axioms](evidence/intrinsic-pstf/axioms.json) and [build log](evidence/intrinsic-pstf/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/pstf-compatibility/exported-types.json), [axioms](evidence/pstf-compatibility/axioms.json) and [build log](evidence/pstf-compatibility/build.log) are retained.
 
 ## Scientific boundary
 
@@ -280,7 +289,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Establish agreement of the intrinsic all-rank projection with the earlier rank-two construction. Then derive explicit all-rank contraction/raising identities and intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+Derive explicit general-rank contraction and raising coefficients from the intrinsic STF projector, then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
 
 Six milestones remain, counting partial v1.3. The provisional forecast is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. This includes build/debug and audit time, excludes gaps between sessions, and is not a calendar deadline. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the six-milestone breakdown, dependency caveats and re-estimation gates.
 

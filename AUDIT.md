@@ -1,6 +1,31 @@
-# Six-part audit — v1.3.19
+# Six-part audit — v1.3.20
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 191 exported theorems passed cloud run [41174698472](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41174698472) at fae418a33d7365738b49bf1ee7cee625f0022268. All previous 182 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur transitively. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+The intrinsic all-rank STF projector is now proved to agree at rank two with the earlier independently constructed three-dimensional matrix projector. General component extraction, complete tensor contraction and metric trace are linked exactly to the earlier matrix components, matrix trace pairing and scalar trace. The rank-zero output of the metric trace is treated as an actual zero-slot multilinear tensor; its value is the earlier scalar trace.
+
+For an arbitrary rank-two tensor and arbitrary vector tuple, the projector is one-half of the sum of the tensor and its transpose, minus one-third of its scalar trace times the actual rest-space inner product. No input symmetry or unit-vector assumption is used. The coefficient 1/3 comes from the three-dimensional rest space. Equality of the two projectors follows from their independent STF range and residual-orthogonality properties via the earlier matrix uniqueness theorem.
+
+Basis independence, intrinsic fixed-point characterization and all-rank contraction remain established. Explicit general-rank raising coefficients, intrinsic sphere calculus, normalization integrals and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
+
+## Future situation
+
+Derive explicit general-rank contraction and raising coefficients from the intrinsic STF projector, then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+
+## Current six-part review
+
+1. Statement fidelity: nine new results identify the general rank-two coordinates, pairing and trace with their earlier matrix counterparts, characterize STF membership, prove agreement of the independently constructed projectors, recover projected components, and derive explicit matrix/tensor evaluation formulas.
+2. Explicit hypotheses: the compatibility statements use the actual three-dimensional real Euclidean rest space and finite orthonormal bases. Tensors and matrices may be nonsymmetric; evaluated vectors need not be unit vectors. Symmetry is included only inside the STF equivalence. The general metric trace has rank-zero tensor output and is evaluated on an arbitrary empty tuple. The factor 1/3 is dimension-specific, not an asserted all-dimensional formula.
+3. Axioms and holes: all 191 exports match both theorem maps and Audit.lean. Only propext, Classical.choice and Quot.sound occur transitively. All previous 182 printed types are unchanged; final proof files and pins match the passing artifact. All five exit codes are zero. Project-source scans reject sorry, admit, added axiom and native_decide. The saved v1.3.19 ZIP was restored after the working session reset and verified against its original SHA-256, every manifest entry and its unchanged predecessor archive. Failed iterations, if any, retain original logs and artifacts without proof credit: [].
+4. Definitional fidelity: the bijection between two-slot index functions and ordered index pairs identifies the complete component sum with the matrix trace pairing. Evaluating the actual metric trace identifies its rank-zero value with the earlier scalar trace. The intrinsic projector gives symmetric trace-free matrices and residual orthogonality against every matrix STF tensor. The previously proved pstf2_projection_unique then identifies the projector; neither construction is redefined to force equality. The explicit evaluation formula follows from the earlier finite matrix expression and actual rest-space inner product.
+5. Eight-claim coverage: C1/T01 gains an independent consistency check of the all-rank construction against the earlier explicit rank-two formula, including its normalization and metric subtraction. All eight full claims and 21 complete groups remain open. Explicit general-rank raising coefficients and sphere obligations remain.
+6. Scope limitations: these are finite-dimensional rank-two compatibility results. No explicit general-rank trace-subtraction coefficient formula, sphere measure, infinite brightness expansion, photon/Liouville transport or observer/threading transformation is certified. The frozen manuscript and strict self-contained 1+3 formulation are unchanged; integral_solution.py is outside scope.
+
+## Historical v1.3.19 audit
+
+## Historical v1.3.19 situation
 
 v1.2 is complete; v1.3 remains open. All 182 exported theorems passed cloud run [41074985869](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41074985869) at 8b66960b93527f04aea948a326e4fb0db14e1e67. The previous 174 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur in transitive axiom reports. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -10,11 +35,11 @@ At rank n+2 the tensors fixed by the projector are exactly the slot-symmetric te
 
 Agreement with the earlier rank-two construction, explicit raising coefficients, sphere analysis and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
 
-## Future situation
+## Historical v1.3.19 next step
 
 Establish agreement of the intrinsic all-rank projection with the earlier rank-two construction. Then derive explicit all-rank contraction/raising identities and intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
 
-## Current six-part review
+## Historical v1.3.19 review
 
 1. Statement fidelity: eight new exported results establish basis-independent complete tensor contraction, its component inner-product representation, equivalence of all-pair component trace vanishing with actual metric trace for symmetric tensors, basis-independent STF membership, equality of projections constructed in different bases, the intrinsic fixed-point criterion, residual orthogonality and contraction preservation.
 2. Explicit hypotheses: actual finite orthonormal bases in a real inner-product space. Input tensors are continuous real-valued multilinear maps. General-rank statements include ranks zero and one and dimension zero. Trace equivalence assumes rank n+2 and SlotSymmetric T; fixed-point equivalence uses rank n+2 and includes symmetry in its conclusion. Residual/contraction statements assume S is fixed by the projection; this is characterized intrinsically by the independent theorem, not introduced as a definition of STF.
