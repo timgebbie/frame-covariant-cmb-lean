@@ -1,6 +1,31 @@
-# Six-part audit — v1.3.20
+# Six-part audit — v1.3.21
 
 ## Current situation
+
+v1.2 is complete; v1.3 remains open. All 201 exported theorems passed cloud run [41402088187](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41402088187) at 5e0e4fb541e6d8db0178d92d8655130e39f7d291. All previous 191 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur transitively. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+
+For a real homogeneous harmonic polynomial p of degree n+1 in three orthonormal coordinates, the explicit polynomial (v dot X)p minus r-squared times D_v p/(2n+3) is homogeneous of degree n+2 and harmonic. The coefficient follows from the proved linear-product Laplacian, commutation of constant directional differentiation with the Laplacian, and the radial-product formula with coefficient 4n+6. Partial derivatives commute in arbitrary finite coordinate dimension.
+
+The construction has an exact evaluation decomposition, including its restriction to unit coordinate vectors. These two evaluation identities are algebraic and do not require homogeneity or harmonicity. For a homogeneous harmonic input, the existing polynomial/tensor correspondence gives a unique symmetric trace-free continuous (n+2)-linear tensor representative in any supplied three-dimensional orthonormal basis.
+
+Equality of this representative with the independently constructed tensor STF projection is not yet proved. The tensor contraction rank factor, intrinsic sphere calculus, normalization integrals and physical transformations remain open. Positive input degree is explicit as n+1; the degree-zero raising boundary is not part of this checkpoint. All eight full claims and 21 complete certificate groups remain uncertified.
+
+## Future situation
+
+Identify the harmonic raising representative with the independently constructed tensor STF projection, derive the tensor contraction rank factor and include the degree-zero raising boundary. Then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+
+## Current six-part review
+
+1. Statement fidelity: ten new exported results prove partial derivative commutation, homogeneity of a constant directional derivative, its commutation with the Laplacian, the linear-product and homogeneous radial-product Laplacians, homogeneity and harmonicity of an explicit raising polynomial, two evaluation decompositions, and its unique symmetric trace-free tensor representative. They support the polynomial infrastructure behind equation (24); they do not yet prove that full tensor identity.
+2. Explicit hypotheses: partial commutation allows any finite dimension. The raising construction and other new results use three real coordinates. The homogeneous input has positive degree n+1, with n any natural number including zero. Harmonicity is required only for harmonic_raise_harmonic and harmonic_raise_unique_tensor; unit length is required only for harmonic_raise_unit_split. The evaluation split is valid even for inhomogeneous/nonharmonic inputs. The unique representative uses an actual OrthonormalBasis (Fin 3) Real V and a real inner-product space. No unit, harmonicity or tensor projection assumption is silently added to the auxiliary statements.
+3. Axioms and holes: all 201 exports match the maps and Audit.lean. Only propext, Classical.choice and Quot.sound occur transitively, including through private supporting lemmas. All previous 191 printed types are unchanged; final proof files and dependency pins match the passing artifact, and all five exit codes are zero. Project source scans reject sorry, admit, added axiom and native_decide. The restored v1.3.20 ZIP matches its recorded checksum and all 279 manifest entries. The first source upload was blocked by automatic review; explicit user authorization was then obtained before upload. Failed builds retain their source artifacts and logs without proof credit: [{'sha256': 'a1890e798a4e496234a6dcaf899e191c18c9e7d48f7904f2769a7be0c99eee1c', 'id': 13121368273, 'run_id': 41401029092, 'job_id': 125132677321, 'source_commit': 'fbee86c1575b90f0443ffa843bdce7e4d1400d19'}, {'sha256': '7b18214174247651de2332bad5fc1f1e04cc8c168dfb1c2e62387bc1c94c39c6', 'id': 13121702046, 'run_id': 41401558520, 'job_id': 125134266920, 'source_commit': '56a092f63cb12f4bd23c3cd4ab01dad7dc9bd6ce'}].
+4. Definitional fidelity: radiusSquared is the sum of the three coordinate squares; linearPolynomial is the actual linear form; constantDirection specializes the existing formal directional derivative to constant components. Derivative product rules and Euler homogeneity give Laplacian(r-squared q) = r-squared Laplacian(q) + (4n+6)q for degree-n q. The nonzero denominator 2n+3 permits cancellation against the 2 D_v p term from the linear product. The independently proved homogeneous harmonic correspondence gives the unique STF representative. harmonicRaise is an explicit polynomial construction, not a redefinition of tensorPSTFIn, and no equality between those constructions is asserted.
+5. Eight-claim coverage: C1/T01 gains the polynomial raising coefficient and a unique STF representative; the tensor projection identification and contraction coefficient are still open. All eight full claims and 21 complete groups remain open. Existing basis-independent all-rank STF and rank-two compatibility results retain their earlier scope.
+6. Scope limitations: no completed tensor raising identity, degree-zero raising boundary, intrinsic sphere derivative, sphere measure/normalization integral, infinite brightness expansion, photon/Liouville transport, observer/threading transformation or numerical spectrum validation. The frozen manuscript and strict self-contained 1+3 formulation are unchanged. The coordinate implementation does not import a gauge-invariant metric transcription; integral_solution.py remains outside scope.
+
+## Historical v1.3.20 audit
+
+## Historical v1.3.20 situation
 
 v1.2 is complete; v1.3 remains open. All 191 exported theorems passed cloud run [41174698472](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41174698472) at fae418a33d7365738b49bf1ee7cee625f0022268. All previous 182 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur transitively. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -10,11 +35,11 @@ For an arbitrary rank-two tensor and arbitrary vector tuple, the projector is on
 
 Basis independence, intrinsic fixed-point characterization and all-rank contraction remain established. Explicit general-rank raising coefficients, intrinsic sphere calculus, normalization integrals and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
 
-## Future situation
+## Historical v1.3.20 next step
 
 Derive explicit general-rank contraction and raising coefficients from the intrinsic STF projector, then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
 
-## Current six-part review
+## Historical v1.3.20 review
 
 1. Statement fidelity: nine new results identify the general rank-two coordinates, pairing and trace with their earlier matrix counterparts, characterize STF membership, prove agreement of the independently constructed projectors, recover projected components, and derive explicit matrix/tensor evaluation formulas.
 2. Explicit hypotheses: the compatibility statements use the actual three-dimensional real Euclidean rest space and finite orthonormal bases. Tensors and matrices may be nonsymmetric; evaluated vectors need not be unit vectors. Symmetry is included only inside the STF equivalence. The general metric trace has rank-zero tensor output and is evaluated on an arbitrary empty tuple. The factor 1/3 is dimension-specific, not an asserted all-dimensional formula.

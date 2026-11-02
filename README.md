@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.20 — Rank-two STF compatibility
+Version: v1.3.21 — Harmonic polynomial raising
 
 Formal verification code and evidence for:
 
@@ -18,19 +18,19 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete; v1.3 remains open. All 191 exported theorems passed cloud run [41174698472](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41174698472) at fae418a33d7365738b49bf1ee7cee625f0022268. All previous 182 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur transitively. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+v1.2 is complete; v1.3 remains open. All 201 exported theorems passed cloud run [41402088187](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41402088187) at 5e0e4fb541e6d8db0178d92d8655130e39f7d291. All previous 191 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur transitively. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
-The intrinsic all-rank STF projector is now proved to agree at rank two with the earlier independently constructed three-dimensional matrix projector. General component extraction, complete tensor contraction and metric trace are linked exactly to the earlier matrix components, matrix trace pairing and scalar trace. The rank-zero output of the metric trace is treated as an actual zero-slot multilinear tensor; its value is the earlier scalar trace.
+For a real homogeneous harmonic polynomial p of degree n+1 in three orthonormal coordinates, the explicit polynomial (v dot X)p minus r-squared times D_v p/(2n+3) is homogeneous of degree n+2 and harmonic. The coefficient follows from the proved linear-product Laplacian, commutation of constant directional differentiation with the Laplacian, and the radial-product formula with coefficient 4n+6. Partial derivatives commute in arbitrary finite coordinate dimension.
 
-For an arbitrary rank-two tensor and arbitrary vector tuple, the projector is one-half of the sum of the tensor and its transpose, minus one-third of its scalar trace times the actual rest-space inner product. No input symmetry or unit-vector assumption is used. The coefficient 1/3 comes from the three-dimensional rest space. Equality of the two projectors follows from their independent STF range and residual-orthogonality properties via the earlier matrix uniqueness theorem.
+The construction has an exact evaluation decomposition, including its restriction to unit coordinate vectors. These two evaluation identities are algebraic and do not require homogeneity or harmonicity. For a homogeneous harmonic input, the existing polynomial/tensor correspondence gives a unique symmetric trace-free continuous (n+2)-linear tensor representative in any supplied three-dimensional orthonormal basis.
 
-Basis independence, intrinsic fixed-point characterization and all-rank contraction remain established. Explicit general-rank raising coefficients, intrinsic sphere calculus, normalization integrals and physical transformations remain open. All eight full claims and 21 complete certificate groups remain uncertified.
+Equality of this representative with the independently constructed tensor STF projection is not yet proved. The tensor contraction rank factor, intrinsic sphere calculus, normalization integrals and physical transformations remain open. Positive input degree is explicit as n+1; the degree-zero raising boundary is not part of this checkpoint. All eight full claims and 21 complete certificate groups remain uncertified.
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic polynomial raising coefficient and unique STF representative; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -46,7 +46,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; general raising coefficients and integrals open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with tensor projection, tensor contraction factor and integrals open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -264,8 +264,18 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.tensor_pstf_rank_two_components` | CMBLean.PSTFCompatibility | (23) |
 | `CMBLean.matrix_tensor_pstf_apply` | CMBLean.PSTFCompatibility | (23) |
 | `CMBLean.tensor_pstf_rank_two_apply` | CMBLean.PSTFCompatibility | (23) |
+| `CMBLean.polynomial_partials_commute` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.constant_direction_homogeneous` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.laplacian_constant_direction` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.laplacian_linear_product` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.laplacian_radius_product` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.harmonic_raise_homogeneous` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.harmonic_raise_harmonic` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.harmonic_raise_eval_split` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.harmonic_raise_unit_split` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.harmonic_raise_unique_tensor` | CMBLean.HarmonicRaising | (24) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/pstf-compatibility/exported-types.json), [axioms](evidence/pstf-compatibility/axioms.json) and [build log](evidence/pstf-compatibility/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/harmonic-raising/exported-types.json), [axioms](evidence/harmonic-raising/axioms.json) and [build log](evidence/harmonic-raising/build.log) are retained.
 
 ## Scientific boundary
 
@@ -289,9 +299,9 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Derive explicit general-rank contraction and raising coefficients from the intrinsic STF projector, then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+Identify the harmonic raising representative with the independently constructed tensor STF projection, derive the tensor contraction rank factor and include the degree-zero raising boundary. Then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
 
-Six milestones remain, counting partial v1.3. The provisional forecast is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. This includes build/debug and audit time, excludes gaps between sessions, and is not a calendar deadline. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the six-milestone breakdown, dependency caveats and re-estimation gates.
+Six milestones remain, counting partial v1.3. The historical forecast from v1.3.8 is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. It has not been freshly measured or reduced by checkpoint count. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the breakdown and re-estimation gates.
 
 ## Contributors
 

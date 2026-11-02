@@ -51,3 +51,7 @@ Basis independence of the all-rank tensor STF projection and its intrinsic fixed
 ## Checkpoint update — v1.3.20 (31 October 2026)
 
 Rank-two compatibility and the explicit metric-subtraction formula are established. General raising coefficients, sphere calculus and normalization integrals remain. The rough overall work estimate remains 20% (broad 15–25% range, low confidence). The historical active-hours forecast is not freshly revised. All eight full claims and 21 complete groups remain open.
+
+## Checkpoint update — 2 November 2026, v1.3.21
+
+The harmonic polynomial raising coefficient and its unique STF representative are established. Equality with the independently constructed tensor projector and the contraction rank factor remain open, followed by sphere and physical obligations. The rough 20% overall work estimate (15–25% range, low confidence) remains unchanged. The historical hours forecast is not freshly revised. All eight full claims and 21 complete groups remain open.
