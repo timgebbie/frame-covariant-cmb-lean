@@ -18,12 +18,15 @@ def constantDirection (v : Fin 3 → ℝ) (p : MvPolynomial (Fin 3) ℝ) :=
 theorem polynomial_partials_commute {d : ℕ} (p : MvPolynomial (Fin d) ℝ)
     (i j : Fin d) : pderiv i (pderiv j p) = pderiv j (pderiv i p) := by
   classical
+  by_cases hij : i = j
+  · subst j
+    rfl
   induction p using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p k hp =>
       by_cases hi : k = i <;> by_cases hj : k = j <;>
-        simp [pderiv_mul, pderiv_X, Pi.single_apply, hi, hj, hp] <;> ring
+        simp [pderiv_mul, pderiv_X, Pi.single_apply, hi, hj, hij, Ne.symm hij, hp] <;> ring
 
 theorem constant_direction_homogeneous (n : ℕ) (v : Fin 3 → ℝ)
     (p : MvPolynomial (Fin 3) ℝ) (hp : p.IsHomogeneous (n + 1)) :
@@ -60,8 +63,11 @@ theorem laplacian_linear_product (v : Fin 3 → ℝ)
 private theorem laplacian_radius_product_raw (p : MvPolynomial (Fin 3) ℝ) :
     coordinateLaplacian (radiusSquared * p) =
       radiusSquared * coordinateLaplacian p + 4 * formalDirection p X + 6 * p := by
+  have htwo (i : Fin 3) : pderiv i (2 : MvPolynomial (Fin 3) ℝ) = 0 := by
+    rw [show (2 : MvPolynomial (Fin 3) ℝ) = C (2 : ℝ) by norm_num]
+    simp
   simp [coordinateLaplacian, radiusSquared, formalDirection,
-    Fin.sum_univ_succ, pderiv_mul, pderiv_pow, map_add]
+    Fin.sum_univ_succ, pderiv_mul, pderiv_pow, map_add, htwo]
   ring
 
 theorem laplacian_radius_product (n : ℕ) (p : MvPolynomial (Fin 3) ℝ)
@@ -85,11 +91,11 @@ theorem harmonic_raise_homogeneous (n : ℕ) (v : Fin 3 → ℝ)
   have hl : (linearPolynomial v).IsHomogeneous 1 := by
     apply IsHomogeneous.sum
     intro i hi
-    exact (isHomogeneous_X i).C_mul (v i)
+    exact (isHomogeneous_X ℝ i).C_mul (v i)
   have hr : radiusSquared.IsHomogeneous 2 := by
     apply IsHomogeneous.sum
     intro i hi
-    exact (isHomogeneous_X i).pow 2
+    exact (isHomogeneous_X ℝ i).pow 2
   unfold harmonicRaise
   apply IsHomogeneous.sub
   · simpa [Nat.add_comm, Nat.add_left_comm, Nat.add_assoc] using hl.mul hp
