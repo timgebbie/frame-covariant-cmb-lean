@@ -64,7 +64,7 @@ private theorem laplacian_radius_product_raw (p : MvPolynomial (Fin 3) ℝ) :
     coordinateLaplacian (radiusSquared * p) =
       radiusSquared * coordinateLaplacian p + 4 * formalDirection p X + 6 * p := by
   have htwo (i : Fin 3) : pderiv i (2 : MvPolynomial (Fin 3) ℝ) = 0 := by
-    rw [show (2 : MvPolynomial (Fin 3) ℝ) = C (2 : ℝ) by norm_num]
+    rw [show (2 : MvPolynomial (Fin 3) ℝ) = C (2 : ℝ) by simp only [map_ofNat]]
     simp
   simp [coordinateLaplacian, radiusSquared, formalDirection,
     Fin.sum_univ_succ, pderiv_mul, pderiv_pow, map_add, htwo]
