@@ -469,3 +469,33 @@ import CMBLean
 
 #print CMBLean.tensor_pstf_rank_two_apply
 #print axioms CMBLean.tensor_pstf_rank_two_apply
+
+#print CMBLean.polynomial_partials_commute
+#print axioms CMBLean.polynomial_partials_commute
+
+#print CMBLean.constant_direction_homogeneous
+#print axioms CMBLean.constant_direction_homogeneous
+
+#print CMBLean.laplacian_constant_direction
+#print axioms CMBLean.laplacian_constant_direction
+
+#print CMBLean.laplacian_linear_product
+#print axioms CMBLean.laplacian_linear_product
+
+#print CMBLean.laplacian_radius_product
+#print axioms CMBLean.laplacian_radius_product
+
+#print CMBLean.harmonic_raise_homogeneous
+#print axioms CMBLean.harmonic_raise_homogeneous
+
+#print CMBLean.harmonic_raise_harmonic
+#print axioms CMBLean.harmonic_raise_harmonic
+
+#print CMBLean.harmonic_raise_eval_split
+#print axioms CMBLean.harmonic_raise_eval_split
+
+#print CMBLean.harmonic_raise_unit_split
+#print axioms CMBLean.harmonic_raise_unit_split
+
+#print CMBLean.harmonic_raise_unique_tensor
+#print axioms CMBLean.harmonic_raise_unique_tensor
