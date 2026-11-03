@@ -499,3 +499,33 @@ import CMBLean
 
 #print CMBLean.harmonic_raise_unique_tensor
 #print axioms CMBLean.harmonic_raise_unique_tensor
+
+#print CMBLean.harmonic_raise_projector_polynomial
+#print axioms CMBLean.harmonic_raise_projector_polynomial
+
+#print CMBLean.harmonic_raise_projector_exists
+#print axioms CMBLean.harmonic_raise_projector_exists
+
+#print CMBLean.tensor_metric_insert_components
+#print axioms CMBLean.tensor_metric_insert_components
+
+#print CMBLean.tensor_metric_insert_pairing
+#print axioms CMBLean.tensor_metric_insert_pairing
+
+#print CMBLean.tensor_metric_insert_tracefree_pairing
+#print axioms CMBLean.tensor_metric_insert_tracefree_pairing
+
+#print CMBLean.tensor_metric_insert_apply
+#print axioms CMBLean.tensor_metric_insert_apply
+
+#print CMBLean.tensor_symmetrize_pairing
+#print axioms CMBLean.tensor_symmetrize_pairing
+
+#print CMBLean.tensor_symmetrized_metric_insert_tracefree_pairing
+#print axioms CMBLean.tensor_symmetrized_metric_insert_tracefree_pairing
+
+#print CMBLean.tensor_pstf_unique
+#print axioms CMBLean.tensor_pstf_unique
+
+#print CMBLean.tensor_pstf_eq_of_metric_correction
+#print axioms CMBLean.tensor_pstf_eq_of_metric_correction

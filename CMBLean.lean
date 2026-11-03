@@ -30,3 +30,5 @@ import CMBLean.TensorCoordinates
 import CMBLean.IntrinsicPSTF
 import CMBLean.PSTFCompatibility
 import CMBLean.HarmonicRaising
+import CMBLean.MetricInsertion
+import CMBLean.HarmonicProjection

@@ -2,6 +2,8 @@
 
 Version: v1.3.21 — Harmonic polynomial raising
 
+Unreleased working changes: ten recovered metric-insertion and harmonic-projection exports are awaiting fresh cloud verification toward v1.3.22. No v1.3.22 Release or DR is declared. The 201-export checkpoint below remains the verified baseline. See SOURCE-RECOVERY.md.
+
 Formal verification code and evidence for:
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
