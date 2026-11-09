@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.23 — STF contraction rank factor and degree-zero boundary
+Version: v1.3.24 — Tangent derivatives of sphere restrictions
 
 Formal verification code and evidence for:
 
@@ -18,13 +18,11 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-In three-dimensional real rest space, a symmetric tensor T of rank l=n+1 has directional derivative l times its single-slot evaluation. For harmonic input and a symmetric representative A of the linear product, the independent STF projection satisfies
-`diagonal(STF(A))(x) = inner(K,x) diagonal(T)(x) - [l/(2l+1)] inner(x,x) T(K,x,...,x)`.
-The vectors K and x are arbitrary. For homogeneous degree-zero polynomial input the directional derivative vanishes and the linear product is homogeneous of degree one and harmonic.
+At a unit vector e, two real-valued functions differentiable at e and equal on the unit sphere have equal Fréchet derivatives on each v orthogonal to e. A rational curve remains on the sphere and has initial velocity v. Applying the chain rule along this curve proves extension independence, including for the screen projection of any K. This supports the intrinsic interpretation of equation (26) in T02.
 
-All 217 supporting theorems passed [cloud run 42614322432](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42614322432) at `e5e97d5c4bbc2c28af3d5e9b632705bf8e5a2d24`. The 211 previous printed types agree after whitespace normalization. All 217 printed types, axiom reports and theorem-map entries correspond. All five exit codes are zero; the only reported axioms are propext, Classical.choice and Quot.sound.
+All 221 supporting exports passed [cloud run 42616478390](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42616478390) at `cd2590305b516363a6310b1470c7d2288e6a01c0`. The previous 217 printed types agree after whitespace normalization. All 221 names match across printed types, equation map and transitive axiom reports. All five exit codes are zero; the only axioms reported are propext, Classical.choice and Quot.sound.
 
-All eight full claims and 21 full certificate groups remain open.
+All eight full claims and 21 groups remain open.
 
 ### Eight primary claims
 
@@ -47,7 +45,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
 | T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; angular integrals open |
-| T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
+| T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; extension independence on the sphere compiled; full angular reductions open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
@@ -290,8 +288,12 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.linear_product_degree_zero_homogeneous` | CMBLean.RaisingRankFactor | (24) |
 | `CMBLean.linear_product_degree_zero_harmonic` | CMBLean.RaisingRankFactor | (24) |
 | `CMBLean.tensor_raise_projector_rank_factor` | CMBLean.RaisingRankFactor | (24) |
+| `CMBLean.sphere_tangent_curve_unit` | CMBLean.SphereRestriction | (26) |
+| `CMBLean.sphere_tangent_curve_velocity` | CMBLean.SphereRestriction | (26) |
+| `CMBLean.sphere_restriction_tangent_derivative` | CMBLean.SphereRestriction | (26) |
+| `CMBLean.sphere_restriction_screen_derivative` | CMBLean.SphereRestriction | (26) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/raising-rank-factor/exported-types.json), [axioms](evidence/raising-rank-factor/axioms.json) and [build log](evidence/raising-rank-factor/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/sphere-restriction/exported-types.json), [axioms](evidence/sphere-restriction/axioms.json) and [build log](evidence/sphere-restriction/build.log) are retained.
 
 ## Scientific boundary
 
@@ -315,7 +317,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Establish intrinsic differentiation on the unit sphere (T02): prove that the tangent derivative is independent of the ambient extension. Derive the angular reductions and normalization integrals. Keep the T00 physical energy-integration prerequisite for full hierarchy and sign credit.
+Apply extension independence to the symmetric tensor diagonal to obtain the intrinsic angular derivative formula. Then derive the acceleration, general STF shear and rotation reductions and the normalization integrals. T00 remains a prerequisite for full physical hierarchy credit.
 
 Six milestones remain, counting partial v1.3. The historical forecast from v1.3.8 is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. It has not been freshly measured or reduced by checkpoint count. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the breakdown and re-estimation gates.
 

@@ -1,6 +1,25 @@
-# Six-part audit — v1.3.23
+# Six-part audit — v1.3.24
 
 ## Current situation
+
+All 221 supporting exports passed [cloud run 42616478390](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42616478390) at `cd2590305b516363a6310b1470c7d2288e6a01c0`. The previous 217 printed types agree after whitespace normalization. All 221 names match across printed types, equation map and transitive axiom reports. All five exit codes are zero; the only axioms reported are propext, Classical.choice and Quot.sound.
+
+At a unit vector e, two real-valued functions differentiable at e and equal on the unit sphere have equal Fréchet derivatives on each v orthogonal to e. A rational curve remains on the sphere and has initial velocity v. Applying the chain rule along this curve proves extension independence, including for the screen projection of any K. This supports the intrinsic interpretation of equation (26) in T02.
+
+1. Statement. Tangent derivatives of differentiable extensions agree at a unit vector when the extensions agree on the sphere.
+2. Definitions. Tangency is orthogonality to e. The screen is the existing orthogonal projection. The rational curve is constructed explicitly.
+3. Hypotheses. Unit e and tangent v ensure the curve has unit norm for every real parameter. Only differentiability at e and equality on the sphere enter the extension theorem.
+4. Proof. The curve starts at e with velocity v. Equality of the restricted compositions and uniqueness of their one-variable derivative give equality of the projected Fréchet derivatives.
+5. Evidence. All 38 archived source, audit, map, script and configuration files matched the tested Git commit. All 217 earlier printed types were preserved.
+6. Scope. This is a first-derivative statement for functions admitting ambient differentiable extensions. It does not construct extensions, normalization integrals or physical transport.
+
+## Future situation
+
+Apply extension independence to the symmetric tensor diagonal to obtain the intrinsic angular derivative formula. Then derive the acceleration, general STF shear and rotation reductions and the normalization integrals. T00 remains a prerequisite for full physical hierarchy credit.
+
+## Historical v1.3.23 audit
+
+## Historical v1.3.23 situation
 
 All 217 supporting theorems passed [cloud run 42614322432](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42614322432) at `e5e97d5c4bbc2c28af3d5e9b632705bf8e5a2d24`. The 211 previous printed types agree after whitespace normalization. All 217 printed types, axiom reports and theorem-map entries correspond. All five exit codes are zero; the only reported axioms are propext, Classical.choice and Quot.sound.
 
@@ -8,7 +27,7 @@ In three-dimensional real rest space, a symmetric tensor T of rank l=n+1 has dir
 `diagonal(STF(A))(x) = inner(K,x) diagonal(T)(x) - [l/(2l+1)] inner(x,x) T(K,x,...,x)`.
 The vectors K and x are arbitrary. For homogeneous degree-zero polynomial input the directional derivative vanishes and the linear product is homogeneous of degree one and harmonic.
 
-## Current six-part review
+## Historical v1.3.23 review
 
 1. Equation (24). Positive-rank projection evaluation follows by combining the proved projector identity with the analytic directional derivative.
 2. Definitions. Orthonormal coordinates use the real inner product. Single-slot evaluation inserts K into slot zero, with x in every other slot.
@@ -17,7 +36,7 @@ The vectors K and x are arbitrary. For homogeneous degree-zero polynomial input 
 5. Build and dependencies. All 37 archived source, audit, script, map and configuration files matched the tested revision byte-for-byte. Types, names and allowed axioms passed the recorded checks.
 6. Scope. The theorem gives the evaluation identity for a symmetric linear-product representative. Intrinsic differentiation on the sphere, angular integrals and the physical transport equations remain open.
 
-## Future situation
+## Historical v1.3.23 next step
 
 Establish intrinsic differentiation on the unit sphere (T02): prove that the tangent derivative is independent of the ambient extension. Derive the angular reductions and normalization integrals. Keep the T00 physical energy-integration prerequisite for full hierarchy and sign credit.
 

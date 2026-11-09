@@ -67,3 +67,7 @@ In three-dimensional real rest space, a symmetric tensor T of rank l=n+1 has dir
 The vectors K and x are arbitrary. For homogeneous degree-zero polynomial input the directional derivative vanishes and the linear product is homogeneous of degree one and harmonic.
 
 The angular/tensor milestone remains open. The historical estimate has not been remeasured.
+
+## Checkpoint update — v1.3.24
+
+At a unit vector e, two real-valued functions differentiable at e and equal on the unit sphere have equal Fréchet derivatives on each v orthogonal to e. A rational curve remains on the sphere and has initial velocity v. Applying the chain rule along this curve proves extension independence, including for the screen projection of any K. This supports the intrinsic interpretation of equation (26) in T02. The v1.3 milestone remains open. The historical completion estimate has not been remeasured.
