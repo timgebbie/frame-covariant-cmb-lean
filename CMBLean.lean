@@ -32,3 +32,4 @@ import CMBLean.PSTFCompatibility
 import CMBLean.HarmonicRaising
 import CMBLean.MetricInsertion
 import CMBLean.HarmonicProjection
+import CMBLean.RaisingRankFactor

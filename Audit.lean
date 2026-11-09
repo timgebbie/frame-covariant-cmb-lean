@@ -529,3 +529,21 @@ import CMBLean
 
 #print CMBLean.tensor_pstf_eq_of_metric_correction
 #print axioms CMBLean.tensor_pstf_eq_of_metric_correction
+
+#print CMBLean.constant_direction_basis_derivative
+#print axioms CMBLean.constant_direction_basis_derivative
+
+#print CMBLean.tensor_constant_direction_rank_factor
+#print axioms CMBLean.tensor_constant_direction_rank_factor
+
+#print CMBLean.constant_direction_degree_zero
+#print axioms CMBLean.constant_direction_degree_zero
+
+#print CMBLean.linear_product_degree_zero_homogeneous
+#print axioms CMBLean.linear_product_degree_zero_homogeneous
+
+#print CMBLean.linear_product_degree_zero_harmonic
+#print axioms CMBLean.linear_product_degree_zero_harmonic
+
+#print CMBLean.tensor_raise_projector_rank_factor
+#print axioms CMBLean.tensor_raise_projector_rank_factor
