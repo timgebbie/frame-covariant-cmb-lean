@@ -547,3 +547,15 @@ import CMBLean
 
 #print CMBLean.tensor_raise_projector_rank_factor
 #print axioms CMBLean.tensor_raise_projector_rank_factor
+
+#print CMBLean.sphere_tangent_curve_unit
+#print axioms CMBLean.sphere_tangent_curve_unit
+
+#print CMBLean.sphere_tangent_curve_velocity
+#print axioms CMBLean.sphere_tangent_curve_velocity
+
+#print CMBLean.sphere_restriction_tangent_derivative
+#print axioms CMBLean.sphere_restriction_tangent_derivative
+
+#print CMBLean.sphere_restriction_screen_derivative
+#print axioms CMBLean.sphere_restriction_screen_derivative
