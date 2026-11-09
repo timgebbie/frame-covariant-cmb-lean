@@ -59,3 +59,11 @@ The harmonic polynomial raising coefficient and its unique STF representative ar
 ## Checkpoint update — v1.3.22
 
 Metric insertion and identification of harmonic raising with the independent STF projection are proved for the stated positive-degree inputs. v1.3 remains open. The historical 20% estimate (15–25%, low confidence) and historical 150–300 active-hour estimate have not been remeasured. Re-estimate at v1.3 closure and after the first physical transport bridge.
+
+## Checkpoint update — v1.3.23
+
+In three-dimensional real rest space, a symmetric tensor T of rank l=n+1 has directional derivative l times its single-slot evaluation. For harmonic input and a symmetric representative A of the linear product, the independent STF projection satisfies
+`diagonal(STF(A))(x) = inner(K,x) diagonal(T)(x) - [l/(2l+1)] inner(x,x) T(K,x,...,x)`.
+The vectors K and x are arbitrary. For homogeneous degree-zero polynomial input the directional derivative vanishes and the linear product is homogeneous of degree one and harmonic.
+
+The angular/tensor milestone remains open. The historical estimate has not been remeasured.

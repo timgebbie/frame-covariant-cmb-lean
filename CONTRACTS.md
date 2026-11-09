@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.22
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.23
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-All 21 group contracts remain open. The 211 compiled exports include the metric insertion and independent STF projector identification supporting T01. The explicit contraction factor and degree-zero boundary remain open.
+All 21 group contracts remain open. The 217 compiled exports include the explicit positive-rank diagonal projection formula for a symmetric linear-product representative and the degree-zero polynomial boundary. Intrinsic differentiation and normalization remain open.
 
 ## Future situation
 
-Derive the explicit vector-insertion contraction rank factor and handle the degree-zero raising boundary separately. Then prove intrinsic sphere differentiation and normalization integrals. The T00 transport and energy-integration obligation precedes full hierarchy/sign credit in T04/T05.
+Establish intrinsic differentiation on the unit sphere (T02): prove that the tangent derivative is independent of the ambient extension. Derive the angular reductions and normalization integrals. Keep the T00 physical energy-integration prerequisite for full hierarchy and sign credit.

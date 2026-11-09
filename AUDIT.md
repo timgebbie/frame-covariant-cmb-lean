@@ -1,6 +1,29 @@
-# Six-part audit — v1.3.22
+# Six-part audit — v1.3.23
 
 ## Current situation
+
+All 217 supporting theorems passed [cloud run 42614322432](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42614322432) at `e5e97d5c4bbc2c28af3d5e9b632705bf8e5a2d24`. The 211 previous printed types agree after whitespace normalization. All 217 printed types, axiom reports and theorem-map entries correspond. All five exit codes are zero; the only reported axioms are propext, Classical.choice and Quot.sound.
+
+In three-dimensional real rest space, a symmetric tensor T of rank l=n+1 has directional derivative l times its single-slot evaluation. For harmonic input and a symmetric representative A of the linear product, the independent STF projection satisfies
+`diagonal(STF(A))(x) = inner(K,x) diagonal(T)(x) - [l/(2l+1)] inner(x,x) T(K,x,...,x)`.
+The vectors K and x are arbitrary. For homogeneous degree-zero polynomial input the directional derivative vanishes and the linear product is homogeneous of degree one and harmonic.
+
+## Current six-part review
+
+1. Equation (24). Positive-rank projection evaluation follows by combining the proved projector identity with the analytic directional derivative.
+2. Definitions. Orthonormal coordinates use the real inner product. Single-slot evaluation inserts K into slot zero, with x in every other slot.
+3. Hypotheses. Slot symmetry supplies the rank multiplier. Harmonicity, three orthonormal coordinates and the symmetric linear-product representative enter the projected evaluation. The earlier existence theorem realizes the representative. No unit-length assumption is required.
+4. Low ranks. For l=1 the coefficient is 1/3, consistent with the earlier rank-two metric subtraction. Degree zero has no derivative correction; its linear product is harmonic.
+5. Build and dependencies. All 37 archived source, audit, script, map and configuration files matched the tested revision byte-for-byte. Types, names and allowed axioms passed the recorded checks.
+6. Scope. The theorem gives the evaluation identity for a symmetric linear-product representative. Intrinsic differentiation on the sphere, angular integrals and the physical transport equations remain open.
+
+## Future situation
+
+Establish intrinsic differentiation on the unit sphere (T02): prove that the tangent derivative is independent of the ambient extension. Derive the angular reductions and normalization integrals. Keep the T00 physical energy-integration prerequisite for full hierarchy and sign credit.
+
+## Historical v1.3.22 audit
+
+## Historical v1.3.22 situation
 
 All 211 supporting theorems passed the pinned [cloud build and audit](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41674624713) at `ddde6cdcb1a2744de9f9f49fd8939b00fb112560`. All 201 previous theorem types agree after whitespace normalization. The audited types, axiom reports and equation map cover the same 211 names. The transitive axiom reports contain only propext, Classical.choice and Quot.sound. All five recorded exit codes are zero.
 
@@ -8,11 +31,11 @@ In three orthonormal coordinates, for a homogeneous harmonic input polynomial of
 
 The eight primary claims and all 21 full certificate groups remain open. This result supports T01 and equation (24).
 
-## Future situation
+## Historical v1.3.22 next step
 
 Derive the explicit vector-insertion contraction rank factor and handle the degree-zero raising boundary separately. Then prove intrinsic sphere differentiation and normalization integrals. The T00 transport and energy-integration obligation precedes full hierarchy/sign credit in T04/T05.
 
-## Current six-part review
+## Historical v1.3.22 review
 
 1. Statement fidelity. The ten new statements concern metric insertion, tensor pairing and the projector identity for the positive-degree input to equation (24).
 2. Definitions. The existing projector comes from orthogonality to the STF subspace. Metric insertion uses the metric in the first two slots. Its actual evaluation is proved.
