@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.21
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.22
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -98,8 +98,8 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Current situation
 
-All 21 full group contracts remain open. There are 201 compiled and audited exports. Harmonic polynomial raising with coefficient 1/(2n+3) and a unique STF tensor representative now support T01. Identification with the independent tensor projector, tensor contraction rank factor, degree-zero raising boundary, sphere and physical obligations remain open. Full group names above remain specifications rather than compiled declarations.
+All 21 group contracts remain open. The 211 compiled exports include the metric insertion and independent STF projector identification supporting T01. The explicit contraction factor and degree-zero boundary remain open.
 
 ## Future situation
 
-Identify the harmonic raising representative with the independently constructed tensor STF projection, derive the tensor contraction rank factor and include the degree-zero raising boundary. Then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+Derive the explicit vector-insertion contraction rank factor and handle the degree-zero raising boundary separately. Then prove intrinsic sphere differentiation and normalization integrals. The T00 transport and energy-integration obligation precedes full hierarchy/sign credit in T04/T05.

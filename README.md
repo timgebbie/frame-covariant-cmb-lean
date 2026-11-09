@@ -1,8 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.21 — Harmonic polynomial raising
-
-Unreleased working changes: ten recovered metric-insertion and harmonic-projection exports are awaiting fresh cloud verification toward v1.3.22. No v1.3.22 Release or DR is declared. The 201-export checkpoint below remains the verified baseline. See SOURCE-RECOVERY.md.
+Version: v1.3.22 — Harmonic raising and STF projection
 
 Formal verification code and evidence for:
 
@@ -20,19 +18,17 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-v1.2 is complete; v1.3 remains open. All 201 exported theorems passed cloud run [41402088187](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41402088187) at 5e0e4fb541e6d8db0178d92d8655130e39f7d291. All previous 191 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur transitively. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
+All 211 supporting theorems passed the pinned [cloud build and audit](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41674624713) at `ddde6cdcb1a2744de9f9f49fd8939b00fb112560`. All 201 previous theorem types agree after whitespace normalization. The audited types, axiom reports and equation map cover the same 211 names. The transitive axiom reports contain only propext, Classical.choice and Quot.sound. All five recorded exit codes are zero.
 
-For a real homogeneous harmonic polynomial p of degree n+1 in three orthonormal coordinates, the explicit polynomial (v dot X)p minus r-squared times D_v p/(2n+3) is homogeneous of degree n+2 and harmonic. The coefficient follows from the proved linear-product Laplacian, commutation of constant directional differentiation with the Laplacian, and the radial-product formula with coefficient 4n+6. Partial derivatives commute in arbitrary finite coordinate dimension.
+In three orthonormal coordinates, for a homogeneous harmonic input polynomial of positive degree n+1, the harmonic-raising polynomial equals the polynomial of the independently defined STF projection of its symmetric linear-product representative. The existence theorem supplies that representative. Metric insertion is adjoint to first-pair trace, so a symmetrized metric correction pairs to zero with every symmetric trace-free tensor. Orthogonal projection uniqueness identifies the projected representative.
 
-The construction has an exact evaluation decomposition, including its restriction to unit coordinate vectors. These two evaluation identities are algebraic and do not require homogeneity or harmonicity. For a homogeneous harmonic input, the existing polynomial/tensor correspondence gives a unique symmetric trace-free continuous (n+2)-linear tensor representative in any supplied three-dimensional orthonormal basis.
-
-Equality of this representative with the independently constructed tensor STF projection is not yet proved. The tensor contraction rank factor, intrinsic sphere calculus, normalization integrals and physical transformations remain open. Positive input degree is explicit as n+1; the degree-zero raising boundary is not part of this checkpoint. All eight full claims and 21 complete certificate groups remain uncertified.
+The eight primary claims and all 21 full certificate groups remain open. This result supports T01 and equation (24).
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic polynomial raising coefficient and unique STF representative; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -48,7 +44,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with tensor projection, tensor contraction factor and integrals open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection compiled; explicit vector contraction factor and integrals open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; general PSTF/sphere identification open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -276,8 +272,18 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.harmonic_raise_eval_split` | CMBLean.HarmonicRaising | (24) |
 | `CMBLean.harmonic_raise_unit_split` | CMBLean.HarmonicRaising | (24) |
 | `CMBLean.harmonic_raise_unique_tensor` | CMBLean.HarmonicRaising | (24) |
+| `CMBLean.harmonic_raise_projector_polynomial` | CMBLean.HarmonicProjection | (24) |
+| `CMBLean.harmonic_raise_projector_exists` | CMBLean.HarmonicProjection | (24) |
+| `CMBLean.tensor_metric_insert_components` | CMBLean.MetricInsertion | (24) |
+| `CMBLean.tensor_metric_insert_pairing` | CMBLean.MetricInsertion | (24) |
+| `CMBLean.tensor_metric_insert_tracefree_pairing` | CMBLean.MetricInsertion | (24) |
+| `CMBLean.tensor_metric_insert_apply` | CMBLean.MetricInsertion | (24) |
+| `CMBLean.tensor_symmetrize_pairing` | CMBLean.MetricInsertion | (24) |
+| `CMBLean.tensor_symmetrized_metric_insert_tracefree_pairing` | CMBLean.MetricInsertion | (24) |
+| `CMBLean.tensor_pstf_unique` | CMBLean.MetricInsertion | (24) |
+| `CMBLean.tensor_pstf_eq_of_metric_correction` | CMBLean.MetricInsertion | (24) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/harmonic-raising/exported-types.json), [axioms](evidence/harmonic-raising/axioms.json) and [build log](evidence/harmonic-raising/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/harmonic-projection/exported-types.json), [axioms](evidence/harmonic-projection/axioms.json) and [build log](evidence/harmonic-projection/build.log) are retained.
 
 ## Scientific boundary
 
@@ -301,7 +307,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Identify the harmonic raising representative with the independently constructed tensor STF projection, derive the tensor contraction rank factor and include the degree-zero raising boundary. Then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
+Derive the explicit vector-insertion contraction rank factor and handle the degree-zero raising boundary separately. Then prove intrinsic sphere differentiation and normalization integrals. The T00 transport and energy-integration obligation precedes full hierarchy/sign credit in T04/T05.
 
 Six milestones remain, counting partial v1.3. The historical forecast from v1.3.8 is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. It has not been freshly measured or reduced by checkpoint count. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the breakdown and re-estimation gates.
 

@@ -1,6 +1,30 @@
-# Six-part audit — v1.3.21
+# Six-part audit — v1.3.22
 
 ## Current situation
+
+All 211 supporting theorems passed the pinned [cloud build and audit](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41674624713) at `ddde6cdcb1a2744de9f9f49fd8939b00fb112560`. All 201 previous theorem types agree after whitespace normalization. The audited types, axiom reports and equation map cover the same 211 names. The transitive axiom reports contain only propext, Classical.choice and Quot.sound. All five recorded exit codes are zero.
+
+In three orthonormal coordinates, for a homogeneous harmonic input polynomial of positive degree n+1, the harmonic-raising polynomial equals the polynomial of the independently defined STF projection of its symmetric linear-product representative. The existence theorem supplies that representative. Metric insertion is adjoint to first-pair trace, so a symmetrized metric correction pairs to zero with every symmetric trace-free tensor. Orthogonal projection uniqueness identifies the projected representative.
+
+The eight primary claims and all 21 full certificate groups remain open. This result supports T01 and equation (24).
+
+## Future situation
+
+Derive the explicit vector-insertion contraction rank factor and handle the degree-zero raising boundary separately. Then prove intrinsic sphere differentiation and normalization integrals. The T00 transport and energy-integration obligation precedes full hierarchy/sign credit in T04/T05.
+
+## Current six-part review
+
+1. Statement fidelity. The ten new statements concern metric insertion, tensor pairing and the projector identity for the positive-degree input to equation (24).
+2. Definitions. The existing projector comes from orthogonality to the STF subspace. Metric insertion uses the metric in the first two slots. Its actual evaluation is proved.
+3. Hypotheses. Symmetrization uses slot symmetry of the test tensor. Orthogonality also requires its trace to vanish. The final polynomial identity requires three orthonormal coordinates, homogeneous degree n+1 and harmonic input. Existence of the linear-product representative is proved.
+4. Dependencies. The cloud run used the pinned toolchain and manifest. All 36 archived source, audit, map, script and configuration files matched the tested Git revision byte-for-byte.
+5. Proof checks. All 211 exports appear in the printed types, map and allowed-axiom report. The 201 previous types agree after whitespace normalization. Build, update, cache, type/axiom and policy checks passed.
+6. Limits. Vector insertion, its explicit contraction coefficient, the degree-zero boundary, sphere calculus, normalization measures and transport are open. The polynomial evaluation identity alone does not establish those results.
+
+## Historical v1.3.21 audit
+
+
+## Historical v1.3.21 situation
 
 v1.2 is complete; v1.3 remains open. All 201 exported theorems passed cloud run [41402088187](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/41402088187) at 5e0e4fb541e6d8db0178d92d8655130e39f7d291. All previous 191 printed types are unchanged. Source/map/audit coverage is exact; only propext, Classical.choice and Quot.sound occur transitively. Final proof sources and dependency pins match the successful artifact and all five build/audit exit codes are zero.
 
@@ -10,11 +34,11 @@ The construction has an exact evaluation decomposition, including its restrictio
 
 Equality of this representative with the independently constructed tensor STF projection is not yet proved. The tensor contraction rank factor, intrinsic sphere calculus, normalization integrals and physical transformations remain open. Positive input degree is explicit as n+1; the degree-zero raising boundary is not part of this checkpoint. All eight full claims and 21 complete certificate groups remain uncertified.
 
-## Future situation
+## Historical v1.3.21 next step
 
 Identify the harmonic raising representative with the independently constructed tensor STF projection, derive the tensor contraction rank factor and include the degree-zero raising boundary. Then establish intrinsic sphere differentiation and normalization integrals. Physical transport and observer/threading transformations retain separate contracts; T00 is required before full T04/T05.
 
-## Current six-part review
+## Historical v1.3.21 review
 
 1. Statement fidelity: ten new exported results prove partial derivative commutation, homogeneity of a constant directional derivative, its commutation with the Laplacian, the linear-product and homogeneous radial-product Laplacians, homogeneity and harmonicity of an explicit raising polynomial, two evaluation decompositions, and its unique symmetric trace-free tensor representative. They support the polynomial infrastructure behind equation (24); they do not yet prove that full tensor identity.
 2. Explicit hypotheses: partial commutation allows any finite dimension. The raising construction and other new results use three real coordinates. The homogeneous input has positive degree n+1, with n any natural number including zero. Harmonicity is required only for harmonic_raise_harmonic and harmonic_raise_unique_tensor; unit length is required only for harmonic_raise_unit_split. The evaluation split is valid even for inhomogeneous/nonharmonic inputs. The unique representative uses an actual OrthonormalBasis (Fin 3) Real V and a real inner-product space. No unit, harmonicity or tensor projection assumption is silently added to the auxiliary statements.

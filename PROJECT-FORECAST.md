@@ -55,3 +55,7 @@ Rank-two compatibility and the explicit metric-subtraction formula are establish
 ## Checkpoint update — 2 November 2026, v1.3.21
 
 The harmonic polynomial raising coefficient and its unique STF representative are established. Equality with the independently constructed tensor projector and the contraction rank factor remain open, followed by sphere and physical obligations. The rough 20% overall work estimate (15–25% range, low confidence) remains unchanged. The historical hours forecast is not freshly revised. All eight full claims and 21 complete groups remain open.
+
+## Checkpoint update — v1.3.22
+
+Metric insertion and identification of harmonic raising with the independent STF projection are proved for the stated positive-degree inputs. v1.3 remains open. The historical 20% estimate (15–25%, low confidence) and historical 150–300 active-hour estimate have not been remeasured. Re-estimate at v1.3 closure and after the first physical transport bridge.
