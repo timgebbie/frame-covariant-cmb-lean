@@ -8,7 +8,7 @@ Formal verification code and evidence for:
 > [arXiv:astro-ph/9912072v4](https://arxiv.org/abs/astro-ph/9912072v4).
 > Frozen manuscript baseline: `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`.
 
-[Current situation](#current-situation) · [Future situation](#future-situation) ·
+[Resume work](V1.3-NEXT.md) · [Current situation](#current-situation) · [Future situation](#future-situation) ·
 [Scientific boundary](#scientific-boundary) · [Reproduce](#reproduce) ·
 [Contributors](#contributors) · [AI disclaimer](#ai-disclaimer)
 

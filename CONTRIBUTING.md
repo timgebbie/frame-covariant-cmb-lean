@@ -10,4 +10,13 @@ This convention was requested by the maintainer on 27 October 2026. Apply it pro
 
 This trailer records AI assistance, not manuscript authorship, legal responsibility or organizational endorsement. Keep the README contributor and AI-disclaimer sections accurate.
 
-Scientific changes must preserve the frozen manuscript baseline and the self-contained 1+3 formulation. Update every exported theorem's equation map and axiom inspection. Compile in the tested cloud environment; retain evidence and a versioned DR ZIP. A documentation-only update may reuse the successful build for byte-identical Lean sources and pinned dependencies, with that distinction recorded.
+Scientific changes must preserve the frozen manuscript baseline and the self-contained 1+3 formulation. Update every exported theorem's equation map and axiom inspection. Compile changed proofs in the pinned cloud environment and retain the accepted evidence in Git. A documentation-only update may reuse the successful build for byte-identical Lean sources and pinned dependencies, with that distinction recorded.
+
+
+## Continuation from a fresh cloud session
+
+1. Open the live private GitHub `main` and [the current handoff](V1.3-NEXT.md). An open proof PR holds unfinished source and its next action. Push substantive unfinished work there before leaving a session. Resume that PR when work continues.
+2. Develop against the current base. Compile the changed module while editing. For acceptance, run the pinned project build and type/axiom audit on the final source. Reuse an existing passing run when the proof files, audit and dependency pins are identical. Record the tested commit and run link, exact Lean types, axioms, theorem maps and mathematical scope in Git. The maintainer's frozen-manuscript and 1+3 requirements apply throughout.
+3. Integrate by a forward update from the current head. If another commit has landed, apply the outstanding change to the newer source and resolve any overlap there. Keep the next proof and accepted evidence link at the top of `V1.3-NEXT.md`. The GitHub commit or PR link is the handoff.
+
+Routine Drive ZIPs, Windows mirrors and restore tests are retired. Existing recovery archives are historical backups. Normal startup requires only authorized access to this private repository and the pinned cloud build environment.
