@@ -42,7 +42,10 @@ private theorem swap_front {n : ℕ}
       have h1 : k.succ.succ ≠ (0 : Fin (n+1)).succ := by
         intro hj
         exact Fin.succ_ne_zero k (Fin.succ_inj.mp hj)
-      simp [a, a', s, Equiv.swap_apply_def, h0, h1]
+      have hk : s k.succ.succ = k.succ.succ := by
+        simp only [s, Equiv.swap_apply_def, if_neg h0, if_neg h1]
+      rw [hk]
+      rfl
   rw [he] at h
   exact h.symm
 
