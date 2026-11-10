@@ -1,0 +1,24 @@
+{
+  "actions_run": 42818019551,
+  "proof_head": "5a8669fd162958712adb2e1138cce2c374de647f",
+  "artifact_id": 13764509283,
+  "digest": "sha256:f800614231e0a10b459cd8f28f20a72dee4a8c69a0f6570db8954b1227e73bca",
+  "tested_checkout": "a3cf232edd209d396f52b564d1fd20cbe161cafe",
+  "previous_types_preserved": 228,
+  "exports": 233,
+  "axiom_policy": "passed",
+  "new_supporting_results": [
+    "CMBLean.angular_norm_sq_diagonal",
+    "CMBLean.angular_norm_sq_factorial",
+    "CMBLean.angular_norm_sq_one",
+    "CMBLean.angular_norm_sq_succ",
+    "CMBLean.angular_norm_sq_zero"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  }
+}

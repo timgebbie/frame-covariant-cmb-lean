@@ -1,4 +1,13 @@
-# Six-part audit — v1.3.26
+# Six-part audit — v1.3.27
+
+1. **Statement.** In a three-dimensional rest space with an orthonormal basis, let Oℓ(e) be the independent STF projection of the ℓ-fold metric product of a unit direction e. Its squared contraction is βℓ = ℓ!/(2ℓ−1)!!. At rank zero the empty product gives β₀ = 1. First-slot insertion is adjoint to first-slot contraction. Applying this identity to the existing tensor raising formula gives βℓ₊₁ = (ℓ+1)βℓ/(2ℓ+1), and induction gives the closed form.
+2. **Hypotheses.** The rank-zero and rank-one formulas allow any direction and finite orthonormal dimension. The general recurrence and factorial formula require a three-dimensional real rest space and ⟨e,e⟩ = 1.
+3. **Build and axioms.** All 233 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42818019551). The 228 preceding theorem types agree after whitespace normalization. The printed types, theorem maps and transitive axiom reports cover the same declarations. All five build and audit steps passed. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. [Verification record](evidence/angular-norm/verification.json).
+4. **Definitions.** angularNormSq is the full tensor pairing of angularPSTF with itself. Its diagonal evaluation follows from projection and idempotence. Raising applies to the harmonic polynomial of the projected tensor. The final denominator is the product of the first ℓ positive odd integers and covers ℓ = 0.
+5. **Coverage.** The five additions support T01/C1. All eight primary claims and all 21 complete groups remain open.
+6. **Scope.** The computation is pointwise on the unit sphere. The sphere measure, integral orthogonality, Δℓ and the physical transport hierarchy have separate proof obligations.
+
+## Six-part audit — v1.3.26
 
 1. **Statement.** At a unit direction in the rest space, the screened derivative of a differentiable extension of a finite PSTF sky equals the sum of the screened derivatives of its positive-rank terms. For each rank ℓ the two terms are ℓ times the pairing of the rank-(ℓ−1) angular tensor with the coefficient contracted with K, and −ℓ⟨e,K⟩ times the original pairing. A constant monopole contributes zero. This proves the finite-expansion form of equation (26).
 2. **Hypotheses.** A finite orthonormal basis of a real inner-product space, an arbitrary finite family of positive-rank coefficients fixed by the independent STF projector, a constant scalar term, a unit evaluation vector e, and an arbitrary direction K. The ambient sky is differentiable at e and agrees with the displayed expansion on the unit sphere.
