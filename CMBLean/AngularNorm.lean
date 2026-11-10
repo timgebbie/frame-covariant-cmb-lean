@@ -54,10 +54,10 @@ private theorem insert_pairing {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V) 
   apply Finset.sum_congr rfl
   intro i _
   change (inner (𝕜 := ℝ) e (b i) * T (fun j => b (a j))) *
-    S (fun j => b (Fin.cons i a j)) =
+    S (fun j => b ((Fin.cons i a : Fin (n+1) → Fin d) j)) =
     T (fun j => b (a j)) * (inner (𝕜 := ℝ) (b i) e *
       S (Fin.cons (b i) (fun j => b (a j))))
-  have ht : (fun j => b (Fin.cons i a j)) = Fin.cons (b i) (fun j => b (a j)) := by
+  have ht : (fun j => b ((Fin.cons i a : Fin (n+1) → Fin d) j)) = Fin.cons (b i) (fun j => b (a j)) := by
     funext j
     exact Fin.cases rfl (fun k => rfl) j
   rw [ht, real_inner_comm e (b i)]
@@ -130,6 +130,19 @@ theorem angular_norm_sq_succ (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (e :
     rw [hr]
     push_cast
     have hden : (2 : ℝ) * (m : ℝ) + 3 ≠ 0 := by positivity
-    field_simp <;> ring
+    field_simp
+    ring
+
+/-- The denominator is the product of the first n positive odd integers.
+The empty product implements the scalar boundary. -/
+theorem angular_norm_sq_factorial (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (e : V)
+    (he : inner (𝕜 := ℝ) e e = 1) :
+    angularNormSq b n e = (n.factorial : ℝ) / ∏ j ∈ Finset.range n, (2 * (j : ℝ) + 1) := by
+  induction n with
+  | zero => simp [angular_norm_sq_zero]
+  | succ n ih =>
+    rw [angular_norm_sq_succ b n e he, ih, Nat.factorial_succ, Nat.cast_mul,
+      Nat.cast_succ, Finset.prod_range_succ, div_mul_div_comm]
+    rw [mul_comm (∏ j ∈ Finset.range n, (2 * (j : ℝ) + 1))]
 
 end CMBLean

@@ -590,5 +590,8 @@ import CMBLean
 #print CMBLean.angular_norm_sq_one
 #print axioms CMBLean.angular_norm_sq_one
 
+#print CMBLean.angular_norm_sq_factorial
+#print axioms CMBLean.angular_norm_sq_factorial
+
 #print CMBLean.angular_norm_sq_succ
 #print axioms CMBLean.angular_norm_sq_succ

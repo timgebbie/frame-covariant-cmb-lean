@@ -3927,6 +3927,23 @@
     "coverage_limits": "Supporting T01/C1. The recurrence requires a unit direction and a three-dimensional real rest space. No integral or physical claim is established."
   },
   {
+    "theorem_name": "CMBLean.angular_norm_sq_factorial",
+    "module": "CMBLean.AngularNorm",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:betaratios",
+    "equation_number": "6",
+    "claim_id": "C1",
+    "statement_scope": "At a unit direction in three dimensions the squared norm is n! divided by the product of the first n positive odd integers, including the empty product at rank zero.",
+    "explicit_hypotheses": "(b : OrthonormalBasis (Fin 3) \u211d V) (n : \u2115) (e : V)\n    (he : inner (\ud835\udd5c",
+    "definition_restrictions": "angularNormSq is the full tensor contraction of angularPSTF with itself; angularPSTF is independently projected.",
+    "normalisation_bridge": "Tensor norm on a single direction. Sphere-area integration remains open.",
+    "proof_status": "Development source pending pinned CI",
+    "build_log": "evidence/angular-norm/build.log",
+    "axiom_report": "evidence/angular-norm/axioms.json",
+    "coverage_limits": "Supporting T01/C1. The recurrence requires a unit direction and a three-dimensional real rest space. No integral or physical claim is established."
+  },
+  {
     "theorem_name": "CMBLean.angular_norm_sq_succ",
     "module": "CMBLean.AngularNorm",
     "paper_version": "v1.1.6-arxiv",
