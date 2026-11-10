@@ -43,7 +43,12 @@ theorem sphere_area_orthogonal (L : V ≃ₗᵢ[ℝ] V) :
         simpa using hy
       · apply L.injective
         simpa using he
-  rw [cone, ← L.toHomeomorph.measurableEmbedding.map_apply volume C, L.measurePreserving.map_eq]
+  rw [cone]
+  change volume (L ⁻¹' C) = volume C
+  calc
+    _ = (Measure.map L volume) C :=
+      (L.toHomeomorph.measurableEmbedding.map_apply volume C).symm
+    _ = _ := congrArg (fun μ : Measure V => μ C) L.measurePreserving.map_eq
 
 theorem sphere_area_total (b : OrthonormalBasis (Fin 3) ℝ V) :
     (sphereArea V).real univ = 4 * Real.pi := by
