@@ -44,8 +44,7 @@ private theorem swap_front {n : ℕ}
         exact Fin.succ_ne_zero k (Fin.succ_inj.mp hj)
       have hk : s k.succ.succ = k.succ.succ := by
         simp only [s, Equiv.swap_apply_def, if_neg h0, if_neg h1]
-      rw [hk]
-      rfl
+      exact congrArg a hk
   rw [he] at h
   exact h.symm
 
