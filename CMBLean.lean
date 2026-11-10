@@ -35,3 +35,4 @@ import CMBLean.HarmonicProjection
 import CMBLean.RaisingRankFactor
 import CMBLean.SphereRestriction
 import CMBLean.AngularTensor
+import CMBLean.FiniteAngularSky

@@ -565,3 +565,18 @@ import CMBLean
 
 #print CMBLean.harmonic_raise_projector_tensor
 #print axioms CMBLean.harmonic_raise_projector_tensor
+
+#print CMBLean.angular_pstf_pairing
+#print axioms CMBLean.angular_pstf_pairing
+
+#print CMBLean.pstf_curry_left_fixed
+#print axioms CMBLean.pstf_curry_left_fixed
+
+#print CMBLean.pstf_sky_screen_derivative
+#print axioms CMBLean.pstf_sky_screen_derivative
+
+#print CMBLean.scalar_sky_screen_derivative
+#print axioms CMBLean.scalar_sky_screen_derivative
+
+#print CMBLean.finite_pstf_sky_screen_derivative
+#print axioms CMBLean.finite_pstf_sky_screen_derivative
