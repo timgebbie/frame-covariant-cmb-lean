@@ -152,14 +152,19 @@ theorem angular_norm_sq_factorial (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ)
       Nat.cast_succ, Finset.prod_range_succ, div_mul_div_comm]
     rw [mul_comm (∏ j ∈ Finset.range n, (2 * (j : ℝ) + 1))]
 
+/-- The PSTF coefficient obtained by inserting the acceleration covector. -/
+def accelerationRaised {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V) (v : V)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ) :=
+  tensorPSTFIn b (tensorSymmetrize (insertVector v T))
+
 /-- Positive-rank acceleration contraction on the unit sky, equation (27).
-The first term contracts the rank-raised angular tensor with the acceleration;
+The first term pairs the projected raised coefficient with the angular tensor;
 the second contracts the coefficient itself. -/
 theorem acceleration_pstf_reduction (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin (m+1) => V) ℝ)
     (hT : tensorPSTFIn b T = T) (v e : V) (he : inner (𝕜 := ℝ) e e = 1) :
     inner (𝕜 := ℝ) v e * tensorPairing b (angularPSTF b (m+1) e) T =
-      tensorPairing b T ((angularPSTF b (m+2) e).curryLeft v) +
+      tensorPairing b (angularPSTF b (m+2) e) (accelerationRaised b v T) +
         (((m : ℝ) + 1) / (2 * (m : ℝ) + 3)) *
           tensorPairing b (angularPSTF b m e) (T.curryLeft v) := by
   have hs : SlotSymmetric T := by simpa only [hT] using tensor_pstf_in_symmetric b T
@@ -171,25 +176,29 @@ theorem acceleration_pstf_reduction (b : OrthonormalBasis (Fin 3) ℝ V) (m : �
   obtain ⟨A, hA, hAp, _⟩ := harmonic_raise_projector_exists b m
     (fun i => inner (𝕜 := ℝ) (b i) v) (tensorPolynomial T b)
     (tensor_polynomial_homogeneous T b) hh
-  let S := angularPSTF b (m+2) e
-  have hd : diagonal (tensorPSTFIn b A) e = tensorPairing b T (S.curryLeft v) := by
-    calc
-      _ = tensorPairing b S (tensorPSTFIn b A) :=
-        (angular_pstf_pairing b _ (tensor_pstf_in_idempotent b A) e).symm
-      _ = tensorPairing b (tensorPSTFIn b A) S := pairing_comm b _ _
-      _ = tensorPairing b A S := tensor_pstf_contraction b b _ _ (tensor_pstf_in_idempotent b _)
-      _ = _ := by
-        rw [sym_linear_representative b T v A hA hAp,
-          tensor_symmetrize_pairing b _ S (tensor_pstf_in_symmetric b _), insert_pairing]
+  have hupper : tensorPairing b (angularPSTF b (m+2) e) (accelerationRaised b v T) =
+      diagonal (tensorPSTFIn b A) e := by
+    rw [accelerationRaised, ← sym_linear_representative b T v A hA hAp,
+      angular_pstf_pairing b _ (tensor_pstf_in_idempotent b A)]
   have hslot : Function.update (fun _ : Fin (m+1) => e) 0 v =
       Fin.cons v (fun _ : Fin m => e) := by
     funext i
     refine Fin.cases ?_ (fun j => ?_) i <;> simp
   have hr := tensor_raise_projector_rank_factor b T hs hh v e A hA hAp
-  rw [hd, he, hslot, mul_one] at hr
-  rw [angular_pstf_pairing b _ hT, angular_pstf_pairing b _ (pstf_curry_left_fixed b T hT v)]
-  change inner (𝕜 := ℝ) v e * diagonal T e = tensorPairing b T (S.curryLeft v) +
+  rw [he, hslot, mul_one] at hr
+  rw [hupper, angular_pstf_pairing b _ hT, angular_pstf_pairing b _ (pstf_curry_left_fixed b T hT v)]
+  change inner (𝕜 := ℝ) v e * diagonal T e = diagonal (tensorPSTFIn b A) e +
     _ * T (Fin.cons v (fun _ : Fin m => e))
   linarith
+
+/-- Scalar boundary of (27). Only the rank-one raised term remains. -/
+theorem acceleration_pstf_scalar (b : OrthonormalBasis (Fin 3) ℝ V)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => V) ℝ) (v e : V) :
+    inner (𝕜 := ℝ) v e * tensorPairing b (angularPSTF b 0 e) T =
+      tensorPairing b (angularPSTF b 1 e) (accelerationRaised b v T) := by
+  rw [angular_pstf_pairing b _ (tensor_pstf_in_low_rank b (by decide) T),
+    angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _), accelerationRaised,
+    tensor_pstf_in_low_rank b (by decide), tensor_symmetrize_diagonal]
+  rfl
 
 end CMBLean

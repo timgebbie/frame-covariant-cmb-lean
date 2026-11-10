@@ -613,3 +613,6 @@ import CMBLean
 
 #print CMBLean.acceleration_pstf_reduction
 #print axioms CMBLean.acceleration_pstf_reduction
+
+#print CMBLean.acceleration_pstf_scalar
+#print axioms CMBLean.acceleration_pstf_scalar
