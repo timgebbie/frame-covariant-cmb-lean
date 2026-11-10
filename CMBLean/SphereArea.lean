@@ -14,13 +14,12 @@ def sphereArea (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     Measure (sphere (0 : V) 1) := (volume : Measure V).toSphere
 
 /-- Restriction of an orthogonal rest-space transformation to sky directions. -/
-def sphereOrthogonal (L : V ≃ₗᵢ[ℝ] V) : sphere (0 : V) 1 ≃ₜ sphere (0 : V) 1 where
-  toFun x := ⟨L x.val, by simpa [mem_sphere, dist_zero_right] using x.property⟩
-  invFun x := ⟨L.symm x.val, by simpa [mem_sphere, dist_zero_right] using x.property⟩
-  left_inv x := Subtype.ext (L.symm_apply_apply x.val)
-  right_inv x := Subtype.ext (L.apply_symm_apply x.val)
-  continuous_toFun := (L.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (L.symm.continuous.comp continuous_subtype_val).subtype_mk _
+def sphereOrthogonal (L : V ≃ₗᵢ[ℝ] V) : sphere (0 : V) 1 ≃ₜ sphere (0 : V) 1 :=
+  L.toHomeomorph.subtype (p := fun x => x ∈ sphere (0 : V) 1)
+    (q := fun x => x ∈ sphere (0 : V) 1) (by
+      intro x
+      change x ∈ sphere (0 : V) 1 ↔ L x ∈ sphere (0 : V) 1
+      simp [mem_sphere, dist_zero_right])
 
 theorem sphere_area_orthogonal (L : V ≃ₗᵢ[ℝ] V) :
     MeasurePreserving (sphereOrthogonal L) (sphereArea V) (sphereArea V) := by
