@@ -197,7 +197,7 @@ theorem acceleration_pstf_scalar (b : OrthonormalBasis (Fin 3) ℝ V)
     inner (𝕜 := ℝ) v e * tensorPairing b (angularPSTF b 0 e) T =
       tensorPairing b (angularPSTF b 1 e) (accelerationRaised b v T) := by
   rw [angular_pstf_pairing b _ (tensor_pstf_in_low_rank b (by decide) T),
-    angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _), accelerationRaised,
+    accelerationRaised, angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _),
     tensor_pstf_in_low_rank b (by decide), tensor_symmetrize_diagonal] <;> rfl
 
 end CMBLean
