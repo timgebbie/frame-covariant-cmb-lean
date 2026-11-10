@@ -50,9 +50,12 @@ theorem sphere_area_total (b : OrthonormalBasis (Fin 3) ℝ V) :
     (sphereArea V).real univ = 4 * Real.pi := by
   have hd : Module.finrank ℝ V = 3 := by
     simpa using Module.finrank_eq_card_basis b.toBasis
-  have hv := InnerProductSpace.volume_ball_of_dim_odd (k := 1) hd (0 : V) 1
-  rw [sphereArea, Measure.toSphere_real_apply_univ, hd, measureReal_def, hv]
-  norm_num [hd, ENNReal.toReal_ofReal, Real.pi_pos.le] <;> ring
+  have hv : volume (ball (0 : V) 1) = ENNReal.ofReal (Real.pi * 4 / 3) := by
+    norm_num [InnerProductSpace.volume_ball_of_dim_odd (k := 1) hd (0 : V), hd]
+  rw [sphereArea, Measure.toSphere_real_apply_univ, hd, measureReal_def, hv,
+    ENNReal.toReal_ofReal (by positivity)]
+  push_cast
+  ring
 
 theorem sphere_area_integral_const (b : OrthonormalBasis (Fin 3) ℝ V) (c : ℝ) :
     (∫ _ : sphere (0 : V) 1, c ∂sphereArea V) = 4 * Real.pi * c := by

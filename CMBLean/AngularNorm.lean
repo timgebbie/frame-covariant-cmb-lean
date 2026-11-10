@@ -171,8 +171,8 @@ theorem acceleration_pstf_reduction (b : OrthonormalBasis (Fin 3) ℝ V) (m : �
   have hh : coordinateLaplacian (tensorPolynomial T b) = 0 := by
     cases m with
     | zero => exact coordinate_laplacian_degree_one _ (tensor_polynomial_homogeneous T b)
-    | succ k => exact (tensor_formal_harmonic_iff_trace b T hs).2
-        (((tensor_pstf_in_fixed_iff b T).1 hT).2)
+    | succ k =>
+      exact (tensor_formal_harmonic_iff_trace b T hs).2 (((tensor_pstf_in_fixed_iff b T).1 hT).2)
   obtain ⟨A, hA, hAp, _⟩ := harmonic_raise_projector_exists b m
     (fun i => inner (𝕜 := ℝ) (b i) v) (tensorPolynomial T b)
     (tensor_polynomial_homogeneous T b) hh
@@ -198,7 +198,6 @@ theorem acceleration_pstf_scalar (b : OrthonormalBasis (Fin 3) ℝ V)
       tensorPairing b (angularPSTF b 1 e) (accelerationRaised b v T) := by
   rw [angular_pstf_pairing b _ (tensor_pstf_in_low_rank b (by decide) T),
     angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _), accelerationRaised,
-    tensor_pstf_in_low_rank b (by decide), tensor_symmetrize_diagonal]
-  rfl
+    tensor_pstf_in_low_rank b (by decide), tensor_symmetrize_diagonal] <;> rfl
 
 end CMBLean
