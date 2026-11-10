@@ -580,3 +580,18 @@ import CMBLean
 
 #print CMBLean.finite_pstf_sky_screen_derivative
 #print axioms CMBLean.finite_pstf_sky_screen_derivative
+
+#print CMBLean.angular_norm_sq_diagonal
+#print axioms CMBLean.angular_norm_sq_diagonal
+
+#print CMBLean.angular_norm_sq_zero
+#print axioms CMBLean.angular_norm_sq_zero
+
+#print CMBLean.angular_norm_sq_one
+#print axioms CMBLean.angular_norm_sq_one
+
+#print CMBLean.angular_norm_sq_factorial
+#print axioms CMBLean.angular_norm_sq_factorial
+
+#print CMBLean.angular_norm_sq_succ
+#print axioms CMBLean.angular_norm_sq_succ

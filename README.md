@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.26 — Screened derivative of a finite PSTF sky
+Version: v1.3.27 — Squared norm of the angular STF tensor
 
 Formal verification code and evidence for:
 
@@ -18,9 +18,9 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-At a unit direction in the rest space, the screened derivative of a differentiable extension of a finite PSTF sky equals the sum of the screened derivatives of its positive-rank terms. For each rank ℓ the two terms are ℓ times the pairing of the rank-(ℓ−1) angular tensor with the coefficient contracted with K, and −ℓ⟨e,K⟩ times the original pairing. A constant monopole contributes zero. This proves the finite-expansion form of equation (26).
+In a three-dimensional rest space with an orthonormal basis, let Oℓ(e) be the independent STF projection of the ℓ-fold metric product of a unit direction e. Its squared contraction is βℓ = ℓ!/(2ℓ−1)!!. At rank zero the empty product gives β₀ = 1. First-slot insertion is adjoint to first-slot contraction. Applying this identity to the existing tensor raising formula gives βℓ₊₁ = (ℓ+1)βℓ/(2ℓ+1), and induction gives the closed form.
 
-The five new results bring the total to 228 supporting exports. All five audit steps passed in [run 42813281643](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42813281643). All 223 prior printed types agree after whitespace normalization. The theorem maps, printed types and transitive axiom reports cover the same 228 declarations. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+All 233 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42818019551). The 228 preceding theorem types agree after whitespace normalization. The printed types, theorem maps and transitive axiom reports cover the same declarations. All five build and audit steps passed. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 All eight full claims and 21 certificate groups remain open.
 
@@ -28,7 +28,7 @@ All eight full claims and 21 certificate groups remain open.
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ; claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -44,7 +44,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality compiled by symmetric injectivity; angular integrals open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ compiled; angular integrals open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; screened angular derivative proved for every differentiable extension of a symmetric tensor diagonal; finite PSTF angular-basis rewrite and scalar boundary compiled; infinite-series differentiation and the physical reductions remain open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -299,8 +299,13 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.pstf_sky_screen_derivative` | CMBLean.FiniteAngularSky | (26) |
 | `CMBLean.scalar_sky_screen_derivative` | CMBLean.FiniteAngularSky | (26) |
 | `CMBLean.finite_pstf_sky_screen_derivative` | CMBLean.FiniteAngularSky | (26) |
+| `CMBLean.angular_norm_sq_diagonal` | CMBLean.AngularNorm | (6) |
+| `CMBLean.angular_norm_sq_zero` | CMBLean.AngularNorm | (6) |
+| `CMBLean.angular_norm_sq_one` | CMBLean.AngularNorm | (6) |
+| `CMBLean.angular_norm_sq_succ` | CMBLean.AngularNorm | (6) |
+| `CMBLean.angular_norm_sq_factorial` | CMBLean.AngularNorm | (6) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/finite-angular-sky/exported-types.json), [axioms](evidence/finite-angular-sky/axioms.json) and [build log](evidence/finite-angular-sky/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/angular-norm/exported-types.json), [axioms](evidence/angular-norm/axioms.json) and [build log](evidence/angular-norm/build.log) are retained.
 
 ## Scientific boundary
 
