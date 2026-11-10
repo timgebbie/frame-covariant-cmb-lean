@@ -559,3 +559,9 @@ import CMBLean
 
 #print CMBLean.sphere_restriction_screen_derivative
 #print axioms CMBLean.sphere_restriction_screen_derivative
+
+#print CMBLean.sphere_restriction_symmetric_diagonal
+#print axioms CMBLean.sphere_restriction_symmetric_diagonal
+
+#print CMBLean.harmonic_raise_projector_tensor
+#print axioms CMBLean.harmonic_raise_projector_tensor
