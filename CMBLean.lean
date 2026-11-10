@@ -37,3 +37,4 @@ import CMBLean.SphereRestriction
 import CMBLean.AngularTensor
 import CMBLean.FiniteAngularSky
 import CMBLean.AngularNorm
+import CMBLean.SphereArea
