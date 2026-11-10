@@ -1,3 +1,14 @@
+# Six-part audit — v1.3.25
+
+1. **Statement.** At a unit direction e in the rest space, every differentiable extension that agrees on the sphere with the diagonal of a symmetric rank-n tensor T has the same screened derivative. For an arbitrary K and any slot j, the result is n times the tensor with K inserted in that slot minus n⟨e,K⟩ times the diagonal. The choice j : Fin n explicitly requires positive rank.
+2. **Hypotheses.** In three real orthonormal coordinates, let T be a symmetric tensor of rank ℓ=n+1 with harmonic tensor polynomial. Let A be a symmetric representative of the product of that polynomial with the linear form from a vector v. Such a representative exists by the earlier projection theorem. The independent STF projection of A equals A minus ℓ/(2ℓ+1) times the symmetrized metric insertion of the first-slot contraction of T with v. Equality follows from diagonal evaluation and injectivity on symmetric tensors. The tensor calculation permits arbitrary v.
+3. **Build and axioms.** All 223 supporting exports passed [run 42771342315](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42771342315). All 221 previous printed types agree after whitespace normalization. The theorem maps, exported types and transitive axiom reports cover the same declarations. All five steps passed under Lean 4.19.0 and the pinned mathlib revision. The only transitive axioms reported are propext, Classical.choice and Quot.sound. The new declarations and their exact hypotheses are in [the printed type record](evidence/angular-tensor/exported-types.json).
+4. **Definitions.** Both proofs reuse the existing constructions. For the sphere theorem, agreement on the sphere lets the derivative be evaluated on the tensor diagonal. For raising, the first-slot evaluation equals the diagonal of the contracted tensor. Symmetry and injectivity lift the diagonal calculation to equality with the independent orthogonal projector.
+5. **Coverage.** The results support T01 and T02 and equations (24) and (26). All eight full claims and 21 groups remain open.
+6. **Physical scope.** The calculation is pointwise in the rest space. Sphere normalization, the full hierarchy reductions, transport and observer transformations retain their own obligations.
+
+## Historical audit records
+
 # Six-part audit — v1.3.24
 
 ## Current situation
@@ -532,4 +543,3 @@ Axioms: all five declarations are included in the build/type/axiom audit; the fu
 4. Definitional fidelity: SlotSymmetric means invariance under all permutations, not equality of the desired contractions by definition. Equality follows using a transposition; the derivative follows from the previously proved analytic slot sum. No tensor/polynomial bijection, trace operator, PSTF projection or harmonic equivalence is imposed or inferred.
 5. Eight-claim coverage: C1 gains supporting T02 evidence; C6 retains its finite algebraic pilots. C1–C8 and all 21 complete groups remain uncertified. The complete current tables appear in README.md; exact theorem-to-equation mappings and limitations appear in theorem-map.csv/json.
 6. Scope limitations: pointwise ambient tensor derivatives only. The three-dimensional rest-space, coordinate equivariance, sphere restriction, trace/PSTF, finite and infinite sky sums, normalisation and physical/geodesic bridges remain distinct obligations. The self-contained 1+3 formulation is retained. No manuscript change or validation of integral_solution.py occurred.
-

@@ -1,0 +1,21 @@
+{
+  "actions_run": 42771342315,
+  "artifact_id": 13741773675,
+  "artifact_sha256": "96b56d079042c3f879333d6dea286817b639a57d775af03e8df2a96fff079cef",
+  "proof_head": "0afb345a541000557780ce3cdbd7eb50175779a5",
+  "tested_checkout": "bab474c76455c77d0a3177366a5f8a6e5657729b",
+  "exports": 223,
+  "prior_types_preserved": 221,
+  "axiom_policy": "passed",
+  "new_supporting_results": [
+    "CMBLean.harmonic_raise_projector_tensor",
+    "CMBLean.sphere_restriction_symmetric_diagonal"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  }
+}

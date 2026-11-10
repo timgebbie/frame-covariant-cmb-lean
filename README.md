@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.24 — Tangent derivatives of sphere restrictions
+Version: v1.3.25 — Tensor STF raising and angular differentiation
 
 Formal verification code and evidence for:
 
@@ -18,11 +18,13 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-At a unit vector e, two real-valued functions differentiable at e and equal on the unit sphere have equal Fréchet derivatives on each v orthogonal to e. A rational curve remains on the sphere and has initial velocity v. Applying the chain rule along this curve proves extension independence, including for the screen projection of any K. This supports the intrinsic interpretation of equation (26) in T02.
+At a unit direction e in the rest space, every differentiable extension that agrees on the sphere with the diagonal of a symmetric rank-n tensor T has the same screened derivative. For an arbitrary K and any slot j, the result is n times the tensor with K inserted in that slot minus n⟨e,K⟩ times the diagonal. The choice j : Fin n explicitly requires positive rank.
 
-All 221 supporting exports passed [cloud run 42616478390](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42616478390) at `cd2590305b516363a6310b1470c7d2288e6a01c0`. The previous 217 printed types agree after whitespace normalization. All 221 names match across printed types, equation map and transitive axiom reports. All five exit codes are zero; the only axioms reported are propext, Classical.choice and Quot.sound.
+In three real orthonormal coordinates, let T be a symmetric tensor of rank ℓ=n+1 with harmonic tensor polynomial. Let A be a symmetric representative of the product of that polynomial with the linear form from a vector v. Such a representative exists by the earlier projection theorem. The independent STF projection of A equals A minus ℓ/(2ℓ+1) times the symmetrized metric insertion of the first-slot contraction of T with v. Equality follows from diagonal evaluation and injectivity on symmetric tensors. The tensor calculation permits arbitrary v.
 
-All eight full claims and 21 groups remain open.
+All 223 supporting exports passed [run 42771342315](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42771342315). All 221 previous printed types agree after whitespace normalization. The theorem maps, exported types and transitive axiom reports cover the same declarations. All five steps passed under Lean 4.19.0 and the pinned mathlib revision. The only transitive axioms reported are propext, Classical.choice and Quot.sound.
+
+All eight full claims and 21 certificate groups remain open.
 
 ### Eight primary claims
 
@@ -44,8 +46,8 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; angular integrals open |
-| T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; extension independence on the sphere compiled; full angular reductions open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality compiled by symmetric injectivity; angular integrals open |
+| T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; screened angular derivative proved for every differentiable extension of a symmetric tensor diagonal; finite PSTF angular-basis rewrite and full reductions open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
@@ -292,8 +294,10 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.sphere_tangent_curve_velocity` | CMBLean.SphereRestriction | (26) |
 | `CMBLean.sphere_restriction_tangent_derivative` | CMBLean.SphereRestriction | (26) |
 | `CMBLean.sphere_restriction_screen_derivative` | CMBLean.SphereRestriction | (26) |
+| `CMBLean.sphere_restriction_symmetric_diagonal` | CMBLean.AngularTensor | (26) |
+| `CMBLean.harmonic_raise_projector_tensor` | CMBLean.AngularTensor | (24) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/sphere-restriction/exported-types.json), [axioms](evidence/sphere-restriction/axioms.json) and [build log](evidence/sphere-restriction/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/angular-tensor/exported-types.json), [axioms](evidence/angular-tensor/axioms.json) and [build log](evidence/angular-tensor/build.log) are retained.
 
 ## Scientific boundary
 
@@ -317,7 +321,7 @@ Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Act
 
 ## Future situation
 
-Apply extension independence to the symmetric tensor diagonal to obtain the intrinsic angular derivative formula. Then derive the acceleration, general STF shear and rotation reductions and the normalization integrals. T00 remains a prerequisite for full physical hierarchy credit.
+See the [current proof handoff](V1.3-NEXT.md).
 
 Six milestones remain, counting partial v1.3. The historical forecast from v1.3.8 is **150–300 active project hours**, with **220 hours as a working budget** and low confidence. It has not been freshly measured or reduced by checkpoint count. See [PROJECT-FORECAST.md](PROJECT-FORECAST.md) for the breakdown and re-estimation gates.
 

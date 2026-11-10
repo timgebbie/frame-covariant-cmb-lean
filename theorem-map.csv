@@ -308,22 +308,23 @@ CMBLean.sphere_restriction_screen_derivative,CMBLean.SphereRestriction,v1.1.6-ar
       DifferentiableAt ℝ g e →
         (∀ (x : V), inner x x = 1 → f x = g x) →
           (fderiv ℝ f e) (CMBLean.screen e K) = (fderiv ℝ g e) (CMBLean.screen e K)","Real inner-product space; unit sphere specified by inner(x,x)=1; screen is the existing orthogonal tangential projection.",At a unit vector every orthogonal velocity is realized by the explicit rational curve.,LEAN BUILD PASS; printed type and transitive axioms inspected,evidence/sphere-restriction/build.log,evidence/sphere-restriction/axioms.json,First derivative of restrictions admitting differentiable ambient extensions. No sphere integral or full C1 certification.
-CMBLean.sphere_restriction_symmetric_diagonal,CMBLean.AngularTensor,v1.1.6-arxiv,84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3,eq:abersplit,26,C1,Screened angular derivative of a differentiable extension agreeing with a symmetric tensor diagonal on the sphere.,"Real inner-product V. sphere_restriction_symmetric_diagonal {n : ℕ}
-    (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ)
-    (hT : SlotSymmetric T) (f : V → ℝ) (e K : V) (j : Fin n)
-    (he : inner (𝕜 := ℝ) e e = 1) (hf : DifferentiableAt ℝ f e)
-    (h : ∀ x, inner (𝕜 := ℝ) x x = 1 → f x = diagonal T x) :
-    (fderiv ℝ f e) (screen e K) =
-      n • T (Function.update (fun _ => e) j K) -
-        inner (𝕜 := ℝ) e K * (n • diagonal T e)","Existing screen projection, symmetric tensor diagonal and derivative at the unit direction.","Unit direction e, arbitrary K and a selected slot j in Fin n.","Development source, awaiting complete cloud audit",evidence/angular-tensor/build.log,evidence/angular-tensor/axioms.json,"Supporting finite tensor algebra. Normalization integrals, infinite expansions and physical transport have separate obligations."
-CMBLean.harmonic_raise_projector_tensor,CMBLean.AngularTensor,v1.1.6-arxiv,84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3,eq:eO,24,C1,Equality of tensors for the independent STF projection of the symmetric linear-product representative.,"Real inner-product V. harmonic_raise_projector_tensor {n : ℕ}
-    (b : OrthonormalBasis (Fin 3) ℝ V)
-    (T : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => V) ℝ)
-    (hT : SlotSymmetric T) (hh : coordinateLaplacian (tensorPolynomial T b) = 0)
-    (v : V)
-    (A : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => V) ℝ)
-    (hA : SlotSymmetric A)
-    (hAp : tensorPolynomial A b =
-      linearPolynomial (fun i => inner (𝕜 := ℝ) (b i) v) * tensorPolynomial T b) :
-    tensorPSTFIn b A = A - ((n + 1 : ℝ) / (2 * (n : ℝ) + 3)) •
-      tensorSymmetrize (tensorMetricInsert b (T.curryLeft v))","Existing independent STF projection, symmetrization, metric insertion and first-slot tensor contraction.",Three-dimensional orthonormal basis; positive rank ell=n+1 gives ell/(2ell+1).,"Development source, awaiting complete cloud audit",evidence/angular-tensor/build.log,evidence/angular-tensor/axioms.json,"Supporting finite tensor algebra. Normalization integrals, infinite expansions and physical transport have separate obligations."
+CMBLean.sphere_restriction_symmetric_diagonal,CMBLean.AngularTensor,v1.1.6-arxiv,84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3,eq:abersplit,26,C1,Screened angular derivative of a differentiable extension agreeing with a symmetric tensor diagonal on the sphere.,"theorem CMBLean.sphere_restriction_symmetric_diagonal.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] {n : ℕ} (T : ContinuousMultilinearMap ℝ (fun x => V) ℝ),
+  CMBLean.SlotSymmetric T →
+    ∀ (f : V → ℝ) (e K : V) (j : Fin n),
+      inner e e = 1 →
+        DifferentiableAt ℝ f e →
+          (∀ (x : V), inner x x = 1 → f x = CMBLean.diagonal T x) →
+            (fderiv ℝ f e) (CMBLean.screen e K) =
+              n • T (Function.update (fun x => e) j K) - inner e K * n • CMBLean.diagonal T e","Existing screen projection, symmetric tensor diagonal and derivative at the unit direction.","Unit direction e, arbitrary K and a selected slot j in Fin n.",LEAN BUILD PASS; printed type and transitive axioms inspected,evidence/angular-tensor/build.log,evidence/angular-tensor/axioms.json,"Supporting finite tensor algebra. Normalization integrals, infinite expansions and physical transport have separate obligations."
+CMBLean.harmonic_raise_projector_tensor,CMBLean.AngularTensor,v1.1.6-arxiv,84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3,eq:eO,24,C1,Equality of tensors for the independent STF projection of the symmetric linear-product representative.,"theorem CMBLean.harmonic_raise_projector_tensor.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] {n : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V)
+  (T : ContinuousMultilinearMap ℝ (fun x => V) ℝ),
+  CMBLean.SlotSymmetric T →
+    CMBLean.coordinateLaplacian (CMBLean.tensorPolynomial T ⇑b) = 0 →
+      ∀ (v : V) (A : ContinuousMultilinearMap ℝ (fun x => V) ℝ),
+        CMBLean.SlotSymmetric A →
+          CMBLean.tensorPolynomial A ⇑b =
+              (CMBLean.linearPolynomial fun i => inner (b i) v) * CMBLean.tensorPolynomial T ⇑b →
+            (CMBLean.tensorPSTFIn b) A =
+              A - ((↑n + 1) / (2 * ↑n + 3)) • CMBLean.tensorSymmetrize (CMBLean.tensorMetricInsert b (T.curryLeft v))","Existing independent STF projection, symmetrization, metric insertion and first-slot tensor contraction.",Three-dimensional orthonormal basis; positive rank ell=n+1 gives ell/(2ell+1).,LEAN BUILD PASS; printed type and transitive axioms inspected,evidence/angular-tensor/build.log,evidence/angular-tensor/axioms.json,"Supporting finite tensor algebra. Normalization integrals, infinite expansions and physical transport have separate obligations."
