@@ -1,0 +1,45 @@
+name: Retire merged proof branches
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  retire-merged:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Remove completed same-repository proof branches
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Only the tested tip of a PR merged into main is eligible.
+          git for-each-ref --format='%(objectname) %(refname:strip=3)' refs/remotes/origin/proof/ > "$RUNNER_TEMP/proof-refs"
+          while read -r tip branch; do
+            [[ "$branch" == proof/* ]] || continue
+            git merge-base --is-ancestor "$tip" refs/remotes/origin/main || continue
+            prs=$(gh api --method GET --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls" \
+              -f state=all -f head="$GITHUB_REPOSITORY_OWNER:$branch" -f per_page=100)
+            if ! jq -e --arg tip "$tip" --arg repo "$GITHUB_REPOSITORY" --arg branch "$branch" '
+              [ .[][] | select(.head.repo.full_name == $repo and .head.ref == $branch) ] |
+              all(.[]; .state != "open") and
+              any(.[]; .merged_at != null and .base.ref == "main" and .head.sha == $tip)
+            ' <<< "$prs" > /dev/null; then
+              continue
+            fi
+            # The lease rejects deletion if another writer advanced this ref.
+            git push --force-with-lease="refs/heads/$branch:$tip" origin ":refs/heads/$branch"
+          done < "$RUNNER_TEMP/proof-refs"

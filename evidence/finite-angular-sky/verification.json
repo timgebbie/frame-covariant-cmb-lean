@@ -1,0 +1,24 @@
+{
+  "actions_run": 42813281643,
+  "proof_head": "6379665e866c7a1a0ed7cd86e2a48768cc271445",
+  "artifact_id": 13762932923,
+  "digest": "sha256:cb528a1f916d9135d0b2ed773bc4d142656bb6049f35703fbb61d305b44e9468",
+  "tested_checkout": "b8953d1743946607a9eba3fbb422ce1a08a7621b",
+  "previous_types_preserved": 223,
+  "exports": 228,
+  "axiom_policy": "passed",
+  "new_supporting_results": [
+    "CMBLean.angular_pstf_pairing",
+    "CMBLean.finite_pstf_sky_screen_derivative",
+    "CMBLean.pstf_curry_left_fixed",
+    "CMBLean.pstf_sky_screen_derivative",
+    "CMBLean.scalar_sky_screen_derivative"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  }
+}
