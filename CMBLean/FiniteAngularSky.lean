@@ -30,11 +30,19 @@ private theorem swap_front {n : ℕ}
     (hT : SlotSymmetric T) (x y : V) (z : Fin n → V) :
     T (Fin.cons x (Fin.cons y z)) = T (Fin.cons y (Fin.cons x z)) := by
   let s := Equiv.swap (0 : Fin (n+2)) (0 : Fin (n+1)).succ
-  have h := hT s (Fin.cons x (Fin.cons y z))
-  have he : (fun i => Fin.cons x (Fin.cons y z) (s i)) = Fin.cons y (Fin.cons x z) := by
+  let a : Fin (n+2) → V := Fin.cons x (Fin.cons y z)
+  let a' : Fin (n+2) → V := Fin.cons y (Fin.cons x z)
+  have h := hT s a
+  have he : (fun i => a (s i)) = a' := by
     funext i
-    refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => ?_) j) i <;>
-      simp [s, Equiv.swap_apply_def, Fin.ext_iff]
+    refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => ?_) j) i
+    · simp [a, a', s]
+    · simp [a, a', s]
+    · have h0 : k.succ.succ ≠ (0 : Fin (n+2)) := Fin.succ_ne_zero _
+      have h1 : k.succ.succ ≠ (0 : Fin (n+1)).succ := by
+        intro hj
+        exact Fin.succ_ne_zero k (Fin.succ_inj.mp hj)
+      simp [a, a', s, Equiv.swap_apply_def, h0, h1]
   rw [he] at h
   exact h.symm
 
