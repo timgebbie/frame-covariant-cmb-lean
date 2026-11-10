@@ -20,3 +20,9 @@ Scientific changes must preserve the frozen manuscript baseline and the self-con
 3. Integrate by a forward update from the current head. If another commit has landed, apply the outstanding change to the newer source and resolve any overlap there. Keep the next proof and accepted evidence link at the top of `V1.3-NEXT.md`. The GitHub commit or PR link is the handoff.
 
 Routine Drive ZIPs, Windows mirrors and restore tests are retired. Existing recovery archives are historical backups. Normal startup requires only authorized access to this private repository and the pinned cloud build environment.
+
+## Proof branches
+
+Keep one open proof PR for this project at a time. Resume that PR after a session change. Create the next proof branch from current `main` once the previous result and evidence have landed. The accepted proof, audit and next obligation belong together on `main`.
+
+After a push to `main`, the cleanup workflow retires a same-repository `proof/` branch only when its exact tip belongs to a PR merged into `main`, all of its commits are reachable from `main`, and it has no open PR. A Git lease protects work pushed after the check. A branch that fails any check stays available for inspection. Use a history-preserving merge or fast-forward when integrating proofs.
