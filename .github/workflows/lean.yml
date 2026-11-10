@@ -2,6 +2,15 @@ name: Lean pilots
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'theorem-map.csv'
+      - 'scripts/**'
   workflow_dispatch:
 permissions:
   contents: read
