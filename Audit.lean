@@ -622,3 +622,18 @@ import CMBLean
 
 #print CMBLean.shear_transverse_rank_one
 #print axioms CMBLean.shear_transverse_rank_one
+
+#print CMBLean.rank_two_bilinear_apply
+#print axioms CMBLean.rank_two_bilinear_apply
+
+#print CMBLean.shear_endomorphism_inner
+#print axioms CMBLean.shear_endomorphism_inner
+
+#print CMBLean.shear_endomorphism_basis_independent
+#print axioms CMBLean.shear_endomorphism_basis_independent
+
+#print CMBLean.shear_endomorphism_diagonal
+#print axioms CMBLean.shear_endomorphism_diagonal
+
+#print CMBLean.shear_tensor_transverse
+#print axioms CMBLean.shear_tensor_transverse
