@@ -1,0 +1,21 @@
+{
+  "actions_run": 42980185269,
+  "proof_head": "c551095aa47c9cd50f746f22636a4f839220a3f8",
+  "artifact_id": 13836794680,
+  "digest": "sha256:8177eac772ad2f88e4c0093c6de82994df4133d8a0da23e97b1e0f926ec2191b",
+  "tested_checkout": "1b38691a8bb86ef4de887f836a7fb7f5a49935e3",
+  "previous_types_preserved": 240,
+  "exports": 242,
+  "axiom_policy": "passed",
+  "new_supporting_results": [
+    "CMBLean.shear_transverse_rank_one",
+    "CMBLean.shear_transverse_reduction"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  }
+}

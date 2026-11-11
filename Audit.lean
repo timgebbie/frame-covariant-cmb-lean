@@ -616,3 +616,9 @@ import CMBLean
 
 #print CMBLean.acceleration_pstf_scalar
 #print axioms CMBLean.acceleration_pstf_scalar
+
+#print CMBLean.shear_transverse_reduction
+#print axioms CMBLean.shear_transverse_reduction
+
+#print CMBLean.shear_transverse_rank_one
+#print axioms CMBLean.shear_transverse_rank_one

@@ -412,3 +412,17 @@ CMBLean.acceleration_pstf_scalar,CMBLean.AngularNorm,v1.1.6-arxiv,84a05e1d8a0485
   (v e : V),
   inner v e * CMBLean.tensorPairing b (CMBLean.angularPSTF b 0 e) T =
     CMBLean.tensorPairing b (CMBLean.angularPSTF b 1 e) (CMBLean.accelerationRaised b v T)",The coefficient is fixed by the independent STF projector. The acceleration is an arbitrary rest-space vector.,The coefficient n/(2n+1) follows from the tensor raising identity on unit directions.,LEAN BUILD PASS; printed type and transitive axioms inspected,evidence/sphere-area/build.log,evidence/sphere-area/axioms.json,Rank-zero boundary of (27) only.
+CMBLean.shear_transverse_reduction,CMBLean.ShearReduction,v1.1.6-arxiv,84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3,eq:red-sT,29,C1,"Transverse shear contraction for general spatial continuous linear maps, with the positive-rank or rank-one boundary stated explicitly.","theorem CMBLean.shear_transverse_reduction.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ) (S : V →L[ℝ] V)
+  (T : ContinuousMultilinearMap ℝ (fun x => V) ℝ),
+  (CMBLean.tensorPSTFIn b) T = T →
+    ∀ (e : V),
+      inner e e = 1 →
+        CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 1) e) (T.curryLeft (S e)) =
+          CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 2) e) (CMBLean.shearMixed b S T) +
+            (↑m + 1) / (2 * ↑m + 3) * CMBLean.tensorPairing b (CMBLean.angularPSTF b m e) (CMBLean.shearDouble b S T)","shearMixed sums projected vector insertions. shearDouble sums actual two-slot contractions in a finite orthonormal basis. S may be any spatial continuous linear map, including arbitrary STF shear.",Derived by summing equation (27) after a single coefficient contraction.,LEAN BUILD PASS; printed type and transitive axioms inspected,evidence/shear-reduction/build.log,evidence/shear-reduction/axioms.json,"Equation (29) and rank-one boundary. Explicit rank-two tensor to endomorphism interface, longitudinal shear (28), rotation (30), and physical transport remain separate."
+CMBLean.shear_transverse_rank_one,CMBLean.ShearReduction,v1.1.6-arxiv,84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3,eq:red-sT,29,C1,"Transverse shear contraction for general spatial continuous linear maps, with the positive-rank or rank-one boundary stated explicitly.","theorem CMBLean.shear_transverse_rank_one.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (b : OrthonormalBasis (Fin 3) ℝ V) (S : V →L[ℝ] V)
+  (T : ContinuousMultilinearMap ℝ (fun x => V) ℝ) (e : V),
+  CMBLean.tensorPairing b (CMBLean.angularPSTF b 0 e) (T.curryLeft (S e)) =
+    CMBLean.tensorPairing b (CMBLean.angularPSTF b 1 e) (CMBLean.shearMixed b S T)","shearMixed sums projected vector insertions. shearDouble sums actual two-slot contractions in a finite orthonormal basis. S may be any spatial continuous linear map, including arbitrary STF shear.",Derived by summing equation (27) after a single coefficient contraction.,LEAN BUILD PASS; printed type and transitive axioms inspected,evidence/shear-reduction/build.log,evidence/shear-reduction/axioms.json,"Equation (29) and rank-one boundary. Explicit rank-two tensor to endomorphism interface, longitudinal shear (28), rotation (30), and physical transport remain separate."
