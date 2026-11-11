@@ -1,0 +1,26 @@
+{
+  "actions_run": 42983509493,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42983509493",
+  "proof_head": "9ab611dd524a91c9ac387fa36a2811d39abd2081",
+  "tested_checkout": "5baf640f21af1172a9a9414e3d4a137a67959aeb",
+  "artifact_id": 13839270716,
+  "digest": "sha256:d37c549b82248f6bacd5ccf364f798de87d924f2bd79d24bd11050c3c0898709",
+  "previous_types_preserved": 242,
+  "exports": 247,
+  "axiom_policy": "passed",
+  "new_supporting_results": [
+    "CMBLean.rank_two_bilinear_apply",
+    "CMBLean.shear_endomorphism_basis_independent",
+    "CMBLean.shear_endomorphism_diagonal",
+    "CMBLean.shear_endomorphism_inner",
+    "CMBLean.shear_tensor_transverse"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  },
+  "reuse_scope": "Acceptance-only update; all Lean sources, Audit.lean, build scripts and dependency pins byte-identical to tested artifact and proof head. Theorem-map metadata repaired from exact printed types."
+}

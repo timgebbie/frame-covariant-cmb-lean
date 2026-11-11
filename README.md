@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.29 — Transverse shear in spatial-operator form
+Version: v1.3.30 — Metric-raised rank-two shear action
 
 Formal verification code and evidence for:
 
@@ -20,9 +20,9 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 The transverse reduction in equation (29) is proved in spatial-operator form. For a unit direction, an STF coefficient of rank n≥2, and any continuous spatial linear map S, its contraction with S(e) splits into the projected rank-n mixed coefficient and the rank-(n−2) double contraction with factor (n−1)/(2n−1). At rank one only the mixed term remains, and that boundary holds for every evaluation vector.
 
-The map S is arbitrary, so symmetric trace-free shear is included. The explicit correspondence between a rank-two shear tensor and this endomorphism, with its slot conventions and basis independence, is the next interface proof.
+The map S is now constructed by raising the first covariant slot of an arbitrary rank-two tensor with the rest-space metric. Its inner-product characterization, basis independence and diagonal contraction are proved, and equation (29) specializes to this action. General STF shear is included without an aligned-direction restriction. The separate mixed and double coefficient contraction identities remain open.
 
-All 242 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42980185269). All 240 earlier printed types agree after whitespace normalization. The theorem maps and transitive axiom reports match the printed declarations, and all five audit steps passed.
+All 247 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42983509493). All 242 earlier printed types agree after whitespace normalization. The theorem maps and transitive axiom reports match the printed declarations, and all five audit steps passed. The acceptance update reuses identical Lean sources, audit and dependency pins; [verification](evidence/shear-tensor/verification.json) records the tested checkout and source hashes.
 
 All eight full claims and 21 certificate groups remain open.
 
@@ -362,3 +362,4 @@ The README records this contribution explicitly; display in GitHub's account-bas
 ## AI disclaimer
 
 OpenAI Codex, accessed through ChatGPT, assisted with the code, proof scripts and documentation in this repository. AI-generated statements and explanations may contain errors. Proof acceptance is recorded through Lean's kernel-checked builds and transitive axiom reports; this does not replace review of definitions, hypotheses, manuscript fidelity or physical interpretation. Scientific interpretation and release decisions remain the responsibility of the human maintainer. No AI system is credited as an author of the manuscript, and no endorsement by OpenAI is implied.
+
