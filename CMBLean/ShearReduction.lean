@@ -21,7 +21,7 @@ private theorem pairing_sum {n d : ℕ} {ι : Type*} [Fintype ι]
     (B : ι → ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ) :
     tensorPairing b A (∑ i, B i) = ∑ i, tensorPairing b A (B i) := by
   classical
-  simp only [tensorPairing, tensorCoordinates, ContinuousMultilinearMap.sum_apply,
+  simp only [tensorPairing, tensorCoordinates, WithLp.equiv_symm_pi_apply, ContinuousMultilinearMap.sum_apply,
     Finset.mul_sum]
   rw [Finset.sum_comm]
 
@@ -35,7 +35,7 @@ private theorem curry_linear_expansion {n d : ℕ} (b : OrthonormalBasis (Fin d)
 private theorem pairing_smul {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V) (c : ℝ)
     (A B : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ) :
     tensorPairing b A (c • B) = c * tensorPairing b A B := by
-  simp only [tensorPairing, tensorCoordinates, ContinuousMultilinearMap.smul_apply, smul_eq_mul]
+  simp only [tensorPairing, tensorCoordinates, WithLp.equiv_symm_pi_apply, ContinuousMultilinearMap.smul_apply, smul_eq_mul]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
@@ -51,7 +51,7 @@ theorem shear_transverse_reduction (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ
       tensorPairing b (angularPSTF b (m+2) e) (shearMixed b S T) +
         (((m : ℝ) + 1) / (2 * (m : ℝ) + 3)) *
           tensorPairing b (angularPSTF b m e) (shearDouble b S T) := by
-  rw [curry_linear_expansion, pairing_sum]
+  rw [curry_linear_expansion b S T e, pairing_sum b]
   simp_rw [pairing_smul]
   have h (i : Fin 3) := acceleration_pstf_reduction b m (T.curryLeft (S (b i)))
     (pstf_curry_left_fixed b T hT _) (b i) e he
@@ -64,7 +64,7 @@ theorem shear_transverse_rank_one (b : OrthonormalBasis (Fin 3) ℝ V)
     (S : V →L[ℝ] V) (T : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => V) ℝ) (e : V) :
     tensorPairing b (angularPSTF b 0 e) (T.curryLeft (S e)) =
       tensorPairing b (angularPSTF b 1 e) (shearMixed b S T) := by
-  rw [curry_linear_expansion, pairing_sum]
+  rw [curry_linear_expansion b S T e, pairing_sum b]
   simp_rw [pairing_smul, acceleration_pstf_scalar]
   rw [shearMixed, pairing_sum]
 
