@@ -16,10 +16,6 @@ theorem rank_two_bilinear_apply
   rw [continuousMultilinearCurryFin1_apply]
   change σ (Fin.cons x (Fin.snoc 0 y)) = _
   congr 1
-  funext i
-  refine Fin.cases rfl (fun j => ?_) i
-  fin_cases j
-  rfl
 
 /-- Raise the first covariant index using the rest-space metric. -/
 def shearEndomorphism {d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V)
