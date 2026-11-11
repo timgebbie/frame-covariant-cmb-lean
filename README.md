@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.28 — Sphere area and the acceleration reduction
+Version: v1.3.29 — Transverse shear in spatial-operator form
 
 Formal verification code and evidence for:
 
@@ -18,11 +18,11 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-The unit-sphere measure is induced by radial cones in the Euclidean rest-space volume. Every orthogonal transformation preserves it. In three dimensions the total area is 4π, so the full STF self-contraction integrates to 4πβℓ at each rank. The uncontracted two-tensor integral and its Δℓ factor remain open.
+The transverse reduction in equation (29) is proved in spatial-operator form. For a unit direction, an STF coefficient of rank n≥2, and any continuous spatial linear map S, its contraction with S(e) splits into the projected rank-n mixed coefficient and the rank-(n−2) double contraction with factor (n−1)/(2n−1). At rank one only the mixed term remains, and that boundary holds for every evaluation vector.
 
-For any acceleration vector and STF coefficient of positive rank n, equation (27) splits the longitudinal product into the pairing with the projected rank-(n+1) coefficient and the first-slot contraction of rank n−1 weighted by n/(2n+1). At rank zero only the raised term remains. Both statements follow from the independent projector. They require no sphere integral.
+The map S is arbitrary, so symmetric trace-free shear is included. The explicit correspondence between a rank-two shear tensor and this endomorphism, with its slot conventions and basis independence, is the next interface proof.
 
-All 240 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42864736920). All 233 earlier printed theorem types agree after whitespace normalization. The theorem maps, printed types and axiom reports cover the same declarations. All five checks passed under the existing axiom policy.
+All 242 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42980185269). All 240 earlier printed types agree after whitespace normalization. The theorem maps and transitive axiom reports match the printed declarations, and all five audit steps passed.
 
 All eight full claims and 21 certificate groups remain open.
 
@@ -48,7 +48,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
 | T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ and its integrated full contraction compiled; componentwise angular orthogonality open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; screened angular derivative proved for every differentiable extension of a symmetric tensor diagonal; finite PSTF angular-basis rewrite and scalar boundary compiled; infinite-series differentiation and the physical reductions remain open |
-| T03 | C1 C8 | 27; 28; 29; 30 | Acceleration (27) compiled for positive rank and the scalar boundary. Shear (28), (29) and rotation (30) remain open. |
+| T03 | C1 C8 | 27; 28; 29; 30 | Acceleration (27) compiled for positive rank and the scalar boundary. Transverse shear (29) compiled in spatial-operator form, including rank one; the rank-two tensor interface, longitudinal shear (28) and rotation (30) remain open. |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
 | T06 | C2 | VI B; D1; D2 | Contract specified; proof open |
@@ -313,8 +313,10 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.sphere_integral_angular_norm` | CMBLean.SphereArea | Table III C5.5 |
 | `CMBLean.acceleration_pstf_reduction` | CMBLean.AngularNorm | (27) |
 | `CMBLean.acceleration_pstf_scalar` | CMBLean.AngularNorm | (27) |
+| `CMBLean.shear_transverse_reduction` | CMBLean.ShearReduction | (29) |
+| `CMBLean.shear_transverse_rank_one` | CMBLean.ShearReduction | (29) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/sphere-area/exported-types.json), [axioms](evidence/sphere-area/axioms.json) and [build log](evidence/sphere-area/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/shear-reduction/exported-types.json), [axioms](evidence/shear-reduction/axioms.json) and [build log](evidence/shear-reduction/build.log) are retained.
 
 ## Scientific boundary
 

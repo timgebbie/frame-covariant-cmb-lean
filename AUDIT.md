@@ -1,4 +1,13 @@
-# Six-part audit — v1.3.28
+# Six-part audit — v1.3.29
+
+1. **Statement.** The transverse reduction in equation (29) is proved in spatial-operator form. For a unit direction, an STF coefficient of rank n≥2, and any continuous spatial linear map S, its contraction with S(e) splits into the projected rank-n mixed coefficient and the rank-(n−2) double contraction with factor (n−1)/(2n−1). At rank one only the mixed term remains, and that boundary holds for every evaluation vector.
+2. **Hypotheses.** A three-dimensional real inner-product rest space with a finite orthonormal basis. An arbitrary continuous linear endomorphism. The positive-rank coefficient is fixed by the independent STF projector and the direction is unit. The rank-one boundary allows every coefficient and direction.
+3. **Build and axioms.** All 242 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42980185269). All 240 earlier printed types agree after whitespace normalization. The theorem maps and transitive axiom reports match the printed declarations, and all five audit steps passed.
+4. **Fidelity.** Expand S(e) in the orthonormal basis, contract one slot of the coefficient, and apply (27) to each term. shearMixed is the sum of independently projected vector insertions. shearDouble is the sum of two-slot partial applications. The map S is arbitrary, so symmetric trace-free shear is included. The explicit correspondence between a rank-two shear tensor and this endomorphism, with its slot conventions and basis independence, is the next interface proof.
+5. **Coverage.** Supporting T03/C1 evidence. Full T03 and all eight primary claims remain open.
+6. **Scope.** Rest-space angular algebra only. No transport or physical hierarchy closure is claimed.
+
+## Six-part audit — v1.3.28
 
 1. **Statements.** The unit-sphere measure is induced by radial cones in the Euclidean rest-space volume. Every orthogonal transformation preserves it. In three dimensions the total area is 4π, so the full STF self-contraction integrates to 4πβℓ at each rank. The uncontracted two-tensor integral and its Δℓ factor remain open. For any acceleration vector and STF coefficient of positive rank n, equation (27) splits the longitudinal product into the pairing with the projected rank-(n+1) coefficient and the first-slot contraction of rank n−1 weighted by n/(2n+1). At rank zero only the raised term remains. Both statements follow from the independent projector. They require no sphere integral.
 2. **Hypotheses.** Sphere invariance uses a finite-dimensional real inner-product space with its Borel structure and an orthogonal automorphism. Area and the integral normalization use dimension three. The positive-rank reduction takes a coefficient fixed by the STF projector and a unit direction. The scalar formula holds for any evaluation vector.
