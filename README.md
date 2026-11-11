@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.27 — Squared norm of the angular STF tensor
+Version: v1.3.28 — Sphere area and the acceleration reduction
 
 Formal verification code and evidence for:
 
@@ -18,9 +18,11 @@ The immutable manuscript is TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip, SHA
 
 ## Current situation
 
-In a three-dimensional rest space with an orthonormal basis, let Oℓ(e) be the independent STF projection of the ℓ-fold metric product of a unit direction e. Its squared contraction is βℓ = ℓ!/(2ℓ−1)!!. At rank zero the empty product gives β₀ = 1. First-slot insertion is adjoint to first-slot contraction. Applying this identity to the existing tensor raising formula gives βℓ₊₁ = (ℓ+1)βℓ/(2ℓ+1), and induction gives the closed form.
+The unit-sphere measure is induced by radial cones in the Euclidean rest-space volume. Every orthogonal transformation preserves it. In three dimensions the total area is 4π, so the full STF self-contraction integrates to 4πβℓ at each rank. The uncontracted two-tensor integral and its Δℓ factor remain open.
 
-All 233 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42818019551). The 228 preceding theorem types agree after whitespace normalization. The printed types, theorem maps and transitive axiom reports cover the same declarations. All five build and audit steps passed. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+For any acceleration vector and STF coefficient of positive rank n, equation (27) splits the longitudinal product into the pairing with the projected rank-(n+1) coefficient and the first-slot contraction of rank n−1 weighted by n/(2n+1). At rank zero only the raised term remains. Both statements follow from the independent projector. They require no sphere integral.
+
+All 240 supporting exports passed [the pinned Lean run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/42864736920). All 233 earlier printed theorem types agree after whitespace normalization. The theorem maps, printed types and axiom reports cover the same declarations. All five checks passed under the existing axiom policy.
 
 All eight full claims and 21 certificate groups remain open.
 
@@ -28,7 +30,7 @@ All eight full claims and 21 certificate groups remain open.
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ; claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ, integrated full contraction and acceleration reduction (27); claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -44,9 +46,9 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ compiled; angular integrals open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ and its integrated full contraction compiled; componentwise angular orthogonality open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; screened angular derivative proved for every differentiable extension of a symmetric tensor diagonal; finite PSTF angular-basis rewrite and scalar boundary compiled; infinite-series differentiation and the physical reductions remain open |
-| T03 | C1 C8 | 27; 28; 29; 30 | Contract specified; proof open |
+| T03 | C1 C8 | 27; 28; 29; 30 | Acceleration (27) compiled for positive rank and the scalar boundary. Shear (28), (29) and rotation (30) remain open. |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
 | T06 | C2 | VI B; D1; D2 | Contract specified; proof open |
@@ -304,8 +306,15 @@ These are supporting statements, not certificates for the complete numbered equa
 | `CMBLean.angular_norm_sq_one` | CMBLean.AngularNorm | (6) |
 | `CMBLean.angular_norm_sq_succ` | CMBLean.AngularNorm | (6) |
 | `CMBLean.angular_norm_sq_factorial` | CMBLean.AngularNorm | (6) |
+| `CMBLean.sphere_area_orthogonal` | CMBLean.SphereArea | Table III C5.5 |
+| `CMBLean.sphere_area_total` | CMBLean.SphereArea | Table III C5.5 |
+| `CMBLean.sphere_area_integral_const` | CMBLean.SphereArea | Table III C5.5 |
+| `CMBLean.sphere_area_integral_orthogonal` | CMBLean.SphereArea | Table III C5.5 |
+| `CMBLean.sphere_integral_angular_norm` | CMBLean.SphereArea | Table III C5.5 |
+| `CMBLean.acceleration_pstf_reduction` | CMBLean.AngularNorm | (27) |
+| `CMBLean.acceleration_pstf_scalar` | CMBLean.AngularNorm | (27) |
 
-Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/angular-norm/exported-types.json), [axioms](evidence/angular-norm/axioms.json) and [build log](evidence/angular-norm/build.log) are retained.
+Exact hypotheses, definition restrictions and evidence paths: [theorem-map.csv](theorem-map.csv), [theorem-map.json](theorem-map.json). [CONTRACTS.md](CONTRACTS.md) describes the uncompleted full group targets. [AUDIT.md](AUDIT.md) records the six-part review. Current [printed types](evidence/sphere-area/exported-types.json), [axioms](evidence/sphere-area/axioms.json) and [build log](evidence/sphere-area/build.log) are retained.
 
 ## Scientific boundary
 
