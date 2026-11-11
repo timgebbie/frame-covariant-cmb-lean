@@ -77,6 +77,25 @@ private theorem pairing_comm {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V)
   simp only [tensor_pairing_eq_inner]
   exact real_inner_comm _ _
 
+private theorem sym_linear_representative {n : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ) (v : V)
+    (A : ContinuousMultilinearMap ℝ (fun _ : Fin (n+1) => V) ℝ) (hA : SlotSymmetric A)
+    (hAp : tensorPolynomial A b =
+      linearPolynomial (fun i => inner (𝕜 := ℝ) (b i) v) * tensorPolynomial T b) :
+    A = tensorSymmetrize (insertVector v T) := by
+  apply tensor_symmetrize_unique _ A hA
+  intro x
+  have hax := tensor_polynomial_inner_eval b A x
+  rw [hAp] at hax
+  have hl : (∑ i : Fin 3, inner (𝕜 := ℝ) (b i) v * inner (𝕜 := ℝ) (b i) x) =
+      inner (𝕜 := ℝ) v x := by
+    simpa only [real_inner_comm v] using b.sum_inner_mul_inner v x
+  have htx := tensor_polynomial_inner_eval b T x
+  simp only [basisPolynomial, eval_mul, linearPolynomial, eval_sum, eval_C, eval_X] at hax
+  unfold basisPolynomial at htx
+  rw [hl, htx] at hax
+  exact hax.symm
+
 /-- The ratio follows from tensor raising in three spatial dimensions. -/
 theorem angular_norm_sq_succ (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (e : V)
     (he : inner (𝕜 := ℝ) e e = 1) :
@@ -90,19 +109,7 @@ theorem angular_norm_sq_succ (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (e :
     obtain ⟨A, hA, hAp, _⟩ := harmonic_raise_projector_exists b m
       (fun i => inner (𝕜 := ℝ) (b i) e) (tensorPolynomial T b)
       (tensor_polynomial_homogeneous T b) hh
-    have hsym : A = tensorSymmetrize (insertVector e T) := by
-      apply tensor_symmetrize_unique _ A hA
-      intro x
-      have hax := tensor_polynomial_inner_eval b A x
-      rw [hAp] at hax
-      have hl : (∑ i : Fin 3, inner (𝕜 := ℝ) (b i) e * inner (𝕜 := ℝ) (b i) x) =
-          inner (𝕜 := ℝ) e x := by
-        simpa only [real_inner_comm e] using b.sum_inner_mul_inner e x
-      have htx := tensor_polynomial_inner_eval b T x
-      simp only [basisPolynomial, eval_mul, linearPolynomial, eval_sum, eval_C, eval_X] at hax
-      unfold basisPolynomial at htx
-      rw [hl, htx] at hax
-      exact hax.symm
+    have hsym := sym_linear_representative b T e A hA hAp
     have hS : tensorPSTFIn b S = S := tensor_pstf_in_idempotent b _
     have hd : diagonal (tensorPSTFIn b A) e = diagonal S e := by
       calc
@@ -144,5 +151,53 @@ theorem angular_norm_sq_factorial (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ)
     rw [angular_norm_sq_succ b n e he, ih, Nat.factorial_succ, Nat.cast_mul,
       Nat.cast_succ, Finset.prod_range_succ, div_mul_div_comm]
     rw [mul_comm (∏ j ∈ Finset.range n, (2 * (j : ℝ) + 1))]
+
+/-- The PSTF coefficient obtained by inserting the acceleration covector. -/
+def accelerationRaised {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V) (v : V)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ) :=
+  tensorPSTFIn b (tensorSymmetrize (insertVector v T))
+
+/-- Positive-rank acceleration contraction on the unit sky, equation (27).
+The first term pairs the projected raised coefficient with the angular tensor;
+the second contracts the coefficient itself. -/
+theorem acceleration_pstf_reduction (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin (m+1) => V) ℝ)
+    (hT : tensorPSTFIn b T = T) (v e : V) (he : inner (𝕜 := ℝ) e e = 1) :
+    inner (𝕜 := ℝ) v e * tensorPairing b (angularPSTF b (m+1) e) T =
+      tensorPairing b (angularPSTF b (m+2) e) (accelerationRaised b v T) +
+        (((m : ℝ) + 1) / (2 * (m : ℝ) + 3)) *
+          tensorPairing b (angularPSTF b m e) (T.curryLeft v) := by
+  have hs : SlotSymmetric T := by simpa only [hT] using tensor_pstf_in_symmetric b T
+  have hh : coordinateLaplacian (tensorPolynomial T b) = 0 := by
+    cases m with
+    | zero => exact coordinate_laplacian_degree_one _ (tensor_polynomial_homogeneous T b)
+    | succ k =>
+      exact (tensor_formal_harmonic_iff_trace b T hs).2 (((tensor_pstf_in_fixed_iff b T).1 hT).2)
+  obtain ⟨A, hA, hAp, _⟩ := harmonic_raise_projector_exists b m
+    (fun i => inner (𝕜 := ℝ) (b i) v) (tensorPolynomial T b)
+    (tensor_polynomial_homogeneous T b) hh
+  have hupper : tensorPairing b (angularPSTF b (m+2) e) (accelerationRaised b v T) =
+      diagonal (tensorPSTFIn b A) e := by
+    rw [accelerationRaised, ← sym_linear_representative b T v A hA hAp,
+      angular_pstf_pairing b _ (tensor_pstf_in_idempotent b A)]
+  have hslot : Function.update (fun _ : Fin (m+1) => e) 0 v =
+      Fin.cons v (fun _ : Fin m => e) := by
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i <;> simp
+  have hr := tensor_raise_projector_rank_factor b T hs hh v e A hA hAp
+  rw [he, hslot, mul_one] at hr
+  rw [hupper, angular_pstf_pairing b _ hT, angular_pstf_pairing b _ (pstf_curry_left_fixed b T hT v)]
+  change inner (𝕜 := ℝ) v e * diagonal T e = diagonal (tensorPSTFIn b A) e +
+    _ * T (Fin.cons v (fun _ : Fin m => e))
+  linarith
+
+/-- Scalar boundary of (27). Only the rank-one raised term remains. -/
+theorem acceleration_pstf_scalar (b : OrthonormalBasis (Fin 3) ℝ V)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => V) ℝ) (v e : V) :
+    inner (𝕜 := ℝ) v e * tensorPairing b (angularPSTF b 0 e) T =
+      tensorPairing b (angularPSTF b 1 e) (accelerationRaised b v T) := by
+  rw [angular_pstf_pairing b _ (tensor_pstf_in_low_rank b (by decide) T),
+    accelerationRaised, angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _),
+    tensor_pstf_in_low_rank b (by decide), tensor_symmetrize_diagonal] <;> rfl
 
 end CMBLean

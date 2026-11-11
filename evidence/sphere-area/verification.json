@@ -1,0 +1,26 @@
+{
+  "actions_run": 42864736920,
+  "proof_head": "02ac6477d5dfb71adf0a2ab6ece07db0ddc2ed87",
+  "artifact_id": 13787571406,
+  "digest": "sha256:3f18045819f84ff25523d6f462194255926b593b62d7473cffa7085cf946276f",
+  "tested_checkout": "061b8b106970fceecee4d22da85db3a11da9a6d5",
+  "previous_types_preserved": 233,
+  "exports": 240,
+  "axiom_policy": "passed",
+  "new_supporting_results": [
+    "CMBLean.acceleration_pstf_reduction",
+    "CMBLean.acceleration_pstf_scalar",
+    "CMBLean.sphere_area_integral_const",
+    "CMBLean.sphere_area_integral_orthogonal",
+    "CMBLean.sphere_area_orthogonal",
+    "CMBLean.sphere_area_total",
+    "CMBLean.sphere_integral_angular_norm"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  }
+}

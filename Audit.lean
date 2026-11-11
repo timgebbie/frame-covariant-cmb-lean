@@ -595,3 +595,24 @@ import CMBLean
 
 #print CMBLean.angular_norm_sq_succ
 #print axioms CMBLean.angular_norm_sq_succ
+
+#print CMBLean.sphere_area_orthogonal
+#print axioms CMBLean.sphere_area_orthogonal
+
+#print CMBLean.sphere_area_total
+#print axioms CMBLean.sphere_area_total
+
+#print CMBLean.sphere_area_integral_const
+#print axioms CMBLean.sphere_area_integral_const
+
+#print CMBLean.sphere_area_integral_orthogonal
+#print axioms CMBLean.sphere_area_integral_orthogonal
+
+#print CMBLean.sphere_integral_angular_norm
+#print axioms CMBLean.sphere_integral_angular_norm
+
+#print CMBLean.acceleration_pstf_reduction
+#print axioms CMBLean.acceleration_pstf_reduction
+
+#print CMBLean.acceleration_pstf_scalar
+#print axioms CMBLean.acceleration_pstf_scalar
