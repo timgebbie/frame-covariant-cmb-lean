@@ -637,3 +637,22 @@ import CMBLean
 
 #print CMBLean.shear_tensor_transverse
 #print axioms CMBLean.shear_tensor_transverse
+
+#print CMBLean.shear_mixed_eq_pstf
+#print axioms CMBLean.shear_mixed_eq_pstf
+
+#print CMBLean.shear_double_basis_independent
+#print axioms CMBLean.shear_double_basis_independent
+
+#print CMBLean.shear_tensor_mixed_contraction
+#print axioms CMBLean.shear_tensor_mixed_contraction
+
+#print CMBLean.shear_tensor_double_contraction
+#print axioms CMBLean.shear_tensor_double_contraction
+
+#print CMBLean.shear_tensor_mixed_basis_independent
+#print axioms CMBLean.shear_tensor_mixed_basis_independent
+
+#print CMBLean.shear_tensor_double_basis_independent
+#print axioms CMBLean.shear_tensor_double_basis_independent
+

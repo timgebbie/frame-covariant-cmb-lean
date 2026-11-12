@@ -40,3 +40,4 @@ import CMBLean.AngularNorm
 import CMBLean.SphereArea
 import CMBLean.ShearReduction
 import CMBLean.ShearTensor
+import CMBLean.ShearContraction
