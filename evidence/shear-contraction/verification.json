@@ -1,0 +1,34 @@
+{
+  "tested_commit": "41a97beadf6c0871f3c6ba036d485a1f18f538d0",
+  "executor": "Linux cloud workspace, Lean 4.19.0; scripts/ci-build.sh",
+  "source_sha256": "source-sha256.json",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "exports": 253,
+  "previous_types_preserved": 247,
+  "new_supporting_results": [
+    "CMBLean.shear_double_basis_independent",
+    "CMBLean.shear_mixed_eq_pstf",
+    "CMBLean.shear_tensor_double_basis_independent",
+    "CMBLean.shear_tensor_double_contraction",
+    "CMBLean.shear_tensor_mixed_basis_independent",
+    "CMBLean.shear_tensor_mixed_contraction"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "T03: transverse shear (29), explicit mixed and double tensor contractions and basis independence. Equations (28) and (30) and full T03 remain open.",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "equation_label": "eq:red-sT",
+  "all_nine_dependency_commits_checked": true
+}

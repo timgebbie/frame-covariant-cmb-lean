@@ -96,10 +96,12 @@ Anchor: §VII, Power is conserved (unnumbered). On probability spaces (Ω_T,P_T)
 
 Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map arguments as transverse position (2), radial position (1), intrinsic emission direction (2), energy (1), observer transverse velocity (2), and observer longitudinal velocity (1). For a differentiable observation map and its first variations, expand the bilinear retained terms explicitly. Under an isotropic/homogeneous background, bounded radial derivative at fixed high angular rank, a stipulated low-rank emission pattern in the baryon frame, and collision sources excluded from this map and tracked separately, show that only transverse displacement and receiver angular aberration differentiate the high-rank sky. The count is over these nine components, not a proof of physical completeness for every radiation process. Tight coupling and radial-scale bounds must remain explicit hypotheses. Tensor shear can feed the general angular operator (T03), but the scalar conformal two-potential connection cannot certify its amplitude. Thus C8 is reuse of general results with a stated scalar/tensor boundary, not a twenty-second group.
 
-## Current situation
+## Historical situation at v1.3.24
+
+For current proof status, see [the short handoff](V1.3-NEXT.md).
 
 All 21 group contracts remain open. The 221 supporting exports include T02 extension independence for an orthogonal tangent vector and for the screen projection. Full angular reductions and integration remain open.
 
-## Future situation
+## Historical outlook at v1.3.24
 
 Apply extension independence to the symmetric tensor diagonal to obtain the intrinsic angular derivative formula. Then derive the acceleration, general STF shear and rotation reductions and the normalization integrals. T00 remains a prerequisite for full physical hierarchy credit.
