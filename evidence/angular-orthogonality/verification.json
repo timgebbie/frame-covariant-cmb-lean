@@ -1,0 +1,40 @@
+{
+  "tested_commit": "40dbcb32929b318d7d581c55b093936d36b4dd65",
+  "actions_run": 43746136064,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43746136064",
+  "artifact_id": 14174921707,
+  "artifact_digest": "sha256:875430e06a5be253d0b10942ce42fc6ce37e189534343bbafdc0b8d009eb89f7",
+  "executor": "GitHub Actions, Lean 4.19.0, scripts/ci-build.sh",
+  "exports": 284,
+  "previous_types_preserved": 276,
+  "new_supporting_results": [
+    "CMBLean.angular_pstf_direction_smul",
+    "CMBLean.sphere_angular_orthogonality_opposite_parity",
+    "CMBLean.sphere_coordinate_moment_radial",
+    "CMBLean.sky_moment_pairing",
+    "CMBLean.sphere_stf_mean_zero",
+    "CMBLean.sphere_stf_orthogonality_lt",
+    "CMBLean.angular_component_as_mode",
+    "CMBLean.sphere_angular_orthogonality_ne"
+  ],
+  "source_sha256": "source-sha256.json",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_nine_dependency_commits_checked": true,
+  "scope": "All unequal ranks in the free-index angular orthogonality formula, Table III C5.5. Equal ranks and the full T01 certificate remain open.",
+  "equation_label": "tab:conventions",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

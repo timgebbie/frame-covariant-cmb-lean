@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.33 — T03 angular reductions certified
+Version: v1.3.34 — Unequal-rank angular orthogonality
 
 Formal verification code and evidence for:
 
@@ -12,19 +12,19 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-**T03 is certified.** At one event and unit direction, Lean proves acceleration (27), longitudinal shear (28), transverse shear (29) and rotation (30) for arbitrary spatial acceleration, vorticity and STF shear. The [joint theorem](CMBLean/AngularReductions.lean) covers multipoles of rank $n\ge 2$. Separate theorems cover the dipole and scalar boundaries. Vorticity preserves multipole rank because its contraction with a symmetric index pair vanishes. [Rotation proof and orientation sign](CMBLean/Rotation.lean)
+**Angular modes of unequal ranks are orthogonal on the unit sky.** In the three-dimensional rest space, the area integral of $O_n(e)O_m(e)$ vanishes for every $n\ne m$, with all free slots retained. The theorem covers modes of the same parity as well as opposite parity. [T01 proof](CMBLean/AngularOrthogonality.lean)
 
-The pinned Linux build checked 276 exports and their transitive axioms and preserved all 264 previous printed types. Twenty certificate groups and all eight full scientific claims remain open. [Accepted evidence and boundary theorems](evidence/angular-reductions/verification.json) · [Tested source](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/2808f06cad976316ba6c84df197f4c8a12388e2d)
+T03 remains certified for acceleration (27), longitudinal shear (28), transverse shear (29), and rotation (30), including the scalar and dipole boundaries. Twenty groups and all eight full scientific claims remain open. The pinned build and axiom check passed for 284 exports and preserved all 276 previous printed types. [Verification](evidence/angular-orthogonality/verification.json) · [Pinned run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43746136064) · [T03 certificate](CMBLean/AngularReductions.lean)
 
 ## Future situation
 
-Prove that angular modes of unequal ranks integrate to zero against each other on the unit sky (Table III, C5.5). Then derive the equal-rank projector coefficient $\Delta_n=4\pi\beta_n/(2n+1)$. The physical hierarchy still requires the T00 geodesic and energy-integration bridge. [Continue on main](V1.3-NEXT.md)
+Prove the equal-rank part of Table III C5.5. For two rank-$n$ STF test tensors the integral should be their metric pairing times $\Delta_n=4\pi\beta_n/(2n+1)$. Recover the free-index projector from that identity. The physical hierarchy also requires the T00 geodesic and energy-integration proof. [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ, integrated full contraction and T03 reductions (27)–(30); claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ, integrated full contraction, unequal-rank orthogonality and T03 reductions (27)–(30); claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -40,7 +40,7 @@ T03 is certified. The other 20 groups remain open. Equation and table numbers re
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ and its integrated full contraction compiled; componentwise angular orthogonality open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ and its integrated full contraction compiled; componentwise orthogonality proved for all unequal ranks; equal-rank normalization open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; screened angular derivative proved for every differentiable extension of a symmetric tensor diagonal; finite PSTF angular-basis rewrite and scalar boundary compiled; infinite-series differentiation and the physical reductions remain open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -61,7 +61,7 @@ T03 is certified. The other 20 groups remain open. Equation and table numbers re
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | II; IV; E | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. See the [printed types](evidence/angular-reductions/exported-types.json) and [transitive axioms](evidence/angular-reductions/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. See the [printed types](evidence/angular-orthogonality/exported-types.json) and [transitive axioms](evidence/angular-orthogonality/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
