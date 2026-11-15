@@ -25,7 +25,8 @@ theorem angular_pstf_pairing {d n : ℕ} (b : OrthonormalBasis (Fin d) ℝ V)
   simp [tensorCoordinates, productTensor, ContinuousMultilinearMap.compContinuousLinearMap_apply,
     ContinuousMultilinearMap.mkPiAlgebra_apply, real_inner_comm e]
 
-private theorem swap_front {n : ℕ}
+/-- Swap the first two slots of a symmetric tensor. -/
+theorem symmetric_tensor_swap_front {n : ℕ}
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin (n+2) => V) ℝ)
     (hT : SlotSymmetric T) (x y : V) (z : Fin n → V) :
     T (Fin.cons x (Fin.cons y z)) = T (Fin.cons y (Fin.cons x z)) := by
@@ -71,8 +72,8 @@ theorem pstf_curry_left_fixed {d n : ℕ} (b : OrthonormalBasis (Fin d) ℝ V)
         _ = ∑ i, T (Fin.cons (b i) (Fin.cons (b i) (Fin.cons K z))) := by
           apply Finset.sum_congr rfl
           intro i _
-          rw [swap_front T hs K (b i) (Fin.cons (b i) z)]
-          exact swap_front (T.curryLeft (b i)) (symmetric_curry_left T hs _) K (b i) z
+          rw [symmetric_tensor_swap_front T hs K (b i) (Fin.cons (b i) z)]
+          exact symmetric_tensor_swap_front (T.curryLeft (b i)) (symmetric_curry_left T hs _) K (b i) z
         _ = tensorMetricTrace b T (Fin.cons K z) := (tensor_metric_trace_apply b T _).symm
         _ = 0 := by rw [hz]; rfl
 

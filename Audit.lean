@@ -689,3 +689,39 @@ import CMBLean
 #print CMBLean.shear_longitudinal_rank_one
 #print axioms CMBLean.shear_longitudinal_rank_one
 
+#print CMBLean.symmetric_tensor_swap_front
+#print axioms CMBLean.symmetric_tensor_swap_front
+
+#print CMBLean.rotation_two_form_apply
+#print axioms CMBLean.rotation_two_form_apply
+
+#print CMBLean.rotation_action_inner
+#print axioms CMBLean.rotation_action_inner
+
+#print CMBLean.rotation_action_tangent
+#print axioms CMBLean.rotation_action_tangent
+
+#print CMBLean.rotation_action_isometry
+#print axioms CMBLean.rotation_action_isometry
+
+#print CMBLean.rotation_orientation_sign
+#print axioms CMBLean.rotation_orientation_sign
+
+#print CMBLean.rotation_double_contraction_zero
+#print axioms CMBLean.rotation_double_contraction_zero
+
+#print CMBLean.rotation_coefficient_basis_independent
+#print axioms CMBLean.rotation_coefficient_basis_independent
+
+#print CMBLean.rotation_reduction
+#print axioms CMBLean.rotation_reduction
+
+#print CMBLean.rotation_dipole
+#print axioms CMBLean.rotation_dipole
+
+#print CMBLean.scalar_angular_deflection
+#print axioms CMBLean.scalar_angular_deflection
+
+#print CMBLean.t03_angular_reductions
+#print axioms CMBLean.t03_angular_reductions
+

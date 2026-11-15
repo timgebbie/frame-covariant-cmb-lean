@@ -4315,7 +4315,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_mixed_polynomial_detrace",
@@ -4332,7 +4332,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_product_representative",
@@ -4349,7 +4349,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_sym_product_diagonal",
@@ -4366,7 +4366,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_top_basis_independent",
@@ -4383,7 +4383,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_longitudinal_polynomial",
@@ -4400,7 +4400,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_longitudinal_reduction",
@@ -4417,7 +4417,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_longitudinal_dipole",
@@ -4434,7 +4434,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_longitudinal_first_split",
@@ -4451,7 +4451,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_longitudinal_scalar",
@@ -4468,7 +4468,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
   },
   {
     "theorem_name": "CMBLean.shear_longitudinal_rank_one",
@@ -4485,6 +4485,210 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-longitudinal/build.log",
     "axiom_report": "evidence/shear-longitudinal/axioms.json",
-    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+    "coverage_limits": "Longitudinal shear in T03. The physical hierarchy has additional transport and energy-integration hypotheses."
+  },
+  {
+    "theorem_name": "CMBLean.symmetric_tensor_swap_front",
+    "module": "CMBLean.FiniteAngularSky",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "Swapping the first two slots of a symmetric tensor with arbitrary remaining arguments.",
+    "explicit_hypotheses": "theorem CMBLean.symmetric_tensor_swap_front.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (T : ContinuousMultilinearMap \u211d (fun x => V) \u211d),\n  CMBLean.SlotSymmetric T \u2192\n    \u2200 (x y : V) (z : Fin n \u2192 V), T (Fin.cons x (Fin.cons y z)) = T (Fin.cons y (Fin.cons x z))",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_two_form_apply",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "Insertion of arbitrary vorticity into the oriented spatial volume form.",
+    "explicit_hypotheses": "theorem CMBLean.rotation_two_form_apply.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] (o : Orientation \u211d V (Fin 3)) (\u03c9 y x : V),\n  ((CMBLean.rankTwoBilinear (CMBLean.rotationTwoForm o \u03c9)) y) x = o.volumeForm ![\u03c9, y, x]",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_action_inner",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "The raised action gives epsilon(y,x,omega), with the sign on the left of (30).",
+    "explicit_hypotheses": "theorem CMBLean.rotation_action_inner.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] (o : Orientation \u211d V (Fin 3))\n  (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c9 y x : V),\n  inner y ((CMBLean.shearEndomorphism b (CMBLean.rotationTwoForm o \u03c9)) x) = o.volumeForm ![y, x, \u03c9]",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_action_tangent",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "The radial component of the vorticity action vanishes.",
+    "explicit_hypotheses": "theorem CMBLean.rotation_action_tangent.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] (o : Orientation \u211d V (Fin 3))\n  (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c9 e : V),\n  inner e ((CMBLean.shearEndomorphism b (CMBLean.rotationTwoForm o \u03c9)) e) = 0",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_action_isometry",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "Transport of the angular deflection when the orientation is transported by an isometry.",
+    "explicit_hypotheses": "theorem CMBLean.rotation_action_isometry.{u_1, u_2} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] {W : Type u_2}\n  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace \u211d W] [inst_5 : Fact (Module.finrank \u211d W = 3)]\n  (\u03c6 : V \u2243\u2097\u1d62[\u211d] W) (o : Orientation \u211d V (Fin 3)) (b : OrthonormalBasis (Fin 3) \u211d V) (c : OrthonormalBasis (Fin 3) \u211d W)\n  (\u03c9 e : V),\n  \u03c6 ((CMBLean.shearEndomorphism b (CMBLean.rotationTwoForm o \u03c9)) e) =\n    (CMBLean.shearEndomorphism c (CMBLean.rotationTwoForm ((Orientation.map (Fin 3) \u03c6.toLinearEquiv) o) (\u03c6 \u03c9))) (\u03c6 e)",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_orientation_sign",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "The (0,1,2) component equals +1 in a positive orthonormal frame.",
+    "explicit_hypotheses": "theorem CMBLean.rotation_orientation_sign.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] (o : Orientation \u211d V (Fin 3))\n  (b : OrthonormalBasis (Fin 3) \u211d V),\n  b.toBasis.orientation = o \u2192 inner (b 0) ((CMBLean.shearEndomorphism b (CMBLean.rotationTwoForm o (b 2))) (b 1)) = 1",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_double_contraction_zero",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "Contraction of vorticity with any symmetric pair of tensor slots vanishes.",
+    "explicit_hypotheses": "theorem CMBLean.rotation_double_contraction_zero.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] {m : \u2115} (o : Orientation \u211d V (Fin 3))\n  (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c9 : V) (T : CMBLean.RestSpaceForm V (m + 2)),\n  CMBLean.SlotSymmetric T \u2192 CMBLean.shearDouble b (CMBLean.shearEndomorphism b (CMBLean.rotationTwoForm o \u03c9)) T = 0",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_coefficient_basis_independent",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "The projected vorticity coefficient is independent of the contraction basis.",
+    "explicit_hypotheses": "theorem CMBLean.rotation_coefficient_basis_independent.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] {n : \u2115} (o : Orientation \u211d V (Fin 3))\n  (b c : OrthonormalBasis (Fin 3) \u211d V) (\u03c9 : V) (T : CMBLean.RestSpaceForm V (n + 1)),\n  CMBLean.rotationCoefficient o b \u03c9 T = CMBLean.rotationCoefficient o c \u03c9 T",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_reduction",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "The unit-direction rotation identity for every rank n \u2265 2.",
+    "explicit_hypotheses": "theorem CMBLean.rotation_reduction.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] (o : Orientation \u211d V (Fin 3))\n  (b : OrthonormalBasis (Fin 3) \u211d V) (m : \u2115) (\u03c9 : V) (T : CMBLean.RestSpaceForm V (m + 2)),\n  (CMBLean.tensorPSTFIn b) T = T \u2192\n    \u2200 (e : V),\n      inner e e = 1 \u2192\n        CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 1) e)\n            ((ContinuousMultilinearMap.curryLeft T) ((CMBLean.shearEndomorphism b (CMBLean.rotationTwoForm o \u03c9)) e)) =\n          CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 2) e) (CMBLean.rotationCoefficient o b \u03c9 T)",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.rotation_dipole",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "Rank-one boundary of (30) with arbitrary evaluation direction.",
+    "explicit_hypotheses": "theorem CMBLean.rotation_dipole.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace \u211d V]\n  [inst_2 : Fact (Module.finrank \u211d V = 3)] (o : Orientation \u211d V (Fin 3)) (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c9 : V)\n  (T : CMBLean.RestSpaceForm V 1) (e : V),\n  CMBLean.tensorPairing b (CMBLean.angularPSTF b 0 e)\n      ((ContinuousMultilinearMap.curryLeft T) ((CMBLean.shearEndomorphism b (CMBLean.rotationTwoForm o \u03c9)) e)) =\n    CMBLean.tensorPairing b (CMBLean.angularPSTF b 1 e) (CMBLean.rotationCoefficient o b \u03c9 T)",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.scalar_angular_deflection",
+    "module": "CMBLean.Rotation",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:abersplit",
+    "equation_number": "26",
+    "claim_id": "C1",
+    "statement_scope": "Zero angular derivative at rank zero in any direction, including shear and rotation.",
+    "explicit_hypotheses": "theorem CMBLean.scalar_angular_deflection.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] (T : CMBLean.RestSpaceForm V 0) (e K : V), (fderiv \u211d (CMBLean.diagonal T) e) K = 0",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
+  },
+  {
+    "theorem_name": "CMBLean.t03_angular_reductions",
+    "module": "CMBLean.AngularReductions",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-w",
+    "equation_number": "30",
+    "claim_id": "C1",
+    "statement_scope": "The four pointwise angular reductions (27), (28), (29) and (30) jointly at rank n \u2265 2.",
+    "explicit_hypotheses": "theorem CMBLean.t03_angular_reductions.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : Fact (Module.finrank \u211d V = 3)] (b : OrthonormalBasis (Fin 3) \u211d V)\n  (o : Orientation \u211d V (Fin 3)) (m : \u2115) (A \u03c9 : V) (\u03c3 : CMBLean.RestSpaceForm V 2) (T : CMBLean.RestSpaceForm V (m + 2)),\n  (CMBLean.tensorPSTFIn b) \u03c3 = \u03c3 \u2192\n    (CMBLean.tensorPSTFIn b) T = T \u2192\n      \u2200 (e : V),\n        inner e e = 1 \u2192\n          let n := \u2191m + 2;\n          let mode := fun {k} U => CMBLean.tensorPairing b (CMBLean.angularPSTF b k e) U;\n          let S := CMBLean.shearEndomorphism b \u03c3;\n          let R := CMBLean.shearEndomorphism b (CMBLean.rotationTwoForm o \u03c9);\n          inner A e * mode T =\n              mode (CMBLean.accelerationRaised b A T) +\n                n / (2 * n + 1) * mode ((ContinuousMultilinearMap.curryLeft T) A) \u2227\n            CMBLean.diagonal \u03c3 e * mode T =\n                mode ((CMBLean.tensorPSTFIn b) (CMBLean.shearSymProduct b \u03c3 T)) +\n                    2 * n / (2 * n + 3) * mode (CMBLean.shearMixed b S T) +\n                  n * (n - 1) / ((2 * n + 1) * (2 * n - 1)) * mode (CMBLean.shearDouble b S T) \u2227\n              mode ((ContinuousMultilinearMap.curryLeft T) (S e)) =\n                  mode (CMBLean.shearMixed b S T) + (n - 1) / (2 * n - 1) * mode (CMBLean.shearDouble b S T) \u2227\n                mode ((ContinuousMultilinearMap.curryLeft T) (R e)) = mode (CMBLean.rotationCoefficient o b \u03c9 T)",
+    "definition_restrictions": "Pointwise real inner-product rest space. Rank, symmetry, orientation and unit-direction hypotheses are explicit in the printed type.",
+    "normalisation_bridge": "Independent tensor PSTF projection and oriented metric volume form. Positive orthonormal triads have volume +1.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-reductions/build.log",
+    "axiom_report": "evidence/angular-reductions/axioms.json",
+    "coverage_limits": "T03 angular algebra. Full physical claims require additional spacetime and transport theorems."
   }
 ]
