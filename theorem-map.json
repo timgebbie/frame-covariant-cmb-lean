@@ -4706,7 +4706,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-orthogonality/build.log",
     "axiom_report": "evidence/angular-orthogonality/axioms.json",
-    "coverage_limits": "Supports T01/C1. The equal-rank free-index normalization and the complete T01 contract remain open."
+    "coverage_limits": "Supports the unequal-rank proof in T01/C1. The full Table III C5.5 identity is recorded under sphere_angular_orthogonality."
   },
   {
     "theorem_name": "CMBLean.sphere_angular_orthogonality_opposite_parity",
@@ -4723,7 +4723,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-orthogonality/build.log",
     "axiom_report": "evidence/angular-orthogonality/axioms.json",
-    "coverage_limits": "Supports T01/C1. The equal-rank free-index normalization and the complete T01 contract remain open."
+    "coverage_limits": "Supports the unequal-rank proof in T01/C1. The full Table III C5.5 identity is recorded under sphere_angular_orthogonality."
   },
   {
     "theorem_name": "CMBLean.sphere_coordinate_moment_radial",
@@ -4740,7 +4740,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-orthogonality/build.log",
     "axiom_report": "evidence/angular-orthogonality/axioms.json",
-    "coverage_limits": "Supports T01/C1. The equal-rank free-index normalization and the complete T01 contract remain open."
+    "coverage_limits": "Supports the unequal-rank proof in T01/C1. The full Table III C5.5 identity is recorded under sphere_angular_orthogonality."
   },
   {
     "theorem_name": "CMBLean.sky_moment_pairing",
@@ -4757,7 +4757,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-orthogonality/build.log",
     "axiom_report": "evidence/angular-orthogonality/axioms.json",
-    "coverage_limits": "Supports T01/C1. The equal-rank free-index normalization and the complete T01 contract remain open."
+    "coverage_limits": "Supports the unequal-rank proof in T01/C1. The full Table III C5.5 identity is recorded under sphere_angular_orthogonality."
   },
   {
     "theorem_name": "CMBLean.sphere_stf_mean_zero",
@@ -4774,7 +4774,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-orthogonality/build.log",
     "axiom_report": "evidence/angular-orthogonality/axioms.json",
-    "coverage_limits": "Supports T01/C1. The equal-rank free-index normalization and the complete T01 contract remain open."
+    "coverage_limits": "Supports the unequal-rank proof in T01/C1. The full Table III C5.5 identity is recorded under sphere_angular_orthogonality."
   },
   {
     "theorem_name": "CMBLean.sphere_stf_orthogonality_lt",
@@ -4791,7 +4791,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-orthogonality/build.log",
     "axiom_report": "evidence/angular-orthogonality/axioms.json",
-    "coverage_limits": "Supports T01/C1. The equal-rank free-index normalization and the complete T01 contract remain open."
+    "coverage_limits": "Supports the unequal-rank proof in T01/C1. The full Table III C5.5 identity is recorded under sphere_angular_orthogonality."
   },
   {
     "theorem_name": "CMBLean.angular_component_as_mode",
@@ -4808,7 +4808,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-orthogonality/build.log",
     "axiom_report": "evidence/angular-orthogonality/axioms.json",
-    "coverage_limits": "Supports T01/C1. The equal-rank free-index normalization and the complete T01 contract remain open."
+    "coverage_limits": "Supports the unequal-rank proof in T01/C1. The full Table III C5.5 identity is recorded under sphere_angular_orthogonality."
   },
   {
     "theorem_name": "CMBLean.sphere_angular_orthogonality_ne",
@@ -4825,6 +4825,142 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-orthogonality/build.log",
     "axiom_report": "evidence/angular-orthogonality/axioms.json",
-    "coverage_limits": "Supports T01/C1. The equal-rank free-index normalization and the complete T01 contract remain open."
+    "coverage_limits": "Supports the unequal-rank proof in T01/C1. The full Table III C5.5 identity is recorded under sphere_angular_orthogonality."
+  },
+  {
+    "theorem_name": "CMBLean.sphere_diagonal_product_transfer",
+    "module": "CMBLean.AngularOrthogonality",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "tab:conventions",
+    "equation_number": "III",
+    "claim_id": "C1",
+    "statement_scope": "A first-slot expansion and equation (27) transfer a direction factor to the raised and lowered second modes. The first coefficient is unrestricted.",
+    "explicit_hypotheses": "theorem CMBLean.sphere_diagonal_product_transfer.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : MeasurableSpace V] [inst_3 : BorelSpace V] [inst_4 : FiniteDimensional \u211d V]\n  (b : OrthonormalBasis (Fin 3) \u211d V) (n k : \u2115) (T : CMBLean.RestSpaceForm V (n + 1))\n  (U : CMBLean.RestSpaceForm V (k + 1)),\n  (CMBLean.tensorPSTFIn b) U = U \u2192\n    \u222b (e : \u2191(Metric.sphere 0 1)), CMBLean.diagonal T \u2191e * CMBLean.diagonal U \u2191e \u2202CMBLean.sphereArea V =\n      \u2211 i,\n        (\u222b (e : \u2191(Metric.sphere 0 1)),\n            CMBLean.diagonal ((ContinuousMultilinearMap.curryLeft T) (b i)) \u2191e *\n              CMBLean.diagonal (CMBLean.accelerationRaised b (b i) U) \u2191e \u2202CMBLean.sphereArea V +\n          (\u2191k + 1) / (2 * \u2191k + 3) *\n            \u222b (e : \u2191(Metric.sphere 0 1)),\n              CMBLean.diagonal ((ContinuousMultilinearMap.curryLeft T) (b i)) \u2191e *\n                CMBLean.diagonal ((ContinuousMultilinearMap.curryLeft U) (b i)) \u2191e \u2202CMBLean.sphereArea V)",
+    "definition_restrictions": "Coefficient tensors are multilinear forms on the real spatial inner-product space. STF projection, where present, is independently constructed.",
+    "normalisation_bridge": "skyDelta n = 4\u03c0\u03b2\u2099/(2n+1), with \u03b2\u2099 equal to the factorial divided by the first n positive odd factors. Sphere integrals use sphereArea of total mass 4\u03c0 in three dimensions.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-normalization/build.log",
+    "axiom_report": "evidence/angular-normalization/axioms.json",
+    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+  },
+  {
+    "theorem_name": "CMBLean.tensor_pairing_curry_sum",
+    "module": "CMBLean.AngularNormalization",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "tab:conventions",
+    "equation_number": "III",
+    "claim_id": "C1",
+    "statement_scope": "Split the metric pairing of two arbitrary positive-rank tensors by their first index in an orthonormal basis.",
+    "explicit_hypotheses": "theorem CMBLean.tensor_pairing_curry_sum.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {d n : \u2115} (b : OrthonormalBasis (Fin d) \u211d V) (T U : CMBLean.RestSpaceForm V (n + 1)),\n  CMBLean.tensorPairing b T U =\n    \u2211 i,\n      CMBLean.tensorPairing b ((ContinuousMultilinearMap.curryLeft T) (b i))\n        ((ContinuousMultilinearMap.curryLeft U) (b i))",
+    "definition_restrictions": "Coefficient tensors are multilinear forms on the real spatial inner-product space. STF projection, where present, is independently constructed.",
+    "normalisation_bridge": "skyDelta n = 4\u03c0\u03b2\u2099/(2n+1), with \u03b2\u2099 equal to the factorial divided by the first n positive odd factors. Sphere integrals use sphereArea of total mass 4\u03c0 in three dimensions.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-normalization/build.log",
+    "axiom_report": "evidence/angular-normalization/axioms.json",
+    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+  },
+  {
+    "theorem_name": "CMBLean.sky_delta_zero",
+    "module": "CMBLean.AngularNormalization",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "tab:conventions",
+    "equation_number": "III",
+    "claim_id": "C1",
+    "statement_scope": "The empty product and rank-zero factorial give \u0394\u2080 = 4\u03c0.",
+    "explicit_hypotheses": "theorem CMBLean.sky_delta_zero : CMBLean.skyDelta 0 = 4 * Real.pi",
+    "definition_restrictions": "Coefficient tensors are multilinear forms on the real spatial inner-product space. STF projection, where present, is independently constructed.",
+    "normalisation_bridge": "skyDelta n = 4\u03c0\u03b2\u2099/(2n+1), with \u03b2\u2099 equal to the factorial divided by the first n positive odd factors. Sphere integrals use sphereArea of total mass 4\u03c0 in three dimensions.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-normalization/build.log",
+    "axiom_report": "evidence/angular-normalization/axioms.json",
+    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+  },
+  {
+    "theorem_name": "CMBLean.sky_delta_succ",
+    "module": "CMBLean.AngularNormalization",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "tab:conventions",
+    "equation_number": "III",
+    "claim_id": "C1",
+    "statement_scope": "The explicit coefficient 4\u03c0\u03b2\u2099/(2n+1) has successive ratio (n+1)/(2n+3).",
+    "explicit_hypotheses": "theorem CMBLean.sky_delta_succ : \u2200 (n : \u2115), CMBLean.skyDelta (n + 1) = (\u2191n + 1) / (2 * \u2191n + 3) * CMBLean.skyDelta n",
+    "definition_restrictions": "Coefficient tensors are multilinear forms on the real spatial inner-product space. STF projection, where present, is independently constructed.",
+    "normalisation_bridge": "skyDelta n = 4\u03c0\u03b2\u2099/(2n+1), with \u03b2\u2099 equal to the factorial divided by the first n positive odd factors. Sphere integrals use sphereArea of total mass 4\u03c0 in three dimensions.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-normalization/build.log",
+    "axiom_report": "evidence/angular-normalization/axioms.json",
+    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+  },
+  {
+    "theorem_name": "CMBLean.sphere_stf_pairing_eq",
+    "module": "CMBLean.AngularNormalization",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "tab:conventions",
+    "equation_number": "III",
+    "claim_id": "C1",
+    "statement_scope": "For two arbitrary STF coefficients of the same rank, the integral of their diagonals is \u0394\u2099 times their metric pairing.",
+    "explicit_hypotheses": "theorem CMBLean.sphere_stf_pairing_eq.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : MeasurableSpace V] [inst_3 : BorelSpace V] [inst_4 : FiniteDimensional \u211d V]\n  (b : OrthonormalBasis (Fin 3) \u211d V) (n : \u2115) (T U : CMBLean.RestSpaceForm V n),\n  (CMBLean.tensorPSTFIn b) T = T \u2192\n    (CMBLean.tensorPSTFIn b) U = U \u2192\n      \u222b (e : \u2191(Metric.sphere 0 1)), CMBLean.diagonal T \u2191e * CMBLean.diagonal U \u2191e \u2202CMBLean.sphereArea V =\n        CMBLean.skyDelta n * CMBLean.tensorPairing b T U",
+    "definition_restrictions": "Coefficient tensors are multilinear forms on the real spatial inner-product space. STF projection, where present, is independently constructed.",
+    "normalisation_bridge": "skyDelta n = 4\u03c0\u03b2\u2099/(2n+1), with \u03b2\u2099 equal to the factorial divided by the first n positive odd factors. Sphere integrals use sphereArea of total mass 4\u03c0 in three dimensions.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-normalization/build.log",
+    "axiom_report": "evidence/angular-normalization/axioms.json",
+    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+  },
+  {
+    "theorem_name": "CMBLean.tensor_pairing_test_covectors",
+    "module": "CMBLean.AngularNormalization",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "tab:conventions",
+    "equation_number": "III",
+    "claim_id": "C1",
+    "statement_scope": "Metric pairing with a product of test covectors evaluates a tensor on the corresponding vectors.",
+    "explicit_hypotheses": "theorem CMBLean.tensor_pairing_test_covectors.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n d : \u2115} (b : OrthonormalBasis (Fin d) \u211d V) (x : Fin n \u2192 V)\n  (S : CMBLean.RestSpaceForm V n), CMBLean.tensorPairing b (CMBLean.productTensor fun i => (innerSL \u211d) (x i)) S = S x",
+    "definition_restrictions": "Coefficient tensors are multilinear forms on the real spatial inner-product space. STF projection, where present, is independently constructed.",
+    "normalisation_bridge": "skyDelta n = 4\u03c0\u03b2\u2099/(2n+1), with \u03b2\u2099 equal to the factorial divided by the first n positive odd factors. Sphere integrals use sphereArea of total mass 4\u03c0 in three dimensions.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-normalization/build.log",
+    "axiom_report": "evidence/angular-normalization/axioms.json",
+    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+  },
+  {
+    "theorem_name": "CMBLean.sphere_angular_orthogonality_eq",
+    "module": "CMBLean.AngularNormalization",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "tab:conventions",
+    "equation_number": "III",
+    "claim_id": "C1",
+    "statement_scope": "The equal-rank free-index sky integral is \u0394\u2099 times the independent spatial STF projector on the metric test covectors.",
+    "explicit_hypotheses": "theorem CMBLean.sphere_angular_orthogonality_eq.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : MeasurableSpace V] [inst_3 : BorelSpace V] [inst_4 : FiniteDimensional \u211d V]\n  (b : OrthonormalBasis (Fin 3) \u211d V) (n : \u2115) (x y : Fin n \u2192 V),\n  \u222b (e : \u2191(Metric.sphere 0 1)), (CMBLean.angularPSTF b n \u2191e) x * (CMBLean.angularPSTF b n \u2191e) y \u2202CMBLean.sphereArea V =\n    CMBLean.skyDelta n * ((CMBLean.tensorPSTFIn b) (CMBLean.productTensor fun i => (innerSL \u211d) (y i))) x",
+    "definition_restrictions": "Coefficient tensors are multilinear forms on the real spatial inner-product space. STF projection, where present, is independently constructed.",
+    "normalisation_bridge": "skyDelta n = 4\u03c0\u03b2\u2099/(2n+1), with \u03b2\u2099 equal to the factorial divided by the first n positive odd factors. Sphere integrals use sphereArea of total mass 4\u03c0 in three dimensions.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-normalization/build.log",
+    "axiom_report": "evidence/angular-normalization/axioms.json",
+    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+  },
+  {
+    "theorem_name": "CMBLean.sphere_angular_orthogonality",
+    "module": "CMBLean.AngularNormalization",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "tab:conventions",
+    "equation_number": "III",
+    "claim_id": "C1",
+    "statement_scope": "Full Table III C5.5 for every pair of ranks, with arbitrary free slots, including the scalar boundary.",
+    "explicit_hypotheses": "theorem CMBLean.sphere_angular_orthogonality.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] [inst_2 : MeasurableSpace V] [inst_3 : BorelSpace V] [inst_4 : FiniteDimensional \u211d V]\n  (b : OrthonormalBasis (Fin 3) \u211d V) (n m : \u2115) (x : Fin n \u2192 V) (y : Fin m \u2192 V),\n  \u222b (e : \u2191(Metric.sphere 0 1)), (CMBLean.angularPSTF b n \u2191e) x * (CMBLean.angularPSTF b m \u2191e) y \u2202CMBLean.sphereArea V =\n    if h : n = m then\n      CMBLean.skyDelta m *\n        ((CMBLean.tensorPSTFIn b) (CMBLean.productTensor fun i => (innerSL \u211d) (y i)))\n          (Eq.rec (motive := fun x h => Fin x \u2192 V) x h)\n    else 0",
+    "definition_restrictions": "Coefficient tensors are multilinear forms on the real spatial inner-product space. STF projection, where present, is independently constructed.",
+    "normalisation_bridge": "skyDelta n = 4\u03c0\u03b2\u2099/(2n+1), with \u03b2\u2099 equal to the factorial divided by the first n positive odd factors. Sphere integrals use sphereArea of total mass 4\u03c0 in three dimensions.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/angular-normalization/build.log",
+    "axiom_report": "evidence/angular-normalization/axioms.json",
+    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
   }
 ]

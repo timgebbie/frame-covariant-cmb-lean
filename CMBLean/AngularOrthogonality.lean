@@ -189,6 +189,52 @@ private theorem diagonal_first_expansion (b : OrthonormalBasis (Fin 3) ℝ V)
   funext i
   exact Fin.cases rfl (fun _ => rfl) i
 
+/-- Transfer one direction factor from the first STF diagonal using (27).
+The two integrals on the right have higher and lower second rank. -/
+theorem sphere_diagonal_product_transfer (b : OrthonormalBasis (Fin 3) ℝ V) (n k : ℕ)
+    (T : RestSpaceForm V (n+1)) (U : RestSpaceForm V (k+1)) (hU : tensorPSTFIn b U = U) :
+    (∫ e : sphere (0 : V) 1, diagonal T e.val * diagonal U e.val ∂sphereArea V) =
+      ∑ i, ((∫ e : sphere (0 : V) 1,
+        diagonal (T.curryLeft (b i)) e.val * diagonal (accelerationRaised b (b i) U) e.val ∂sphereArea V) +
+        (((k : ℝ)+1)/(2*(k : ℝ)+3)) * ∫ e : sphere (0 : V) 1,
+          diagonal (T.curryLeft (b i)) e.val * diagonal (U.curryLeft (b i)) e.val ∂sphereArea V) := by
+  let L (i : Fin 3) := T.curryLeft (b i)
+  let A (i : Fin 3) := accelerationRaised b (b i) U
+  let D (i : Fin 3) := U.curryLeft (b i)
+  let c : ℝ := ((k : ℝ)+1)/(2*(k : ℝ)+3)
+  have hA (i) : tensorPSTFIn b (A i) = A i := tensor_pstf_in_idempotent b _
+  have hD (i) : tensorPSTFIn b (D i) = D i := pstf_curry_left_fixed b U hU _
+  let g (i : Fin 3) (e : sphere (0 : V) 1) := diagonal (L i) e.val * diagonal (A i) e.val
+  let f (i : Fin 3) (e : sphere (0 : V) 1) := diagonal (L i) e.val * diagonal (D i) e.val
+  have hg (i) : Integrable (g i) (sphereArea V) := sphere_integrable_continuous
+    (((diagonal_continuous _).comp continuous_subtype_val).mul
+      ((diagonal_continuous _).comp continuous_subtype_val))
+  have hf (i) : Integrable (f i) (sphereArea V) := sphere_integrable_continuous
+    (((diagonal_continuous _).comp continuous_subtype_val).mul
+      ((diagonal_continuous _).comp continuous_subtype_val))
+  have split (e : sphere (0 : V) 1) :
+      diagonal T e.val * diagonal U e.val = ∑ i, (g i e + c * f i e) := by
+    rw [diagonal_first_expansion b T, Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i _
+    have he : inner (𝕜 := ℝ) e.val e.val = 1 := by
+      rw [real_inner_self_eq_norm_sq, show ‖e.val‖ = 1 from
+        (by simpa only [mem_sphere, dist_zero_right] using e.property), one_pow]
+    have hr := acceleration_pstf_reduction b k U hU (b i) e.val he
+    rw [angular_pstf_pairing b U hU, angular_pstf_pairing b _ (hA i),
+      angular_pstf_pairing b _ (hD i)] at hr
+    change inner (𝕜 := ℝ) (b i) e.val * diagonal U e.val =
+      diagonal (A i) e.val + c * diagonal (D i) e.val at hr
+    change (_ * diagonal (L i) e.val) * diagonal U e.val = _
+    dsimp only [g, f]
+    linear_combination diagonal (L i) e.val * hr
+  simp_rw [split]
+  rw [integral_finset_sum (f := fun i e => g i e + c * f i e) Finset.univ
+    (fun i _ => (hg i).add ((hf i).const_mul c))]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [integral_add (hg i) ((hf i).const_mul c), integral_const_mul]
+
 /-- Unequal-rank STF modes are orthogonal. A first-slot expansion transfers
 one direction factor to the higher mode via (27), leaving two lower-rank
 induction problems. The scalar case uses the positive-rank mean theorem. -/
@@ -204,46 +250,13 @@ theorem sphere_stf_orthogonality_lt (b : OrthonormalBasis (Fin 3) ℝ V) (n m : 
     rw [integral_const_mul, sphere_stf_mean_zero b hnm U hU, mul_zero]
   | succ n ih =>
     obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show m ≠ 0 by omega)
-    let L (i : Fin 3) := T.curryLeft (b i)
-    let A (i : Fin 3) := accelerationRaised b (b i) U
-    let D (i : Fin 3) := U.curryLeft (b i)
-    let c : ℝ := ((k : ℝ)+1)/(2*(k : ℝ)+3)
-    have hL (i) : tensorPSTFIn b (L i) = L i := pstf_curry_left_fixed b T hT _
-    have hA (i) : tensorPSTFIn b (A i) = A i := tensor_pstf_in_idempotent b _
-    have hD (i) : tensorPSTFIn b (D i) = D i := pstf_curry_left_fixed b U hU _
-    let g (i : Fin 3) (e : sphere (0 : V) 1) := diagonal (L i) e.val * diagonal (A i) e.val
-    let f (i : Fin 3) (e : sphere (0 : V) 1) := diagonal (L i) e.val * diagonal (D i) e.val
-    have hg (i) : Integrable (g i) (sphereArea V) := sphere_integrable_continuous
-      (((diagonal_continuous _).comp continuous_subtype_val).mul
-        ((diagonal_continuous _).comp continuous_subtype_val))
-    have hf (i) : Integrable (f i) (sphereArea V) := sphere_integrable_continuous
-      (((diagonal_continuous _).comp continuous_subtype_val).mul
-        ((diagonal_continuous _).comp continuous_subtype_val))
-    have split (e : sphere (0 : V) 1) :
-        diagonal T e.val * diagonal U e.val = ∑ i, (g i e + c * f i e) := by
-      rw [diagonal_first_expansion b T, Finset.sum_mul]
-      apply Finset.sum_congr rfl
-      intro i _
-      have he : inner (𝕜 := ℝ) e.val e.val = 1 := by
-        rw [real_inner_self_eq_norm_sq, show ‖e.val‖ = 1 from
-          (by simpa only [mem_sphere, dist_zero_right] using e.property), one_pow]
-      have hr := acceleration_pstf_reduction b k U hU (b i) e.val he
-      rw [angular_pstf_pairing b U hU, angular_pstf_pairing b _ (hA i),
-        angular_pstf_pairing b _ (hD i)] at hr
-      change inner (𝕜 := ℝ) (b i) e.val * diagonal U e.val =
-        diagonal (A i) e.val + c * diagonal (D i) e.val at hr
-      change (_ * diagonal (L i) e.val) * diagonal U e.val = _
-      dsimp only [g, f]
-      linear_combination diagonal (L i) e.val * hr
-    simp_rw [split]
-    rw [integral_finset_sum (f := fun i e => g i e + c * f i e) Finset.univ
-      (fun i _ => (hg i).add ((hf i).const_mul c))]
+    rw [sphere_diagonal_product_transfer b n k T U hU]
     apply Finset.sum_eq_zero
     intro i _
-    rw [integral_add (hg i) ((hf i).const_mul c), integral_const_mul]
-    have za : (∫ e, g i e ∂sphereArea V) = 0 := ih (k+2) (by omega) _ _ (hL i) (hA i)
-    have zd : (∫ e, f i e ∂sphereArea V) = 0 := ih k (by omega) _ _ (hL i) (hD i)
-    rw [za,zd,mul_zero,add_zero]
+    have hL := pstf_curry_left_fixed b T hT (b i)
+    have hD := pstf_curry_left_fixed b U hU (b i)
+    rw [ih (k+2) (by omega) _ (accelerationRaised b (b i) U) hL (tensor_pstf_in_idempotent b _),
+      ih k (by omega) _ _ hL hD, mul_zero, add_zero]
 
 omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] in
 /-- A component with arbitrary free arguments is a sky mode of the

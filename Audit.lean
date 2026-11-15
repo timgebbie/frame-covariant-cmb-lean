@@ -749,3 +749,27 @@ import CMBLean
 #print CMBLean.sphere_angular_orthogonality_ne
 #print axioms CMBLean.sphere_angular_orthogonality_ne
 
+#print CMBLean.sphere_diagonal_product_transfer
+#print axioms CMBLean.sphere_diagonal_product_transfer
+
+#print CMBLean.tensor_pairing_curry_sum
+#print axioms CMBLean.tensor_pairing_curry_sum
+
+#print CMBLean.sky_delta_zero
+#print axioms CMBLean.sky_delta_zero
+
+#print CMBLean.sky_delta_succ
+#print axioms CMBLean.sky_delta_succ
+
+#print CMBLean.sphere_stf_pairing_eq
+#print axioms CMBLean.sphere_stf_pairing_eq
+
+#print CMBLean.tensor_pairing_test_covectors
+#print axioms CMBLean.tensor_pairing_test_covectors
+
+#print CMBLean.sphere_angular_orthogonality_eq
+#print axioms CMBLean.sphere_angular_orthogonality_eq
+
+#print CMBLean.sphere_angular_orthogonality
+#print axioms CMBLean.sphere_angular_orthogonality
+
