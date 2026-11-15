@@ -1,0 +1,64 @@
+{
+  "tested_commit": "2808f06cad976316ba6c84df197f4c8a12388e2d",
+  "executor": "Linux cloud workspace, Lean 4.19.0; scripts/ci-build.sh",
+  "source_sha256": "source-sha256.json",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "exports": 276,
+  "previous_types_preserved": 264,
+  "new_supporting_results": [
+    "CMBLean.rotation_action_inner",
+    "CMBLean.rotation_action_isometry",
+    "CMBLean.rotation_action_tangent",
+    "CMBLean.rotation_coefficient_basis_independent",
+    "CMBLean.rotation_dipole",
+    "CMBLean.rotation_double_contraction_zero",
+    "CMBLean.rotation_orientation_sign",
+    "CMBLean.rotation_reduction",
+    "CMBLean.rotation_two_form_apply",
+    "CMBLean.scalar_angular_deflection",
+    "CMBLean.symmetric_tensor_swap_front",
+    "CMBLean.t03_angular_reductions"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "T03 pointwise angular contract certified. The separate spacetime transport and energy-integration contract T00 and all eight physical claims remain open.",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "all_nine_dependency_commits_checked": true,
+  "equation_labels": [
+    "eq:red-A",
+    "eq:red-s",
+    "eq:red-sT",
+    "eq:red-w"
+  ],
+  "certificate": "CMBLean.t03_angular_reductions",
+  "boundary_evidence": {
+    "27": [
+      "acceleration_pstf_reduction",
+      "acceleration_pstf_scalar"
+    ],
+    "28": [
+      "shear_longitudinal_dipole",
+      "shear_longitudinal_scalar"
+    ],
+    "29": [
+      "shear_transverse_rank_one",
+      "scalar_angular_deflection"
+    ],
+    "30": [
+      "rotation_dipole",
+      "scalar_angular_deflection"
+    ]
+  }
+}

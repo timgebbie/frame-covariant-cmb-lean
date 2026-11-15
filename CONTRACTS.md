@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.24
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.33
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. All 21 groups remain unproved. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T03 is certified. The other 20 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
 ## Definitions shared by the contracts
 
@@ -27,6 +27,8 @@ Anchors: (25)–(26). For a symmetric rank-n tensor T and n≥1, prove DP_T(x)[v
 ## T03 — acceleration, shear and rotation reductions
 
 Anchors: (27)–(33). For arbitrary A,ω∈V, symmetric trace-free σ of rank 2, and symmetric trace-free T of rank n≥2, prove the four polynomial equalities printed in (27)–(30) on every unit e. Rank n−1 cases extend to n=1 with absent terms explicitly omitted; rank-zero cases are separate. The coefficients are n/(2n+1), 2n/(2n+3), n(n−1)/((2n+1)(2n−1)), and (n−1)/(2n−1), with the epsilon orientation of (1). Derive them from T01, including the vanishing antisymmetric contraction; do not assume the four equalities. No aligned-wavevector restriction is permitted in this group.
+
+**Accepted at v1.3.33.** The [joint theorem](CMBLean/AngularReductions.lean) proves the four equalities with the same rest-space data. The [evidence record](evidence/angular-reductions/verification.json) names each scalar and dipole boundary theorem. Rotation preserves rank because the contraction with a symmetric pair vanishes. Its raised action has component +1 in a positive orthonormal frame. T00 carries the separate spacetime and transport obligations.
 
 ## T04 — hierarchy coefficient table
 

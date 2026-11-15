@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.32 — Longitudinal shear reduction
+Version: v1.3.33 — T03 angular reductions certified
 
 Formal verification code and evidence for:
 
@@ -12,37 +12,37 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-The acceleration reduction (27) and both shear reductions (28) and (29) are proved in the three-dimensional rest space. For arbitrary STF shear and a rank-$n$ STF multipole with $n\ge 2$, (28) has a projected symmetric product at rank $n+2$, a mixed contraction with coefficient $2n/(2n+3)$ at rank $n$, and a double contraction with coefficient $n(n-1)/((2n+1)(2n-1))$ at rank $n-2$. At rank one the mixed coefficient is $2/5$. A scalar contributes only the rank-two term. [Longitudinal proof](CMBLean/ShearLongitudinal.lean) · [Transverse contractions](CMBLean/ShearContraction.lean)
+**T03 is certified.** At one event and unit direction, Lean proves acceleration (27), longitudinal shear (28), transverse shear (29) and rotation (30) for arbitrary spatial acceleration, vorticity and STF shear. The [joint theorem](CMBLean/AngularReductions.lean) covers multipoles of rank $n\ge 2$. Separate theorems cover the dipole and scalar boundaries. Vorticity preserves multipole rank because its contraction with a symmetric index pair vanishes. [Rotation proof and orientation sign](CMBLean/Rotation.lean)
 
-The pinned Linux build and axiom check passed for 264 supporting declarations. All 253 previous printed types were preserved. All eight full claims and all 21 full certificate groups remain open. [Verification](evidence/shear-longitudinal/verification.json) · [Tested source](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/a765b02ca8c599974fce574f6a1c592215dbbb63) · [Theorem map](theorem-map.json)
+The pinned Linux build checked 276 exports and their transitive axioms and preserved all 264 previous printed types. Twenty certificate groups and all eight full scientific claims remain open. [Accepted evidence and boundary theorems](evidence/angular-reductions/verification.json) · [Tested source](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/2808f06cad976316ba6c84df197f4c8a12388e2d)
 
 ## Future situation
 
-Prove rotation (30) with the spatial epsilon orientation of (1), including the vanishing antisymmetric trace and the low-rank cases. Full physical hierarchy credit still requires the geodesic and energy-integration bridge (T00). [Continue on main](V1.3-NEXT.md)
+Prove that angular modes of unequal ranks integrate to zero against each other on the unit sky (Table III, C5.5). Then derive the equal-rank projector coefficient $\Delta_n=4\pi\beta_n/(2n+1)$. The physical hierarchy still requires the T00 geodesic and energy-integration bridge. [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ, integrated full contraction and reductions (27)–(29); claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ, integrated full contraction and T03 reductions (27)–(30); claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
 | C6 | Quartic power and squeezed cancellation | T17 T18 | Finite quartic algebra only; claim open |
 | C7 | Independent homogeneous-remapping ensemble variance | T19 | Specified; proof open |
-| C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | General STF shear reductions (28) and (29) support the angular part. The physical reuse claim is open. |
+| C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | T03 certifies the angular algebra for general STF shear and rotation. The physical reuse claim is open. |
 
 ### Full certificate-group map
 
-All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
+T03 is certified. The other 20 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
 | T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ and its integrated full contraction compiled; componentwise angular orthogonality open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; screened angular derivative proved for every differentiable extension of a symmetric tensor diagonal; finite PSTF angular-basis rewrite and scalar boundary compiled; infinite-series differentiation and the physical reductions remain open |
-| T03 | C1 C8 | 27; 28; 29; 30 | Acceleration (27) compiled for positive rank and the scalar boundary. Transverse shear (29) compiled in spatial-operator form, including rank one; its mixed and double tensor contractions are identified and basis-independent. Longitudinal shear (28) is proved for all ranks. Rotation (30) remains open. |
+| T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
 | T06 | C2 | VI B; D1; D2 | Contract specified; proof open |
@@ -61,7 +61,7 @@ All 21 groups remain open. Equation and table numbers refer to the frozen v1.1.6
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | II; IV; E | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. See the [printed types](evidence/shear-longitudinal/exported-types.json) and [transitive axioms](evidence/shear-longitudinal/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. See the [printed types](evidence/angular-reductions/exported-types.json) and [transitive axioms](evidence/angular-reductions/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
