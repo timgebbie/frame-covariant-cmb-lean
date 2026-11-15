@@ -656,3 +656,36 @@ import CMBLean
 #print CMBLean.shear_tensor_double_basis_independent
 #print axioms CMBLean.shear_tensor_double_basis_independent
 
+#print CMBLean.pstf_polynomial_of_radial_remainder
+#print axioms CMBLean.pstf_polynomial_of_radial_remainder
+
+#print CMBLean.shear_mixed_polynomial_detrace
+#print axioms CMBLean.shear_mixed_polynomial_detrace
+
+#print CMBLean.shear_product_representative
+#print axioms CMBLean.shear_product_representative
+
+#print CMBLean.shear_sym_product_diagonal
+#print axioms CMBLean.shear_sym_product_diagonal
+
+#print CMBLean.shear_top_basis_independent
+#print axioms CMBLean.shear_top_basis_independent
+
+#print CMBLean.shear_longitudinal_polynomial
+#print axioms CMBLean.shear_longitudinal_polynomial
+
+#print CMBLean.shear_longitudinal_reduction
+#print axioms CMBLean.shear_longitudinal_reduction
+
+#print CMBLean.shear_longitudinal_dipole
+#print axioms CMBLean.shear_longitudinal_dipole
+
+#print CMBLean.shear_longitudinal_first_split
+#print axioms CMBLean.shear_longitudinal_first_split
+
+#print CMBLean.shear_longitudinal_scalar
+#print axioms CMBLean.shear_longitudinal_scalar
+
+#print CMBLean.shear_longitudinal_rank_one
+#print axioms CMBLean.shear_longitudinal_rank_one
+

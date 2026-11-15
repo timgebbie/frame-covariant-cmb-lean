@@ -4094,7 +4094,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-reduction/build.log",
     "axiom_report": "evidence/shear-reduction/axioms.json",
-    "coverage_limits": "Equation (29) and rank-one boundary. Explicit rank-two tensor to endomorphism interface, longitudinal shear (28), rotation (30), and physical transport remain separate."
+    "coverage_limits": "Operator form of (29) and its rank-one boundary. The tensor identification and the longitudinal reduction are separate declarations."
   },
   {
     "theorem_name": "CMBLean.shear_transverse_rank_one",
@@ -4111,7 +4111,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-reduction/build.log",
     "axiom_report": "evidence/shear-reduction/axioms.json",
-    "coverage_limits": "Equation (29) and rank-one boundary. Explicit rank-two tensor to endomorphism interface, longitudinal shear (28), rotation (30), and physical transport remain separate."
+    "coverage_limits": "Operator form of (29) and its rank-one boundary. The tensor identification and the longitudinal reduction are separate declarations."
   },
   {
     "theorem_name": "CMBLean.rank_two_bilinear_apply",
@@ -4128,7 +4128,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-tensor/build.log",
     "axiom_report": "evidence/shear-tensor/axioms.json",
-    "coverage_limits": "Supports T03 equation (29). Basis-independent mixed and double coefficient representations and (28),(30) remain open."
+    "coverage_limits": "Metric-raised shear action for (29). The explicit contraction identities and the longitudinal reduction are separate declarations."
   },
   {
     "theorem_name": "CMBLean.shear_endomorphism_inner",
@@ -4145,7 +4145,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-tensor/build.log",
     "axiom_report": "evidence/shear-tensor/axioms.json",
-    "coverage_limits": "Supports T03 equation (29). Basis-independent mixed and double coefficient representations and (28),(30) remain open."
+    "coverage_limits": "Metric-raised shear action for (29). The explicit contraction identities and the longitudinal reduction are separate declarations."
   },
   {
     "theorem_name": "CMBLean.shear_endomorphism_basis_independent",
@@ -4162,7 +4162,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-tensor/build.log",
     "axiom_report": "evidence/shear-tensor/axioms.json",
-    "coverage_limits": "Supports T03 equation (29). Basis-independent mixed and double coefficient representations and (28),(30) remain open."
+    "coverage_limits": "Metric-raised shear action for (29). The explicit contraction identities and the longitudinal reduction are separate declarations."
   },
   {
     "theorem_name": "CMBLean.shear_endomorphism_diagonal",
@@ -4179,7 +4179,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-tensor/build.log",
     "axiom_report": "evidence/shear-tensor/axioms.json",
-    "coverage_limits": "Supports T03 equation (29). Basis-independent mixed and double coefficient representations and (28),(30) remain open."
+    "coverage_limits": "Metric-raised shear action for (29). The explicit contraction identities and the longitudinal reduction are separate declarations."
   },
   {
     "theorem_name": "CMBLean.shear_tensor_transverse",
@@ -4196,7 +4196,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-tensor/build.log",
     "axiom_report": "evidence/shear-tensor/axioms.json",
-    "coverage_limits": "Supports T03 equation (29). Basis-independent mixed and double coefficient representations and (28),(30) remain open."
+    "coverage_limits": "Metric-raised shear action for (29). The explicit contraction identities and the longitudinal reduction are separate declarations."
   },
   {
     "theorem_name": "CMBLean.shear_mixed_eq_pstf",
@@ -4213,7 +4213,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-contraction/build.log",
     "axiom_report": "evidence/shear-contraction/axioms.json",
-    "coverage_limits": "Supports T03 equation (29); longitudinal shear (28) and rotation (30) remain open."
+    "coverage_limits": "Explicit contractions and basis independence for (29). These declarations also supply coefficients used by (28)."
   },
   {
     "theorem_name": "CMBLean.shear_double_basis_independent",
@@ -4230,7 +4230,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-contraction/build.log",
     "axiom_report": "evidence/shear-contraction/axioms.json",
-    "coverage_limits": "Supports T03 equation (29); longitudinal shear (28) and rotation (30) remain open."
+    "coverage_limits": "Explicit contractions and basis independence for (29). These declarations also supply coefficients used by (28)."
   },
   {
     "theorem_name": "CMBLean.shear_tensor_mixed_contraction",
@@ -4247,7 +4247,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-contraction/build.log",
     "axiom_report": "evidence/shear-contraction/axioms.json",
-    "coverage_limits": "Supports T03 equation (29); longitudinal shear (28) and rotation (30) remain open."
+    "coverage_limits": "Explicit contractions and basis independence for (29). These declarations also supply coefficients used by (28)."
   },
   {
     "theorem_name": "CMBLean.shear_tensor_double_contraction",
@@ -4264,7 +4264,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-contraction/build.log",
     "axiom_report": "evidence/shear-contraction/axioms.json",
-    "coverage_limits": "Supports T03 equation (29); longitudinal shear (28) and rotation (30) remain open."
+    "coverage_limits": "Explicit contractions and basis independence for (29). These declarations also supply coefficients used by (28)."
   },
   {
     "theorem_name": "CMBLean.shear_tensor_mixed_basis_independent",
@@ -4281,7 +4281,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-contraction/build.log",
     "axiom_report": "evidence/shear-contraction/axioms.json",
-    "coverage_limits": "Supports T03 equation (29); longitudinal shear (28) and rotation (30) remain open."
+    "coverage_limits": "Explicit contractions and basis independence for (29). These declarations also supply coefficients used by (28)."
   },
   {
     "theorem_name": "CMBLean.shear_tensor_double_basis_independent",
@@ -4298,6 +4298,193 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/shear-contraction/build.log",
     "axiom_report": "evidence/shear-contraction/axioms.json",
-    "coverage_limits": "Supports T03 equation (29); longitudinal shear (28) and rotation (30) remain open."
+    "coverage_limits": "Explicit contractions and basis independence for (29). These declarations also supply coefficients used by (28)."
+  },
+  {
+    "theorem_name": "CMBLean.pstf_polynomial_of_radial_remainder",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Identify the independent PSTF projection from a homogeneous harmonic summand and a metric remainder.",
+    "explicit_hypotheses": "theorem CMBLean.pstf_polynomial_of_radial_remainder.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (A : CMBLean.RestSpaceForm V (n + 2)),\n  CMBLean.SlotSymmetric A \u2192\n    \u2200 (H R : CMBLean.RestPolynomial3),\n      MvPolynomial.IsHomogeneous H (n + 2) \u2192\n        MvPolynomial.IsHomogeneous R n \u2192\n          CMBLean.coordinateLaplacian H = 0 \u2192\n            CMBLean.tensorPolynomial A \u21d1b = H + CMBLean.radiusSquared * R \u2192\n              CMBLean.tensorPolynomial ((CMBLean.tensorPSTFIn b) A) \u21d1b = H",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_mixed_polynomial_detrace",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Remove the single metric trace of the mixed coefficient.",
+    "explicit_hypotheses": "theorem CMBLean.shear_mixed_polynomial_detrace.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {m : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c3 : CMBLean.RestSpaceForm V 2)\n  (T : CMBLean.RestSpaceForm V (m + 2)),\n  (CMBLean.tensorPSTFIn b) T = T \u2192\n    CMBLean.shearMixedPolynomial b \u03c3 T =\n      CMBLean.tensorPolynomial (CMBLean.shearMixed b (CMBLean.shearEndomorphism b \u03c3) T) \u21d1b +\n        CMBLean.radiusSquared *\n          (MvPolynomial.C ((\u2191m + 1) / (2 * \u2191m + 3)) *\n            CMBLean.tensorPolynomial (CMBLean.shearDouble b (CMBLean.shearEndomorphism b \u03c3) T) \u21d1b)",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_product_representative",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Unique symmetric representative of the product of diagonals.",
+    "explicit_hypotheses": "theorem CMBLean.shear_product_representative.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c3 : CMBLean.RestSpaceForm V 2)\n  (T : CMBLean.RestSpaceForm V n),\n  \u2203! A,\n    CMBLean.SlotSymmetric A \u2227\n      CMBLean.tensorPolynomial A \u21d1b = CMBLean.tensorPolynomial \u03c3 \u21d1b * CMBLean.tensorPolynomial T \u21d1b",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_sym_product_diagonal",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Diagonal of the symmetric shear product.",
+    "explicit_hypotheses": "theorem CMBLean.shear_sym_product_diagonal.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c3 : CMBLean.RestSpaceForm V 2)\n  (T : CMBLean.RestSpaceForm V n) (x : V),\n  CMBLean.diagonal (CMBLean.shearSymProduct b \u03c3 T) x = CMBLean.diagonal \u03c3 x * CMBLean.diagonal T x",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_top_basis_independent",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Basis independence of the projected top-rank coefficient.",
+    "explicit_hypotheses": "theorem CMBLean.shear_top_basis_independent.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b c : OrthonormalBasis (Fin 3) \u211d V) (\u03c3 : CMBLean.RestSpaceForm V 2)\n  (T : CMBLean.RestSpaceForm V n),\n  (CMBLean.tensorPSTFIn b) (CMBLean.shearSymProduct b \u03c3 T) = (CMBLean.tensorPSTFIn c) (CMBLean.shearSymProduct c \u03c3 T)",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_longitudinal_polynomial",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Full homogeneous harmonic decomposition including both radial trace terms.",
+    "explicit_hypotheses": "theorem CMBLean.shear_longitudinal_polynomial.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {m : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c3 : CMBLean.RestSpaceForm V 2)\n  (T : CMBLean.RestSpaceForm V (m + 2)),\n  (CMBLean.tensorPSTFIn b) \u03c3 = \u03c3 \u2192\n    (CMBLean.tensorPSTFIn b) T = T \u2192\n      CMBLean.tensorPolynomial \u03c3 \u21d1b * CMBLean.tensorPolynomial T \u21d1b =\n        CMBLean.tensorPolynomial ((CMBLean.tensorPSTFIn b) (CMBLean.shearSymProduct b \u03c3 T)) \u21d1b +\n          CMBLean.radiusSquared *\n            (MvPolynomial.C (2 * (\u2191m + 2) / (2 * \u2191m + 7)) *\n                CMBLean.tensorPolynomial (CMBLean.shearMixed b (CMBLean.shearEndomorphism b \u03c3) T) \u21d1b +\n              CMBLean.radiusSquared *\n                (MvPolynomial.C ((\u2191m + 2) * (\u2191m + 1) / ((2 * \u2191m + 5) * (2 * \u2191m + 3))) *\n                  CMBLean.tensorPolynomial (CMBLean.shearDouble b (CMBLean.shearEndomorphism b \u03c3) T) \u21d1b))",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_longitudinal_reduction",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Unit-direction reduction (28) at every rank n \u2265 2.",
+    "explicit_hypotheses": "theorem CMBLean.shear_longitudinal_reduction.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] (b : OrthonormalBasis (Fin 3) \u211d V) (m : \u2115) (\u03c3 : CMBLean.RestSpaceForm V 2)\n  (T : CMBLean.RestSpaceForm V (m + 2)),\n  (CMBLean.tensorPSTFIn b) \u03c3 = \u03c3 \u2192\n    (CMBLean.tensorPSTFIn b) T = T \u2192\n      \u2200 (e : V),\n        inner e e = 1 \u2192\n          CMBLean.diagonal \u03c3 e * CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 2) e) T =\n            CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 4) e)\n                  ((CMBLean.tensorPSTFIn b) (CMBLean.shearSymProduct b \u03c3 T)) +\n                2 * (\u2191m + 2) / (2 * \u2191m + 7) *\n                  CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 2) e)\n                    (CMBLean.shearMixed b (CMBLean.shearEndomorphism b \u03c3) T) +\n              (\u2191m + 2) * (\u2191m + 1) / ((2 * \u2191m + 5) * (2 * \u2191m + 3)) *\n                CMBLean.tensorPairing b (CMBLean.angularPSTF b m e)\n                  (CMBLean.shearDouble b (CMBLean.shearEndomorphism b \u03c3) T)",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_longitudinal_dipole",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Rank-one tensor boundary with mixed coefficient 2/5.",
+    "explicit_hypotheses": "theorem CMBLean.shear_longitudinal_dipole.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c3 : CMBLean.RestSpaceForm V 2)\n  (T : CMBLean.RestSpaceForm V 1),\n  (CMBLean.tensorPSTFIn b) \u03c3 = \u03c3 \u2192\n    \u2200 (e : V),\n      inner e e = 1 \u2192\n        CMBLean.diagonal \u03c3 e * CMBLean.tensorPairing b (CMBLean.angularPSTF b 1 e) T =\n          CMBLean.tensorPairing b (CMBLean.angularPSTF b 3 e)\n              ((CMBLean.tensorPSTFIn b) (CMBLean.shearSymProduct b \u03c3 T)) +\n            2 / 5 *\n              CMBLean.tensorPairing b (CMBLean.angularPSTF b 1 e)\n                (CMBLean.shearMixed b (CMBLean.shearEndomorphism b \u03c3) T)",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_longitudinal_first_split",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Intermediate split with a direction-dependent raised term.",
+    "explicit_hypotheses": "theorem CMBLean.shear_longitudinal_first_split.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] (b : OrthonormalBasis (Fin 3) \u211d V) (m : \u2115)\n  (\u03c3 : ContinuousMultilinearMap \u211d (fun x => V) \u211d) (T : ContinuousMultilinearMap \u211d (fun x => V) \u211d),\n  (CMBLean.tensorPSTFIn b) T = T \u2192\n    \u2200 (e : V),\n      inner e e = 1 \u2192\n        CMBLean.diagonal \u03c3 e * CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 2) e) T =\n          CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 3) e)\n                (CMBLean.accelerationRaised b ((CMBLean.shearEndomorphism b \u03c3) e) T) +\n              (\u2191m + 2) / (2 * \u2191m + 5) *\n                CMBLean.tensorPairing b (CMBLean.angularPSTF b (m + 2) e)\n                  (CMBLean.shearMixed b (CMBLean.shearEndomorphism b \u03c3) T) +\n            (\u2191m + 2) * (\u2191m + 1) / ((2 * \u2191m + 5) * (2 * \u2191m + 3)) *\n              CMBLean.tensorPairing b (CMBLean.angularPSTF b m e)\n                (CMBLean.shearDouble b (CMBLean.shearEndomorphism b \u03c3) T)",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_longitudinal_scalar",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Rank-zero boundary with just the rank-two term.",
+    "explicit_hypotheses": "theorem CMBLean.shear_longitudinal_scalar.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c3 : ContinuousMultilinearMap \u211d (fun x => V) \u211d),\n  (CMBLean.tensorPSTFIn b) \u03c3 = \u03c3 \u2192\n    \u2200 (T : ContinuousMultilinearMap \u211d (fun x => V) \u211d) (e : V),\n      CMBLean.diagonal \u03c3 e * CMBLean.tensorPairing b (CMBLean.angularPSTF b 0 e) T =\n        CMBLean.tensorPairing b (CMBLean.angularPSTF b 2 e) (CMBLean.diagonal T 0 \u2022 \u03c3)",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
+  },
+  {
+    "theorem_name": "CMBLean.shear_longitudinal_rank_one",
+    "module": "CMBLean.ShearLongitudinal",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:red-s",
+    "equation_number": "28",
+    "claim_id": "C1",
+    "statement_scope": "Vector form of the rank-one boundary.",
+    "explicit_hypotheses": "theorem CMBLean.shear_longitudinal_rank_one.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] (b : OrthonormalBasis (Fin 3) \u211d V) (\u03c3 : ContinuousMultilinearMap \u211d (fun x => V) \u211d),\n  (CMBLean.tensorPSTFIn b) \u03c3 = \u03c3 \u2192\n    \u2200 (v e : V),\n      inner e e = 1 \u2192\n        CMBLean.diagonal \u03c3 e * inner v e =\n          CMBLean.tensorPairing b (CMBLean.angularPSTF b 3 e) (CMBLean.accelerationRaised b v \u03c3) +\n            2 / 5 * ((CMBLean.rankTwoBilinear \u03c3) v) e",
+    "definition_restrictions": "Three-dimensional real inner-product rest space. Exact domain and STF hypotheses are given by the printed type.",
+    "normalisation_bridge": "Tensor diagonals, the independently constructed PSTF projector and the rest-space metric.",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/shear-longitudinal/build.log",
+    "axiom_report": "evidence/shear-longitudinal/axioms.json",
+    "coverage_limits": "Supports angular equation (28) in T03. Rotation (30) and the full physical hierarchy remain open."
   }
 ]
