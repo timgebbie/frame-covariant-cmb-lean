@@ -1,0 +1,40 @@
+{
+  "tested_commit": "0175935aa4f78c0faa2e9a7f5186f9e1d236dfb6",
+  "actions_run": 43747718947,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43747718947",
+  "artifact_id": 14174608926,
+  "artifact_digest": "sha256:4db489c57fb7013a4d2bd40f014f3f915afca4dac5a7944c085bae7032bbb104",
+  "executor": "GitHub Actions, Lean 4.19.0, scripts/ci-build.sh",
+  "exports": 292,
+  "previous_types_preserved": 284,
+  "new_supporting_results": [
+    "CMBLean.sphere_diagonal_product_transfer",
+    "CMBLean.tensor_pairing_curry_sum",
+    "CMBLean.sky_delta_zero",
+    "CMBLean.sky_delta_succ",
+    "CMBLean.sphere_stf_pairing_eq",
+    "CMBLean.tensor_pairing_test_covectors",
+    "CMBLean.sphere_angular_orthogonality_eq",
+    "CMBLean.sphere_angular_orthogonality"
+  ],
+  "source_sha256": "source-sha256.json",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_nine_dependency_commits_checked": true,
+  "scope": "Full Table III C5.5 at arbitrary free slots for equal and unequal ranks, including rank zero. Equation (32) for general symmetric input with STF single trace and the full T01 certificate remain open.",
+  "equation_label": "tab:conventions",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

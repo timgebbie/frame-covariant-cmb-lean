@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.34
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.35
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T03 is certified. The other 20 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -20,7 +20,7 @@ Anchors: (1), (17)–(20). For a Lorentzian metric-compatible connection, a C¹ 
 
 Anchors: (6), (7), (23), (24), (32), Table III C5–C6, Appendix B. For every n, prove the map T↦P_T is injective on symmetric tensors and maps them bijectively to homogeneous degree-n polynomials; trace-free tensors correspond to harmonic polynomials. For n≥2 prove ΔP_T=n(n−1)P_trace(T). Prove T·Oₙ=T·e⊗ⁿ for trace-free T, basis independence, the raising and contraction identities, Oₙ·Oₙ=βₙ on the sphere, and the angular orthogonality integral with Δₙ. For (32) require m≥2 and a symmetric T whose single trace is itself trace-free. Do not apply that one-trace formula to arbitrary tensors with nonzero repeated trace. Full PSTF must be defined independently.
 
-**Proved at v1.3.34.** In Table III C5.5, every pair of unequal ranks has zero sky integral with both sets of tensor slots free. The equal-rank projector normalization remains open. [Lean proof](CMBLean/AngularOrthogonality.lean) · [Pinned evidence](evidence/angular-orthogonality/verification.json)
+**Table III C5.5 proved at v1.3.35.** The free-index sky integral vanishes for unequal ranks. At equal rank it is the independent STF projector times $\Delta_n$, including at rank zero. The general one-trace case of (32) remains open. [Full theorem](CMBLean/AngularNormalization.lean) · [Pinned evidence](evidence/angular-normalization/verification.json)
 
 ## T02 — angular derivative and rank
 
