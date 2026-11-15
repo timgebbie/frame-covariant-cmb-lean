@@ -1,0 +1,39 @@
+{
+  "tested_commit": "a765b02ca8c599974fce574f6a1c592215dbbb63",
+  "executor": "Linux cloud workspace, Lean 4.19.0; scripts/ci-build.sh",
+  "source_sha256": "source-sha256.json",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "exports": 264,
+  "previous_types_preserved": 253,
+  "new_supporting_results": [
+    "CMBLean.pstf_polynomial_of_radial_remainder",
+    "CMBLean.shear_longitudinal_dipole",
+    "CMBLean.shear_longitudinal_first_split",
+    "CMBLean.shear_longitudinal_polynomial",
+    "CMBLean.shear_longitudinal_rank_one",
+    "CMBLean.shear_longitudinal_reduction",
+    "CMBLean.shear_longitudinal_scalar",
+    "CMBLean.shear_mixed_polynomial_detrace",
+    "CMBLean.shear_product_representative",
+    "CMBLean.shear_sym_product_diagonal",
+    "CMBLean.shear_top_basis_independent"
+  ],
+  "exit_codes": {
+    "update": "0",
+    "cache": "0",
+    "build": "0",
+    "types-and-axioms": "0",
+    "axiom-policy": "0"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "T03, longitudinal shear (28). All ranks for arbitrary STF shear in a three-dimensional rest space. Scalar and dipole boundaries are explicit. The rotation reduction (30) and the full T03 contract remain open.",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "equation_label": "eq:red-s",
+  "all_nine_dependency_commits_checked": true
+}

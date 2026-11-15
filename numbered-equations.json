@@ -242,7 +242,7 @@
         "eq:red-A"
       ],
       "source_line": 799,
-      "latex": "&\\quad + \\frac{n}{2n+1}\\,A_b\\Pi^{bA_{n-1}}O_{A_{n-1}} ,\n  \\label{eq:red-A}",
+      "latex": "(A_be^b)\\,\\Pi_{A_n}O^{A_n}\n  &= A^{\\la a_{n+1}}\\Pi^{A_n\\ra}O_{A_{n+1}}\n  \\nonumber\\\\\n  &\\quad + \\frac{n}{2n+1}\\,A_b\\Pi^{bA_{n-1}}O_{A_{n-1}} ,\n  \\label{eq:red-A}",
       "verified_label": true
     },
     {
@@ -251,7 +251,7 @@
         "eq:red-s"
       ],
       "source_line": 806,
-      "latex": "&+ \\frac{n(n-1)}{(2n+1)(2n-1)}\\,\\sigma_{bc}\\Pi^{bcA_{n-2}}O_{A_{n-2}} ,\n  \\label{eq:red-s}",
+      "latex": "(\\sigma_{bc}e^be^c)\\,\\Pi_{A_n}O^{A_n}\n  &= \\sigma^{\\la a_{n+2}a_{n+1}}\\Pi^{A_n\\ra}O_{A_{n+2}}\n  \\nonumber\\\\\n  &+ \\frac{2n}{2n+3}\\,\\sigma_b{}^{\\la a_n}\\Pi^{A_{n-1}\\ra b}O_{A_n}\n  \\nonumber\\\\\n  &+ \\frac{n(n-1)}{(2n+1)(2n-1)}\\,\\sigma_{bc}\\Pi^{bcA_{n-2}}O_{A_{n-2}} ,\n  \\label{eq:red-s}",
       "verified_label": true
     },
     {
@@ -260,7 +260,7 @@
         "eq:red-sT"
       ],
       "source_line": 816,
-      "latex": "&\\quad + \\frac{n-1}{2n-1}\\,\\sigma_{bc}\\Pi^{bcA_{n-2}}O_{A_{n-2}} ,\n  \\label{eq:red-sT}",
+      "latex": "\\sigma^b{}_ce^c\\,\\Pi_{bA_{n-1}}O^{A_{n-1}}\n  &= \\sigma_b{}^{\\la a_n}\\Pi^{A_{n-1}\\ra b}O_{A_n}\n  \\nonumber\\\\\n  &\\quad + \\frac{n-1}{2n-1}\\,\\sigma_{bc}\\Pi^{bcA_{n-2}}O_{A_{n-2}} ,\n  \\label{eq:red-sT}",
       "verified_label": true
     },
     {
