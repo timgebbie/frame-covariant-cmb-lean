@@ -725,3 +725,27 @@ import CMBLean
 #print CMBLean.t03_angular_reductions
 #print axioms CMBLean.t03_angular_reductions
 
+#print CMBLean.angular_pstf_direction_smul
+#print axioms CMBLean.angular_pstf_direction_smul
+
+#print CMBLean.sphere_angular_orthogonality_opposite_parity
+#print axioms CMBLean.sphere_angular_orthogonality_opposite_parity
+
+#print CMBLean.sphere_coordinate_moment_radial
+#print axioms CMBLean.sphere_coordinate_moment_radial
+
+#print CMBLean.sky_moment_pairing
+#print axioms CMBLean.sky_moment_pairing
+
+#print CMBLean.sphere_stf_mean_zero
+#print axioms CMBLean.sphere_stf_mean_zero
+
+#print CMBLean.sphere_stf_orthogonality_lt
+#print axioms CMBLean.sphere_stf_orthogonality_lt
+
+#print CMBLean.angular_component_as_mode
+#print axioms CMBLean.angular_component_as_mode
+
+#print CMBLean.sphere_angular_orthogonality_ne
+#print axioms CMBLean.sphere_angular_orthogonality_ne
+

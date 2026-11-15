@@ -43,3 +43,4 @@ import CMBLean.ShearTensor
 import CMBLean.ShearContraction
 import CMBLean.ShearLongitudinal
 import CMBLean.AngularReductions
+import CMBLean.AngularOrthogonality
