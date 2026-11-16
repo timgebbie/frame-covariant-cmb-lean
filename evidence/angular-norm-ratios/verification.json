@@ -1,0 +1,35 @@
+{
+  "tested_commit": "631c6a0201fe3421ab845ed46ba9683a20c2d3c4",
+  "actions_run": 43916484946,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43916484946",
+  "artifact_id": 14250837078,
+  "artifact_digest": "sha256:ffa095b8976ed6e741f40cef3c81958e343907708e4dec3356bc65d8e417b00b",
+  "executor": "GitHub Actions, Lean 4.19.0, scripts/ci-build.sh",
+  "exports": 318,
+  "previous_types_preserved": 315,
+  "new_supporting_results": [
+    "CMBLean.angular_norm_sq_pos",
+    "CMBLean.angular_norm_sq_ratio_prev",
+    "CMBLean.angular_norm_sq_ratio_next"
+  ],
+  "source_sha256": "source-sha256.json",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "exit_codes": {
+    "update": 0,
+    "cache": 0,
+    "build": 0,
+    "types-and-axioms": 0,
+    "axiom-policy": 0
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_nine_dependency_commits_checked": true,
+  "scope": "Equation (6), Table III C5.3. The unit-sky angular norm is strictly positive at every rank. Both adjacent-rank quotients are proved with positive input rank for the lower denominator and arbitrary input rank for the upper denominator. T01 remains open.",
+  "equation_label": "eq:betaratios",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
