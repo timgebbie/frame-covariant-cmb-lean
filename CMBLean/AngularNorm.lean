@@ -152,6 +152,28 @@ theorem angular_norm_sq_factorial (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ)
       Nat.cast_succ, Finset.prod_range_succ, div_mul_div_comm]
     rw [mul_comm (∏ j ∈ Finset.range n, (2 * (j : ℝ) + 1))]
 
+/-- On the unit sky the squared norm β is strictly positive at every rank. -/
+theorem angular_norm_sq_pos (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (e : V)
+    (he : inner (𝕜 := ℝ) e e = 1) : 0 < angularNormSq b n e := by
+  rw [angular_norm_sq_factorial b n e he]
+  exact div_pos (Nat.cast_pos.mpr (Nat.factorial_pos n)) (Finset.prod_pos (fun j _ => by positivity))
+
+/-- First quotient of (6). Writing the positive input rank as n+1
+makes the lower-rank denominator meaningful even at the dipole. -/
+theorem angular_norm_sq_ratio_prev (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (e : V)
+    (he : inner (𝕜 := ℝ) e e = 1) :
+    angularNormSq b (n+1) e / angularNormSq b n e = ((n : ℝ)+1)/(2*(n : ℝ)+1) := by
+  apply (div_eq_iff (angular_norm_sq_pos b n e he).ne').2
+  exact angular_norm_sq_succ b n e he
+
+/-- Second quotient of (6), including the scalar-to-dipole ratio at n=0. -/
+theorem angular_norm_sq_ratio_next (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (e : V)
+    (he : inner (𝕜 := ℝ) e e = 1) :
+    angularNormSq b n e / angularNormSq b (n+1) e = (2*(n : ℝ)+1)/((n : ℝ)+1) := by
+  calc
+    _ = (angularNormSq b (n+1) e / angularNormSq b n e)⁻¹ := (inv_div _ _).symm
+    _ = _ := by rw [angular_norm_sq_ratio_prev b n e he, inv_div]
+
 /-- The PSTF coefficient obtained by inserting the acceleration covector. -/
 def accelerationRaised {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V) (v : V)
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ) :=

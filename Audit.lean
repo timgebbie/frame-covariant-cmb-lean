@@ -842,3 +842,12 @@ import CMBLean
 #print CMBLean.angular_raising_scalar
 #print axioms CMBLean.angular_raising_scalar
 
+#print CMBLean.angular_norm_sq_pos
+#print axioms CMBLean.angular_norm_sq_pos
+
+#print CMBLean.angular_norm_sq_ratio_prev
+#print axioms CMBLean.angular_norm_sq_ratio_prev
+
+#print CMBLean.angular_norm_sq_ratio_next
+#print axioms CMBLean.angular_norm_sq_ratio_next
+
