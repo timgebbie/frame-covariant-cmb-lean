@@ -1,0 +1,38 @@
+{
+  "tested_commit": "88dfd5f1c645f8293ba9db7d4aef859ab2ff5ecc",
+  "actions_run": 43882196307,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43882196307",
+  "artifact_id": 14232149249,
+  "artifact_digest": "sha256:a0e32ae513d999740322b22191ede1e7db3e4f95b6c008a8b1c1de6a01b0e14b",
+  "executor": "GitHub Actions, Lean 4.19.0, scripts/ci-build.sh",
+  "exports": 315,
+  "previous_types_preserved": 309,
+  "new_supporting_results": [
+    "CMBLean.projected_metric_slot_pairing",
+    "CMBLean.angular_raising_zero",
+    "CMBLean.angular_metric_term_slot",
+    "CMBLean.angular_raising_slot",
+    "CMBLean.angular_raising",
+    "CMBLean.angular_raising_scalar"
+  ],
+  "source_sha256": "source-sha256.json",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "exit_codes": {
+    "update": 0,
+    "cache": 0,
+    "build": 0,
+    "types-and-axioms": 0,
+    "axiom-policy": 0
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_nine_dependency_commits_checked": true,
+  "scope": "Equation (24), full free-index raising for the unit sky direction at all positive input ranks and the scalar boundary. The metric correction projects only the trailing slots. T01 remains open.",
+  "equation_label": "eq:eO",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
