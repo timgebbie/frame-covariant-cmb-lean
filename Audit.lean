@@ -806,3 +806,21 @@ import CMBLean
 #print CMBLean.angular_contraction_coefficient_limits
 #print axioms CMBLean.angular_contraction_coefficient_limits
 
+#print CMBLean.sky_delta_pos
+#print axioms CMBLean.sky_delta_pos
+
+#print CMBLean.tensor_pstf_trace_components
+#print axioms CMBLean.tensor_pstf_trace_components
+
+#print CMBLean.sphere_integral_angular_norm_trace
+#print axioms CMBLean.sphere_integral_angular_norm_trace
+
+#print CMBLean.tensor_pstf_trace
+#print axioms CMBLean.tensor_pstf_trace
+
+#print CMBLean.tensor_pstf_full_contraction
+#print axioms CMBLean.tensor_pstf_full_contraction
+
+#print CMBLean.tensor_pstf_range_finrank
+#print axioms CMBLean.tensor_pstf_range_finrank
+
