@@ -1,0 +1,37 @@
+{
+  "tested_commit": "79d5a164dafa7e8860bb58cfb88f397643893881",
+  "actions_run": 43798599306,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43798599306",
+  "artifact_id": 14195832558,
+  "artifact_digest": "sha256:2185d8e4f96ea7025a2cedcdd1f21579847bb4f721d19f563b6306345465e0a6",
+  "executor": "GitHub Actions, Lean 4.19.0, scripts/ci-build.sh",
+  "exports": 297,
+  "previous_types_preserved": 292,
+  "new_supporting_results": [
+    "CMBLean.symmetrized_metric_insert_polynomial",
+    "CMBLean.trace_symmetrized_metric_insert_stf",
+    "CMBLean.single_trace_detrace",
+    "CMBLean.single_trace_detrace_low_rank",
+    "CMBLean.single_trace_detrace_of_double_trace_zero"
+  ],
+  "source_sha256": "source-sha256.json",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "exit_codes": {
+    "update": 0,
+    "cache": 0,
+    "build": 0,
+    "types-and-axioms": 0,
+    "axiom-policy": 0
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_nine_dependency_commits_checked": true,
+  "scope": "Equation (32) for symmetric spatial rank m\u22652 with STF single trace. Scalar and vector trace cases and the vanishing-double-trace case are explicit. T01 remains open.",
+  "equation_label": "eq:detrace",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

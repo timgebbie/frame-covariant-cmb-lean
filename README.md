@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.35 — Angular orthogonality and normalization
+Version: v1.3.36 — Single-trace detracing
 
 Formal verification code and evidence for:
 
@@ -12,19 +12,19 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-**Lean proves the full angular orthogonality identity in Table III C5.5.** At one event in the three-dimensional rest space, unequal ranks integrate to zero on the unit sky. For equal rank $n$, the integral is the STF projector times $\Delta_n=4\pi\beta_n/(2n+1)$. Both sets of spatial slots are free. The scalar case gives $4\pi$. [Proof and coefficient](CMBLean/AngularNormalization.lean)
+**Lean proves equation (32).** For a symmetric spatial tensor of rank $m\ge2$ with STF single trace, subtracting the symmetrized metric insertion of that trace with coefficient $m(m-1)/[2(2m-1)]$ gives the independently constructed STF projection. At ranks two and three the trace condition is automatic. From rank four it requires the double trace to vanish. [Proof and boundary cases](CMBLean/SingleTrace.lean)
 
-The pinned build checked 292 exported theorems and their transitive axioms and preserved all 284 previous printed types. T03 remains certified for (27)–(30), including the scalar and dipole boundaries. The other 20 groups and all eight scientific claims are open. [Accepted evidence](evidence/angular-normalization/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43747718947) · [T03 certificate](CMBLean/AngularReductions.lean)
+The pinned build checked 297 exported theorems and their transitive axioms and preserved all 292 previous types. Table III C5.5 is proved at all ranks. T03 is certified for (27)–(30). The other 20 groups and all eight scientific claims remain open. [Accepted evidence](evidence/single-trace/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43798599306) · [Angular orthogonality](CMBLean/AngularNormalization.lean)
 
 ## Future situation
 
-Prove equation (32) for a symmetric tensor of rank $m\ge2$ whose single metric trace is itself trace-free. The first step is to compute the trace of the symmetrized metric insertion, including the scalar and vector trace cases. The T00 geodesic and energy-integration proof remains open for the physical hierarchy. [Continue on main](V1.3-NEXT.md)
+Prove the two unit-direction contractions of equation (7) with all remaining spatial indices free. Derive the double contraction by applying the single contraction at two successive ranks. The T00 geodesic and energy-integration proof remains open for the physical hierarchy. [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ, integrated full contraction, full angular orthogonality (Table III C5.5) and T03 reductions (27)–(30); claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ, integrated full contraction, full angular orthogonality (Table III C5.5), one-trace detracing (32) and T03 reductions (27)–(30); claim open |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -40,7 +40,7 @@ T03 is certified. The other 20 groups remain open. Equation and table numbers re
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
-| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ and its integrated full contraction compiled; free-index angular orthogonality and its equal-rank normalization compiled for all ranks (Table III C5.5); general one-trace detracing (32) open |
+| T01 | C1 | 23; 24; 7; 6; 32; III | General-rank uniqueness and finite product-sum representatives, plus rank-two polynomial/trace/PSTF bridges compiled; general homogeneous polynomial representation, basis-independent metric trace and formal/analytic trace–Laplacian and harmonic correspondence compiled, including low-degree cases; all-rank coordinate STF projection and plain-product contraction compiled; intrinsic all-rank STF projection and basis independence compiled; rank-two compatibility and explicit metric formula compiled; harmonic polynomial raising coefficient and unique STF representative compiled; identification with the independent tensor projection, diagonal contraction rank factor and degree-zero boundary compiled; tensor raising equality and unit-direction norm βℓ and its integrated full contraction compiled; free-index angular orthogonality and its equal-rank normalization compiled for all ranks (Table III C5.5); one-trace detracing (32) compiled for all applicable ranks; direct free-index contractions (7) open |
 | T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; screened angular derivative proved for every differentiable extension of a symmetric tensor diagonal; finite PSTF angular-basis rewrite and scalar boundary compiled; infinite-series differentiation and the physical reductions remain open |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
@@ -61,7 +61,7 @@ T03 is certified. The other 20 groups remain open. Equation and table numbers re
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | II; IV; E | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. See the [printed types](evidence/angular-normalization/exported-types.json) and [transitive axioms](evidence/angular-normalization/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. See the [printed types](evidence/single-trace/exported-types.json) and [transitive axioms](evidence/single-trace/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
