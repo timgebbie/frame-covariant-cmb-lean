@@ -4842,7 +4842,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-normalization/build.log",
     "axiom_report": "evidence/angular-normalization/axioms.json",
-    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+    "coverage_limits": "Supports T01/C1 and Table III C5.5. Full T01 certification remains open."
   },
   {
     "theorem_name": "CMBLean.tensor_pairing_curry_sum",
@@ -4859,7 +4859,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-normalization/build.log",
     "axiom_report": "evidence/angular-normalization/axioms.json",
-    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+    "coverage_limits": "Supports T01/C1 and Table III C5.5. Full T01 certification remains open."
   },
   {
     "theorem_name": "CMBLean.sky_delta_zero",
@@ -4876,7 +4876,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-normalization/build.log",
     "axiom_report": "evidence/angular-normalization/axioms.json",
-    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+    "coverage_limits": "Supports T01/C1 and Table III C5.5. Full T01 certification remains open."
   },
   {
     "theorem_name": "CMBLean.sky_delta_succ",
@@ -4893,7 +4893,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-normalization/build.log",
     "axiom_report": "evidence/angular-normalization/axioms.json",
-    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+    "coverage_limits": "Supports T01/C1 and Table III C5.5. Full T01 certification remains open."
   },
   {
     "theorem_name": "CMBLean.sphere_stf_pairing_eq",
@@ -4910,7 +4910,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-normalization/build.log",
     "axiom_report": "evidence/angular-normalization/axioms.json",
-    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+    "coverage_limits": "Supports T01/C1 and Table III C5.5. Full T01 certification remains open."
   },
   {
     "theorem_name": "CMBLean.tensor_pairing_test_covectors",
@@ -4927,7 +4927,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-normalization/build.log",
     "axiom_report": "evidence/angular-normalization/axioms.json",
-    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+    "coverage_limits": "Supports T01/C1 and Table III C5.5. Full T01 certification remains open."
   },
   {
     "theorem_name": "CMBLean.sphere_angular_orthogonality_eq",
@@ -4944,7 +4944,7 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-normalization/build.log",
     "axiom_report": "evidence/angular-normalization/axioms.json",
-    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+    "coverage_limits": "Supports T01/C1 and Table III C5.5. Full T01 certification remains open."
   },
   {
     "theorem_name": "CMBLean.sphere_angular_orthogonality",
@@ -4961,6 +4961,91 @@
     "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
     "build_log": "evidence/angular-normalization/build.log",
     "axiom_report": "evidence/angular-normalization/axioms.json",
-    "coverage_limits": "Supports T01/C1. Table III C5.5 is proved. The general one-trace detracing obligation of (32) and full T01 certification remain open."
+    "coverage_limits": "Supports T01/C1 and Table III C5.5. Full T01 certification remains open."
+  },
+  {
+    "theorem_name": "CMBLean.symmetrized_metric_insert_polynomial",
+    "module": "CMBLean.SingleTrace",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:detrace",
+    "equation_number": "32",
+    "claim_id": "C1",
+    "statement_scope": "The polynomial of a symmetrized metric insertion is the squared radius times the input polynomial.",
+    "explicit_hypotheses": "theorem CMBLean.symmetrized_metric_insert_polynomial.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (Q : CMBLean.RestSpaceForm V n),\n  CMBLean.tensorPolynomial (CMBLean.tensorSymmetrize (CMBLean.tensorMetricInsert b Q)) \u21d1b =\n    CMBLean.radiusSquared * CMBLean.tensorPolynomial Q \u21d1b",
+    "definition_restrictions": "Three-dimensional real rest space. The two-index trace and metric insertion are contractions of actual multilinear tensors in an orthonormal basis.",
+    "normalisation_bridge": "tensorSymmetrize is the normalized slot average. For rank m=n+2 the metric correction in (32) has factor m(m\u22121)/(2(2m\u22121)).",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/single-trace/build.log",
+    "axiom_report": "evidence/single-trace/axioms.json",
+    "coverage_limits": "Supports T01/C1. Repeated nonzero traces at rank four and above lie outside (32)."
+  },
+  {
+    "theorem_name": "CMBLean.trace_symmetrized_metric_insert_stf",
+    "module": "CMBLean.SingleTrace",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:detrace",
+    "equation_number": "32",
+    "claim_id": "C1",
+    "statement_scope": "For an STF rank-(m\u22122) tensor, tracing the symmetrized metric insertion gives 2(2m\u22121)/(m(m\u22121)) times the tensor.",
+    "explicit_hypotheses": "theorem CMBLean.trace_symmetrized_metric_insert_stf.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (Q : CMBLean.RestSpaceForm V n),\n  (CMBLean.tensorPSTFIn b) Q = Q \u2192\n    CMBLean.tensorMetricTrace b (CMBLean.tensorSymmetrize (CMBLean.tensorMetricInsert b Q)) =\n      (2 * (2 * (\u2191n + 2) - 1) / ((\u2191n + 2) * (\u2191n + 1))) \u2022 Q",
+    "definition_restrictions": "Three-dimensional real rest space. The two-index trace and metric insertion are contractions of actual multilinear tensors in an orthonormal basis.",
+    "normalisation_bridge": "tensorSymmetrize is the normalized slot average. For rank m=n+2 the metric correction in (32) has factor m(m\u22121)/(2(2m\u22121)).",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/single-trace/build.log",
+    "axiom_report": "evidence/single-trace/axioms.json",
+    "coverage_limits": "Supports T01/C1. Repeated nonzero traces at rank four and above lie outside (32)."
+  },
+  {
+    "theorem_name": "CMBLean.single_trace_detrace",
+    "module": "CMBLean.SingleTrace",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:detrace",
+    "equation_number": "32",
+    "claim_id": "C1",
+    "statement_scope": "Equation (32) for any symmetric tensor of rank m\u22652 whose single metric trace is STF. The left side is the independent tensor STF projector.",
+    "explicit_hypotheses": "theorem CMBLean.single_trace_detrace.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (T : CMBLean.RestSpaceForm V (n + 2)),\n  CMBLean.SlotSymmetric T \u2192\n    (CMBLean.tensorPSTFIn b) (CMBLean.tensorMetricTrace b T) = CMBLean.tensorMetricTrace b T \u2192\n      (CMBLean.tensorPSTFIn b) T =\n        T -\n          ((\u2191n + 2) * (\u2191n + 1) / (2 * (2 * (\u2191n + 2) - 1))) \u2022\n            CMBLean.tensorSymmetrize (CMBLean.tensorMetricInsert b (CMBLean.tensorMetricTrace b T))",
+    "definition_restrictions": "Three-dimensional real rest space. The two-index trace and metric insertion are contractions of actual multilinear tensors in an orthonormal basis.",
+    "normalisation_bridge": "tensorSymmetrize is the normalized slot average. For rank m=n+2 the metric correction in (32) has factor m(m\u22121)/(2(2m\u22121)).",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/single-trace/build.log",
+    "axiom_report": "evidence/single-trace/axioms.json",
+    "coverage_limits": "Supports T01/C1. Repeated nonzero traces at rank four and above lie outside (32)."
+  },
+  {
+    "theorem_name": "CMBLean.single_trace_detrace_low_rank",
+    "module": "CMBLean.SingleTrace",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:detrace",
+    "equation_number": "32",
+    "claim_id": "C1",
+    "statement_scope": "Ranks two and three need only symmetry of the original tensor. The scalar or vector trace is automatically STF.",
+    "explicit_hypotheses": "theorem CMBLean.single_trace_detrace_low_rank.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V),\n  n \u2264 1 \u2192\n    \u2200 (T : CMBLean.RestSpaceForm V (n + 2)),\n      CMBLean.SlotSymmetric T \u2192\n        (CMBLean.tensorPSTFIn b) T =\n          T -\n            ((\u2191n + 2) * (\u2191n + 1) / (2 * (2 * (\u2191n + 2) - 1))) \u2022\n              CMBLean.tensorSymmetrize (CMBLean.tensorMetricInsert b (CMBLean.tensorMetricTrace b T))",
+    "definition_restrictions": "Three-dimensional real rest space. The two-index trace and metric insertion are contractions of actual multilinear tensors in an orthonormal basis.",
+    "normalisation_bridge": "tensorSymmetrize is the normalized slot average. For rank m=n+2 the metric correction in (32) has factor m(m\u22121)/(2(2m\u22121)).",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/single-trace/build.log",
+    "axiom_report": "evidence/single-trace/axioms.json",
+    "coverage_limits": "Supports T01/C1. Repeated nonzero traces at rank four and above lie outside (32)."
+  },
+  {
+    "theorem_name": "CMBLean.single_trace_detrace_of_double_trace_zero",
+    "module": "CMBLean.SingleTrace",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:detrace",
+    "equation_number": "32",
+    "claim_id": "C1",
+    "statement_scope": "At ranks m\u22654 the symmetric input has vanishing double metric trace. Equation (32) follows for the independent STF projector.",
+    "explicit_hypotheses": "theorem CMBLean.single_trace_detrace_of_double_trace_zero.{u_1} : \u2200 {V : Type u_1} [inst : NormedAddCommGroup V]\n  [inst_1 : InnerProductSpace \u211d V] {n : \u2115} (b : OrthonormalBasis (Fin 3) \u211d V) (T : CMBLean.RestSpaceForm V (n + 2 + 2)),\n  CMBLean.SlotSymmetric T \u2192\n    CMBLean.tensorMetricTrace b (CMBLean.tensorMetricTrace b T) = 0 \u2192\n      (CMBLean.tensorPSTFIn b) T =\n        T -\n          ((\u2191n + 4) * (\u2191n + 3) / (2 * (2 * (\u2191n + 4) - 1))) \u2022\n            CMBLean.tensorSymmetrize (CMBLean.tensorMetricInsert b (CMBLean.tensorMetricTrace b T))",
+    "definition_restrictions": "Three-dimensional real rest space. The two-index trace and metric insertion are contractions of actual multilinear tensors in an orthonormal basis.",
+    "normalisation_bridge": "tensorSymmetrize is the normalized slot average. For rank m=n+2 the metric correction in (32) has factor m(m\u22121)/(2(2m\u22121)).",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "evidence/single-trace/build.log",
+    "axiom_report": "evidence/single-trace/axioms.json",
+    "coverage_limits": "Supports T01/C1. Repeated nonzero traces at rank four and above lie outside (32)."
   }
 ]

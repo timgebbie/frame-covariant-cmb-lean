@@ -773,3 +773,18 @@ import CMBLean
 #print CMBLean.sphere_angular_orthogonality
 #print axioms CMBLean.sphere_angular_orthogonality
 
+#print CMBLean.symmetrized_metric_insert_polynomial
+#print axioms CMBLean.symmetrized_metric_insert_polynomial
+
+#print CMBLean.trace_symmetrized_metric_insert_stf
+#print axioms CMBLean.trace_symmetrized_metric_insert_stf
+
+#print CMBLean.single_trace_detrace
+#print axioms CMBLean.single_trace_detrace
+
+#print CMBLean.single_trace_detrace_low_rank
+#print axioms CMBLean.single_trace_detrace_low_rank
+
+#print CMBLean.single_trace_detrace_of_double_trace_zero
+#print axioms CMBLean.single_trace_detrace_of_double_trace_zero
+

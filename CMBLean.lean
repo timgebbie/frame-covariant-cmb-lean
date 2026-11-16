@@ -45,3 +45,4 @@ import CMBLean.ShearLongitudinal
 import CMBLean.AngularReductions
 import CMBLean.AngularOrthogonality
 import CMBLean.AngularNormalization
+import CMBLean.SingleTrace
