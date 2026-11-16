@@ -1,0 +1,38 @@
+{
+  "tested_commit": "917165b1b18883073a2d8800a27bc72375a2bb68",
+  "actions_run": 43865679248,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43865679248",
+  "artifact_id": 14225981987,
+  "artifact_digest": "sha256:a6277c13048aaceab86dfa76537942dc15eeab46a5d7a869e80cdd0f62d6ce27",
+  "executor": "GitHub Actions, Lean 4.19.0, scripts/ci-build.sh",
+  "exports": 309,
+  "previous_types_preserved": 303,
+  "new_supporting_results": [
+    "CMBLean.sky_delta_pos",
+    "CMBLean.tensor_pstf_trace_components",
+    "CMBLean.sphere_integral_angular_norm_trace",
+    "CMBLean.tensor_pstf_trace",
+    "CMBLean.tensor_pstf_full_contraction",
+    "CMBLean.tensor_pstf_range_finrank"
+  ],
+  "source_sha256": "source-sha256.json",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "exit_codes": {
+    "update": 0,
+    "cache": 0,
+    "build": 0,
+    "types-and-axioms": 0,
+    "axiom-policy": 0
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_nine_dependency_commits_checked": true,
+  "scope": "Table III C5.7: full contraction and ordinary trace of the independent STF projection are 2n+1 in the three-dimensional rest space, including rank zero. T01 remains open.",
+  "equation_label": "tab:conventions",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
