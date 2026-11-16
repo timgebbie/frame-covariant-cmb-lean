@@ -211,4 +211,20 @@ theorem acceleration_raised_pairing {n d : ℕ} (b : OrthonormalBasis (Fin d) �
   rw [pairing_comm b S, accelerationRaised, tensor_pstf_contraction b b _ S hS,
     tensor_symmetrize_pairing b _ S hs, insert_pairing]
 
+/-- Contract the distinguished slot of an inserted metric with v, and
+project only the remaining slots. Against an STF coefficient this is
+adjoint to contracting that coefficient with v. -/
+theorem projected_metric_slot_pairing {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V)
+    (Q : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ)
+    (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n+1) => V) ℝ)
+    (hS : tensorPSTFIn b S = S) (v : V) :
+    tensorPairing b S (tensorPSTFIn b ((tensorMetricInsert b Q).curryLeft v)) =
+      tensorPairing b Q (S.curryLeft v) := by
+  have hv : (tensorMetricInsert b Q).curryLeft v = insertVector v Q := by
+    ext x
+    have h := tensor_metric_insert_apply b Q v (x 0) (Fin.tail x)
+    rw [Fin.cons_self_tail] at h
+    exact h
+  rw [hv, pairing_comm b S, tensor_pstf_contraction b b _ S hS, insert_pairing]
+
 end CMBLean

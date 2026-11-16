@@ -824,3 +824,21 @@ import CMBLean
 #print CMBLean.tensor_pstf_range_finrank
 #print axioms CMBLean.tensor_pstf_range_finrank
 
+#print CMBLean.projected_metric_slot_pairing
+#print axioms CMBLean.projected_metric_slot_pairing
+
+#print CMBLean.angular_raising_zero
+#print axioms CMBLean.angular_raising_zero
+
+#print CMBLean.angular_metric_term_slot
+#print axioms CMBLean.angular_metric_term_slot
+
+#print CMBLean.angular_raising_slot
+#print axioms CMBLean.angular_raising_slot
+
+#print CMBLean.angular_raising
+#print axioms CMBLean.angular_raising
+
+#print CMBLean.angular_raising_scalar
+#print axioms CMBLean.angular_raising_scalar
+
