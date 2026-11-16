@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.36
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.37
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T03 is certified. The other 20 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -23,6 +23,8 @@ Anchors: (6), (7), (23), (24), (32), Table III C5–C6, Appendix B. For every n,
 **Table III C5.5 proved at v1.3.35.** The free-index sky integral vanishes for unequal ranks. At equal rank it is the independent STF projector times $\Delta_n$, including at rank zero. [Full theorem](CMBLean/AngularNormalization.lean) · [Pinned evidence](evidence/angular-normalization/verification.json)
 
 **Equation (32) proved at v1.3.36.** For symmetric inputs with STF single trace, the one-trace correction equals the independent STF projection. The rank-two and rank-three cases require only symmetry. The high-rank theorem takes vanishing double trace explicitly. [Proof](CMBLean/SingleTrace.lean) · [Pinned evidence](evidence/single-trace/verification.json)
+
+**Equation (7) proved at v1.3.37.** The unit-direction single and double contractions are tensor equalities for every natural output rank. The proof includes the scalar output in both cases and the two coefficient limits. The projector trace in Table III C5.7 remains open. [Proof](CMBLean/AngularContractions.lean) · [Pinned evidence](evidence/angular-contractions/verification.json)
 
 ## T02 — angular derivative and rank
 

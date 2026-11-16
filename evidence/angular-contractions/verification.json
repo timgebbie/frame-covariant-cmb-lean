@@ -1,0 +1,38 @@
+{
+  "tested_commit": "e3a996004644812490e87ecaf58e668d0f40a839",
+  "actions_run": 43801139640,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/43801139640",
+  "artifact_id": 14195744948,
+  "artifact_digest": "sha256:dfb252c8aca4bd854d676f7c741ee88fd7830596860d7a597d5429ac4f1ac309",
+  "executor": "GitHub Actions, Lean 4.19.0, scripts/ci-build.sh",
+  "exports": 303,
+  "previous_types_preserved": 297,
+  "new_supporting_results": [
+    "CMBLean.acceleration_raised_pairing",
+    "CMBLean.angular_single_contraction_zero",
+    "CMBLean.angular_single_contraction",
+    "CMBLean.angular_double_contraction",
+    "CMBLean.angular_double_contraction_zero",
+    "CMBLean.angular_contraction_coefficient_limits"
+  ],
+  "source_sha256": "source-sha256.json",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "exit_codes": {
+    "update": 0,
+    "cache": 0,
+    "build": 0,
+    "types-and-axioms": 0,
+    "axiom-policy": 0
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_nine_dependency_commits_checked": true,
+  "scope": "Both free-index identities of equation (7) in three spatial dimensions, for a unit direction and every natural output rank. Both scalar boundaries and both coefficient limits are proved. T01 remains open.",
+  "equation_label": "eq:identities",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
