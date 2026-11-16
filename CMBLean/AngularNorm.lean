@@ -200,4 +200,15 @@ theorem acceleration_pstf_scalar (b : OrthonormalBasis (Fin 3) ℝ V)
     accelerationRaised, angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _),
     tensor_pstf_in_low_rank b (by decide), tensor_symmetrize_diagonal] <;> rfl
 
+/-- Projected vector insertion is adjoint to first-slot contraction when the
+higher-rank coefficient is STF. The lower-rank test tensor is arbitrary. -/
+theorem acceleration_raised_pairing {n d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V)
+    (v : V) (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => V) ℝ)
+    (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n+1) => V) ℝ)
+    (hS : tensorPSTFIn b S = S) :
+    tensorPairing b S (accelerationRaised b v T) = tensorPairing b T (S.curryLeft v) := by
+  have hs : SlotSymmetric S := by simpa only [hS] using tensor_pstf_in_symmetric b S
+  rw [pairing_comm b S, accelerationRaised, tensor_pstf_contraction b b _ S hS,
+    tensor_symmetrize_pairing b _ S hs, insert_pairing]
+
 end CMBLean

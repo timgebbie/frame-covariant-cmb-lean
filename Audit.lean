@@ -788,3 +788,21 @@ import CMBLean
 #print CMBLean.single_trace_detrace_of_double_trace_zero
 #print axioms CMBLean.single_trace_detrace_of_double_trace_zero
 
+#print CMBLean.acceleration_raised_pairing
+#print axioms CMBLean.acceleration_raised_pairing
+
+#print CMBLean.angular_single_contraction_zero
+#print axioms CMBLean.angular_single_contraction_zero
+
+#print CMBLean.angular_single_contraction
+#print axioms CMBLean.angular_single_contraction
+
+#print CMBLean.angular_double_contraction
+#print axioms CMBLean.angular_double_contraction
+
+#print CMBLean.angular_double_contraction_zero
+#print axioms CMBLean.angular_double_contraction_zero
+
+#print CMBLean.angular_contraction_coefficient_limits
+#print axioms CMBLean.angular_contraction_coefficient_limits
+
