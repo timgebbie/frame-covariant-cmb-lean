@@ -48,7 +48,7 @@ theorem infinite_pstf_sky_screen_derivative {d : ℕ} (b : OrthonormalBasis (Fin
     (D : E → E →L[ℝ] ℝ)
     (hD : TendstoLocallyUniformlyOn (fun (s : Finset ℕ) y =>
       ∑ n ∈ s, (diagonalDeriv (T n) (φ y)).comp (J y)) D atTop (ball a R))
-    (hx : x ∈ ball a R) (v : E) (K : V) (hv : J x v = screen (φ x) K) :
+    (hx : x ∈ ball a R) (v : E) (K : V) (hv : J x v = screen (φ x : V) K) :
     HasFDerivAt (fun y => c + ∑' n, tensorPairing b (angularPSTF b (n+1) (φ y)) (T n))
       (D x) x ∧
     HasSum (fun n => (n+1) • tensorPairing b (angularPSTF b n (φ x)) ((T n).curryLeft K) -
@@ -58,7 +58,8 @@ theorem infinite_pstf_sky_screen_derivative {d : ℕ} (b : OrthonormalBasis (Fin
     (diagonal_hasFDerivAt (T n) (φ y)).comp y (hφ y hy)
   have hs := chart_series_derivative (f := fun n y => diagonal (T n) (φ y)) hd ha hD hx
   constructor
-  · simpa only [angular_pstf_pairing b _ (hT _) _] using hs.2.const_add c
+  · have hp (n : ℕ) (y : E) := angular_pstf_pairing b (T n) (hT n) (φ y : V)
+    simpa only [hp] using hs.2.const_add c
   · have hsum : HasSum (fun n => (diagonalDeriv (T n) (φ x)).comp (J x)) (D x) :=
       hD.tendsto_at hx
     have hterm (n : ℕ) := pstf_sky_screen_derivative b (T n) (hT n) (φ x) K
@@ -76,7 +77,7 @@ theorem infinite_pstf_sky_screen_split {d : ℕ} (b : OrthonormalBasis (Fin d) �
     (D : E → E →L[ℝ] ℝ)
     (hD : TendstoLocallyUniformlyOn (fun (s : Finset ℕ) y =>
       ∑ n ∈ s, (diagonalDeriv (T n) (φ y)).comp (J y)) D atTop (ball a R))
-    (hx : x ∈ ball a R) (v : E) (K : V) (hv : J x v = screen (φ x) K)
+    (hx : x ∈ ball a R) (v : E) (K : V) (hv : J x v = screen (φ x : V) K)
     (hr : Summable (fun n => inner (𝕜 := ℝ) (φ x : V) K * ((n+1) • tensorPairing b (angularPSTF b (n+1) (φ x)) (T n)))) :
     Summable (fun n => (n+1) • tensorPairing b (angularPSTF b n (φ x)) ((T n).curryLeft K)) ∧
       (fderiv ℝ (fun y => c + ∑' n, tensorPairing b (angularPSTF b (n+1) (φ y)) (T n)) x) v =
