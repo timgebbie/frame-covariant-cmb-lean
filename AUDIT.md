@@ -1,3 +1,12 @@
+# T01 closure review at v1.3.42
+
+1. **Statement.** The [obligation index](evidence/harmonic-fixed-points/verification.json) matches the T01 contract to compiled types in the same pinned build. Symmetric tensors represent homogeneous polynomials uniquely. STF fixed points represent the harmonic subspace uniquely.
+2. **Hypotheses.** The correspondence uses any finite real orthonormal basis. Manuscript coefficients and sphere integrals use three spatial dimensions. Directional raising and contraction use unit directions. The one-trace formula at rank two and above requires the single trace to be STF, as used in Appendix B.
+3. **Construction.** The projector comes from the symmetric trace-free subspace and orthogonality. The trace–Laplacian identity at rank two and above, the low-rank identity projector, and homogeneous polynomial reconstruction imply the two new statements.
+4. **Fidelity.** The review covers (6), (7), (23), (24), (32), Appendix B and the angular entries of Table III C5–C6. The unit-sphere integral has the full free-index STF kernel with coefficient Δ at equal rank and vanishes at unequal ranks. C6.7 distinguishes the sphere contraction from spatial gradient divergence.
+5. **Reproducibility.** The [pinned run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44934197440) built the source and audited 323 theorem exports. All 321 previous types agree modulo whitespace, and every reported transitive axiom belongs to the repository allowlist.
+6. **Decision.** T01 is certified for angular algebra at a single event. T02 carries the infinite-series derivative question, and T00 carries the transport and energy-integration obligations for C1.
+
 # Six-part audit — v1.3.29
 
 1. **Statement.** The transverse reduction in equation (29) is proved in spatial-operator form. For a unit direction, an STF coefficient of rank n≥2, and any continuous spatial linear map S, its contraction with S(e) splits into the projected rank-n mixed coefficient and the rank-(n−2) double contraction with factor (n−1)/(2n−1). At rank one only the mixed term remains, and that boundary holds for every evaluation vector.

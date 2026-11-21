@@ -1,5 +1,5 @@
 claim,statement,groups,coverage
-C1,General angular operator and rank couplings,T00 T01 T02 T03 T04 T05 T16,open (T03 certified)
+C1,General angular operator and rank couplings,T00 T01 T02 T03 T04 T05 T16,open (T01 and T03 certified)
 C2,Threading change and fixed-endpoint sky,T06 T07 T08 T09 T10 T16,not certified
 C3,Scalar acceleration plus spatial connection bending,T11 T12 T13 T15,not certified
 C4,Source-distance efficiency,T14 T15,not certified

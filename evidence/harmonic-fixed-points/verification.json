@@ -1,0 +1,71 @@
+{
+  "tested_commit": "105b3ece8b91864c2d509573cea91400e82c4080",
+  "actions_run": 44934197440,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44934197440",
+  "artifact_id": 14719301212,
+  "artifact_digest": "sha256:e19fe7867e8931965a0d779d8148359ec6a54ab718fa1dc697b17fd5fadbf961",
+  "exports": 323,
+  "previous_types_preserved": 321,
+  "comparison": "Printed signatures compared after whitespace normalization.",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.tensor_pstf_fixed_iff_harmonic",
+    "CMBLean.homogeneous_harmonic_unique_pstf"
+  ],
+  "contract": "T01",
+  "decision": "certified",
+  "obligations": {
+    "Symmetric reconstruction and harmonic fixed points": [
+      "CMBLean.tensor_polynomial_homogeneous",
+      "CMBLean.symmetric_tensor_polynomial_injective",
+      "CMBLean.homogeneous_unique_basis_polynomial_tensor",
+      "CMBLean.tensor_pstf_fixed_iff_harmonic",
+      "CMBLean.homogeneous_harmonic_unique_pstf"
+    ],
+    "Trace and coordinate Laplacian for rank at least two": [
+      "CMBLean.tensor_metric_trace_basis_independent",
+      "CMBLean.tensor_metric_trace_permuted_apply",
+      "CMBLean.tensor_polynomial_coordinate_laplacian",
+      "CMBLean.tensor_formal_harmonic_iff_trace"
+    ],
+    "Intrinsic projector and spatial isometry": [
+      "CMBLean.tensor_pstf_in_basis_independent",
+      "CMBLean.tensor_pstf_residual_orthogonal",
+      "CMBLean.tensor_pstf_pullback_isometry",
+      "CMBLean.angular_pstf_pullback_isometry"
+    ],
+    "Equation (23) and Table III C5.8": [
+      "CMBLean.angular_pstf_pairing"
+    ],
+    "Equation (24) and C6.3": [
+      "CMBLean.angular_raising",
+      "CMBLean.angular_raising_scalar"
+    ],
+    "Equation (7) and C6.1–2": [
+      "CMBLean.angular_single_contraction",
+      "CMBLean.angular_double_contraction",
+      "CMBLean.angular_single_contraction_zero",
+      "CMBLean.angular_double_contraction_zero"
+    ],
+    "Equation (6) and C5.2–3": [
+      "CMBLean.angular_norm_sq_factorial",
+      "CMBLean.angular_norm_sq_zero",
+      "CMBLean.angular_norm_sq_ratio_prev",
+      "CMBLean.angular_norm_sq_ratio_next"
+    ],
+    "Sphere area, C5.5 and C5.7": [
+      "CMBLean.sphere_area_integral_const",
+      "CMBLean.sphere_angular_orthogonality",
+      "CMBLean.tensor_pstf_trace"
+    ],
+    "Equation (32), Appendix B and C5.9": [
+      "CMBLean.single_trace_detrace",
+      "CMBLean.single_trace_detrace_low_rank",
+      "CMBLean.single_trace_detrace_of_double_trace_zero"
+    ]
+  }
+}

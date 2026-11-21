@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.41
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.42
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T03 is certified. The other 20 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T01 and T03 are certified. The other 19 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
 ## Definitions shared by the contracts
 
@@ -33,6 +33,8 @@ Anchors: (6), (7), (23), (24), (32), Table III C5–C6, Appendix B. For every n,
 **Equation (6) proved at v1.3.40.** The positive unit-direction norm satisfies the two quotients of Table III C5.3. The predecessor quotient starts at $\ell=1$, and the successor quotient includes $\ell=0$. [Proof](CMBLean/AngularNorm.lean) · [Pinned evidence](evidence/angular-norm-ratios/verification.json)
 
 **Spatial isometry proved at v1.3.41.** At every rank, STF projection commutes with tensor pullback by a spatial linear isometry equivalence, with independently chosen orthonormal bases. The angular tensor corollary holds for arbitrary direction vectors and includes rank zero. [Proof](CMBLean/SpatialIsometry.lean) · [Pinned evidence](evidence/spatial-isometry/verification.json)
+
+**Accepted at v1.3.42.** The [contract-to-theorem index](evidence/harmonic-fixed-points/verification.json) identifies the compiled statement for every obligation. [Printed types](evidence/harmonic-fixed-points/exported-types.json) give all rank, unit-vector and trace hypotheses. Scalar and dipole reconstruction follow from low-degree harmonicity and the low-rank identity projector. The spatial gradient divergence referenced in C6.7 belongs to the separate spatial-harmonic calculus.
 
 ## T02 — angular derivative and rank
 

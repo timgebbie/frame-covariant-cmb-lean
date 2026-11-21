@@ -5468,9 +5468,9 @@
     "explicit_hypotheses": "An arbitrary rank-n tensor on a real inner-product space with a finite orthonormal basis.",
     "definition_restrictions": "The Laplacian is the sum of the second coordinate derivatives in the orthonormal basis.",
     "normalisation_bridge": "Every natural rank, including scalars and dipoles.",
-    "proof_status": "Pending pinned build and type/axiom comparison",
-    "build_log": "GitHub Actions: Lean pilots",
-    "axiom_report": "Workflow artifact: evidence/axioms.json",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44934197440",
+    "axiom_report": "evidence/harmonic-fixed-points/axioms.json",
     "coverage_limits": "T01 polynomial correspondence for the angular basis. Scientific claim C1 remains open."
   },
   {
@@ -5485,9 +5485,9 @@
     "explicit_hypotheses": "A degree-n homogeneous polynomial with zero coordinate Laplacian in a finite orthonormal basis.",
     "definition_restrictions": "The Laplacian is the sum of the second coordinate derivatives in the orthonormal basis.",
     "normalisation_bridge": "Every natural rank, including scalars and dipoles.",
-    "proof_status": "Pending pinned build and type/axiom comparison",
-    "build_log": "GitHub Actions: Lean pilots",
-    "axiom_report": "Workflow artifact: evidence/axioms.json",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44934197440",
+    "axiom_report": "evidence/harmonic-fixed-points/axioms.json",
     "coverage_limits": "T01 polynomial correspondence for the angular basis. Scientific claim C1 remains open."
   }
 ]
