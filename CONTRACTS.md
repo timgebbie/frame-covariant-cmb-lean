@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.40
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.41
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T03 is certified. The other 20 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -31,6 +31,8 @@ Anchors: (6), (7), (23), (24), (32), Table III C5–C6, Appendix B. For every n,
 **Equation (24) proved at v1.3.39.** For positive input rank the product of a unit direction with the angular tensor satisfies the full free-index identity with coefficient $\ell/(2\ell+1)$. STF acts only on the trailing slots of the metric term. At scalar rank the product equals the dipole. [Proof](CMBLean/AngularRaising.lean) · [Pinned evidence](evidence/angular-raising/verification.json)
 
 **Equation (6) proved at v1.3.40.** The positive unit-direction norm satisfies the two quotients of Table III C5.3. The predecessor quotient starts at $\ell=1$, and the successor quotient includes $\ell=0$. [Proof](CMBLean/AngularNorm.lean) · [Pinned evidence](evidence/angular-norm-ratios/verification.json)
+
+**Spatial isometry proved at v1.3.41.** At every rank, STF projection commutes with tensor pullback by a spatial linear isometry equivalence, with independently chosen orthonormal bases. The angular tensor corollary holds for arbitrary direction vectors and includes rank zero. [Proof](CMBLean/SpatialIsometry.lean) · [Pinned evidence](evidence/spatial-isometry/verification.json)
 
 ## T02 — angular derivative and rank
 

@@ -1,0 +1,35 @@
+{
+  "tested_commit": "fe7683baaf4331649637ae8398efe5da5a98452f",
+  "actions_run": 44930917264,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44930917264",
+  "artifact_id": 14717093429,
+  "artifact_digest": "sha256:6b52ff4b037c49a2744d8d6aa0aaef38ed456b26c7b009877e28aead7a92e839",
+  "executor": "GitHub Actions, Lean 4.19.0, scripts/ci-build.sh",
+  "exports": 321,
+  "previous_types_preserved": 318,
+  "new_supporting_results": [
+    "CMBLean.tensor_coordinates_pullback_isometry",
+    "CMBLean.tensor_pstf_pullback_isometry",
+    "CMBLean.angular_pstf_pullback_isometry"
+  ],
+  "source_sha256": "source-sha256.json",
+  "compiler_transcript": "types-and-axioms.log.gz",
+  "exit_codes": {
+    "update": 0,
+    "cache": 0,
+    "build": 0,
+    "types-and-axioms": 0,
+    "axiom-policy": 0
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_nine_dependency_commits_checked": true,
+  "scope": "Spatial covariance of the T01 angular basis used in (23). The independent STF projection commutes with pullback by a linear isometry equivalence, for arbitrary tensors, every rank and independently chosen orthonormal bases. The angular corollary holds for arbitrary direction vectors and includes rank zero. T01 remains open. The next proof is the all-rank STF/harmonic fixed-point equivalence.",
+  "equation_label": "eq:plain",
+  "frozen_manuscript": "v1.1.6-arxiv",
+  "frozen_archive_sha256": "bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
