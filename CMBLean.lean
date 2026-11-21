@@ -49,3 +49,4 @@ import CMBLean.SingleTrace
 import CMBLean.AngularContractions
 import CMBLean.ProjectorTrace
 import CMBLean.AngularRaising
+import CMBLean.SpatialIsometry

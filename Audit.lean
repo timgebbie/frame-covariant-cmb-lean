@@ -851,3 +851,12 @@ import CMBLean
 #print CMBLean.angular_norm_sq_ratio_next
 #print axioms CMBLean.angular_norm_sq_ratio_next
 
+#print CMBLean.tensor_coordinates_pullback_isometry
+#print axioms CMBLean.tensor_coordinates_pullback_isometry
+
+#print CMBLean.tensor_pstf_pullback_isometry
+#print axioms CMBLean.tensor_pstf_pullback_isometry
+
+#print CMBLean.angular_pstf_pullback_isometry
+#print axioms CMBLean.angular_pstf_pullback_isometry
+
