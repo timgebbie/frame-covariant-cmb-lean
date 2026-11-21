@@ -5523,5 +5523,22 @@
     "build_log": "Pending CI",
     "axiom_report": "Pending audit",
     "coverage_limits": "Angular differentiation conditional on convergence. C1 remains open."
+  },
+  {
+    "theorem_name": "CMBLean.infinite_pstf_sky_screen_split",
+    "module": "CMBLean.InfiniteAngularSky",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:abersplit",
+    "equation_number": "26",
+    "claim_id": "C1",
+    "statement_scope": "The chart derivative along a screened direction equals the difference of the two separately summed series in (26).",
+    "explicit_hypotheses": "Unit-sphere parametrisation with specified derivative; STF coefficients; summability at the chart centre; locally uniform convergence over finite sets of ranks; chart velocity equals the screened direction. Summability of the radial correction at the evaluation point.",
+    "definition_restrictions": "Positive ranks indexed by n+1. Unordered finite partial sums define the series.",
+    "normalisation_bridge": "The constant monopole contributes zero and the (n+1) factor follows from the finite-rank formula.",
+    "proof_status": "Pending pinned build",
+    "build_log": "Pending CI",
+    "axiom_report": "Pending audit",
+    "coverage_limits": "Angular differentiation conditional on convergence. C1 remains open."
   }
 ]

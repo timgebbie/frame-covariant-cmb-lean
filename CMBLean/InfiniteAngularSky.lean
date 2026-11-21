@@ -65,4 +65,26 @@ theorem infinite_pstf_sky_screen_derivative {d : ℕ} (b : OrthonormalBasis (Fin
     simpa only [ContinuousLinearMap.apply_apply, ContinuousLinearMap.comp_apply, hv,
       ← diagonal_fderiv, hterm] using hsum.mapL (ContinuousLinearMap.apply ℝ ℝ v)
 
+/-- Equation (26) with the two infinite sums written separately.
+Summability of the radial correction suffices for both sums to exist. -/
+theorem infinite_pstf_sky_screen_split {d : ℕ} (b : OrthonormalBasis (Fin d) ℝ V)
+    (T : (n : ℕ) → ContinuousMultilinearMap ℝ (fun _ : Fin (n+1) => V) ℝ)
+    (hT : ∀ n, tensorPSTFIn b (T n) = T n) (c : ℝ)
+    (φ : E → sphere (0 : V) 1) (J : E → E →L[ℝ] V) {a x : E} {R : ℝ}
+    (hφ : ∀ y ∈ ball a R, HasFDerivAt (fun z => (φ z : V)) (J y) y)
+    (ha : Summable (fun n => diagonal (T n) (φ a)))
+    (D : E → E →L[ℝ] ℝ)
+    (hD : TendstoLocallyUniformlyOn (fun (s : Finset ℕ) y =>
+      ∑ n ∈ s, (diagonalDeriv (T n) (φ y)).comp (J y)) D atTop (ball a R))
+    (hx : x ∈ ball a R) (v : E) (K : V) (hv : J x v = screen (φ x) K)
+    (hr : Summable (fun n => inner (𝕜 := ℝ) (φ x : V) K * ((n+1) • tensorPairing b (angularPSTF b (n+1) (φ x)) (T n)))) :
+    Summable (fun n => (n+1) • tensorPairing b (angularPSTF b n (φ x)) ((T n).curryLeft K)) ∧
+      (fderiv ℝ (fun y => c + ∑' n, tensorPairing b (angularPSTF b (n+1) (φ y)) (T n)) x) v =
+        (∑' n, (n+1) • tensorPairing b (angularPSTF b n (φ x)) ((T n).curryLeft K)) -
+        (∑' n, inner (𝕜 := ℝ) (φ x : V) K * ((n+1) • tensorPairing b (angularPSTF b (n+1) (φ x)) (T n))) := by
+  obtain ⟨hd, hdiff⟩ := infinite_pstf_sky_screen_derivative b T hT c φ J hφ ha D hD hx v K hv
+  have hfirst := hdiff.add hr.hasSum
+  simp only [sub_add_cancel] at hfirst
+  exact ⟨hfirst.summable, by rw [hd.fderiv, hfirst.tsum_eq]; abel⟩
+
 end CMBLean

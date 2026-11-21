@@ -871,3 +871,6 @@ import CMBLean
 
 #print CMBLean.infinite_pstf_sky_screen_derivative
 #print axioms CMBLean.infinite_pstf_sky_screen_derivative
+
+#print CMBLean.infinite_pstf_sky_screen_split
+#print axioms CMBLean.infinite_pstf_sky_screen_split
