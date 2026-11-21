@@ -50,3 +50,4 @@ import CMBLean.AngularContractions
 import CMBLean.ProjectorTrace
 import CMBLean.AngularRaising
 import CMBLean.SpatialIsometry
+import CMBLean.HarmonicFixedPoints

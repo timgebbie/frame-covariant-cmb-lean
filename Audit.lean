@@ -860,3 +860,8 @@ import CMBLean
 #print CMBLean.angular_pstf_pullback_isometry
 #print axioms CMBLean.angular_pstf_pullback_isometry
 
+#print CMBLean.tensor_pstf_fixed_iff_harmonic
+#print axioms CMBLean.tensor_pstf_fixed_iff_harmonic
+
+#print CMBLean.homogeneous_harmonic_unique_pstf
+#print axioms CMBLean.homogeneous_harmonic_unique_pstf

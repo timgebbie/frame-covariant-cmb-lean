@@ -5455,5 +5455,39 @@
     "build_log": "evidence/spatial-isometry/build.log",
     "axiom_report": "evidence/spatial-isometry/axioms.json",
     "coverage_limits": "Supports the spatial covariance of the T01 angular basis used in (23). Full T01 certificate assembly and physical threading transformations remain separate obligations."
+  },
+  {
+    "theorem_name": "CMBLean.tensor_pstf_fixed_iff_harmonic",
+    "module": "CMBLean.HarmonicFixedPoints",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:plain",
+    "equation_number": "23",
+    "claim_id": "C1",
+    "statement_scope": "The STF fixed points are exactly the slot-symmetric tensors whose diagonal coordinate polynomial has zero Laplacian.",
+    "explicit_hypotheses": "An arbitrary rank-n tensor on a real inner-product space with a finite orthonormal basis.",
+    "definition_restrictions": "The Laplacian is the sum of the second coordinate derivatives in the orthonormal basis.",
+    "normalisation_bridge": "Every natural rank, including scalars and dipoles.",
+    "proof_status": "Pending pinned build and type/axiom comparison",
+    "build_log": "GitHub Actions: Lean pilots",
+    "axiom_report": "Workflow artifact: evidence/axioms.json",
+    "coverage_limits": "T01 polynomial correspondence for the angular basis. Scientific claim C1 remains open."
+  },
+  {
+    "theorem_name": "CMBLean.homogeneous_harmonic_unique_pstf",
+    "module": "CMBLean.HarmonicFixedPoints",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:plain",
+    "equation_number": "23",
+    "claim_id": "C1",
+    "statement_scope": "Every homogeneous harmonic polynomial has a unique tensor representative fixed by the independently constructed STF projector.",
+    "explicit_hypotheses": "A degree-n homogeneous polynomial with zero coordinate Laplacian in a finite orthonormal basis.",
+    "definition_restrictions": "The Laplacian is the sum of the second coordinate derivatives in the orthonormal basis.",
+    "normalisation_bridge": "Every natural rank, including scalars and dipoles.",
+    "proof_status": "Pending pinned build and type/axiom comparison",
+    "build_log": "GitHub Actions: Lean pilots",
+    "axiom_report": "Workflow artifact: evidence/axioms.json",
+    "coverage_limits": "T01 polynomial correspondence for the angular basis. Scientific claim C1 remains open."
   }
 ]
