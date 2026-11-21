@@ -865,3 +865,9 @@ import CMBLean
 
 #print CMBLean.homogeneous_harmonic_unique_pstf
 #print axioms CMBLean.homogeneous_harmonic_unique_pstf
+
+#print CMBLean.chart_series_derivative
+#print axioms CMBLean.chart_series_derivative
+
+#print CMBLean.infinite_pstf_sky_screen_derivative
+#print axioms CMBLean.infinite_pstf_sky_screen_derivative

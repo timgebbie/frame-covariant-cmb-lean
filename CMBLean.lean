@@ -51,3 +51,4 @@ import CMBLean.ProjectorTrace
 import CMBLean.AngularRaising
 import CMBLean.SpatialIsometry
 import CMBLean.HarmonicFixedPoints
+import CMBLean.InfiniteAngularSky
