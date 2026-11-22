@@ -1,0 +1,30 @@
+{
+  "tested_commit": "420f887b801b46287f61631172edab642910b1b8",
+  "actions_run": 44964180784,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784",
+  "artifact_id": 14730822006,
+  "artifact_digest": "sha256:7eb224d113e56b70d45151239a4db69093d09c56c53dab946dae2084cc1b6b08",
+  "exports": 326,
+  "previous_types_preserved": 323,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_exports": [
+    "CMBLean.chart_series_derivative",
+    "CMBLean.infinite_pstf_sky_screen_derivative",
+    "CMBLean.infinite_pstf_sky_screen_split"
+  ],
+  "contract": "T02",
+  "decision": "certified",
+  "finite_support": [
+    "CMBLean.symmetric_diagonal_derivative",
+    "CMBLean.diagonal_deriv_radial",
+    "CMBLean.symmetric_diagonal_screen",
+    "CMBLean.pstf_sky_screen_derivative",
+    "CMBLean.scalar_sky_screen_derivative",
+    "CMBLean.finite_pstf_sky_screen_derivative"
+  ],
+  "scope": "The infinite PSTF sky differentiates term by term on a sphere parameter patch when the mode values are summable at the centre and the derivative partial sums converge locally uniformly. With a summable radial correction, the screened derivative equals the difference of the two separately convergent sums in (26)."
+}

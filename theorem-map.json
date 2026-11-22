@@ -5502,9 +5502,9 @@
     "explicit_hypotheses": "Proper real normed parameter space; differentiable terms on a ball; scalar values summable at its centre; derivative partial sums converge locally uniformly.",
     "definition_restrictions": "Positive ranks indexed by n+1. Unordered finite partial sums define the series.",
     "normalisation_bridge": "Local compactness is used on closed subballs.",
-    "proof_status": "Pending pinned build",
-    "build_log": "Pending CI",
-    "axiom_report": "Pending audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784",
+    "axiom_report": "evidence/infinite-angular-sky/axioms.json",
     "coverage_limits": "Angular differentiation conditional on convergence. C1 remains open."
   },
   {
@@ -5519,9 +5519,9 @@
     "explicit_hypotheses": "Unit-sphere parametrisation with specified derivative; STF coefficients; summability at the chart centre; locally uniform convergence over finite sets of ranks; chart velocity equals the screened direction.",
     "definition_restrictions": "Positive ranks indexed by n+1. Unordered finite partial sums define the series.",
     "normalisation_bridge": "The constant monopole contributes zero and the (n+1) factor follows from the finite-rank formula.",
-    "proof_status": "Pending pinned build",
-    "build_log": "Pending CI",
-    "axiom_report": "Pending audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784",
+    "axiom_report": "evidence/infinite-angular-sky/axioms.json",
     "coverage_limits": "Angular differentiation conditional on convergence. C1 remains open."
   },
   {
@@ -5536,9 +5536,9 @@
     "explicit_hypotheses": "Unit-sphere parametrisation with specified derivative; STF coefficients; summability at the chart centre; locally uniform convergence over finite sets of ranks; chart velocity equals the screened direction. Summability of the radial correction at the evaluation point.",
     "definition_restrictions": "Positive ranks indexed by n+1. Unordered finite partial sums define the series.",
     "normalisation_bridge": "The constant monopole contributes zero and the (n+1) factor follows from the finite-rank formula.",
-    "proof_status": "Pending pinned build",
-    "build_log": "Pending CI",
-    "axiom_report": "Pending audit",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784",
+    "axiom_report": "evidence/infinite-angular-sky/axioms.json",
     "coverage_limits": "Angular differentiation conditional on convergence. C1 remains open."
   }
 ]

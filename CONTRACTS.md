@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.42
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.43
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T01 and T03 are certified. The other 19 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T01, T02 and T03 are certified. The other 18 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
 ## Definitions shared by the contracts
 
@@ -39,6 +39,8 @@ Anchors: (6), (7), (23), (24), (32), Table III C5–C6, Appendix B. For every n,
 ## T02 — angular derivative and rank
 
 Anchors: (25)–(26). For a symmetric rank-n tensor T and n≥1, prove DP_T(x)[v]=nT(v,x,…,x), and DP_T(x)[x]=nP_T(x). For |e|=1, prove DP_T(e)[K−(K·e)e]=DP_T(e)[K]−n(K·e)P_T(e). For PSTF T use T01 to rewrite the derivative contractions against Oₙ₋₁ and recover (26). Sum first over finitely many ranks. An infinite series version additionally requires uniform convergence of the derivative series, or a weak harmonic-testing argument. The polynomial pilot proves only the Euler identity, not T01 or the full derivative formula.
+
+**Accepted at v1.3.43.** The infinite PSTF sky differentiates term by term on a sphere parameter patch when the mode values are summable at the centre and the derivative partial sums converge locally uniformly. With a summable radial correction, the screened derivative equals the difference of the two separately convergent sums in (26). The finite theorem includes the monopole. The infinite theorem evaluates the chart derivative on a velocity mapping to the screened direction. [Evidence](evidence/infinite-angular-sky/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784)
 
 ## T03 — acceleration, shear and rotation reductions
 

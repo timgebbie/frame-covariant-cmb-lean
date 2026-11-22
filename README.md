@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.42 — Harmonic reconstruction and T01 certification
+Version: v1.3.43 — Infinite PSTF sky derivative
 
 Formal verification code and evidence for:
 
@@ -12,19 +12,19 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-At every rank, a tensor is fixed by the STF projector exactly when it is symmetric and its diagonal polynomial is harmonic. Every homogeneous harmonic polynomial has a unique such representative, including at ranks zero and one. [Proof](CMBLean/HarmonicFixedPoints.lean)
+The infinite PSTF sky differentiates term by term on a sphere parameter patch when the mode values are summable at the centre and the derivative partial sums converge locally uniformly. With a summable radial correction, the screened derivative equals the difference of the two separately convergent sums in (26). [Proof](CMBLean/InfiniteAngularSky.lean)
 
-The pinned build checked 323 exports and their transitive axioms. All 321 previous theorem types agree after whitespace normalization. T01 and T03 are certified. The other 19 groups and all eight scientific claims remain open. [Accepted evidence](evidence/harmonic-fixed-points/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44934197440)
+The pinned build checked 326 exports and their transitive axioms and preserved all 323 previous types. T01, T02 and T03 are certified. The other 18 groups and all eight scientific claims remain open. [Evidence](evidence/infinite-angular-sky/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784)
 
 ## Future situation
 
-For T02, extend the finite PSTF sky derivative in (25)–(26) to an infinite multipole series under explicit convergence hypotheses. Start by proving termwise tangential differentiation from convergence at a point and locally uniform convergence of the derivative series on a sphere chart. [Continue on main](V1.3-NEXT.md)
+Begin T00 with energy integration by parts. Derive the bolometric factor 4 on a finite energy interval, then take the endpoints to zero and infinity under the contract's integrability and boundary hypotheses. [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | Coefficient/Euler pilots; symmetric derivative, forward polynomial, general-rank uniqueness, symmetrisation/general homogeneous polynomial representation, general-rank metric trace, formal/analytic Laplacian and harmonic correspondence, low-degree cases, basis-independent all-rank tensor STF projection, intrinsic fixed-point characterization and contraction, agreement with the explicit rank-two projector and metric formula, harmonic raising, metric insertion and agreement with the independent STF projection and explicit diagonal contraction rank factor; finite PSTF sky derivative and angular tensor norm βℓ, integrated full contraction, full angular orthogonality (Table III C5.5), one-trace detracing (32), free-index directional contractions (7), STF projector trace (Table III C5.7), free-index angular raising (24), normalization ratios (6), all-rank spatial isometry equivariance, certified T01 harmonic reconstruction and T03 reductions (27)–(30); claim open |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T01 certifies the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. Physical transport, hierarchy coefficients and mode projection remain open. |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -35,13 +35,13 @@ For T02, extend the finite PSTF sky derivative in (25)–(26) to an infinite mul
 
 ### Full certificate-group map
 
-T01 and T03 are certified. The other 19 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
+T01, T02 and T03 are certified. The other 18 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
 | T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
 | T01 | C1 | 23; 24; 7; 6; 32; III | Certified for every rank. [Contract and theorem index](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
-| T02 | C1 | 25; 26 | Analytic symmetric derivative linked to rank-two matrix tensors; screened angular derivative proved for every differentiable extension of a symmetric tensor diagonal; finite PSTF angular-basis rewrite and scalar boundary compiled; infinite-series differentiation and the physical reductions remain open |
+| T02 | C1 | 25; 26 | Certified for finite skies and for infinite skies under the stated convergence hypotheses. [Evidence](evidence/infinite-angular-sky/verification.json) |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
 | T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
 | T05 | C1 | 16; 22 | Contract specified; proof open |
@@ -61,7 +61,7 @@ T01 and T03 are certified. The other 19 groups remain open. Equation and table n
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | II; IV; E | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/harmonic-fixed-points/exported-types.json) and [transitive axioms](evidence/harmonic-fixed-points/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/infinite-angular-sky/exported-types.json) and [transitive axioms](evidence/infinite-angular-sky/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

@@ -1,3 +1,12 @@
+# T02 closure review at v1.3.43
+
+1. **Statement.** Equation (25) follows from symmetric diagonal differentiation and STF contraction. Applying the screen subtracts the radial Euler term. The finite sky identity includes the constant monopole.
+2. **Hypotheses.** On an open ball in a proper real normed parameter space, the sphere parametrisation has a specified derivative, the mode values are summable at the centre, and finite derivative sums converge locally uniformly in operator norm. The evaluation velocity maps to the screened direction.
+3. **Proof.** Uniform control on compact subballs propagates summability from the centre by the mean-value theorem. Differentiating the limit and evaluating it on a velocity gives the sum of the rankwise screened contractions.
+4. **Fidelity.** The printed form of (26) subtracts separately summed series. Summability of the radial correction gives the missing convergence of the insertion series. The proof retains this extra hypothesis.
+5. **Reproducibility.** The [pinned run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784) checked 326 declarations. All 323 previous types agree modulo whitespace, and the reported transitive axioms satisfy the repository policy.
+6. **Scope.** The infinite PSTF sky differentiates term by term on a sphere parameter patch when the mode values are summable at the centre and the derivative partial sums converge locally uniformly. With a summable radial correction, the screened derivative equals the difference of the two separately convergent sums in (26). T00 carries the physical transport and energy integration obligations.
+
 # T01 closure review at v1.3.42
 
 1. **Statement.** The [obligation index](evidence/harmonic-fixed-points/verification.json) matches the T01 contract to compiled types in the same pinned build. Symmetric tensors represent homogeneous polynomials uniquely. STF fixed points represent the harmonic subspace uniquely.
