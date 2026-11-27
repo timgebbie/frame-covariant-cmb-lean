@@ -13,7 +13,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 def photonEnergy (g : V →L[ℝ] V →L[ℝ] ℝ) (p u : V) : ℝ := -g p u
 
 /-- Spatial photon direction from its measured energy. -/
-def photonDirection (E : ℝ) (p u : V) : V := E⁻¹ • p - u
+noncomputable def photonDirection (E : ℝ) (p u : V) : V := E⁻¹ • p - u
 
 /-- A positive-energy null vector splits into the unit threading and a unit rest direction. -/
 theorem photon_direction_split (g : V →L[ℝ] V →L[ℝ] ℝ) (p u : V) {E : ℝ}
@@ -29,7 +29,7 @@ theorem photon_direction_split (g : V →L[ℝ] V →L[ℝ] ℝ) (p u : V) {E : 
   all_goals
     simp only [photonDirection, map_sub, map_smul, ContinuousLinearMap.sub_apply,
       ContinuousLinearMap.smul_apply, smul_eq_mul, hu, hp, hE, hup]
-    field_simp [hEp.ne'] <;> ring
+    field_simp [hEp.ne']
 
 /-- Equation (1) tested on an arbitrary first slot x and derivative slot y.
 The rotation form represents ε_abc ω^c. For the energy contraction only its
@@ -76,8 +76,9 @@ theorem ray_metric_pairing_derivative
     HasDerivAt (fun s => g s (p s) (u s))
       (g t (dp + Γ (p t)) (u t) + g t (p t) (du + Γ (u t))) t := by
   have h := (hg.clm_apply hp).clm_apply hu
-  convert h using 1 <;>
-    simp only [map_add, ContinuousLinearMap.add_apply, hcompat] <;> ring
+  convert h using 1
+  simp only [map_add, ContinuousLinearMap.add_apply, hcompat]
+  ring
 
 /-- Equation (17) for the actual derivative of measured energy. All quantities
 are evaluated along the same ray. Affine transport supplies ∇ₚp = 0 and the
