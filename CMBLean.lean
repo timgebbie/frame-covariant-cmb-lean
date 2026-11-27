@@ -53,3 +53,4 @@ import CMBLean.SpatialIsometry
 import CMBLean.HarmonicFixedPoints
 import CMBLean.InfiniteAngularSky
 import CMBLean.BolometricEnergy
+import CMBLean.PhotonEnergyRate

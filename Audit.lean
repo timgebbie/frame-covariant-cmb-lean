@@ -880,3 +880,15 @@ import CMBLean
 
 #print CMBLean.bolometric_energy_Ioi
 #print axioms CMBLean.bolometric_energy_Ioi
+
+#print CMBLean.photon_direction_split
+#print axioms CMBLean.photon_direction_split
+
+#print CMBLean.photon_threading_contraction
+#print axioms CMBLean.photon_threading_contraction
+
+#print CMBLean.ray_metric_pairing_derivative
+#print axioms CMBLean.ray_metric_pairing_derivative
+
+#print CMBLean.photon_energy_rate
+#print axioms CMBLean.photon_energy_rate
