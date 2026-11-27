@@ -1,0 +1,31 @@
+{
+  "tested_commit": "fdb4ad39e35b8c71e58b094029f40e94c8882682",
+  "actions_run": 45998604742,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45998604742",
+  "artifact_id": 15196939846,
+  "artifact_digest": "sha256:f4dcc9a2aa77615a3a206338abc6e4cefd161d454063755c2e837c1e65a3cb63",
+  "exports": 343,
+  "previous_types_preserved": 339,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.brightness_shear_source_split",
+    "CMBLean.shear_top_mode_test",
+    "CMBLean.shear_top_hierarchy_sign",
+    "CMBLean.shear_top_rhs_limit"
+  ],
+  "contract": "T05",
+  "decision": "Certified for every ℓ≥4. T04 Table I row 3 derived.",
+  "obligations": {
+    "shear_terms_of_eq20": "CMBLean.brightness_shear_source_split",
+    "normalized_projection": "CMBLean.shear_top_mode_test",
+    "lhs_rhs_sign": "CMBLean.shear_top_hierarchy_sign",
+    "large_rank_limit": "CMBLean.shear_top_rhs_limit"
+  },
+  "scope": "Arbitrary shear and incoming/test PSTF tensors in a three-dimensional real inner-product rest space. One incoming rank. The projection is a sphere integral divided by Δℓ.",
+  "outstanding": "Derive Table I rows 4 and 5 by testing the shear source from incoming ranks ℓ+2 and ℓ against an arbitrary rank-ℓ PSTF mode. Rows 1, 2 and 6 and the outstanding boundedness and limit obligations remain in T04."
+}

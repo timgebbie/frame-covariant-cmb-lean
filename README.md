@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.47 — Bolometric brightness transport
+Version: v1.3.48 — Top-rank shear in the brightness hierarchy
 
 Formal verification code and evidence for:
 
@@ -12,19 +12,19 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-The local brightness equation (20) follows from the microscopic collision law along affine photon rays at every positive energy through one event and direction. With $Q=\Theta/3+A_a e^a+\sigma_{ab}e^a e^b$, the right-hand side is $-4Q\Pi+K_\perp^a\partial_{e^a}\Pi+C[\Pi]$. The proof identifies both derivatives of the bolometric brightness and carries the energy moment of the supplied affine collision source. [Lean proof](CMBLean/BrightnessLiouville.lean)
+For every target rank ℓ≥4, shear acting on an arbitrary rank-(ℓ−2) PSTF brightness mode gives the coefficient +(ℓ+2) on the left of (16) and −(ℓ+2) on the right. The signed right-hand coefficient divided by ℓ tends to −1, as required by (22). [Lean proof](CMBLean/ShearHierarchy.lean)
 
-T00–T03 are certified under their stated hypotheses. The pinned build checked 339 exports and preserved all 336 previous theorem types and axiom reports. The other 17 groups and all eight primary claims remain open. [Verification](evidence/brightness-liouville/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45990995454)
+T00–T03 and T05 are certified. The pinned build checked 343 exports and preserved all 339 previous theorem types and transitive axiom reports. Sixteen groups and all eight primary claims remain open. [Verification](evidence/shear-top-hierarchy/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45998604742)
 
 ## Future situation
 
-Begin the Table I coefficient derivation for T04 with the top-rank shear channel shared with T05. Combine the redshift term of (20) and the leading STF angular term from source rank ℓ−2, and identify their common target tensor before proving the left-hand coefficient ℓ+2. [Continue on main](V1.3-NEXT.md)
+Derive Table I rows 4 and 5 by testing the shear source from incoming ranks ℓ+2 and ℓ against an arbitrary rank-ℓ PSTF mode. Rows 1, 2 and 6 and the outstanding boundedness and limit obligations remain in T04. [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. The hierarchy coefficients, top-rank sign derivation and mode projection remain open. |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 has five outstanding rows and T16 remains open. |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -35,7 +35,7 @@ Begin the Table I coefficient derivation for T04 with the top-rank shear channel
 
 ### Full certificate-group map
 
-T00–T03 are certified. The other 17 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
+T00–T03 and T05 are certified. The other 16 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -43,8 +43,8 @@ T00–T03 are certified. The other 17 groups remain open. Equation and table num
 | T01 | C1 | 23; 24; 7; 6; 32; III | Certified for every rank. [Contract and theorem index](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
 | T02 | C1 | 25; 26 | Certified for finite skies and for infinite skies under the stated convergence hypotheses. [Evidence](evidence/infinite-angular-sky/verification.json) |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
-| T04 | C1 | 16; I | One coefficient sum compiled; table derivation open |
-| T05 | C1 | 16; 22 | Contract specified; proof open |
+| T04 | C1 | 16; I | Row 3 derived for every ℓ≥4; five rows and table-wide bounds/limits open |
+| T05 | C1 | 16; 22; I | Certified for ℓ≥4. [Verification](evidence/shear-top-hierarchy/verification.json) |
 | T06 | C2 | VI B; D1; D2 | Contract specified; proof open |
 | T07 | C2 | VI B; 14 | Contract specified; proof open |
 | T08 | C2 | 9; 76; D3; D4; D5 | Contract specified; proof open |
@@ -61,7 +61,7 @@ T00–T03 are certified. The other 17 groups remain open. Equation and table num
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | II; IV; E | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/brightness-liouville/exported-types.json) and [transitive axioms](evidence/brightness-liouville/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/shear-top-hierarchy/exported-types.json) and [transitive axioms](evidence/shear-top-hierarchy/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

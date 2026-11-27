@@ -1,3 +1,12 @@
+# T05 closure review at v1.3.48
+
+1. **Statement.** For every target rank ℓ≥4, shear acting on an arbitrary rank-(ℓ−2) PSTF brightness mode gives the coefficient +(ℓ+2) on the left of (16) and −(ℓ+2) on the right. The signed right-hand coefficient divided by ℓ tends to −1, as required by (22).
+2. **Hypotheses.** The rest space admits a real orthonormal basis indexed by Fin 3. Shear, incoming mode and arbitrary test tensor are fixed by the PSTF projection. Writing ℓ=m+4 covers all ranks required by Table I.
+3. **Derivation.** The source split isolates the two shear terms of (20). The normalized sphere test uses (28) and (29) and the screened derivative. Orthogonality removes the two lower ranks. Equal-rank pairing leaves the PSTF projection of the symmetric product of shear and the incoming mode.
+4. **Normalisation and sign.** The integration measure is sphereArea and the divisor is skyDelta ℓ. Redshift and angular weights (4,−1) give 4+(ℓ−2) on the left. Transposing both gives its negative on the right. The leading coefficient is the limit of that signed number divided by ℓ.
+5. **Reproduction.** [Verification](evidence/shear-top-hierarchy/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45998604742). All 343 exported types and axiom reports were inspected. All 339 previous entries agree with the T00 acceptance record. The only reported foundational axioms are Classical.choice, Quot.sound and propext.
+6. **Scope.** T05 and T04 row 3 are accepted. T04 and C1 remain open. The sign theorem concerns the frozen manuscript and does not adjudicate historical priority or wording.
+
 # T00 closure review at v1.3.47
 
 1. **Statement.** At one event and direction the Fréchet derivative of the bolometric moment evaluated on the observer and spatial streaming lifts gives the left-hand side of (20). The right-hand side has redshift $-4Q\Pi$, positive screened angular advection, and the collision moment. The target signs were checked against page 6 of the frozen v1.1.6 manuscript.

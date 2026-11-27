@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.47
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.48
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T00–T03 are certified. The other 17 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T00–T03 and T05 are certified. The other 16 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
 ## Definitions shared by the contracts
 
@@ -60,9 +60,13 @@ Anchors: (27)–(33). For arbitrary A,ω∈V, symmetric trace-free σ of rank 2,
 
 Anchors: (16), (20), (26)–(30), Table I. For each natural ℓ≥4 derive the six LHS coefficients by applying T03 to source ranks ℓ−1, ℓ+1, ℓ−2, ℓ+2, ℓ, ℓ and combining the energy factor 4 from T00. In row order the resulting coefficients must be ℓ+3, −(ℓ+1)(ℓ−2)/(2ℓ+3), ℓ+2, −(ℓ−1)(ℓ+1)(ℓ+2)/((2ℓ+3)(2ℓ+5)), 5ℓ/(2ℓ+3), −ℓ. All denominators must be proved nonzero. Separately prove boundedness of every redshift coefficient and the limits of coefficient/ℓ: 1, −1/2, 1, −1/4, 0, −1. A sum of the displayed rational coefficients is only conditional algebraic support, not a derivation of the table.
 
+**Progress at v1.3.48.** Row 3 is derived for every ℓ≥4. Derive Table I rows 4 and 5 by testing the shear source from incoming ranks ℓ+2 and ℓ against an arbitrary rank-ℓ PSTF mode. Rows 1, 2 and 6 and the outstanding boundedness and limit obligations remain in T04. [Verification](evidence/shear-top-hierarchy/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45998604742)
+
 ## T05 — top-rank shear sign
 
 Anchors: (16), (22), Table I row 3. For ℓ≥4 and arbitrary rank-(ℓ−2) PSTF T and shear σ, derive the coefficient of PSTF(σ⊗T) on the LHS as 4+(ℓ−2)=ℓ+2 from the leading harmonic component of T03. Transposition negates it. Derive the leading RHS coefficient −1 after division by ℓ and passage to the limit. Arithmetic alone receives no sign-derivation credit; orientation/sign and normalisation bridges must already be proved. Historical claims about a published misprint remain documentary, not Lean results.
+
+**Certified at v1.3.48.** For every target rank ℓ≥4, shear acting on an arbitrary rank-(ℓ−2) PSTF brightness mode gives the coefficient +(ℓ+2) on the left of (16) and −(ℓ+2) on the right. The signed right-hand coefficient divided by ℓ tends to −1, as required by (22). The normalized sphere projection is tested against every PSTF target tensor. [Lean declarations](CMBLean/ShearHierarchy.lean) · [Verification](evidence/shear-top-hierarchy/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45998604742)
 
 ## T06 — exact photon frame map
 

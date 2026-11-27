@@ -3,8 +3,8 @@ T00,C1,eq:kinematics eq:dE eq:de eq:liouville,eq:kinematics=1; eq:dE=17; eq:de=1
 T01,C1,eq:plain eq:eO eq:identities eq:betaratios eq:detrace tab:conventions,eq:plain=23; eq:eO=24; eq:identities=7; eq:betaratios=6; eq:detrace=32; tab:conventions=III,748; 757; 390; 380; 854; 2620,certified in v1.3.42 (harmonic-fixed-points/verification.json),CONTRACTS.md
 T02,C1,eq:dPide eq:abersplit,eq:dPide=25; eq:abersplit=26,769; 783,certified in v1.3.43 (infinite_pstf_sky_screen_split),CONTRACTS.md
 T03,C1 C8,eq:red-A eq:red-s eq:red-sT eq:red-w,eq:red-A=27; eq:red-s=28; eq:red-sT=29; eq:red-w=30,804; 813; 821; 826,certified in v1.3.33 (CMBLean.t03_angular_reductions),CONTRACTS.md
-T04,C1,eq:hierarchy-exact tab:coefficients,eq:hierarchy-exact=16; tab:coefficients=I,647; 915,specified; not certified,CONTRACTS.md
-T05,C1,eq:hierarchy-exact eq:nl-source,eq:hierarchy-exact=16; eq:nl-source=22,647; 727,specified; not certified,CONTRACTS.md
+T04,C1,eq:hierarchy-exact tab:coefficients,eq:hierarchy-exact=16; tab:coefficients=I,647; 915,row 3 derived in v1.3.48; group open,CONTRACTS.md
+T05,C1,eq:hierarchy-exact eq:nl-source,eq:hierarchy-exact=16; eq:nl-source=22,647; 727,certified in v1.3.48 (shear-top-hierarchy/verification.json),CONTRACTS.md
 T06,C2,sec:relabel eq:doppler eq:aber,"sec:relabel=VI\,B; eq:doppler=D1; eq:aber=D2",2016; 2779; 2784,specified; not certified,CONTRACTS.md
 T07,C2,sec:relabel eq:bolometric,"sec:relabel=VI\,B; eq:bolometric=14",2016; 605,specified; not certified,CONTRACTS.md
 T08,C2,eq:dK eq:dvperp eq:tworates eq:redshiftcoef eq:dK-again,eq:dK=9; eq:dvperp=76; eq:tworates=D3; eq:redshiftcoef=D4; eq:dK-again=D5,418; 2127; 2797; 2823; 2832,specified; not certified,CONTRACTS.md
