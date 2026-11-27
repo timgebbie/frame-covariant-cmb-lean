@@ -1,0 +1,26 @@
+{
+  "tested_commit": "abdc9851182d9c52257a5010308140974a0c389e",
+  "actions_run": 45952555782,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45952555782",
+  "artifact_id": 15177637768,
+  "artifact_digest": "sha256:c336ee7cab8077b8704f502fd67bb9a754a3bef9eb6dd40336516e41274cdb6d",
+  "exports": 332,
+  "previous_types_preserved": 328,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.photon_direction_split",
+    "CMBLean.photon_threading_contraction",
+    "CMBLean.ray_metric_pairing_derivative",
+    "CMBLean.photon_energy_rate"
+  ],
+  "contract": "T00",
+  "equation": "17",
+  "decision": "Accept the along-ray photon energy rate. T00 remains open.",
+  "scope": "Given differentiable components of a metric and fields along a ray, metric compatibility, affine geodesic transport and the full two-slot threading decomposition, the derivative of the measured energy has the manuscript sign and coefficients.",
+  "outstanding": "Projected direction rate (18), oriented identification (19), and the integrated brightness transport equation (20)."
+}

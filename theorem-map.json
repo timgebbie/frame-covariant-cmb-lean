@@ -5587,9 +5587,9 @@
     "explicit_hypotheses": "Symmetric metric pairing, unit timelike threading, null momentum and measured E>0.",
     "definition_restrictions": "Local frame along an affine ray. Only the metric and kinematic properties used by this result are required.",
     "normalisation_bridge": "Defines e by p/E−u.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45952555782",
+    "axiom_report": "evidence/photon-energy-rate/axioms.json",
     "coverage_limits": "T00 supporting result. Screen-direction rate and brightness transport remain open."
   },
   {
@@ -5604,9 +5604,9 @@
     "explicit_hypotheses": "Equation (1) on arbitrary test vectors; spatial acceleration and symmetric spatial shear; skew rotation, nullity, measured energy and momentum split.",
     "definition_restrictions": "Local frame along an affine ray. Only the metric and kinematic properties used by this result are required.",
     "normalisation_bridge": "The isotropic coefficient is Θ/3; antisymmetry cancels the rotation term.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45952555782",
+    "axiom_report": "evidence/photon-energy-rate/axioms.json",
     "coverage_limits": "T00 supporting result. Screen-direction rate and brightness transport remain open."
   },
   {
@@ -5621,9 +5621,9 @@
     "explicit_hypotheses": "Metric and both component fields differentiable along the parameter; local metric compatibility for every pair and the along-ray connection matrix.",
     "definition_restrictions": "Local frame along an affine ray. Only the metric and kinematic properties used by this result are required.",
     "normalisation_bridge": "Allows a varying metric and nonzero connection coefficients.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45952555782",
+    "axiom_report": "evidence/photon-energy-rate/axioms.json",
     "coverage_limits": "T00 supporting result. Screen-direction rate and brightness transport remain open."
   },
   {
@@ -5638,9 +5638,9 @@
     "explicit_hypotheses": "Differentiable metric and fields along the ray, metric compatibility, affine geodesic equation, threading gradient (1), symmetric pairing, unit threading, null momentum and positive measured energy.",
     "definition_restrictions": "Local frame along an affine ray. Only the metric and kinematic properties used by this result are required.",
     "normalisation_bridge": "Energy and direction are constructed. Spatial acceleration, shear and Θ/3 give the signed rate.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45952555782",
+    "axiom_report": "evidence/photon-energy-rate/axioms.json",
     "coverage_limits": "T00 supporting result. Screen-direction rate and brightness transport remain open."
   }
 ]

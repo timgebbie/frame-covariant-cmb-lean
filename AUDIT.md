@@ -1,3 +1,12 @@
+# Equation (17) review at v1.3.45
+
+1. **Statement.** The conclusion is the affine-parameter derivative of the function $-g(p,u)$, with the direction defined by $p/E-u$.
+2. **Hypotheses.** The metric and field components have derivatives along the ray. Metric compatibility holds for every pair of frame vectors, the photon has zero covariant acceleration, and the observer gradient satisfies (1) in both free slots. The photon is null with positive measured energy and the observer is unit timelike.
+3. **Proof.** Two applications of the bilinear differentiation rule produce the metric and field derivatives. Metric compatibility combines the frame terms into covariant derivatives. The photon derivative vanishes by affine transport. Nullity leaves the isotropic factor $E^2$, spatiality gives the acceleration and shear contractions, and skew symmetry annihilates the rotation diagonal.
+4. **Fidelity.** The sign follows from $E=-g(p,u)$, the expansion enters as $\Theta/3$, and the general shear enters through both directional slots. Equation (17) is insensitive to the sign convention for the vorticity two-form. That orientation must be checked for (18).
+5. **Reproducibility.** The [pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45952555782) checked all 332 exports. All 328 previous printed types and axiom reports were preserved. [Verification](evidence/photon-energy-rate/verification.json)
+6. **Scope.** This is a local-frame proof along a given ray. The hypotheses supply differentiable component data, metric compatibility and the threading decomposition. The theorem requires only the metric properties used by its contraction. A global construction of null geodesics from spacetime data is outside this statement. The projected direction rate and brightness transport remain open.
+
 # T02 closure review at v1.3.43
 
 1. **Statement.** Equation (25) follows from symmetric diagonal differentiation and STF contraction. Applying the screen subtracts the radial Euler term. The finite sky identity includes the constant monopole.
