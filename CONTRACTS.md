@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.43
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.44
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T01, T02 and T03 are certified. The other 18 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
@@ -15,6 +15,8 @@ Order statements retain the paper's almost-FLRW magnitude interpretation. They a
 ## T00 — photon rates and brightness Liouville
 
 Anchors: (1), (17)–(20). For a Lorentzian metric-compatible connection, a C¹ unit field u, and an affinely parametrised future null geodesic p with ∇ₚp=0, define E=−g(p,u) and e=p/E−u. Prove E′=−E²(H+A·e+σ(e,e)) and h∇ₚe=−EK⊥, with K as (19). These are exact kinematic statements. For a differentiable distribution f on the future null cone obeying its transport equation, prove the energy-integrated equation (20). Require integrability of E³f and E⁴∂Ef, vanishing E⁴f at both energy endpoints, and dominated differentiation for spacetime/direction derivatives through the integral. First prove the integration-by-parts identity ∫₀∞E⁴∂Ef=−4∫₀∞E³f. The collision functional is an explicit input; no exact Thomson theorem is implied by the truncated RHS of (16).
+
+**Energy integration proved at v1.3.44.** At fixed event and photon direction, integration by parts on a finite energy band retains both endpoint values of $E^4 f$. On positive energies, integrability of $E^3 f$ and $E^4\partial_E f$ and vanishing $E^4 f$ at both ends give $\int_0^\infty E^4\partial_E f\,dE=-4\int_0^\infty E^3 f\,dE$. The lower limit is taken from positive energies. T00 remains open for the geodesic rates and transport equation. [Evidence](evidence/bolometric-energy/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45939882446)
 
 ## T01 — PSTF/polynomial equivalence
 

@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.43 — Infinite PSTF sky derivative
+Version: v1.3.44 — Bolometric energy integration
 
 Formal verification code and evidence for:
 
@@ -12,13 +12,13 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-The infinite PSTF sky differentiates term by term on a sphere parameter patch when the mode values are summable at the centre and the derivative partial sums converge locally uniformly. With a summable radial correction, the screened derivative equals the difference of the two separately convergent sums in (26). [Proof](CMBLean/InfiniteAngularSky.lean)
+At fixed event and photon direction, integration by parts on a finite energy band retains both endpoint values of $E^4 f$. On positive energies, integrability of $E^3 f$ and $E^4\partial_E f$ and vanishing $E^4 f$ at both ends give $\int_0^\infty E^4\partial_E f\,dE=-4\int_0^\infty E^3 f\,dE$. [Lean proof](CMBLean/BolometricEnergy.lean)
 
-The pinned build checked 326 exports and their transitive axioms and preserved all 323 previous types. T01, T02 and T03 are certified. The other 18 groups and all eight scientific claims remain open. [Evidence](evidence/infinite-angular-sky/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784)
+The pinned build checked 328 exports and preserved all 326 previous theorem types. T01, T02 and T03 are certified. T00 and the other 17 outstanding groups remain open, as do all eight primary claims. [Evidence](evidence/bolometric-energy/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45939882446)
 
 ## Future situation
 
-Begin T00 with energy integration by parts. Derive the bolometric factor 4 on a finite energy interval, then take the endpoints to zero and infinity under the contract's integrability and boundary hypotheses. [Continue on main](V1.3-NEXT.md)
+Derive the photon energy rate in (17) from metric compatibility, the affine null-geodesic equation and the threading decomposition (1). Then derive the screen-direction rate (18) and justify the remaining derivatives through the brightness integral in (20). [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
@@ -39,7 +39,7 @@ T01, T02 and T03 are certified. The other 18 groups remain open. Equation and ta
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
-| T00 | C1 | 1; 17; 18; 20 | Contract specified; proof open |
+| T00 | C1 | 1; 17; 18; 20 | Bolometric energy integration proved. Photon rates and brightness transport remain open. |
 | T01 | C1 | 23; 24; 7; 6; 32; III | Certified for every rank. [Contract and theorem index](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
 | T02 | C1 | 25; 26 | Certified for finite skies and for infinite skies under the stated convergence hypotheses. [Evidence](evidence/infinite-angular-sky/verification.json) |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
@@ -61,7 +61,7 @@ T01, T02 and T03 are certified. The other 18 groups remain open. Equation and ta
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | II; IV; E | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/infinite-angular-sky/exported-types.json) and [transitive axioms](evidence/infinite-angular-sky/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/bolometric-energy/exported-types.json) and [transitive axioms](evidence/bolometric-energy/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

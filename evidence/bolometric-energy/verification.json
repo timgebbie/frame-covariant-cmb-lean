@@ -1,0 +1,23 @@
+{
+  "tested_commit": "cf03b2550be7cd3223fa8240c22a4ee1db247b79",
+  "actions_run": 45939882446,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45939882446",
+  "artifact_id": 15172836459,
+  "artifact_digest": "sha256:17c63b38f0a6ac46db0ddc1970e1f77115c9134c3755fb2b8ac3a385424f8a42",
+  "exports": 328,
+  "previous_types_preserved": 326,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.bolometric_energy_interval",
+    "CMBLean.bolometric_energy_Ioi"
+  ],
+  "contract": "T00",
+  "decision": "Energy integration accepted. T00 remains open.",
+  "scope": "Finite-band boundary terms and the bolometric redshift moment on (0, ∞) for integrable weighted moments and two vanishing endpoint values of E⁴f.",
+  "outstanding": "Photon geodesic energy and screen-direction rates, dominated differentiation and the brightness transport equation."
+}

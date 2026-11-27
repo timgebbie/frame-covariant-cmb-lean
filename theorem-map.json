@@ -5553,9 +5553,9 @@
     "explicit_hypotheses": "Derivative on the closed unordered band and interval integrability of E³f and E⁴df.",
     "definition_restrictions": "Real scalar distribution at fixed event and direction.",
     "normalisation_bridge": "Differentiation of the fourth power produces 4E³.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45939882446",
+    "axiom_report": "evidence/bolometric-energy/axioms.json",
     "coverage_limits": "Energy integration only. Photon rates and brightness transport remain open."
   },
   {
@@ -5570,9 +5570,9 @@
     "explicit_hypotheses": "Derivative on positive energies, integrable weighted moments E³f and E⁴df, and vanishing E⁴f at zero from the right and at infinity.",
     "definition_restrictions": "Real scalar distribution at fixed event and direction.",
     "normalisation_bridge": "Differentiation of the fourth power produces 4E³.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45939882446",
+    "axiom_report": "evidence/bolometric-energy/axioms.json",
     "coverage_limits": "Energy integration only. Photon rates and brightness transport remain open."
   }
 ]
