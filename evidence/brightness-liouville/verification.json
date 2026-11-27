@@ -1,0 +1,33 @@
+{
+  "tested_commit": "6f925a6616a7b6de9c1919c14eb1a437c0d6ec18",
+  "actions_run": 45990995454,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45990995454",
+  "artifact_id": 15193883103,
+  "artifact_digest": "sha256:100f2ca78a9c2529ff3e4974b9fdf77b44ddef3ab58bb7d89f1364b511154a50",
+  "exports": 339,
+  "previous_types_preserved": 336,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.brightness_ray_velocities",
+    "CMBLean.ray_brightness_derivative",
+    "CMBLean.brightness_liouville"
+  ],
+  "contract": "T00",
+  "decision": "Certified for the stated local affine-ray, chart and dominated-integration hypotheses.",
+  "equation": "20",
+  "obligations": {
+    "energy_rate": "CMBLean.photon_energy_rate",
+    "direction_rate": "CMBLean.photon_direction_rate",
+    "orientation": "CMBLean.photon_rotation_rate_sign",
+    "bolometric_moment": "CMBLean.bolometric_energy_Ioi",
+    "dominated_differentiation": "CMBLean.ray_brightness_derivative",
+    "phase_space_to_brightness": "CMBLean.brightness_liouville"
+  },
+  "scope": "The microscopic collision law is supplied on each affine ray. The Fréchet derivative of the bolometric moment yields horizontal streaming and the angular derivative. The source normalisation is the E² moment of the affine collision derivative.",
+  "outstanding": "T04 and T05 must identify the rank-projected tensor contributions to Table I; C1 remains open."
+}

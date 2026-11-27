@@ -5723,9 +5723,9 @@
     "explicit_hypotheses": "Metric-compatible affine ray, unit observer, null momentum, positive energy and compatible rest components.",
     "definition_restrictions": "A local event/direction chart and positive energy at a fixed physical event.",
     "normalisation_bridge": "Spatial streaming scales as E, redshift as E² and angular drift as E.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45990995454",
+    "axiom_report": "evidence/brightness-liouville/axioms.json",
     "coverage_limits": "Local transport with supplied collisions. No scattering model or multipole projection."
   },
   {
@@ -5740,9 +5740,9 @@
     "explicit_hypotheses": "Local weighted measurability, integrability of the central brightness, measurable derivative, integrable common Lipschitz bound and fixed-energy differentiability.",
     "definition_restrictions": "A local event/direction chart and positive energy at a fixed physical event.",
     "normalisation_bridge": "Uses the positive-energy measure restricted to (0,∞).",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45990995454",
+    "axiom_report": "evidence/brightness-liouville/axioms.json",
     "coverage_limits": "Local transport with supplied collisions. No scattering model or multipole projection."
   },
   {
@@ -5757,9 +5757,9 @@
     "explicit_hypotheses": "A ray at every positive energy through one event and direction, horizontal and angular chart lifts, phase-space derivative, dominated brightness data, integrable energy and source moments, and both vanishing E⁴f endpoint limits.",
     "definition_restrictions": "A local event/direction chart and positive energy at a fixed physical event.",
     "normalisation_bridge": "Uses (17)–(19), keeps −4QΠ and +K⊥·∂eΠ on the right, and integrates the supplied affine collision source with E².",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45990995454",
+    "axiom_report": "evidence/brightness-liouville/axioms.json",
     "coverage_limits": "Local transport with supplied collisions. No scattering model or multipole projection."
   }
 ]

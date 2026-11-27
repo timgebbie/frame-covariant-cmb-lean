@@ -1,5 +1,5 @@
 group,claims,labels,compiled_numbers,source_lines,status,contract
-T00,C1,eq:kinematics eq:dE eq:de eq:liouville,eq:kinematics=1; eq:dE=17; eq:de=18; eq:liouville=20,246; 679; 681; 701,bolometric integral and photon rates (17)–(19) proved; brightness transport open,CONTRACTS.md
+T00,C1,eq:kinematics eq:dE eq:de eq:liouville,eq:kinematics=1; eq:dE=17; eq:de=18; eq:liouville=20,246; 679; 681; 701,certified in v1.3.47 (brightness-liouville/verification.json),CONTRACTS.md
 T01,C1,eq:plain eq:eO eq:identities eq:betaratios eq:detrace tab:conventions,eq:plain=23; eq:eO=24; eq:identities=7; eq:betaratios=6; eq:detrace=32; tab:conventions=III,748; 757; 390; 380; 854; 2620,certified in v1.3.42 (harmonic-fixed-points/verification.json),CONTRACTS.md
 T02,C1,eq:dPide eq:abersplit,eq:dPide=25; eq:abersplit=26,769; 783,certified in v1.3.43 (infinite_pstf_sky_screen_split),CONTRACTS.md
 T03,C1 C8,eq:red-A eq:red-s eq:red-sT eq:red-w,eq:red-A=27; eq:red-s=28; eq:red-sT=29; eq:red-w=30,804; 813; 821; 826,certified in v1.3.33 (CMBLean.t03_angular_reductions),CONTRACTS.md

@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.46 — Projected photon direction rate
+Version: v1.3.47 — Bolometric brightness transport
 
 Formal verification code and evidence for:
 
@@ -12,21 +12,19 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-Differentiating $e=p/E-u$ along the affine ray, adding the connection and projecting into the observer rest space gives $h\nabla_p e=-E K_\perp$ in (18). The vector $K$ in (19) is the sum of acceleration, raised shear on $e$, and the rotation vector with pairing $\varepsilon(y,e,\omega)$ against a test vector $y$. In a positive orthonormal frame with $e=b_1$ and $\omega=b_2$, the rotation contribution to the rate has $b_0$-component $-E$. [Lean proof](CMBLean/PhotonDirectionRate.lean)
+The local brightness equation (20) follows from the microscopic collision law along affine photon rays at every positive energy through one event and direction. With $Q=\Theta/3+A_a e^a+\sigma_{ab}e^a e^b$, the right-hand side is $-4Q\Pi+K_\perp^a\partial_{e^a}\Pi+C[\Pi]$. The proof identifies both derivatives of the bolometric brightness and carries the energy moment of the supplied affine collision source. [Lean proof](CMBLean/BrightnessLiouville.lean)
 
-The [photon energy rate](evidence/photon-energy-rate/verification.json) and [bolometric energy integral](evidence/bolometric-energy/verification.json) supply the other established T00 results.
-
-The pinned build checked 336 exports and preserved all 332 previous theorem types and axiom reports. T01, T02 and T03 are certified. T00 remains open for brightness transport; all eight primary claims are open. [Evidence](evidence/photon-direction-rate/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491)
+T00–T03 are certified under their stated hypotheses. The pinned build checked 339 exports and preserved all 336 previous theorem types and axiom reports. The other 17 groups and all eight primary claims remain open. [Verification](evidence/brightness-liouville/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45990995454)
 
 ## Future situation
 
-Derive the energy-integrated brightness equation (20) from phase-space transport. Use (17)–(19) for the photon rates, the proved bolometric energy identity, and explicit domination hypotheses for spacetime and direction differentiation. Carry the collision functional as input. [Continue on main](V1.3-NEXT.md)
+Begin the Table I coefficient derivation for T04 with the top-rank shear channel shared with T05. Combine the redshift term of (20) and the leading STF angular term from source rank ℓ−2, and identify their common target tensor before proving the left-hand coefficient ℓ+2. [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T01 certifies the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. Physical transport, hierarchy coefficients and mode projection remain open. |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. The hierarchy coefficients, top-rank sign derivation and mode projection remain open. |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -37,11 +35,11 @@ Derive the energy-integrated brightness equation (20) from phase-space transport
 
 ### Full certificate-group map
 
-T01, T02 and T03 are certified. The other 18 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
+T00–T03 are certified. The other 17 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
-| T00 | C1 | 1; 17; 18; 20 | Photon rates (17)–(19) and bolometric integration proved. Brightness transport (20) remains open. |
+| T00 | C1 | 1; 17; 18; 20 | Certified under the local ray, chart and domination hypotheses. [Evidence](evidence/brightness-liouville/verification.json) |
 | T01 | C1 | 23; 24; 7; 6; 32; III | Certified for every rank. [Contract and theorem index](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
 | T02 | C1 | 25; 26 | Certified for finite skies and for infinite skies under the stated convergence hypotheses. [Evidence](evidence/infinite-angular-sky/verification.json) |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
@@ -63,7 +61,7 @@ T01, T02 and T03 are certified. The other 18 groups remain open. Equation and ta
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | II; IV; E | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/photon-direction-rate/exported-types.json) and [transitive axioms](evidence/photon-direction-rate/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/brightness-liouville/exported-types.json) and [transitive axioms](evidence/brightness-liouville/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

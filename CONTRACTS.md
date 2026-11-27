@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.46
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.47
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T01, T02 and T03 are certified. The other 18 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T00–T03 are certified. The other 17 groups are open. The old v1.4.4 plan is retained unchanged in recovered-plan/prior-analysis; all anchors below were checked against the new baseline's compiled labels.
 
 ## Definitions shared by the contracts
 
@@ -21,6 +21,8 @@ Anchors: (1), (17)–(20). For a Lorentzian metric-compatible connection, a C¹ 
 **Photon energy rate proved at v1.3.45.** Equation (17) is proved along an affinely parametrised photon ray. Differentiating the measured energy $E=-g(p,u)$ in a varying local frame and contracting the threading gradient (1) gives $dE/d\lambda=-E^2(\Theta/3+A_a e^a+\sigma_{ab}e^a e^b)$. Antisymmetry cancels the vorticity contribution for arbitrary rotation. The measured energy is positive and the constructed direction is spatial and unit. The theorem assumes metric compatibility and the threading decomposition on arbitrary slots. The projected direction rate and brightness transport remain open. [Evidence](evidence/photon-energy-rate/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45952555782)
 
 **Projected photon direction rate proved at v1.3.46.** Differentiating $e=p/E-u$ along the affine ray, adding the connection and projecting into the observer rest space gives $h\nabla_p e=-E K_\perp$ in (18). The vector $K$ in (19) is the sum of acceleration, raised shear on $e$, and the rotation vector with pairing $\varepsilon(y,e,\omega)$ against a test vector $y$. In a positive orthonormal frame with $e=b_1$ and $\omega=b_2$, the rotation contribution to the rate has $b_0$-component $-E$. The event's rest frame and lower-index component identifications are explicit hypotheses. T00 remains open for (20). [Evidence](evidence/photon-direction-rate/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491)
+
+**Accepted at v1.3.47.** The local brightness equation (20) follows from the microscopic collision law along affine photon rays at every positive energy through one event and direction. With $Q=\Theta/3+A_a e^a+\sigma_{ab}e^a e^b$, the right-hand side is $-4Q\Pi+K_\perp^a\partial_{e^a}\Pi+C[\Pi]$. The proof identifies both derivatives of the bolometric brightness and carries the energy moment of the supplied affine collision source. The local chart velocities, ray data and collision law are supplied; the differential identity and passage under the integral are proved. [Verification](evidence/brightness-liouville/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45990995454)
 
 ## T01 — PSTF/polynomial equivalence
 
