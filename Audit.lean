@@ -913,3 +913,15 @@ import CMBLean
 
 #print CMBLean.brightness_liouville
 #print axioms CMBLean.brightness_liouville
+
+#print CMBLean.brightness_shear_source_split
+#print axioms CMBLean.brightness_shear_source_split
+
+#print CMBLean.shear_top_mode_test
+#print axioms CMBLean.shear_top_mode_test
+
+#print CMBLean.shear_top_hierarchy_sign
+#print axioms CMBLean.shear_top_hierarchy_sign
+
+#print CMBLean.shear_top_rhs_limit
+#print axioms CMBLean.shear_top_rhs_limit
