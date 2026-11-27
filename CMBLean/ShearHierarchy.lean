@@ -16,7 +16,7 @@ theorem brightness_shear_source_split {M : Type*} [NormedAddCommGroup M] [Normed
     {k : ThreadingGradient g u} (r : PhotonRestData k V) (e : M) (L : V →L[ℝ] ℝ)
     (value collision : ℝ) :
     let v := r.project e
-    let R := shearEndomorphism r.basis (rotationTwoForm r.orientation r.vorticity)
+    let R := shearEndomorphism r.basis (rotationTwoForm r.orientation r.vorticity);
     -4 * (k.expansion / 3 + g e k.acceleration + k.shear e e) * value +
         L (screen v (photonDeflection r v)) + collision =
       (-4 * (k.expansion / 3 + g e k.acceleration) * value +
@@ -100,8 +100,9 @@ theorem shear_top_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
   have it := (mode_product_integrable top U).const_mul ct
   have im := (mode_product_integrable mid U).const_mul cm
   have il := (mode_product_integrable low U).const_mul cl
+  have itm : Integrable (fun e => ct * productMode top e + cm * productMode mid e) (sphereArea V) := it.add im
   unfold skyModeTest
-  rw [integral_congr_ae (Filter.Eventually.of_forall point), integral_add (it.add im) il,
+  rw [integral_congr_ae (Filter.Eventually.of_forall point), integral_add itm il,
     integral_add it im]
   simp only [integral_const_mul, productMode]
   rw [sphere_stf_pairing_eq b (m+4) top U ht hU,
