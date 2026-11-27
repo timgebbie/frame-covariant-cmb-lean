@@ -892,3 +892,15 @@ import CMBLean
 
 #print CMBLean.photon_energy_rate
 #print axioms CMBLean.photon_energy_rate
+
+#print CMBLean.projected_threading_gradient
+#print axioms CMBLean.projected_threading_gradient
+
+#print CMBLean.photon_deflection_radial
+#print axioms CMBLean.photon_deflection_radial
+
+#print CMBLean.photon_direction_rate
+#print axioms CMBLean.photon_direction_rate
+
+#print CMBLean.photon_rotation_rate_sign
+#print axioms CMBLean.photon_rotation_rate_sign
