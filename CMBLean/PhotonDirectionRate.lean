@@ -46,7 +46,7 @@ theorem projected_threading_gradient (r : PhotonRestData k₀ W)
     (r.rotation_components x z).trans (rotation_action_inner _ _ _ _ _).symm
   have hgu : g₀ (k₀.gradient y) u₀ = 0 := by
     rw [hsym _ u₀, k₀.decomposition, k₀.acceleration_spatial, k₀.shear_spatial,
-      hr, r.observer_zero, zero_inner, hunit, hsym u₀ y]
+      hr, r.observer_zero, inner_zero_left, hunit, hsym u₀ y]
     ring
   have hAu : g₀ k₀.acceleration u₀ = 0 :=
     (hsym _ _).trans k₀.acceleration_spatial
@@ -100,7 +100,7 @@ theorem photon_direction_rate
   have hi : HasDerivAt (fun s => (energy s)⁻¹) Q t := by
     convert hdE.inv hne using 1
     change Q = -(-(E ^ 2) * Q) / E ^ 2
-    field_simp [hne] <;> ring
+    field_simp [hne]
   refine ⟨E⁻¹ • dp + Q • p t - du, (hi.smul hp).sub hu, ?_⟩
   have hcov : E⁻¹ • dp + Q • p t - du + Γ e = Q • p t - k.gradient (p t) := by
     have hdp : dp = -Γ (p t) := eq_neg_of_add_eq_zero_left hgeo
