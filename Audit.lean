@@ -874,3 +874,9 @@ import CMBLean
 
 #print CMBLean.infinite_pstf_sky_screen_split
 #print axioms CMBLean.infinite_pstf_sky_screen_split
+
+#print CMBLean.bolometric_energy_interval
+#print axioms CMBLean.bolometric_energy_interval
+
+#print CMBLean.bolometric_energy_Ioi
+#print axioms CMBLean.bolometric_energy_Ioi

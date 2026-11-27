@@ -5540,5 +5540,39 @@
     "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/44964180784",
     "axiom_report": "evidence/infinite-angular-sky/axioms.json",
     "coverage_limits": "Angular differentiation conditional on convergence. C1 remains open."
+  },
+  {
+    "theorem_name": "CMBLean.bolometric_energy_interval",
+    "module": "CMBLean.BolometricEnergy",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:liouville",
+    "equation_number": "20",
+    "claim_id": "C1",
+    "statement_scope": "The finite-band redshift moment includes the difference of the endpoint values of E⁴f.",
+    "explicit_hypotheses": "Derivative on the closed unordered band and interval integrability of E³f and E⁴df.",
+    "definition_restrictions": "Real scalar distribution at fixed event and direction.",
+    "normalisation_bridge": "Differentiation of the fourth power produces 4E³.",
+    "proof_status": "Pending pinned build and audit",
+    "build_log": "pending",
+    "axiom_report": "pending",
+    "coverage_limits": "Energy integration only. Photon rates and brightness transport remain open."
+  },
+  {
+    "theorem_name": "CMBLean.bolometric_energy_Ioi",
+    "module": "CMBLean.BolometricEnergy",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:liouville",
+    "equation_number": "20",
+    "claim_id": "C1",
+    "statement_scope": "Energy integration by parts gives the bolometric redshift moment on positive energies.",
+    "explicit_hypotheses": "Derivative on positive energies, integrable weighted moments E³f and E⁴df, and vanishing E⁴f at zero from the right and at infinity.",
+    "definition_restrictions": "Real scalar distribution at fixed event and direction.",
+    "normalisation_bridge": "Differentiation of the fourth power produces 4E³.",
+    "proof_status": "Pending pinned build and audit",
+    "build_log": "pending",
+    "axiom_report": "pending",
+    "coverage_limits": "Energy integration only. Photon rates and brightness transport remain open."
   }
 ]
