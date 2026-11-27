@@ -159,11 +159,14 @@ theorem brightness_liouville {g : V →L[ℝ] V →L[ℝ] ℝ} {u e : V}
   have hEval := ContinuousLinearMap.integral_apply hInt w
   change (∫ a in Ioi (0 : ℝ), a ^ 3 • D a) w =
     ∫ a in Ioi (0 : ℝ), a ^ 3 * D a w at hEval
-  have h := hEval.trans hEq
-  rw [← hB.fderiv] at h
-  simp only [w, map_add, map_sub] at h
-  change _ = -4 * Q * rayBrightness F z + _ + _
-  unfold rayBrightness at hB ⊢
-  linarith only [h]
+  let B := fderiv ℝ (rayBrightness F) z
+  have balance := hEval.trans hEq
+  rw [← hB.fderiv] at balance
+  simp only [w, map_add, map_sub] at balance
+  change B (h u) + B (h e) - B (v K) =
+    Q * (-4 * rayBrightness F z) + ∫ a in Ioi (0 : ℝ), a ^ 2 * C a at balance
+  change B (h u) + B (h e) =
+    -4 * Q * rayBrightness F z + B (v K) + ∫ a in Ioi (0 : ℝ), a ^ 2 * C a
+  linear_combination balance
 
 end CMBLean
