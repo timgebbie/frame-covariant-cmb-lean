@@ -904,3 +904,12 @@ import CMBLean
 
 #print CMBLean.photon_rotation_rate_sign
 #print axioms CMBLean.photon_rotation_rate_sign
+
+#print CMBLean.brightness_ray_velocities
+#print axioms CMBLean.brightness_ray_velocities
+
+#print CMBLean.ray_brightness_derivative
+#print axioms CMBLean.ray_brightness_derivative
+
+#print CMBLean.brightness_liouville
+#print axioms CMBLean.brightness_liouville
