@@ -5655,9 +5655,9 @@
     "explicit_hypotheses": "Threading decomposition on arbitrary slots, symmetric pairing, unit observer and rest-frame component identifications.",
     "definition_restrictions": "Local observer rest components in an oriented three-dimensional real inner-product space.",
     "normalisation_bridge": "K uses the T03 raised action with inner(y,R(e)) = ε(y,e,ω); the rest-space screen subtracts the radial component.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491",
+    "axiom_report": "evidence/photon-direction-rate/axioms.json",
     "coverage_limits": "T00 kinematics. The energy-integrated transport equation remains open."
   },
   {
@@ -5672,9 +5672,9 @@
     "explicit_hypotheses": "Rest metric and lower shear/rotation components; e orthogonal to the observer.",
     "definition_restrictions": "Local observer rest components in an oriented three-dimensional real inner-product space.",
     "normalisation_bridge": "K uses the T03 raised action with inner(y,R(e)) = ε(y,e,ω); the rest-space screen subtracts the radial component.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491",
+    "axiom_report": "evidence/photon-direction-rate/axioms.json",
     "coverage_limits": "T00 kinematics. The energy-integrated transport equation remains open."
   },
   {
@@ -5689,9 +5689,9 @@
     "explicit_hypotheses": "Equation (17) hypotheses, rest-space projection, compatible lower-index shear and oriented vorticity two-form.",
     "definition_restrictions": "Local observer rest components in an oriented three-dimensional real inner-product space.",
     "normalisation_bridge": "K uses the T03 raised action with inner(y,R(e)) = ε(y,e,ω); the rest-space screen subtracts the radial component.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491",
+    "axiom_report": "evidence/photon-direction-rate/axioms.json",
     "coverage_limits": "T00 kinematics. The energy-integrated transport equation remains open."
   },
   {
@@ -5706,9 +5706,9 @@
     "explicit_hypotheses": "Positive orthonormal frame, with the signed volume convention used in equation (1).",
     "definition_restrictions": "Local observer rest components in an oriented three-dimensional real inner-product space.",
     "normalisation_bridge": "K uses the T03 raised action with inner(y,R(e)) = ε(y,e,ω); the rest-space screen subtracts the radial component.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491",
+    "axiom_report": "evidence/photon-direction-rate/axioms.json",
     "coverage_limits": "T00 kinematics. The energy-integrated transport equation remains open."
   }
 ]

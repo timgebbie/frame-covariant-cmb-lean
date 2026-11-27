@@ -1,3 +1,12 @@
+# Equations (18) and (19) review at v1.3.46
+
+1. **Statement.** Along the ray, the constructed photon direction has a component derivative. Adding the along-ray connection and projecting gives the screened rate in (18). The vector inside the screen is built from the three terms in (19).
+2. **Hypotheses.** The metric-compatible affine ray and threading satisfy the hypotheses of (17). At the event a surjective linear rest-component map annihilates the observer and pulls the rest inner product back to $g+u^\flat\otimes u^\flat$. The lower shear and rotation forms agree with their spatial components on every pair of slots.
+3. **Proof.** Differentiating reciprocal energy with (17) gives $d(1/E)/d\lambda=\Theta/3+A\cdot e+\sigma(e,e)$. The product rule for $p/E-u$ and affine transport give the full covariant derivative. Raising the free index of (1) gives the projected observer gradient. The isotropic expansion cancels, leaving the radial subtraction in the screen projector.
+4. **Fidelity.** The existing T03 raised action pairs with $y$ as $\varepsilon(y,e,\omega)$. Its radial contraction vanishes. For $e=b_1$ and $\omega=b_2$ in a positive orthonormal frame, its contribution to (18) has $b_0$-component $-E$. This distinguishes the two index orders at positive photon energy.
+5. **Reproducibility.** The [pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491) checked 336 exports. All 332 previous types and transitive axiom reports were preserved. [Verification](evidence/photon-direction-rate/verification.json)
+6. **Scope.** Projection is applied to the covariant derivative at the event. The rest frame and lower-index component identifications are supplied. The result establishes the two kinematic rates together with v1.3.45; the distribution-level transport and differentiation through the integral in (20) remain open.
+
 # Equation (17) review at v1.3.45
 
 1. **Statement.** The conclusion is the affine-parameter derivative of the function $-g(p,u)$, with the direction defined by $p/E-u$.

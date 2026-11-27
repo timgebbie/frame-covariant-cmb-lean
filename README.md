@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.45 — Photon energy rate
+Version: v1.3.46 — Projected photon direction rate
 
 Formal verification code and evidence for:
 
@@ -12,15 +12,15 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-Equation (17) is proved along an affinely parametrised photon ray. Differentiating the measured energy $E=-g(p,u)$ in a varying local frame and contracting the threading gradient (1) gives $dE/d\lambda=-E^2(\Theta/3+A_a e^a+\sigma_{ab}e^a e^b)$. Antisymmetry cancels the vorticity contribution for arbitrary rotation. The measured energy is positive and the constructed direction is spatial and unit. [Lean proof](CMBLean/PhotonEnergyRate.lean)
+Differentiating $e=p/E-u$ along the affine ray, adding the connection and projecting into the observer rest space gives $h\nabla_p e=-E K_\perp$ in (18). The vector $K$ in (19) is the sum of acceleration, raised shear on $e$, and the rotation vector with pairing $\varepsilon(y,e,\omega)$ against a test vector $y$. In a positive orthonormal frame with $e=b_1$ and $\omega=b_2$, the rotation contribution to the rate has $b_0$-component $-E$. [Lean proof](CMBLean/PhotonDirectionRate.lean)
 
-The bolometric energy integration for (20) was proved at v1.3.44. [Bolometric evidence](evidence/bolometric-energy/verification.json)
+The [photon energy rate](evidence/photon-energy-rate/verification.json) and [bolometric energy integral](evidence/bolometric-energy/verification.json) supply the other established T00 results.
 
-The pinned build checked 332 exports and preserved all 328 previous theorem types and axiom reports. T01, T02 and T03 are certified. T00 and the other 17 outstanding groups remain open, as do all eight primary claims. [Evidence](evidence/photon-energy-rate/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45952555782)
+The pinned build checked 336 exports and preserved all 332 previous theorem types and axiom reports. T01, T02 and T03 are certified. T00 remains open for brightness transport; all eight primary claims are open. [Evidence](evidence/photon-direction-rate/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491)
 
 ## Future situation
 
-Derive the projected photon-direction rate (18) by differentiating $e=p/E-u$ and using (17). Identify the oriented vorticity term in (19), then justify differentiation under the brightness integral for the transport equation (20). [Continue on main](V1.3-NEXT.md)
+Derive the energy-integrated brightness equation (20) from phase-space transport. Use (17)–(19) for the photon rates, the proved bolometric energy identity, and explicit domination hypotheses for spacetime and direction differentiation. Carry the collision functional as input. [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
@@ -41,7 +41,7 @@ T01, T02 and T03 are certified. The other 18 groups remain open. Equation and ta
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
-| T00 | C1 | 1; 17; 18; 20 | Photon energy rate (17) and bolometric integration proved. Direction rate (18) and brightness transport remain open. |
+| T00 | C1 | 1; 17; 18; 20 | Photon rates (17)–(19) and bolometric integration proved. Brightness transport (20) remains open. |
 | T01 | C1 | 23; 24; 7; 6; 32; III | Certified for every rank. [Contract and theorem index](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
 | T02 | C1 | 25; 26 | Certified for finite skies and for infinite skies under the stated convergence hypotheses. [Evidence](evidence/infinite-angular-sky/verification.json) |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
@@ -63,7 +63,7 @@ T01, T02 and T03 are certified. The other 18 groups remain open. Equation and ta
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | II; IV; E | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/photon-energy-rate/exported-types.json) and [transitive axioms](evidence/photon-energy-rate/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/photon-direction-rate/exported-types.json) and [transitive axioms](evidence/photon-direction-rate/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

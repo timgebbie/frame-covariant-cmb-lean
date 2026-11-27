@@ -1,0 +1,29 @@
+{
+  "tested_commit": "ccd8691ef5967e45d0c98f1f9fb7efd0ffe7caf9",
+  "actions_run": 45957878491,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45957878491",
+  "artifact_id": 15180325851,
+  "artifact_digest": "sha256:ab6bf7d7825b2b08e10e0f62259e53256f7b1b54f6937b193bc1ef9f24a2f37f",
+  "exports": 336,
+  "previous_types_preserved": 332,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.projected_threading_gradient",
+    "CMBLean.photon_deflection_radial",
+    "CMBLean.photon_direction_rate",
+    "CMBLean.photon_rotation_rate_sign"
+  ],
+  "contract": "T00",
+  "equations": [
+    "18",
+    "19"
+  ],
+  "decision": "Accept the projected photon direction rate and its oriented deflection vector. T00 remains open.",
+  "scope": "Along a given metric-compatible affine null ray, the component derivative of p/E−u plus its connection term has rest projection −E times the screen of K. Observer rest components and both lower-index form identifications are hypotheses. The positive-frame rotation sign is checked independently.",
+  "outstanding": "Derive (20) from phase-space transport with justified differentiation through the brightness integral and a supplied collision term."
+}
