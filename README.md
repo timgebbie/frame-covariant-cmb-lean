@@ -8,7 +8,7 @@ Formal verification code and evidence for:
 > [arXiv:astro-ph/9912072v4](https://arxiv.org/abs/astro-ph/9912072v4).
 > Frozen manuscript baseline: `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`.
 
-[Resume on main](V1.3-NEXT.md) · [Contracts](CONTRACTS.md) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
+[Resume on main](V1.3-NEXT.md) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](SOURCE-RECOVERY.md) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
 
 ## Current situation
 
@@ -35,11 +35,11 @@ Derive Table I rows 4 and 5 by testing the shear source from incoming ranks ℓ+
 
 ### Full certificate-group map
 
-T00–T03 and T05 are certified. The other 16 groups remain open. Equation and table numbers refer to the frozen v1.1.6 manuscript.
+T00–T03 and T05 are certified. The other 16 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
-| T00 | C1 | 1; 17; 18; 20 | Certified under the local ray, chart and domination hypotheses. [Evidence](evidence/brightness-liouville/verification.json) |
+| T00 | C1 | 1; 17–20 | Certified under the local ray, chart and domination hypotheses. [Evidence](evidence/brightness-liouville/verification.json) |
 | T01 | C1 | 23; 24; 7; 6; 32; III | Certified for every rank. [Contract and theorem index](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
 | T02 | C1 | 25; 26 | Certified for finite skies and for infinite skies under the stated convergence hypotheses. [Evidence](evidence/infinite-angular-sky/verification.json) |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
@@ -59,9 +59,9 @@ T00–T03 and T05 are certified. The other 16 groups remain open. Equation and t
 | T17 | C6 | 88; VII | Contract specified; proof open |
 | T18 | C6 | 90; 91; C1; C2; C3; C4 | Finite quartic algebra compiled; circle/statistical/analytic bridges open |
 | T19 | C7 | VII | Contract specified; proof open |
-| T20 | C5 C8 | II; IV; E | Contract specified; proof open |
+| T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. The group table above gives current coverage. See the [printed types](evidence/shear-top-hierarchy/exported-types.json) and [transitive axioms](evidence/shear-top-hierarchy/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/shear-top-hierarchy/exported-types.json) and [transitive axioms](evidence/shear-top-hierarchy/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
@@ -103,4 +103,3 @@ The README records this contribution explicitly; display in GitHub's account-bas
 ## AI disclaimer
 
 OpenAI Codex, accessed through ChatGPT, assisted with the code, proof scripts and documentation in this repository. AI-generated statements and explanations may contain errors. Proof acceptance is recorded through Lean's kernel-checked builds and transitive axiom reports; this does not replace review of definitions, hypotheses, manuscript fidelity or physical interpretation. Scientific interpretation and release decisions remain the responsibility of the human maintainer. No AI system is credited as an author of the manuscript, and no endorsement by OpenAI is implied.
-

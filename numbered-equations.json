@@ -179,7 +179,7 @@
         "eq:liouville"
       ],
       "source_line": 694,
-      "latex": "&\\quad + \\underbrace{K_\\perp^a\\,\\frac{\\partial\\Pi}{\\partial e^a}}_{\\text{aberration}}\n  \\;+\\; C[\\Pi] .\n  \\label{eq:liouville}",
+      "latex": "\\dot\\Pi + e^a\\D_a\\Pi\n  &= \\underbrace{-4\\bigl(\\ts\\frac13\\Theta + A_ae^a\n       + \\sigma_{ab}e^ae^b\\bigr)\\Pi}_{\\text{redshift}}\n  \\nonumber\\\\\n  &\\quad + \\underbrace{K_\\perp^a\\,\\frac{\\partial\\Pi}{\\partial e^a}}_{\\text{aberration}}\n  \\;+\\; C[\\Pi] .\n  \\label{eq:liouville}",
       "verified_label": true
     },
     {
@@ -419,7 +419,7 @@
         "eq:nlrs"
       ],
       "source_line": 1237,
-      "latex": "&\\qquad\\ \\ + \\mathcal{C}_+(\\ell)\\,\\tau_{\\ell+2}(|k^*-k|,\\eta)\\Bigr] ,\n  \\label{eq:nlrs}",
+      "latex": "(\\delta\\tau)^{\\!_{NL}}_\\ell(k^*,\\eta_0) &\\simeq\n  +\\,4\\pi\\ell\\!\\int_{\\eta_*}^{\\eta_0}\\!\\!a(\\eta)\\,\\dd\\eta\n  \\int_{k_0}^{\\infty}\\!\\frac{k^2\\dd k}{(2\\pi)^3}\\,\\sigma(k,\\eta)\n  \\nonumber\\\\\n  &\\quad\\times\\Bigl[-\\mathcal{C}_-(\\ell)\\,\\tau_{\\ell-2}(|k^*-k|,\\eta)\n  \\nonumber\\\\\n  &\\qquad\\ \\ + \\mathcal{C}_+(\\ell)\\,\\tau_{\\ell+2}(|k^*-k|,\\eta)\\Bigr] ,\n  \\label{eq:nlrs}",
       "verified_label": true
     },
     {
@@ -597,7 +597,7 @@
         "eq:byparts"
       ],
       "source_line": 1786,
-      "latex": "&\\quad + \\int_0^{\\chi_*}\\!\\!\\Delta e_\\perp\\!\\cdot\\!\\frac{\\dd}{\\dd\\chi}\n    \\bigl(\\partial_e\\tau^{(1)}\\bigr)\\dd\\chi .\n  \\label{eq:byparts}",
+      "latex": "\\int_0^{\\chi_*}\\!\\! aK_\\perp\\!\\cdot\\!\\partial_e\\tau^{(1)}\\,\\dd\\chi\n  &= -\\Bigl[\\Delta e_\\perp\\!\\cdot\\!\\partial_e\\tau^{(1)}\\Bigr]_{\\chi_*}\n  \\nonumber\\\\\n  &\\quad + \\int_0^{\\chi_*}\\!\\!\\Delta e_\\perp\\!\\cdot\\!\\frac{\\dd}{\\dd\\chi}\n    \\bigl(\\partial_e\\tau^{(1)}\\bigr)\\dd\\chi .\n  \\label{eq:byparts}",
       "verified_label": true
     },
     {
@@ -660,7 +660,7 @@
         "eq:relabel"
       ],
       "source_line": 2070,
-      "latex": "&\\quad + \\frac{(\\ell+1)(\\ell+2)}{2\\ell+3}\\,v_{\\!_C}^b\\,\\tau_{bA_\\ell} ,\n  \\label{eq:relabel}",
+      "latex": "\\tau^{\\!_C}_{A_\\ell} - \\tau^{\\!_N}_{A_\\ell}\n  &= -(\\ell-1)\\,v^{\\!_C}_{\\la a_\\ell}\\tau_{A_{\\ell-1}\\ra}\n  \\nonumber\\\\\n  &\\quad + \\frac{(\\ell+1)(\\ell+2)}{2\\ell+3}\\,v_{\\!_C}^b\\,\\tau_{bA_\\ell} ,\n  \\label{eq:relabel}",
       "verified_label": true
     },
     {
@@ -678,7 +678,7 @@
         "eq:legendre"
       ],
       "source_line": 2155,
-      "latex": "\\dot c_\\ell\\big|_{\\mathrm{C},\\sigma}\n    &\\simeq \\ts\\frac{\\ell}{4}\\,\\sigma\\,\\bigl(c_{\\ell+2}-c_{\\ell-2}\\bigr) ,\n    \\qquad \\ell\\gg1 .\n  \\label{eq:legendre}",
+      "latex": "\\dot c_\\ell\\big|_{\\mathrm{N},A}\n    &\\simeq \\ts\\frac{\\ell}{2}\\,A\\,\\bigl(c_{\\ell+1}-c_{\\ell-1}\\bigr) ,\n    \\nonumber\\\\\n  \\dot c_\\ell\\big|_{\\mathrm{C},\\sigma}\n    &\\simeq \\ts\\frac{\\ell}{4}\\,\\sigma\\,\\bigl(c_{\\ell+2}-c_{\\ell-2}\\bigr) ,\n    \\qquad \\ell\\gg1 .\n  \\label{eq:legendre}",
       "verified_label": true
     },
     {
@@ -723,7 +723,7 @@
         "eq:stencil"
       ],
       "source_line": 2230,
-      "latex": "&\\quad + \\bigl(c_+-c_-\\bigr)f_\\ell + \\ldots\n  \\label{eq:stencil}",
+      "latex": "c_+f_{\\ell+n} - c_-f_{\\ell-n}\n  &= \\frac{c_++c_-}{2}\\bigl(f_{\\ell+n}-f_{\\ell-n}\\bigr)\n  \\nonumber\\\\\n  &\\quad + \\bigl(c_+-c_-\\bigr)f_\\ell + \\ldots\n  \\label{eq:stencil}",
       "verified_label": true
     },
     {
@@ -872,7 +872,7 @@
         "eq:redshiftcoef"
       ],
       "source_line": 2818,
-      "latex": "&= -E\\bigl(\\ts\\frac13\\Theta + A_ce^c + \\sigma_{cd}e^ce^d\\bigr)\n  = \\frac{1}{E}\\frac{\\dd E}{\\dd\\lambda} ,\n  \\label{eq:redshiftcoef}",
+      "latex": "u_c\\,p^d\\nabla_de^c &= -e^c\\,p^d\\nabla_du_c\n  \\nonumber\\\\\n  &= -E\\bigl(\\ts\\frac13\\Theta + A_ce^c + \\sigma_{cd}e^ce^d\\bigr)\n  = \\frac{1}{E}\\frac{\\dd E}{\\dd\\lambda} ,\n  \\label{eq:redshiftcoef}",
       "verified_label": true
     },
     {

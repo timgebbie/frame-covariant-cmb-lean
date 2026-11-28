@@ -860,5 +860,22 @@
       "page": "28",
       "source_line": 2975
     }
+  ],
+  "source_only_figure_labels": [
+    {
+      "label": "fig:halves",
+      "source_line": 1408,
+      "figure_source_order": 1
+    },
+    {
+      "label": "fig:efficiency",
+      "source_line": 1603,
+      "figure_source_order": 2
+    },
+    {
+      "label": "fig:threadings",
+      "source_line": 1943,
+      "figure_source_order": 3
+    }
   ]
 }

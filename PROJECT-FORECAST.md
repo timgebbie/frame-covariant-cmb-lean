@@ -1,8 +1,10 @@
-# Provisional completion forecast
+# Historical completion forecast
+
+The estimates below began at v1.3.8 and their last update was v1.3.24. Use the [current handoff](V1.3-NEXT.md) for the accepted checkpoint and next proof.
 
 Planning date: 29 October 2026. Baseline for the estimate: delivered v1.3.8, with 88 compiled theorems and no complete primary claim certified. v1.3.9 is the next working checkpoint. The original eight-step version policy remains unchanged.
 
-## Current situation
+## Situation at the original forecast
 
 Two milestones (v1.1 specifications and v1.2 pilot environment/proofs) are complete. Six remain, counting the unfinished v1.3. The 21 certificate groups are dependency contracts, not 21 equal-sized tasks; none is yet complete. A theorem count is not a percentage of project completion.
 
@@ -26,7 +28,7 @@ This is an engineering judgement based on the remaining contracts, not extrapola
 
 T00 (photon rates and energy-integrated Liouville) is a cross-cutting dependency. Its work must be scheduled before full hierarchy/sign credit in T04/T05; a conditional angular checkpoint cannot close that physical obligation. The v1.3/v1.4 hour split may move accordingly without changing scope or counting the work twice. Infinite expansions, exact finite boosts, retained-order statements and remainder bounds retain their distinct contracts.
 
-## Future situation
+## Outlook at the original forecast
 
 Finish the general polynomial/PSTF and sphere foundations, then re-estimate from actual progress. Reforecast at v1.3 closure and after the first physical transport/frame bridge. Keep the current and future situation tables explicit; retain the original contracts and every exact recovery checkpoint. The manuscript remains unchanged and the formulation remains self-contained 1+3 covariant.
 
