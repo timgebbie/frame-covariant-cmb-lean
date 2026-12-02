@@ -937,3 +937,27 @@ import CMBLean
 
 #print CMBLean.shear_mixed_hierarchy_row
 #print axioms CMBLean.shear_mixed_hierarchy_row
+
+#print CMBLean.sky_mode_product_integrable
+#print axioms CMBLean.sky_mode_product_integrable
+
+#print CMBLean.sky_mode_test_same_rank
+#print axioms CMBLean.sky_mode_test_same_rank
+
+#print CMBLean.sky_mode_test_distinct_ranks
+#print axioms CMBLean.sky_mode_test_distinct_ranks
+
+#print CMBLean.brightness_acceleration_source_split
+#print axioms CMBLean.brightness_acceleration_source_split
+
+#print CMBLean.acceleration_raised_mode_test
+#print axioms CMBLean.acceleration_raised_mode_test
+
+#print CMBLean.acceleration_contracted_mode_test
+#print axioms CMBLean.acceleration_contracted_mode_test
+
+#print CMBLean.acceleration_raised_hierarchy_row
+#print axioms CMBLean.acceleration_raised_hierarchy_row
+
+#print CMBLean.acceleration_contracted_hierarchy_row
+#print axioms CMBLean.acceleration_contracted_hierarchy_row

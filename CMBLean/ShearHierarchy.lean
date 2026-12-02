@@ -1,5 +1,5 @@
 import CMBLean.BrightnessLiouville
-import CMBLean.ProjectorTrace
+import CMBLean.SkyModeTest
 import Mathlib.Analysis.SpecificLimits.RCLike
 
 noncomputable section
@@ -39,19 +39,6 @@ def shearSkyTerm {n : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V)
 
 variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
 
-/-- Test a sky against a rank-l tensor with the manuscript's sphere normalisation. -/
-def skyModeTest {l : ℕ} (U : RestSpaceForm V l) (f : V → ℝ) : ℝ :=
-  (∫ e : sphere (0 : V) 1, f e.val * diagonal U e.val ∂sphereArea V) / skyDelta l
-
-private theorem mode_product_integrable {i j : ℕ} (A : RestSpaceForm V i) (U : RestSpaceForm V j) :
-    Integrable (fun e : sphere (0 : V) 1 => diagonal A e.val * diagonal U e.val) (sphereArea V) := by
-  have continuousMode {n : ℕ} (S : RestSpaceForm V n) : Continuous (diagonal S) :=
-    continuous_iff_continuousAt.mpr fun x => (diagonal_hasFDerivAt S x).continuousAt
-  letI : IsFiniteMeasure (sphereArea V) := by unfold sphereArea; infer_instance
-  exact (((continuousMode A).comp continuous_subtype_val).mul
-    ((continuousMode U).comp continuous_subtype_val)).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
-
 private theorem mixed_fixed {n : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (S : V →L[ℝ] V)
     (T : RestSpaceForm V (n+1)) : tensorPSTFIn b (shearMixed b S T) = shearMixed b S T := by
   rw [shear_mixed_eq_pstf]
@@ -61,24 +48,6 @@ private theorem double_fixed {m : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (S :
     (T : RestSpaceForm V (m+2)) (hT : tensorPSTFIn b T = T) :
     tensorPSTFIn b (shearDouble b S T) = shearDouble b S T := by
   simp only [shearDouble, map_sum, pstf_curry_left_fixed b _ (pstf_curry_left_fixed b T hT _) _]
-
-private theorem test_same {j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (A U : RestSpaceForm V j)
-    (hA : tensorPSTFIn b A = A) (hU : tensorPSTFIn b U = U) :
-    skyModeTest U (diagonal A) = tensorPairing b A U := by
-  unfold skyModeTest
-  rw [sphere_stf_pairing_eq b j A U hA hU]
-  field_simp [(sky_delta_pos j).ne']
-
-private theorem test_other {i j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V)
-    (A : RestSpaceForm V i) (U : RestSpaceForm V j) (h : i ≠ j)
-    (hA : tensorPSTFIn b A = A) (hU : tensorPSTFIn b U = U) :
-    skyModeTest U (diagonal A) = 0 := by
-  unfold skyModeTest
-  have hz : (∫ e : sphere (0 : V) 1, diagonal A e.val * diagonal U e.val ∂sphereArea V) = 0 := by
-    rcases lt_or_gt_of_ne h with hlt | hgt
-    · exact sphere_stf_orthogonality_lt b i j hlt A U hA hU
-    · simpa only [mul_comm] using sphere_stf_orthogonality_lt b j i hgt U A hU hA
-  rw [hz, zero_div]
 
 /-- All three ranks in the shear sky, integrated against a common test tensor. -/
 private theorem shear_test_expansion {j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
@@ -129,9 +98,9 @@ private theorem shear_test_expansion {j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ
     rw [hder]
     dsimp only [productMode, cm, cl, ct, n]
     linear_combination (a - d * ((m : ℝ)+2)) * diagonal U e.val * hlong
-  have it := (mode_product_integrable top U).const_mul ct
-  have im := (mode_product_integrable mid U).const_mul cm
-  have il := (mode_product_integrable low U).const_mul cl
+  have it := (sky_mode_product_integrable top U).const_mul ct
+  have im := (sky_mode_product_integrable mid U).const_mul cm
+  have il := (sky_mode_product_integrable low U).const_mul cl
   have itm : Integrable (fun e => ct * productMode top e + cm * productMode mid e) (sphereArea V) := it.add im
   unfold skyModeTest
   rw [integral_congr_ae (Filter.Eventually.of_forall point), integral_add itm il,
@@ -148,9 +117,9 @@ theorem shear_top_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
     skyModeTest U (shearSkyTerm b σ T a d) =
       (a - d * ((m : ℝ)+2)) * tensorPairing b (tensorPSTFIn b (shearSymProduct b σ T)) U := by
   simp only [shear_test_expansion b m σ T U hσ hT a d,
-    test_same b (tensorPSTFIn b (shearSymProduct b σ T)) U (tensor_pstf_in_idempotent b _) hU,
-    test_other b (shearMixed b (shearEndomorphism b σ) T) U (by omega) (mixed_fixed b _ T) hU,
-    test_other b (shearDouble b (shearEndomorphism b σ) T) U (by omega) (double_fixed b _ T hT) hU,
+    sky_mode_test_same_rank b (tensorPSTFIn b (shearSymProduct b σ T)) U (tensor_pstf_in_idempotent b _) hU,
+    sky_mode_test_distinct_ranks b (shearMixed b (shearEndomorphism b σ) T) U (by omega) (mixed_fixed b _ T) hU,
+    sky_mode_test_distinct_ranks b (shearDouble b (shearEndomorphism b σ) T) U (by omega) (double_fixed b _ T hT) hU,
     mul_zero, add_zero, zero_add]
 
 /-- Table I row 3 and its transposition, for every target l=m+4. -/
@@ -186,9 +155,9 @@ theorem shear_double_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
     skyModeTest U (shearSkyTerm b σ T a d) =
       ((a + (l+3)*d)*c₂) * tensorPairing b (shearDouble b (shearEndomorphism b σ) T) U := by
   simp only [shear_test_expansion b m σ T U hσ hT a d,
-    test_other b (tensorPSTFIn b (shearSymProduct b σ T)) U (by omega) (tensor_pstf_in_idempotent b _) hU,
-    test_other b (shearMixed b (shearEndomorphism b σ) T) U (by omega) (mixed_fixed b _ T) hU,
-    test_same b (shearDouble b (shearEndomorphism b σ) T) U (double_fixed b _ T hT) hU,
+    sky_mode_test_distinct_ranks b (tensorPSTFIn b (shearSymProduct b σ T)) U (by omega) (tensor_pstf_in_idempotent b _) hU,
+    sky_mode_test_distinct_ranks b (shearMixed b (shearEndomorphism b σ) T) U (by omega) (mixed_fixed b _ T) hU,
+    sky_mode_test_same_rank b (shearDouble b (shearEndomorphism b σ) T) U (double_fixed b _ T hT) hU,
     mul_zero, add_zero, zero_add]
   have h₁ : 2*(m:ℝ)+3 ≠ 0 := by positivity
   have h₂ : 2*(m:ℝ)+5 ≠ 0 := by positivity
@@ -203,9 +172,9 @@ theorem shear_mixed_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
     skyModeTest U (shearSkyTerm b σ T a d) =
       ((2*a+3*d)*l/(2*l+3)) * tensorPairing b (shearMixed b (shearEndomorphism b σ) T) U := by
   simp only [shear_test_expansion b m σ T U hσ hT a d,
-    test_other b (tensorPSTFIn b (shearSymProduct b σ T)) U (by omega) (tensor_pstf_in_idempotent b _) hU,
-    test_same b (shearMixed b (shearEndomorphism b σ) T) U (mixed_fixed b _ T) hU,
-    test_other b (shearDouble b (shearEndomorphism b σ) T) U (by omega) (double_fixed b _ T hT) hU,
+    sky_mode_test_distinct_ranks b (tensorPSTFIn b (shearSymProduct b σ T)) U (by omega) (tensor_pstf_in_idempotent b _) hU,
+    sky_mode_test_same_rank b (shearMixed b (shearEndomorphism b σ) T) U (mixed_fixed b _ T) hU,
+    sky_mode_test_distinct_ranks b (shearDouble b (shearEndomorphism b σ) T) U (by omega) (double_fixed b _ T hT) hU,
     mul_zero, add_zero, zero_add]
   have h₁ : 2*(m:ℝ)+7 ≠ 0 := by positivity
   have h₂ : 2*((m:ℝ)+2)+3 ≠ 0 := by positivity
