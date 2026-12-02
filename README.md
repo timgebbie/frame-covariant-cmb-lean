@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.49 — All three shear channels of Table I
+Version: v1.3.50 — Acceleration projections in the brightness hierarchy
 
 Formal verification code and evidence for:
 
@@ -12,19 +12,19 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-All three shear channels of Table I are derived for every target rank ℓ≥4. Incoming rank ℓ+2 gives the double contraction in row 4. Incoming rank ℓ gives the mixed PSTF contraction in row 5. Their left-hand coefficients are −(ℓ−1)c₂ and 5ℓ/(2ℓ+3), respectively, with c₂=(ℓ+1)(ℓ+2)/[(2ℓ+3)(2ℓ+5)]. [Lean proof](CMBLean/ShearHierarchy.lean)
+Both acceleration channels of Table I are derived for arbitrary acceleration and every target rank ℓ≥4. For incoming rank ℓ−1 the PSTF product has coefficient ℓ+3. For incoming rank ℓ+1 the single contraction has coefficient −(ℓ+1)(ℓ−2)/(2ℓ+3). [Lean proof](CMBLean/AccelerationHierarchy.lean)
 
-The pinned build checked 347 exports. All 343 earlier types and transitive axiom sets were preserved. T00–T03 and T05 are certified. T04 and all eight primary claims remain open. [Shear projection evidence](evidence/shear-double-mixed/verification.json)
+The pinned build checked 355 exports and preserved all 347 previous theorem types and transitive axiom sets. T00–T03 and T05 are certified. T04 and all eight primary claims remain open. [Acceleration projection evidence](evidence/acceleration-hierarchy/verification.json)
 
 ## Future situation
 
-Derive the two acceleration projections in Table I from (20), (26) and (27). For incoming ranks ℓ−1 and ℓ+1, identify the PSTF product and single contraction against every rank-ℓ PSTF test tensor. Keep the redshift and aberration terms separate before combining them. [Continue on main](V1.3-NEXT.md)
+Derive Table I row 6 from the oriented rotation term in (19), the screened derivative in (26) and the rotation reduction (30). Show that radial redshift vanishes and that the rank-preserving angular term on the left of (16) has coefficient −ℓ. [Continue on main](V1.3-NEXT.md)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 has three outstanding rows and T16 remains open. |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 has one outstanding row and T16 remains open. |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -43,7 +43,7 @@ T00–T03 and T05 are certified. The other 16 groups remain open. This table giv
 | T01 | C1 | 23; 24; 7; 6; 32; III | Certified for every rank. [Contract and theorem index](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
 | T02 | C1 | 25; 26 | Certified for finite skies and for infinite skies under the stated convergence hypotheses. [Evidence](evidence/infinite-angular-sky/verification.json) |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
-| T04 | C1 | 16; I | Rows 3–5 derived for ℓ≥4. Rows 1, 2 and 6 and table-wide bounds/limits remain open. [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
+| T04 | C1 | 16; I | Rows 1–5 derived for ℓ≥4. Row 6 and the table-wide bounds and limits remain open. [Acceleration projection evidence](evidence/acceleration-hierarchy/verification.json) · [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
 | T05 | C1 | 16; 22; I | Certified for ℓ≥4. [Verification](evidence/shear-top-hierarchy/verification.json) |
 | T06 | C2 | VI B; D1; D2 | Contract specified; proof open |
 | T07 | C2 | VI B; 14 | Contract specified; proof open |
@@ -61,7 +61,7 @@ T00–T03 and T05 are certified. The other 16 groups remain open. This table giv
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/shear-double-mixed/exported-types.json) and [transitive axioms](evidence/shear-double-mixed/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/acceleration-hierarchy/exported-types.json) and [transitive axioms](evidence/acceleration-hierarchy/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

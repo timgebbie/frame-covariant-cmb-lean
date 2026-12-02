@@ -1,0 +1,49 @@
+{
+  "tested_commit": "c030e553487dd261a064233b4977a27248744a67",
+  "actions_run": 46877560357,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+  "artifact_id": 15602126728,
+  "artifact_digest": "sha256:2a5cfafca022f552e27792b2cb6d51f0f5d8b8fdba10042b201bacf86f895031",
+  "exports": 355,
+  "previous_types_preserved": 347,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.sky_mode_product_integrable",
+    "CMBLean.sky_mode_test_same_rank",
+    "CMBLean.sky_mode_test_distinct_ranks",
+    "CMBLean.brightness_acceleration_source_split",
+    "CMBLean.acceleration_raised_mode_test",
+    "CMBLean.acceleration_contracted_mode_test",
+    "CMBLean.acceleration_raised_hierarchy_row",
+    "CMBLean.acceleration_contracted_hierarchy_row"
+  ],
+  "contract": "T04",
+  "decision": "Rows 1 and 2 accepted. Table I rows 1–5 are now derived. T04 remains open.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "anchors": [
+    "(16), (20), (26), (27)",
+    "Table I, rows 1–2, source lines 921–927"
+  ],
+  "obligations": {
+    "source_split": "CMBLean.brightness_acceleration_source_split",
+    "row_1": [
+      "CMBLean.acceleration_raised_mode_test",
+      "CMBLean.acceleration_raised_hierarchy_row"
+    ],
+    "row_2": [
+      "CMBLean.acceleration_contracted_mode_test",
+      "CMBLean.acceleration_contracted_hierarchy_row"
+    ]
+  },
+  "shear_evidence": [
+    "evidence/shear-top-hierarchy/verification.json",
+    "evidence/shear-double-mixed/verification.json"
+  ],
+  "scope": "Single incoming positive-rank PSTF mode, arbitrary acceleration and arbitrary PSTF target test tensor in a three-dimensional rest space. The normalized projection covers the manuscript range ℓ≥4.",
+  "outstanding": "Oriented rotation in row 6 and table-wide denominator, boundedness and large-rank obligations. T16 remains open for C1."
+}

@@ -5910,9 +5910,9 @@
     "explicit_hypotheses": "Finite-dimensional real inner-product space, Borel measure and finite-rank continuous multilinear forms.",
     "definition_restrictions": "Finite-rank individual sphere tests.",
     "normalisation_bridge": "Sphere area measure and the manuscript factor Δℓ define the projection.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+    "axiom_report": "evidence/acceleration-hierarchy/axioms.json",
     "coverage_limits": "Support for angular projections. No hierarchy row follows from this lemma alone."
   },
   {
@@ -5927,9 +5927,9 @@
     "explicit_hypotheses": "Real three-dimensional rest space, Borel measure and PSTF input and test tensors.",
     "definition_restrictions": "Finite-rank individual sphere tests.",
     "normalisation_bridge": "Sphere area measure and the manuscript factor Δℓ define the projection.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+    "axiom_report": "evidence/acceleration-hierarchy/axioms.json",
     "coverage_limits": "Support for angular projections. No hierarchy row follows from this lemma alone."
   },
   {
@@ -5944,9 +5944,9 @@
     "explicit_hypotheses": "Real three-dimensional rest space, Borel measure and PSTF input and test tensors.",
     "definition_restrictions": "Finite-rank individual sphere tests.",
     "normalisation_bridge": "Sphere area measure and the manuscript factor Δℓ define the projection.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+    "axiom_report": "evidence/acceleration-hierarchy/axioms.json",
     "coverage_limits": "Support for angular projections. No hierarchy row follows from this lemma alone."
   },
   {
@@ -5961,9 +5961,9 @@
     "explicit_hypotheses": "Local photon rest data, spatial direction and a linear angular differential.",
     "definition_restrictions": "Pointwise split of the source at a single event and direction.",
     "normalisation_bridge": "Projected metric pairing identifies g(e,A) with the rest-space inner product.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+    "axiom_report": "evidence/acceleration-hierarchy/axioms.json",
     "coverage_limits": "Acceleration source split only."
   },
   {
@@ -5978,9 +5978,9 @@
     "explicit_hypotheses": "Arbitrary acceleration vector and PSTF input and test tensors in a three-dimensional real inner-product rest space with Borel measure.",
     "definition_restrictions": "Single incoming positive rank m+1, with test rank m+2 (raised) or m (contracted) as stated.",
     "normalisation_bridge": "Sphere area measure and the manuscript factor Δℓ define the projection.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+    "axiom_report": "evidence/acceleration-hierarchy/axioms.json",
     "coverage_limits": "One acceleration channel. Rotation and the remaining bounds and limits are separate obligations."
   },
   {
@@ -5995,9 +5995,9 @@
     "explicit_hypotheses": "Arbitrary acceleration vector and PSTF input and test tensors in a three-dimensional real inner-product rest space with Borel measure.",
     "definition_restrictions": "Single incoming positive rank m+1, with test rank m+2 (raised) or m (contracted) as stated.",
     "normalisation_bridge": "Sphere area measure and the manuscript factor Δℓ define the projection.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+    "axiom_report": "evidence/acceleration-hierarchy/axioms.json",
     "coverage_limits": "One acceleration channel. Rotation and the remaining bounds and limits are separate obligations."
   },
   {
@@ -6012,9 +6012,9 @@
     "explicit_hypotheses": "Arbitrary acceleration vector and PSTF input and test tensors in a three-dimensional real inner-product rest space with Borel measure.",
     "definition_restrictions": "Single incoming positive rank m+1, with test rank m+2 (raised) or m (contracted) as stated.",
     "normalisation_bridge": "Sphere area measure and the manuscript factor Δℓ define the projection.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+    "axiom_report": "evidence/acceleration-hierarchy/axioms.json",
     "coverage_limits": "One acceleration channel. Rotation and the remaining bounds and limits are separate obligations."
   },
   {
@@ -6029,9 +6029,9 @@
     "explicit_hypotheses": "Arbitrary acceleration vector and PSTF input and test tensors in a three-dimensional real inner-product rest space with Borel measure.",
     "definition_restrictions": "Single incoming positive rank m+1, with test rank m+2 (raised) or m (contracted) as stated.",
     "normalisation_bridge": "Sphere area measure and the manuscript factor Δℓ define the projection.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357",
+    "axiom_report": "evidence/acceleration-hierarchy/axioms.json",
     "coverage_limits": "One acceleration channel. Rotation and the remaining bounds and limits are separate obligations."
   }
 ]

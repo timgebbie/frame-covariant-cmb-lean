@@ -1,3 +1,27 @@
+# Acceleration projections at v1.3.50
+
+1. **Statement.** Table I rows 1 and 2 hold for every target rank ℓ≥4 and arbitrary PSTF test tensor. The first tensor is the PSTF projection of the symmetrized product with the acceleration covector. The second is the incoming tensor contracted with the acceleration vector.
+2. **Hypotheses.** The local source split uses the rest-space metric pairing at a spatial photon direction. The angular identities use a three-dimensional orthonormal rest basis, arbitrary acceleration and PSTF input and test tensors. The source has rank m+1, with target m+2 or m respectively. Both parameterizations cover the Table I range.
+3. **Derivation.** Equation (20) supplies the radial product and screened angular derivative. Equation (27) resolves the product into two ranks. Equation (26) adds the single contraction and subtracts the radial derivative. After integration, orthogonality removes the unwanted rank and equal-rank normalization identifies the surviving tensor pairing.
+4. **Signs and weights.** Transposing the acceleration terms of (20) gives weights (4,−1) on the left of (16). The independent tests (4,0) and (0,−1) give the two columns of the register. For ℓ≥4 the negative angular contribution in row 2 outweighs the positive redshift contribution. The sum agrees with the [earlier arithmetic pilot](CMBLean/Coefficient.lean).
+5. **Reproduction.** The pinned build checked 355 exports and preserved all 347 previous theorem types and transitive axiom sets. T00–T03 and T05 are certified. T04 and all eight primary claims remain open. [Acceleration projection evidence](evidence/acceleration-hierarchy/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46877560357)
+6. **Scope.** The five acceleration theorems and three shared sphere-test lemmas establish the two acceleration projections. The [earlier shear proofs](evidence/shear-double-mixed/verification.json) supply rows 3–5. Closing T04 still requires row 6 and the table-wide estimates.
+
+## Table I row register
+
+The entries are the frozen left-hand coefficients for target rank $\ell\ge4$ from lines 921–940. Here $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$. The last column describes the Lean projection evidence. The analytic obligations for the whole table remain in [T04](CONTRACTS.md#t04--hierarchy-coefficient-table).
+
+| Row | Source rank and channel | Redshift | Aberration | Sum on LHS | Projection at v1.3.50 |
+|---|---|---|---|---|---|
+| 1 | $\ell-1$, acceleration | $4$ | $\ell-1$ | $\ell+3$ | Derived. [Acceleration projection evidence](evidence/acceleration-hierarchy/verification.json) |
+| 2 | $\ell+1$, acceleration contraction | $4(\ell+1)/(2\ell+3)$ | $-(\ell+1)(\ell+2)/(2\ell+3)$ | $-(\ell+1)(\ell-2)/(2\ell+3)$ | Derived. [Acceleration projection evidence](evidence/acceleration-hierarchy/verification.json) |
+| 3 | $\ell-2$, shear PSTF product | $4$ | $\ell-2$ | $\ell+2$ | Derived, transposition and signed limit certified in [T05](evidence/shear-top-hierarchy/verification.json) |
+| 4 | $\ell+2$, shear double contraction | $4c_2$ | $-(\ell+3)c_2$ | $-(\ell-1)c_2$ | Derived. [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
+| 5 | $\ell$, mixed PSTF shear | $8\ell/(2\ell+3)$ | $-3\ell/(2\ell+3)$ | $5\ell/(2\ell+3)$ | Derived. [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
+| 6 | $\ell$, oriented rotation | $0$ | $-\ell$ | $-\ell$ | Open |
+
+Row 5 combines two bounded contributions. Row 4 retains both denominator factors of the double contraction. Rows 1–5 now have angular projection proofs. The rotation row and the table-wide estimates remain open in T04. T16 also remains open for C1.
+
 # Double and mixed shear projections at v1.3.49
 
 1. **Statement.** Table I rows 4 and 5 are derived against every rank-ℓ PSTF test tensor, with independent tests for the redshift term, the aberration term and their sum on the left of (16).
@@ -6,21 +30,6 @@
 4. **Normalisation and sign.** The sphere integral is divided by Δℓ. The weights on the product and screened derivative are (4,0), (0,−1) and (4,−1) for the three LHS tests. The row register gives the resulting coefficients in the manuscript convention.
 5. **Reproduction.** The pinned build checked 347 exports. All 343 earlier types and transitive axiom sets were preserved. T00–T03 and T05 are certified. T04 and all eight primary claims remain open. [Shear projection evidence](evidence/shear-double-mixed/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46827912978)
 6. **Scope.** These results complete the shear projections in T04. Row 3 and its signed large-rank limit retain their [v1.3.48 evidence](evidence/shear-top-hierarchy/verification.json). The acceleration and rotation channels and the outstanding bounds and limits require separate proofs.
-
-## Table I row register
-
-The entries are the frozen left-hand coefficients for target rank $\ell\ge4$ from lines 921–940. Here $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$. The last column describes the Lean projection evidence. The analytic obligations for the whole table remain in [T04](CONTRACTS.md#t04--hierarchy-coefficient-table).
-
-| Row | Source rank and channel | Redshift | Aberration | Sum on LHS | Projection at v1.3.49 |
-|---|---|---|---|---|---|
-| 1 | $\ell-1$, acceleration | $4$ | $\ell-1$ | $\ell+3$ | Open |
-| 2 | $\ell+1$, acceleration contraction | $4(\ell+1)/(2\ell+3)$ | $-(\ell+1)(\ell+2)/(2\ell+3)$ | $-(\ell+1)(\ell-2)/(2\ell+3)$ | Open; arithmetic pilot retained |
-| 3 | $\ell-2$, shear PSTF product | $4$ | $\ell-2$ | $\ell+2$ | Derived, transposition and signed limit certified in [T05](evidence/shear-top-hierarchy/verification.json) |
-| 4 | $\ell+2$, shear double contraction | $4c_2$ | $-(\ell+3)c_2$ | $-(\ell-1)c_2$ | Derived. [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
-| 5 | $\ell$, mixed PSTF shear | $8\ell/(2\ell+3)$ | $-3\ell/(2\ell+3)$ | $5\ell/(2\ell+3)$ | Derived. [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
-| 6 | $\ell$, oriented rotation | $0$ | $-\ell$ | $-\ell$ | Open |
-
-Row 5 combines two bounded contributions. Row 4 retains both denominator factors of the double contraction. The two acceleration rows, the rotation row and table-wide estimates remain open in T04. T16 also remains open for C1.
 
 # Repository and manuscript fidelity audit at v1.3.48
 
