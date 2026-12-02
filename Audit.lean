@@ -925,3 +925,15 @@ import CMBLean
 
 #print CMBLean.shear_top_rhs_limit
 #print axioms CMBLean.shear_top_rhs_limit
+
+#print CMBLean.shear_double_mode_test
+#print axioms CMBLean.shear_double_mode_test
+
+#print CMBLean.shear_mixed_mode_test
+#print axioms CMBLean.shear_mixed_mode_test
+
+#print CMBLean.shear_double_hierarchy_row
+#print axioms CMBLean.shear_double_hierarchy_row
+
+#print CMBLean.shear_mixed_hierarchy_row
+#print axioms CMBLean.shear_mixed_hierarchy_row

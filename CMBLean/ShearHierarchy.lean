@@ -52,14 +52,47 @@ private theorem mode_product_integrable {i j : ℕ} (A : RestSpaceForm V i) (U :
     ((continuousMode U).comp continuous_subtype_val)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
 
-/-- The rank-(m+4) test of shear acting on rank m+2. The common tensor is
-the independently constructed STF projection of the symmetric product. -/
-theorem shear_top_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
-    (σ : RestSpaceForm V 2) (T : RestSpaceForm V (m+2)) (U : RestSpaceForm V (m+4))
-    (hσ : tensorPSTFIn b σ = σ) (hT : tensorPSTFIn b T = T) (hU : tensorPSTFIn b U = U)
+private theorem mixed_fixed {n : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (S : V →L[ℝ] V)
+    (T : RestSpaceForm V (n+1)) : tensorPSTFIn b (shearMixed b S T) = shearMixed b S T := by
+  rw [shear_mixed_eq_pstf]
+  exact tensor_pstf_in_idempotent b _
+
+private theorem double_fixed {m : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (S : V →L[ℝ] V)
+    (T : RestSpaceForm V (m+2)) (hT : tensorPSTFIn b T = T) :
+    tensorPSTFIn b (shearDouble b S T) = shearDouble b S T := by
+  simp only [shearDouble, map_sum, pstf_curry_left_fixed b _ (pstf_curry_left_fixed b T hT _) _]
+
+private theorem test_same {j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (A U : RestSpaceForm V j)
+    (hA : tensorPSTFIn b A = A) (hU : tensorPSTFIn b U = U) :
+    skyModeTest U (diagonal A) = tensorPairing b A U := by
+  unfold skyModeTest
+  rw [sphere_stf_pairing_eq b j A U hA hU]
+  field_simp [(sky_delta_pos j).ne']
+
+private theorem test_other {i j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V)
+    (A : RestSpaceForm V i) (U : RestSpaceForm V j) (h : i ≠ j)
+    (hA : tensorPSTFIn b A = A) (hU : tensorPSTFIn b U = U) :
+    skyModeTest U (diagonal A) = 0 := by
+  unfold skyModeTest
+  have hz : (∫ e : sphere (0 : V) 1, diagonal A e.val * diagonal U e.val ∂sphereArea V) = 0 := by
+    rcases lt_or_gt_of_ne h with hlt | hgt
+    · exact sphere_stf_orthogonality_lt b i j hlt A U hA hU
+    · simpa only [mul_comm] using sphere_stf_orthogonality_lt b j i hgt U A hU hA
+  rw [hz, zero_div]
+
+/-- All three ranks in the shear sky, integrated against a common test tensor. -/
+private theorem shear_test_expansion {j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (σ : RestSpaceForm V 2) (T : RestSpaceForm V (m+2))
+    (U : RestSpaceForm V j) (hσ : tensorPSTFIn b σ = σ) (hT : tensorPSTFIn b T = T)
     (a d : ℝ) :
+    let n := (m : ℝ) + 2
+    let ct := a - d*n
+    let S := shearEndomorphism b σ
     skyModeTest U (shearSkyTerm b σ T a d) =
-      (a - d * ((m : ℝ)+2)) * tensorPairing b (tensorPSTFIn b (shearSymProduct b σ T)) U := by
+      ct * skyModeTest U (diagonal (tensorPSTFIn b (shearSymProduct b σ T))) +
+      (ct * (2*n/(2*(m:ℝ)+7)) + d*n) * skyModeTest U (diagonal (shearMixed b S T)) +
+      (ct * (n*((m:ℝ)+1)/((2*(m:ℝ)+5)*(2*(m:ℝ)+3))) +
+        d*n*(((m:ℝ)+1)/(2*(m:ℝ)+3))) * skyModeTest U (diagonal (shearDouble b S T)) := by
   let S := shearEndomorphism b σ
   let top := tensorPSTFIn b (shearSymProduct b σ T)
   let mid := shearMixed b S T
@@ -69,13 +102,12 @@ theorem shear_top_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
   let cm := ct * (2*n/(2*(m:ℝ)+7)) + d*n
   let cl := ct * (n*((m:ℝ)+1)/((2*(m:ℝ)+5)*(2*(m:ℝ)+3))) +
     d*n*(((m:ℝ)+1)/(2*(m:ℝ)+3))
+  change skyModeTest U (shearSkyTerm b σ T a d) =
+    ct * skyModeTest U (diagonal top) + cm * skyModeTest U (diagonal mid) +
+      cl * skyModeTest U (diagonal low)
   have ht : tensorPSTFIn b top = top := tensor_pstf_in_idempotent b _
-  have hm : tensorPSTFIn b mid = mid := by
-    dsimp only [mid]
-    rw [shear_mixed_eq_pstf]
-    exact tensor_pstf_in_idempotent b _
-  have hl : tensorPSTFIn b low = low := by
-    simp only [low, shearDouble, map_sum, pstf_curry_left_fixed b _ (pstf_curry_left_fixed b T hT _) _]
+  have hm : tensorPSTFIn b mid = mid := mixed_fixed b S T
+  have hl : tensorPSTFIn b low = low := double_fixed b S T hT
   let productMode := fun {j : ℕ} (A : RestSpaceForm V j) (e : sphere (0 : V) 1) =>
     diagonal A e.val * diagonal U e.val
   have point (e : sphere (0 : V) 1) :
@@ -105,12 +137,21 @@ theorem shear_top_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
   rw [integral_congr_ae (Filter.Eventually.of_forall point), integral_add itm il,
     integral_add it im]
   simp only [integral_const_mul, productMode]
-  rw [sphere_stf_pairing_eq b (m+4) top U ht hU,
-    sphere_stf_orthogonality_lt b (m+2) (m+4) (by omega) mid U hm hU,
-    sphere_stf_orthogonality_lt b m (m+4) (by omega) low U hl hU]
-  change (ct * (skyDelta (m+4) * tensorPairing b top U) + cm * 0 + cl * 0) /
-      skyDelta (m+4) = ct * tensorPairing b top U
-  field_simp [(sky_delta_pos (m+4)).ne'] <;> ring
+  ring
+
+/-- The rank-(m+4) test of shear acting on rank m+2. The common tensor is
+the independently constructed STF projection of the symmetric product. -/
+theorem shear_top_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (σ : RestSpaceForm V 2) (T : RestSpaceForm V (m+2)) (U : RestSpaceForm V (m+4))
+    (hσ : tensorPSTFIn b σ = σ) (hT : tensorPSTFIn b T = T) (hU : tensorPSTFIn b U = U)
+    (a d : ℝ) :
+    skyModeTest U (shearSkyTerm b σ T a d) =
+      (a - d * ((m : ℝ)+2)) * tensorPairing b (tensorPSTFIn b (shearSymProduct b σ T)) U := by
+  simp only [shear_test_expansion b m σ T U hσ hT a d,
+    test_same b (tensorPSTFIn b (shearSymProduct b σ T)) U (tensor_pstf_in_idempotent b _) hU,
+    test_other b (shearMixed b (shearEndomorphism b σ) T) U (by omega) (mixed_fixed b _ T) hU,
+    test_other b (shearDouble b (shearEndomorphism b σ) T) U (by omega) (double_fixed b _ T hT) hU,
+    mul_zero, add_zero, zero_add]
 
 /-- Table I row 3 and its transposition, for every target l=m+4. -/
 theorem shear_top_hierarchy_sign (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
@@ -133,5 +174,66 @@ theorem shear_top_rhs_limit :
     simp only [one_mul, zero_add, neg_div]
     ring
   · norm_num
+
+/-- Normalized projection onto the double contraction, for arbitrary redshift
+and screened-angular weights and target rank m. -/
+theorem shear_double_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (σ : RestSpaceForm V 2) (T : RestSpaceForm V (m+2)) (U : RestSpaceForm V m)
+    (hσ : tensorPSTFIn b σ = σ) (hT : tensorPSTFIn b T = T) (hU : tensorPSTFIn b U = U)
+    (a d : ℝ) :
+    let l := (m : ℝ)
+    let c₂ := (l+1)*(l+2)/((2*l+3)*(2*l+5))
+    skyModeTest U (shearSkyTerm b σ T a d) =
+      ((a + (l+3)*d)*c₂) * tensorPairing b (shearDouble b (shearEndomorphism b σ) T) U := by
+  simp only [shear_test_expansion b m σ T U hσ hT a d,
+    test_other b (tensorPSTFIn b (shearSymProduct b σ T)) U (by omega) (tensor_pstf_in_idempotent b _) hU,
+    test_other b (shearMixed b (shearEndomorphism b σ) T) U (by omega) (mixed_fixed b _ T) hU,
+    test_same b (shearDouble b (shearEndomorphism b σ) T) U (double_fixed b _ T hT) hU,
+    mul_zero, add_zero, zero_add]
+  have h₁ : 2*(m:ℝ)+3 ≠ 0 := by positivity
+  have h₂ : 2*(m:ℝ)+5 ≠ 0 := by positivity
+  field_simp [h₁, h₂] <;> ring
+
+/-- Normalized projection onto the mixed PSTF contraction, at rank l=m+2. -/
+theorem shear_mixed_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (σ : RestSpaceForm V 2) (T : RestSpaceForm V (m+2)) (U : RestSpaceForm V (m+2))
+    (hσ : tensorPSTFIn b σ = σ) (hT : tensorPSTFIn b T = T) (hU : tensorPSTFIn b U = U)
+    (a d : ℝ) :
+    let l := (m : ℝ) + 2
+    skyModeTest U (shearSkyTerm b σ T a d) =
+      ((2*a+3*d)*l/(2*l+3)) * tensorPairing b (shearMixed b (shearEndomorphism b σ) T) U := by
+  simp only [shear_test_expansion b m σ T U hσ hT a d,
+    test_other b (tensorPSTFIn b (shearSymProduct b σ T)) U (by omega) (tensor_pstf_in_idempotent b _) hU,
+    test_same b (shearMixed b (shearEndomorphism b σ) T) U (mixed_fixed b _ T) hU,
+    test_other b (shearDouble b (shearEndomorphism b σ) T) U (by omega) (double_fixed b _ T hT) hU,
+    mul_zero, add_zero, zero_add]
+  have h₁ : 2*(m:ℝ)+7 ≠ 0 := by positivity
+  have h₂ : 2*((m:ℝ)+2)+3 ≠ 0 := by positivity
+  field_simp [h₁, h₂] <;> ring
+
+/-- Table I row 4, with separate redshift and aberration contributions on the LHS. -/
+theorem shear_double_hierarchy_row (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (σ : RestSpaceForm V 2) (T : RestSpaceForm V (m+2)) (U : RestSpaceForm V m)
+    (hσ : tensorPSTFIn b σ = σ) (hT : tensorPSTFIn b T = T) (hU : tensorPSTFIn b U = U) :
+    let l := (m : ℝ)
+    let c₂ := (l+1)*(l+2)/((2*l+3)*(2*l+5))
+    let p := tensorPairing b (shearDouble b (shearEndomorphism b σ) T) U
+    skyModeTest U (shearSkyTerm b σ T 4 0) = (4*c₂)*p ∧
+    skyModeTest U (shearSkyTerm b σ T 0 (-1)) = (-(l+3)*c₂)*p ∧
+    skyModeTest U (shearSkyTerm b σ T 4 (-1)) = (-(l-1)*c₂)*p := by
+  simp only [shear_double_mode_test b m σ T U hσ hT hU]
+  exact ⟨by ring, by ring, by ring⟩
+
+/-- Table I row 5, with separate redshift and aberration contributions on the LHS. -/
+theorem shear_mixed_hierarchy_row (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (σ : RestSpaceForm V 2) (T : RestSpaceForm V (m+2)) (U : RestSpaceForm V (m+2))
+    (hσ : tensorPSTFIn b σ = σ) (hT : tensorPSTFIn b T = T) (hU : tensorPSTFIn b U = U) :
+    let l := (m : ℝ) + 2
+    let p := tensorPairing b (shearMixed b (shearEndomorphism b σ) T) U
+    skyModeTest U (shearSkyTerm b σ T 4 0) = (8*l/(2*l+3))*p ∧
+    skyModeTest U (shearSkyTerm b σ T 0 (-1)) = (-3*l/(2*l+3))*p ∧
+    skyModeTest U (shearSkyTerm b σ T 4 (-1)) = (5*l/(2*l+3))*p := by
+  simp only [shear_mixed_mode_test b m σ T U hσ hT hU]
+  exact ⟨by ring, by ring, by ring⟩
 
 end CMBLean
