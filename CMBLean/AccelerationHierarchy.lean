@@ -62,7 +62,7 @@ private theorem acceleration_test_expansion {j : ℕ} (b : OrthonormalBasis (Fin
         (by simpa only [mem_sphere, dist_zero_right] using e.property), one_pow]
     have hprod := acceleration_pstf_reduction b m T hT A e.val he
     have hder := pstf_sky_screen_derivative (n := m) b T hT e.val A
-    rw [real_inner_comm e.val A, angular_pstf_pairing b T hT,
+    rw [← real_inner_comm e.val A, angular_pstf_pairing b T hT,
       angular_pstf_pairing b lower hl] at hder
     rw [angular_pstf_pairing b T hT, angular_pstf_pairing b upper hu,
       angular_pstf_pairing b lower hl] at hprod
@@ -103,6 +103,7 @@ theorem acceleration_contracted_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (
     sky_mode_test_same_rank b (T.curryLeft A) U (pstf_curry_left_fixed b T hT A) hU,
     mul_zero, zero_add]
   have hd : 2*(m:ℝ)+3 ≠ 0 := by positivity
+  apply congrArg (fun c : ℝ => c * tensorPairing b (T.curryLeft A) U)
   field_simp [hd] <;> ring
 
 /-- Table I row 1, with the LHS redshift, aberration and combined tests. -/
