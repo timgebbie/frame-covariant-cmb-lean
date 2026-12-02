@@ -1,3 +1,27 @@
+# Double and mixed shear projections at v1.3.49
+
+1. **Statement.** Table I rows 4 and 5 are derived against every rank-ℓ PSTF test tensor, with independent tests for the redshift term, the aberration term and their sum on the left of (16).
+2. **Hypotheses.** The pointwise real rest space has an orthonormal basis indexed by Fin 3. The input mode, shear and test tensor are fixed by the PSTF projector. Row 4 is proved for target rank m and row 5 for target rank m+2, covering the manuscript domain ℓ≥4 in both cases.
+3. **Derivation.** The general weighted shear source is expanded via (28), (29) and the screened derivative. Sphere orthogonality removes the two unwanted ranks in each test. Equal-rank pairing identifies the surviving tensor. The tensor identities for the double and mixed contractions are in [ShearContraction.lean](CMBLean/ShearContraction.lean).
+4. **Normalisation and sign.** The sphere integral is divided by Δℓ. The weights on the product and screened derivative are (4,0), (0,−1) and (4,−1) for the three LHS tests. The row register gives the resulting coefficients in the manuscript convention.
+5. **Reproduction.** The pinned build checked 347 exports. All 343 earlier types and transitive axiom sets were preserved. T00–T03 and T05 are certified. T04 and all eight primary claims remain open. [Shear projection evidence](evidence/shear-double-mixed/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46827912978)
+6. **Scope.** These results complete the shear projections in T04. Row 3 and its signed large-rank limit retain their [v1.3.48 evidence](evidence/shear-top-hierarchy/verification.json). The acceleration and rotation channels and the outstanding bounds and limits require separate proofs.
+
+## Table I row register
+
+The entries are the frozen left-hand coefficients for target rank $\ell\ge4$ from lines 921–940. Here $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$. The last column describes the Lean projection evidence. The analytic obligations for the whole table remain in [T04](CONTRACTS.md#t04--hierarchy-coefficient-table).
+
+| Row | Source rank and channel | Redshift | Aberration | Sum on LHS | Projection at v1.3.49 |
+|---|---|---|---|---|---|
+| 1 | $\ell-1$, acceleration | $4$ | $\ell-1$ | $\ell+3$ | Open |
+| 2 | $\ell+1$, acceleration contraction | $4(\ell+1)/(2\ell+3)$ | $-(\ell+1)(\ell+2)/(2\ell+3)$ | $-(\ell+1)(\ell-2)/(2\ell+3)$ | Open; arithmetic pilot retained |
+| 3 | $\ell-2$, shear PSTF product | $4$ | $\ell-2$ | $\ell+2$ | Derived, transposition and signed limit certified in [T05](evidence/shear-top-hierarchy/verification.json) |
+| 4 | $\ell+2$, shear double contraction | $4c_2$ | $-(\ell+3)c_2$ | $-(\ell-1)c_2$ | Derived. [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
+| 5 | $\ell$, mixed PSTF shear | $8\ell/(2\ell+3)$ | $-3\ell/(2\ell+3)$ | $5\ell/(2\ell+3)$ | Derived. [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
+| 6 | $\ell$, oriented rotation | $0$ | $-\ell$ | $-\ell$ | Open |
+
+Row 5 combines two bounded contributions. Row 4 retains both denominator factors of the double contraction. The two acceleration rows, the rotation row and table-wide estimates remain open in T04. T16 also remains open for C1.
+
 # Repository and manuscript fidelity audit at v1.3.48
 
 The accepted checkpoint is [c2fd5da](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/c2fd5da7f227dd39a15d5637a82a0aff661d4ac9). Five groups are certified under their recorded hypotheses: T00–T03 and T05. T04 has one fully derived Table I row. All eight primary claims remain open.
@@ -10,21 +34,6 @@ The accepted checkpoint is [c2fd5da](https://github.com/timgebbie/frame-covarian
 | Can the historical certificate evidence be followed? | Of 24 verification records, 21 identify a successful Actions run at the recorded proof head. Three older local Linux runs have a matching repository commit file, successful retained build log and zero exit codes for the recorded checks. These are the [shear contraction](evidence/shear-contraction/verification.json), [longitudinal shear](evidence/shear-longitudinal/verification.json) and [joint angular reductions](evidence/angular-reductions/verification.json). Their scope statements describe the original checkpoints. |
 | Are the contract and claim links sufficiently precise? | All 21 groups now link to their individual contract sections. Their index includes the manuscript's supporting anchors, the evidence for each certified group and partial evidence for T04 and T18. T15 also points to the point-mass figure. T19 points to the unnumbered variance paragraph. T20 now includes §V H and Appendix G as well as the Appendix E tensor comparison. T03 contributes to both C1 and C8. T18 proves finite quartic identities for C6; circle moments, ensemble assumptions and remainder estimates remain open. [Group index](certificate-groups.csv) · [Claim index](claim-coverage.csv) |
 | Does the startup sequence lead to the next proof? | The current handoff gives the two remaining shear projections, their source ranks and acceptance conditions. The v1.3.25 design history and v1.3.24 forecast are marked as historical. A contract reference to an absent recovery directory was removed. [Current handoff](V1.3-NEXT.md) |
-
-## Table I row register
-
-The entries are the frozen left-hand coefficients for target rank $\ell\ge4$ from lines 921–940. Here $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$. The last column describes the Lean projection evidence. The analytic obligations for the whole table remain in [T04](CONTRACTS.md#t04--hierarchy-coefficient-table).
-
-| Row | Source rank and channel | Redshift | Aberration | Sum on LHS | Projection at v1.3.48 |
-|---|---|---|---|---|---|
-| 1 | $\ell-1$, acceleration | $4$ | $\ell-1$ | $\ell+3$ | Open |
-| 2 | $\ell+1$, acceleration contraction | $4(\ell+1)/(2\ell+3)$ | $-(\ell+1)(\ell+2)/(2\ell+3)$ | $-(\ell+1)(\ell-2)/(2\ell+3)$ | Open; arithmetic pilot retained |
-| 3 | $\ell-2$, shear PSTF product | $4$ | $\ell-2$ | $\ell+2$ | Derived, transposition and signed limit certified in [T05](evidence/shear-top-hierarchy/verification.json) |
-| 4 | $\ell+2$, shear double contraction | $4c_2$ | $-(\ell+3)c_2$ | $-(\ell-1)c_2$ | Next shear projection |
-| 5 | $\ell$, mixed PSTF shear | $8\ell/(2\ell+3)$ | $-3\ell/(2\ell+3)$ | $5\ell/(2\ell+3)$ | Next shear projection |
-| 6 | $\ell$, oriented rotation | $0$ | $-\ell$ | $-\ell$ | Open |
-
-Row 5 tests a cancellation: its individual contributions are bounded and the ratio of its total coefficient to $\ell$ tends to zero. Row 4 tests both the normalization of the double contraction and the two denominator factors. Completing these rows would derive all three shear channels of Table I. The remaining acceleration and rotation rows, table-wide estimates and the aligned mode calculation in T16 would still be required for C1.
 
 # T05 closure review at v1.3.48
 

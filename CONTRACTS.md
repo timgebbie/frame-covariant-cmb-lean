@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.48
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.49
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T00–T03 and T05 are certified. The other 16 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
@@ -61,6 +61,8 @@ Anchors: (27)–(33). For arbitrary A,ω∈V, symmetric trace-free σ of rank 2,
 Anchors: (16), (20), (26)–(30), Table I. For each natural ℓ≥4 derive the six LHS coefficients by applying T03 to source ranks ℓ−1, ℓ+1, ℓ−2, ℓ+2, ℓ, ℓ and combining the energy factor 4 from T00. In row order the resulting coefficients must be ℓ+3, −(ℓ+1)(ℓ−2)/(2ℓ+3), ℓ+2, −(ℓ−1)(ℓ+1)(ℓ+2)/((2ℓ+3)(2ℓ+5)), 5ℓ/(2ℓ+3), −ℓ. All denominators must be proved nonzero. Separately prove boundedness of every redshift coefficient and the limits of coefficient/ℓ: 1, −1/2, 1, −1/4, 0, −1. A sum of the displayed rational coefficients is only conditional algebraic support, not a derivation of the table.
 
 **Progress at v1.3.48.** Row 3 is derived for every ℓ≥4. Derive Table I rows 4 and 5 by testing the shear source from incoming ranks ℓ+2 and ℓ against an arbitrary rank-ℓ PSTF mode. Rows 1, 2 and 6 and the outstanding boundedness and limit obligations remain in T04. [Verification](evidence/shear-top-hierarchy/verification.json) · [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/45998604742)
+
+**Progress at v1.3.49.** All three shear channels of Table I are derived for every target rank ℓ≥4. Incoming rank ℓ+2 gives the double contraction in row 4. Incoming rank ℓ gives the mixed PSTF contraction in row 5. Their left-hand coefficients are −(ℓ−1)c₂ and 5ℓ/(2ℓ+3), respectively, with c₂=(ℓ+1)(ℓ+2)/[(2ℓ+3)(2ℓ+5)]. The projection with independent redshift and angular weights gives the redshift term, aberration term and their signed sum for both rows. [Shear projection evidence](evidence/shear-double-mixed/verification.json)
 
 ## T05 — top-rank shear sign
 

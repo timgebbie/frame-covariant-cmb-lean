@@ -1,0 +1,41 @@
+{
+  "tested_commit": "cbb77fc5817bd1ad817cfa939fbd2d890398ab74",
+  "actions_run": 46827912978,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46827912978",
+  "artifact_id": 15578378461,
+  "artifact_digest": "sha256:f753bcaa54575a3533672230a79420a3da8072523cca3efb8cfa8888a2b763d4",
+  "exports": 347,
+  "previous_types_preserved": 343,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.shear_double_mode_test",
+    "CMBLean.shear_mixed_mode_test",
+    "CMBLean.shear_double_hierarchy_row",
+    "CMBLean.shear_mixed_hierarchy_row"
+  ],
+  "contract": "T04",
+  "decision": "Rows 4 and 5 accepted. With row 3, all three Table I shear channels are derived. T04 remains open.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "anchors": [
+    "(16), (20), (26), (28), (29)",
+    "Table I, rows 4–5, source lines 931–937"
+  ],
+  "obligations": {
+    "row_4": [
+      "CMBLean.shear_double_mode_test",
+      "CMBLean.shear_double_hierarchy_row"
+    ],
+    "row_5": [
+      "CMBLean.shear_mixed_mode_test",
+      "CMBLean.shear_mixed_hierarchy_row"
+    ]
+  },
+  "previous_shear_evidence": "evidence/shear-top-hierarchy/verification.json",
+  "scope": "One incoming tensor mode at a time. Arbitrary PSTF shear, input and target test tensors in a three-dimensional rest space. Equal-rank normalized pairing identifies the double and mixed contractions.",
+  "outstanding": "T04 rows 1, 2 and 6, and the outstanding table-wide bounds and limits. T16 remains open for C1."
+}

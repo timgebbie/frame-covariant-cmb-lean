@@ -5842,9 +5842,9 @@
     "explicit_hypotheses": "Real three-dimensional inner-product rest space with an orthonormal basis, Borel sphere measure and PSTF shear, incoming mode and test tensor.",
     "definition_restrictions": "One incoming mode at rank ℓ+2, target ℓ=m.",
     "normalisation_bridge": "Sphere integral divided by skyDelta ℓ; (28) and (29) identify the tensor components. Physical LHS weights come from (20).",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46827912978",
+    "axiom_report": "evidence/shear-double-mixed/axioms.json",
     "coverage_limits": "Covers the indicated shear channel throughout the Table I domain ℓ≥4. Table-wide bounds, limits and non-shear rows remain open."
   },
   {
@@ -5859,9 +5859,9 @@
     "explicit_hypotheses": "Real three-dimensional inner-product rest space with an orthonormal basis, Borel sphere measure and PSTF shear, incoming mode and test tensor.",
     "definition_restrictions": "One incoming mode at the target rank ℓ=m+2.",
     "normalisation_bridge": "Sphere integral divided by skyDelta ℓ; (28) and (29) identify the tensor components. Physical LHS weights come from (20).",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46827912978",
+    "axiom_report": "evidence/shear-double-mixed/axioms.json",
     "coverage_limits": "Covers the indicated shear channel throughout the Table I domain ℓ≥4. Table-wide bounds, limits and non-shear rows remain open."
   },
   {
@@ -5876,9 +5876,9 @@
     "explicit_hypotheses": "Real three-dimensional inner-product rest space with an orthonormal basis, Borel sphere measure and PSTF shear, incoming mode and test tensor.",
     "definition_restrictions": "One incoming mode at rank ℓ+2, target ℓ=m.",
     "normalisation_bridge": "Sphere integral divided by skyDelta ℓ; (28) and (29) identify the tensor components. Physical LHS weights come from (20).",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46827912978",
+    "axiom_report": "evidence/shear-double-mixed/axioms.json",
     "coverage_limits": "Covers the indicated shear channel throughout the Table I domain ℓ≥4. Table-wide bounds, limits and non-shear rows remain open."
   },
   {
@@ -5893,9 +5893,9 @@
     "explicit_hypotheses": "Real three-dimensional inner-product rest space with an orthonormal basis, Borel sphere measure and PSTF shear, incoming mode and test tensor.",
     "definition_restrictions": "One incoming mode at the target rank ℓ=m+2.",
     "normalisation_bridge": "Sphere integral divided by skyDelta ℓ; (28) and (29) identify the tensor components. Physical LHS weights come from (20).",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/46827912978",
+    "axiom_report": "evidence/shear-double-mixed/axioms.json",
     "coverage_limits": "Covers the indicated shear channel throughout the Table I domain ℓ≥4. Table-wide bounds, limits and non-shear rows remain open."
   }
 ]
