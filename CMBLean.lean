@@ -59,3 +59,4 @@ import CMBLean.BrightnessLiouville
 import CMBLean.ShearHierarchy
 import CMBLean.AccelerationHierarchy
 import CMBLean.RotationHierarchy
+import CMBLean.HierarchyTable

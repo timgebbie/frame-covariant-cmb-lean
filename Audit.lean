@@ -973,3 +973,15 @@ import CMBLean
 
 #print CMBLean.rotation_hierarchy_row
 #print axioms CMBLean.rotation_hierarchy_row
+
+#print CMBLean.hierarchy_coefficient_table
+#print axioms CMBLean.hierarchy_coefficient_table
+
+#print CMBLean.hierarchy_denominators_pos
+#print axioms CMBLean.hierarchy_denominators_pos
+
+#print CMBLean.hierarchy_redshift_bounds
+#print axioms CMBLean.hierarchy_redshift_bounds
+
+#print CMBLean.hierarchy_signed_limits
+#print axioms CMBLean.hierarchy_signed_limits
