@@ -6046,9 +6046,9 @@
     "explicit_hypotheses": "Local photon rest data with the chosen orientation, angular differential and bolometric brightness and collision values.",
     "definition_restrictions": "Pointwise splitting at one event and direction.",
     "normalisation_bridge": "Use the raised alternating two-form of (19) in the bolometric source of (20).",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47033180926",
+    "axiom_report": "evidence/rotation-hierarchy/axioms.json",
     "coverage_limits": "Source split alone does not project a multipole."
   },
   {
@@ -6063,9 +6063,9 @@
     "explicit_hypotheses": "An oriented three-dimensional real rest space with Borel sphere measure, an orthonormal basis, arbitrary vorticity vector and PSTF input and test tensors.",
     "definition_restrictions": "Single incoming mode of rank m+2. The normalized sphere test uses the stated target rank.",
     "normalisation_bridge": "Divide by Δ of the test rank. Equations (19), (26) and (30) use the same oriented volume form as the photon direction rate.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47033180926",
+    "axiom_report": "evidence/rotation-hierarchy/axioms.json",
     "coverage_limits": "Single rotation channel including the Table I range ℓ≥4. Table-wide analytic estimates are separate."
   },
   {
@@ -6080,9 +6080,9 @@
     "explicit_hypotheses": "An oriented three-dimensional real rest space with Borel sphere measure, an orthonormal basis, arbitrary vorticity vector and PSTF input and test tensors.",
     "definition_restrictions": "Single incoming mode of rank m+2. The normalized sphere test uses the stated target rank.",
     "normalisation_bridge": "Divide by Δ of the test rank. Equations (19), (26) and (30) use the same oriented volume form as the photon direction rate.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47033180926",
+    "axiom_report": "evidence/rotation-hierarchy/axioms.json",
     "coverage_limits": "Single rotation channel including the Table I range ℓ≥4. Table-wide analytic estimates are separate."
   },
   {
@@ -6097,9 +6097,9 @@
     "explicit_hypotheses": "An oriented three-dimensional real rest space with Borel sphere measure, an orthonormal basis, arbitrary vorticity vector and PSTF input and test tensors.",
     "definition_restrictions": "Single incoming mode of rank m+2. The normalized sphere test uses the stated target rank.",
     "normalisation_bridge": "Divide by Δ of the test rank. Equations (19), (26) and (30) use the same oriented volume form as the photon direction rate.",
-    "proof_status": "Pending pinned build and audit",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47033180926",
+    "axiom_report": "evidence/rotation-hierarchy/axioms.json",
     "coverage_limits": "Single rotation channel including the Table I range ℓ≥4. Table-wide analytic estimates are separate."
   }
 ]

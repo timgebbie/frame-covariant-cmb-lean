@@ -1,0 +1,35 @@
+{
+  "tested_commit": "2bb1e3d9fc09a2d9979622d1a631f99cb93bebec",
+  "actions_run": 47033180926,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47033180926",
+  "artifact_id": 15685066705,
+  "artifact_digest": "sha256:7c520dad1173fc382941b372e1b81b3e370609d55f8248282da9c116c9c516cf",
+  "exports": 359,
+  "previous_types_preserved": 355,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.brightness_rotation_source_split",
+    "CMBLean.rotation_mode_test",
+    "CMBLean.rotation_mode_test_off_rank",
+    "CMBLean.rotation_hierarchy_row"
+  ],
+  "contract": "T04",
+  "decision": "Row 6 accepted. All six Table I rows have individual projection proofs. T04 remains open.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "anchors": [
+    "(16), (19), (20), (26), (30)",
+    "Table I row 6"
+  ],
+  "prior_row_evidence": [
+    "evidence/acceleration-hierarchy/verification.json",
+    "evidence/shear-top-hierarchy/verification.json",
+    "evidence/shear-double-mixed/verification.json"
+  ],
+  "scope": "A single incoming PSTF mode of rank ℓ=m+2, arbitrary vorticity and arbitrary PSTF test tensor. Covers every manuscript rank ℓ≥4.",
+  "outstanding": "Joint assembly for ℓ≥4, denominator checks, uniform redshift bounds and six signed large-rank limits. T16 remains open for C1."
+}

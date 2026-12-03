@@ -66,6 +66,8 @@ Anchors: (16), (20), (26)–(30), Table I. For each natural ℓ≥4 derive the s
 
 **Progress at v1.3.50.** Both acceleration channels of Table I are derived for arbitrary acceleration and every target rank ℓ≥4. For incoming rank ℓ−1 the PSTF product has coefficient ℓ+3. For incoming rank ℓ+1 the single contraction has coefficient −(ℓ+1)(ℓ−2)/(2ℓ+3). Each coefficient follows from three normalized tests (redshift, aberration and their sum) using (20) and (26)–(27). Row 6 and the table-wide estimates remain open. [Acceleration projection evidence](evidence/acceleration-hierarchy/verification.json)
 
+**Progress at v1.3.51.** All six Table I rows now have individual projection proofs for ℓ≥4. In row 6 the oriented vorticity term has zero radial redshift. Its angular coefficient on the left of (16) is −ℓ, and its projection onto every other rank vanishes. [Lean proof](CMBLean/RotationHierarchy.lean) The table-wide assembly, denominator, boundedness and limit obligations remain open. [Verification](evidence/rotation-hierarchy/verification.json)
+
 ## T05 — top-rank shear sign
 
 Anchors: (16), (22), Table I row 3. For ℓ≥4 and arbitrary rank-(ℓ−2) PSTF T and shear σ, derive the coefficient of PSTF(σ⊗T) on the LHS as 4+(ℓ−2)=ℓ+2 from the leading harmonic component of T03. Transposition negates it. Derive the leading RHS coefficient −1 after division by ℓ and passage to the limit. Arithmetic alone receives no sign-derivation credit; orientation/sign and normalisation bridges must already be proved. Historical claims about a published misprint remain documentary, not Lean results.
