@@ -51,7 +51,8 @@ private theorem rotation_test_expansion {j : ℕ} (o : Orientation ℝ V (Fin 3)
     rw [rotation_action_tangent, rotation_reduction o b m ω T hT e.val he,
       angular_pstf_pairing b C hC] at hder
     simp only [rotationSkyTerm, rotation_action_tangent, hder, zero_mul, mul_zero, zero_add,
-      sub_zero, nsmul_eq_mul, Nat.cast_add, Nat.cast_one] <;> ring
+      sub_zero, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
+    ring
   unfold skyModeTest
   rw [integral_congr_ae (Filter.Eventually.of_forall point), integral_const_mul]
   ring
@@ -64,7 +65,7 @@ theorem rotation_mode_test (o : Orientation ℝ V (Fin 3)) (b : OrthonormalBasis
     skyModeTest U (rotationSkyTerm o b ω T a d) =
       (d*((m:ℝ)+2)) * tensorPairing b (rotationCoefficient o b ω T) U := by
   rw [rotation_test_expansion o b m ω T U hT a d,
-    sky_mode_test_same_rank b _ U (tensor_pstf_in_idempotent b _) hU]
+    sky_mode_test_same_rank b (rotationCoefficient o b ω T) U (tensor_pstf_in_idempotent b _) hU]
 
 /-- A single rotation mode has zero projection at every other target rank. -/
 theorem rotation_mode_test_off_rank {j : ℕ} (o : Orientation ℝ V (Fin 3)) (b : OrthonormalBasis (Fin 3) ℝ V)
@@ -73,7 +74,7 @@ theorem rotation_mode_test_off_rank {j : ℕ} (o : Orientation ℝ V (Fin 3)) (b
     (hU : tensorPSTFIn b U = U) (a d : ℝ) :
     skyModeTest U (rotationSkyTerm o b ω T a d) = 0 := by
   rw [rotation_test_expansion o b m ω T U hT a d,
-    sky_mode_test_distinct_ranks b _ U hj (tensor_pstf_in_idempotent b _) hU, mul_zero]
+    sky_mode_test_distinct_ranks b (rotationCoefficient o b ω T) U hj (tensor_pstf_in_idempotent b _) hU, mul_zero]
 
 /-- Table I row 6: redshift, aberration and the signed LHS sum at rank ℓ=m+2. -/
 theorem rotation_hierarchy_row (o : Orientation ℝ V (Fin 3)) (b : OrthonormalBasis (Fin 3) ℝ V)
