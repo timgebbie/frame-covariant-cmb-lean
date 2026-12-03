@@ -58,3 +58,4 @@ import CMBLean.PhotonDirectionRate
 import CMBLean.BrightnessLiouville
 import CMBLean.ShearHierarchy
 import CMBLean.AccelerationHierarchy
+import CMBLean.RotationHierarchy

@@ -961,3 +961,15 @@ import CMBLean
 
 #print CMBLean.acceleration_contracted_hierarchy_row
 #print axioms CMBLean.acceleration_contracted_hierarchy_row
+
+#print CMBLean.brightness_rotation_source_split
+#print axioms CMBLean.brightness_rotation_source_split
+
+#print CMBLean.rotation_mode_test
+#print axioms CMBLean.rotation_mode_test
+
+#print CMBLean.rotation_mode_test_off_rank
+#print axioms CMBLean.rotation_mode_test_off_rank
+
+#print CMBLean.rotation_hierarchy_row
+#print axioms CMBLean.rotation_hierarchy_row
