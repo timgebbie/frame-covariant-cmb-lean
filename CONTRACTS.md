@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.50
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.52
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. These are mathematical specifications, not certificates. Proposed names in this document do not denote compiled Lean declarations. T00–T03 and T05 are certified. The other 16 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T05 are certified. The other 15 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -67,6 +67,8 @@ Anchors: (16), (20), (26)–(30), Table I. For each natural ℓ≥4 derive the s
 **Progress at v1.3.50.** Both acceleration channels of Table I are derived for arbitrary acceleration and every target rank ℓ≥4. For incoming rank ℓ−1 the PSTF product has coefficient ℓ+3. For incoming rank ℓ+1 the single contraction has coefficient −(ℓ+1)(ℓ−2)/(2ℓ+3). Each coefficient follows from three normalized tests (redshift, aberration and their sum) using (20) and (26)–(27). Row 6 and the table-wide estimates remain open. [Acceleration projection evidence](evidence/acceleration-hierarchy/verification.json)
 
 **Progress at v1.3.51.** All six Table I rows now have individual projection proofs for ℓ≥4. In row 6 the oriented vorticity term has zero radial redshift. Its angular coefficient on the left of (16) is −ℓ, and its projection onto every other rank vanishes. [Lean proof](CMBLean/RotationHierarchy.lean) The table-wide assembly, denominator, boundedness and limit obligations remain open. [Verification](evidence/rotation-hierarchy/verification.json)
+
+**Certified at v1.3.52.** Table I is certified for every natural target rank ℓ≥4. All six projections use one rank-ℓ PSTF test tensor. Each redshift coefficient lies in [0,4]. Dividing the signed left-hand coefficients of (16) by ℓ gives limits 1, −1/2, 1, −1/4, 0 and −1 in table order. [Lean proof](CMBLean/HierarchyTable.lean) Both denominator factors and their product are positive. [Verification](evidence/hierarchy-table/verification.json)
 
 ## T05 — top-rank shear sign
 

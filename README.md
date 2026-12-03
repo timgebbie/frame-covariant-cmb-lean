@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.51 — Rotation projection in the brightness hierarchy
+Version: v1.3.52 — The six coefficients of the brightness hierarchy
 
 Formal verification code and evidence for:
 
@@ -12,19 +12,19 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-All six Table I rows now have individual projection proofs for ℓ≥4. In row 6 the oriented vorticity term has zero radial redshift. Its angular coefficient on the left of (16) is −ℓ, and its projection onto every other rank vanishes. [Lean proof](CMBLean/RotationHierarchy.lean)
+Table I is certified for every natural target rank ℓ≥4. All six projections use one rank-ℓ PSTF test tensor. Each redshift coefficient lies in [0,4]. Dividing the signed left-hand coefficients of (16) by ℓ gives limits 1, −1/2, 1, −1/4, 0 and −1 in table order. [Lean proof](CMBLean/HierarchyTable.lean)
 
-The pinned build checked 359 exports. All 355 previous printed theorem types and transitive axiom sets were preserved. T00–T03 and T05 are certified. T04 and all eight primary claims remain open. [Verification](evidence/rotation-hierarchy/verification.json)
+The pinned build checked 363 exports. All 359 prior printed types and transitive axiom sets were preserved. T00–T05 are certified. All eight primary claims remain open. [Verification](evidence/hierarchy-table/verification.json)
 
 ## Future situation
 
-Assemble the six row identities for a common natural target rank ℓ≥4. Prove nonzero denominators and uniform bounds on the six redshift coefficients. For the signed sums on the left of (16), prove that division by ℓ gives limits 1, −1/2, 1, −1/4, 0 and −1 in row order. [T04 contract](CONTRACTS.md#t04--hierarchy-coefficient-table) [Continue on main](V1.3-NEXT.md)
+For T16, derive the aligned PSTF recursion (78) from the acceleration reduction (27) and the angular contractions (7). Recover the rank-one boundary Λ₂=μ²−1/3. The later aligned stencil and residual in (79)–(85) are separate obligations. [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 requires joint assembly and table-wide estimates. T16 remains open. |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 remains open. |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | Specified; proof open |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
@@ -35,7 +35,7 @@ Assemble the six row identities for a common natural target rank ℓ≥4. Prove 
 
 ### Full certificate-group map
 
-T00–T03 and T05 are certified. The other 16 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
+T00–T05 are certified. The other 15 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -43,7 +43,7 @@ T00–T03 and T05 are certified. The other 16 groups remain open. This table giv
 | T01 | C1 | 23; 24; 7; 6; 32; III | Certified for every rank. [Contract and theorem index](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
 | T02 | C1 | 25; 26 | Certified for finite skies and for infinite skies under the stated convergence hypotheses. [Evidence](evidence/infinite-angular-sky/verification.json) |
 | T03 | C1 C8 | 27; 28; 29; 30 | Certified for all ranks. [Joint theorem](CMBLean/AngularReductions.lean) · [Boundary theorems and evidence](evidence/angular-reductions/verification.json) |
-| T04 | C1 | 16; I | Rows 1–6 derived for ℓ≥4. Joint assembly and table-wide estimates remain open. [Rotation evidence](evidence/rotation-hierarchy/verification.json) · [Acceleration projection evidence](evidence/acceleration-hierarchy/verification.json) · [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
+| T04 | C1 | 16; I | Certified for ℓ≥4. [Verification](evidence/hierarchy-table/verification.json) |
 | T05 | C1 | 16; 22; I | Certified for ℓ≥4. [Verification](evidence/shear-top-hierarchy/verification.json) |
 | T06 | C2 | VI B; D1; D2 | Contract specified; proof open |
 | T07 | C2 | VI B; 14 | Contract specified; proof open |
@@ -61,7 +61,7 @@ T00–T03 and T05 are certified. The other 16 groups remain open. This table giv
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/rotation-hierarchy/exported-types.json) and [transitive axioms](evidence/rotation-hierarchy/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/hierarchy-table/exported-types.json) and [transitive axioms](evidence/hierarchy-table/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

@@ -1,3 +1,12 @@
+# Table I at v1.3.52
+
+1. **Statement.** Table I is certified for every natural target rank ℓ≥4. All six projections use one rank-ℓ PSTF test tensor. Each redshift coefficient lies in [0,4]. Dividing the signed left-hand coefficients of (16) by ℓ gives limits 1, −1/2, 1, −1/4, 0 and −1 in table order. [Lean proof](CMBLean/HierarchyTable.lean)
+2. **Domain.** Write ℓ=m+4 with m natural. One oriented real rest space, one orthonormal basis and one normalized sphere test cover all rows. The five incoming PSTF modes have ranks ℓ−2 through ℓ+2. Both rank-preserving channels use the same incoming tensor.
+3. **Derivation.** The six angular projections specialize the previously checked acceleration, shear and vorticity projections. The radial, screened and combined tests carry the weights (4,0), (0,−1) and (4,−1). The coefficient definitions used in the estimates are those in the projection statement.
+4. **Signs and bounds.** Both shifted denominators and their product are positive. The two raised channels attain the common bound 4. The mixed shear term has finite LHS coefficient 5ℓ/(2ℓ+3), giving zero slope after division by ℓ. The rotation term contributes −ℓ.
+5. **Reproduction.** The pinned build checked 363 exports. All 359 prior printed types and transitive axiom sets were preserved. T00–T05 are certified. All eight primary claims remain open. [Verification](evidence/hierarchy-table/verification.json) [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47073000551). The frozen intake check reproduced both hashes, 146 source labels and 101 numbered equations. Direct comparison with Table I, lines 921–940, and an independent symbolic simplification gave all six row sums and limits.
+6. **Scope.** T04 closes for the pointwise general angular hierarchy. C1 still requires T16, where a unit spatial direction is selected and the PSTF modes are aligned.
+
 # Oriented rotation at v1.3.51
 
 1. **Statement.** A single incoming rank ℓ=m+2 rotation mode contributes only at rank ℓ. The formal result includes every rank in the manuscript range ℓ≥4.
@@ -18,7 +27,7 @@
 
 ## Table I row register
 
-The entries are the frozen left-hand coefficients for target rank $\ell\ge4$ from lines 921–940. Here $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$. The last column describes the Lean projection evidence. The analytic obligations for the whole table remain in [T04](CONTRACTS.md#t04--hierarchy-coefficient-table).
+The entries are the frozen left-hand coefficients for target rank $\ell\ge4$ from lines 921–940. Here $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$. The last column describes the Lean projection evidence. The table-wide projections, bounds and limits are certified in [T04](evidence/hierarchy-table/verification.json).
 
 | Row | Source rank and channel | Redshift | Aberration | Sum on LHS | Projection at v1.3.51 |
 |---|---|---|---|---|---|
@@ -29,7 +38,7 @@ The entries are the frozen left-hand coefficients for target rank $\ell\ge4$ fro
 | 5 | $\ell$, mixed PSTF shear | $8\ell/(2\ell+3)$ | $-3\ell/(2\ell+3)$ | $5\ell/(2\ell+3)$ | Derived. [Shear projection evidence](evidence/shear-double-mixed/verification.json) |
 | 6 | $\ell$, oriented rotation | $0$ | $-\ell$ | $-\ell$ | Derived. [Rotation evidence](evidence/rotation-hierarchy/verification.json) |
 
-Row 5 combines two bounded contributions. Row 4 retains both denominator factors of the double contraction. All six rows have angular projection proofs. Joint assembly and the table-wide estimates remain open in T04. T16 also remains open for C1.
+Row 5 combines two bounded contributions. Row 4 retains both denominator factors of the double contraction. All six rows have angular projection proofs. The common-rank theorem assembles these projections and supplies the table-wide estimates. T16 remains open for C1.
 
 # Double and mixed shear projections at v1.3.49
 

@@ -1,0 +1,46 @@
+{
+  "tested_commit": "925832e2b09b4b9f3eea7d728374d026393b5bf6",
+  "actions_run": 47073000551,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47073000551",
+  "artifact_id": 15702513117,
+  "artifact_digest": "sha256:19448bae28be0d67a9053b0b3c2e0ac701d35089ce787d6647ec74fcfa970784",
+  "exports": 363,
+  "previous_types_preserved": 359,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.hierarchy_coefficient_table",
+    "CMBLean.hierarchy_denominators_pos",
+    "CMBLean.hierarchy_redshift_bounds",
+    "CMBLean.hierarchy_signed_limits"
+  ],
+  "contract": "T04",
+  "decision": "Certified for all natural target ranks ℓ≥4.",
+  "anchors": [
+    "(16), (20), (26)–(30)",
+    "Table I lines 921–940"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "frozen_intake_check": {
+    "source_labels": 146,
+    "numbered_equations": 101,
+    "hashes_verified": 2
+  },
+  "redshift_bound": [
+    0,
+    4
+  ],
+  "signed_slopes": [
+    "1",
+    "-1/2",
+    "1",
+    "-1/4",
+    "0",
+    "-1"
+  ],
+  "scope": "Pointwise projections in a general oriented three-dimensional rest space; the common-rank joint statement uses ℓ=m+4. T16 remains open for C1."
+}
