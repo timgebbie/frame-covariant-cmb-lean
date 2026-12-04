@@ -1,0 +1,29 @@
+{
+  "tested_commit": "0c5a3246df6f5e14ceb307308077a3936394e434",
+  "actions_run": 47342614521,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47342614521",
+  "artifact_id": 15847126558,
+  "artifact_digest": "sha256:454fe8c8155e19c4ffb9fb84a53604f72bf1959df1e42ecd154a4f74969f6ded",
+  "exports": 366,
+  "previous_types_preserved": 363,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.aligned_lambda_initial",
+    "CMBLean.aligned_lambda_recurrence",
+    "CMBLean.aligned_lambda_quadrupole"
+  ],
+  "contract": "T16",
+  "decision": "Equation (78) and its rank-one boundary certified. T16 remains open.",
+  "anchors": [
+    "(7), (27), (78)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "Unit axis and sky direction in a three-dimensional real inner-product rest space. Every positive input rank has the form m=n+1.",
+  "independent_check": "Normalized Legendre polynomial comparison at ranks 0 through 9.",
+  "outstanding": "Aligned coefficients (79)–(81), the rank-preserving term, and the stencil and residual in (82)–(85)."
+}

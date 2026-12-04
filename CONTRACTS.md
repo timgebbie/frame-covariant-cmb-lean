@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.52
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.53
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T05 are certified. The other 15 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
@@ -119,6 +119,8 @@ Anchors: (52), (62), Appendix F, Figure 1. For real G,M and b>0 prove the absolu
 ## T16 — aligned coefficients and residual
 
 Anchors: (78)–(85). Under A=A k̂, σ=σ PSTF(k̂⊗k̂), τₙ=τₙPSTF(k̂⊗ⁿ), |k̂|=1, derive Λ recursion (78), coefficient formulas (79)–(81), and the rank-preserving coefficient (85) from T03/T01. For natural ℓ≥4 set R_N and R_C to the exact expressions (83),(84), Pℓ=ℓ(ℓ+1)/((2ℓ−1)(2ℓ+3)). Prove R_N−R_C−Pℓ=−4(2ℓ²+2ℓ−3)/((2ℓ−3)(2ℓ−1)(2ℓ+3)(2ℓ+5)); prove ℓ² times this tends to −1/2. A statement about the stencils acting on fℓ additionally needs bounds on its finite differences; equality of coefficients' leading limits is not equality of the two operators.
+
+**Progress at v1.3.53.** Equation (78) holds for every positive rank m and any two unit rest-space directions. Contracting the aligned PSTF tensor with the sky tensor gives Λ₀=1 and Λ₁=μ. The coefficient of Λₘ₋₁ is m²/(4m²−1), giving Λ₂=μ²−1/3 at m=1. [Lean proof](CMBLean/AlignedRecurrence.lean) The raised term follows by adjointness of projected insertion and contraction against the rank-(m+1) sky tensor. The lowered term combines m/(2m+1) from (27) and m/(2m−1) from (7). [Verification](evidence/aligned-recurrence/verification.json)
 
 ## T17 — cubic cancellation and quartic scaling
 

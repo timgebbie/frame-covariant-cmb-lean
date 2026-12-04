@@ -1,3 +1,12 @@
+# Aligned PSTF recurrence at v1.3.53
+
+1. **Statement.** Equation (78) holds for every positive rank m and any two unit rest-space directions. Contracting the aligned PSTF tensor with the sky tensor gives Λ₀=1 and Λ₁=μ. The coefficient of Λₘ₋₁ is m²/(4m²−1), giving Λ₂=μ²−1/3 at m=1. [Lean proof](CMBLean/AlignedRecurrence.lean)
+2. **Hypotheses.** Both directions are unit for the recurrence and quadrupole. The scalar and dipole formulas also hold for arbitrary directions. The orthonormal basis is indexed by Fin 3.
+3. **Derivation.** Equation (27) splits the product with μ. For the raised term the projected vector insertion is adjoint to first-slot contraction; evaluating the remaining slots along the axis recovers Λₘ₊₁. Equation (7) contracts the incoming aligned tensor. Its factor m/(2m−1) multiplies m/(2m+1) from the reduction.
+4. **Normalization.** The plain angular PSTF contraction fixes the scalar, dipole and quadrupole. An independent polynomial check confirmed ranks 0 through 9 against m!/(2m−1)!! times the Legendre polynomial.
+5. **Reproduction.** The pinned build checked 366 exports. All 363 prior printed theorem types and transitive axiom sets were preserved. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-recurrence/verification.json) [Pinned run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47342614521)
+6. **Scope.** This proves the recursion used by both threadings. Their screened angular coefficients and the finite-rank residual still require their own proofs.
+
 # Table I at v1.3.52
 
 1. **Statement.** Table I is certified for every natural target rank ℓ≥4. All six projections use one rank-ℓ PSTF test tensor. Each redshift coefficient lies in [0,4]. Dividing the signed left-hand coefficients of (16) by ℓ gives limits 1, −1/2, 1, −1/4, 0 and −1 in table order. [Lean proof](CMBLean/HierarchyTable.lean)

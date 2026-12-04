@@ -6182,9 +6182,9 @@
     "explicit_hypotheses": "Real inner-product rest space with an orthonormal basis indexed by Fin 3. The two directions are arbitrary.",
     "definition_restrictions": "Λ is the contraction of the two independently projected angular tensors at the same rank.",
     "normalisation_bridge": "The plain angular PSTF basis of the frozen manuscript fixes Λ₀=1 and Λ₁=μ.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47342614521",
+    "axiom_report": "evidence/aligned-recurrence/axioms.json",
     "coverage_limits": "T16 also requires the aligned coefficients and residual in (79)–(85)."
   },
   {
@@ -6199,9 +6199,9 @@
     "explicit_hypotheses": "Real inner-product rest space with an orthonormal basis indexed by Fin 3. The axis and sky direction both have unit norm.",
     "definition_restrictions": "Λ is the contraction of the two independently projected angular tensors at the same rank.",
     "normalisation_bridge": "The plain angular PSTF basis of the frozen manuscript fixes Λ₀=1 and Λ₁=μ.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47342614521",
+    "axiom_report": "evidence/aligned-recurrence/axioms.json",
     "coverage_limits": "T16 also requires the aligned coefficients and residual in (79)–(85)."
   },
   {
@@ -6216,9 +6216,9 @@
     "explicit_hypotheses": "Real inner-product rest space with an orthonormal basis indexed by Fin 3. The axis and sky direction both have unit norm.",
     "definition_restrictions": "Λ is the contraction of the two independently projected angular tensors at the same rank.",
     "normalisation_bridge": "The plain angular PSTF basis of the frozen manuscript fixes Λ₀=1 and Λ₁=μ.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47342614521",
+    "axiom_report": "evidence/aligned-recurrence/axioms.json",
     "coverage_limits": "T16 also requires the aligned coefficients and residual in (79)–(85)."
   }
 ]
