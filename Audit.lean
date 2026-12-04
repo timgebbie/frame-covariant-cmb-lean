@@ -985,3 +985,12 @@ import CMBLean
 
 #print CMBLean.hierarchy_signed_limits
 #print axioms CMBLean.hierarchy_signed_limits
+
+#print CMBLean.aligned_lambda_initial
+#print axioms CMBLean.aligned_lambda_initial
+
+#print CMBLean.aligned_lambda_recurrence
+#print axioms CMBLean.aligned_lambda_recurrence
+
+#print CMBLean.aligned_lambda_quadrupole
+#print axioms CMBLean.aligned_lambda_quadrupole
