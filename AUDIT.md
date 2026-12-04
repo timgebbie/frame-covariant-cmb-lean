@@ -1,3 +1,12 @@
+# Aligned Newtonian angular term at v1.3.54
+
+1. **Statement.** At every target rank ℓ≥2, Eq. (79) gives the Newtonian-threading angular term per unit acceleration. The incoming ℓ+1 amplitude has coefficient (ℓ+1)²(ℓ+2)/[(2ℓ+1)(2ℓ+3)], and the ℓ−1 amplitude has coefficient −(ℓ−1). Both multiply the same normalized pairing with an arbitrary rank-ℓ PSTF test tensor. [Lean proof](CMBLean/AlignedNewtonian.lean)
+2. **Hypotheses.** The axis and sky direction are unit. The normalized sphere projection allows independent amplitudes and an arbitrary PSTF test at the common target rank.
+3. **Derivation.** For incoming m≥1 the screened derivative (26) gives m[m/(2m−1) Λₘ₋₁−μΛₘ]. Substituting (78) gives the lowering coefficient m²(m+1)/[(2m−1)(2m+1)] and the raising coefficient −m. Equal-rank normalization and angular orthogonality select the two incoming neighbours of ℓ.
+4. **Sign and normalization.** The weights (0,1) select the angular derivative. Equation (79) factors out the common acceleration amplitude and uses the plain PSTF normalization.
+5. **Reproduction.** The pinned build checked 369 exports. All 366 earlier printed types and transitive axiom sets matched v1.3.53. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-newtonian/verification.json) [Pinned run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47426605390). The manuscript intake check reproduced both hashes, 146 labels and 101 numbered equations. Independent exact projections of (1−μ²) times the derivative of the normalized Legendre polynomial recovered the coefficients for target ranks 2 through 9.
+6. **Scope.** The CDM, β-reweighting and residual results remain open in T16.
+
 # Aligned PSTF recurrence at v1.3.53
 
 1. **Statement.** Equation (78) holds for every positive rank m and any two unit rest-space directions. Contracting the aligned PSTF tensor with the sky tensor gives Λ₀=1 and Λ₁=μ. The coefficient of Λₘ₋₁ is m²/(4m²−1), giving Λ₂=μ²−1/3 at m=1. [Lean proof](CMBLean/AlignedRecurrence.lean)

@@ -1,6 +1,6 @@
 claim,statement,groups,coverage
-C1,General angular operator and rank couplings,T00 T01 T02 T03 T04 T05 T16,"open (T00 through T05 certified; T16 Eq. (78) certified; aligned coefficients and residual open)"
-C2,Threading change and fixed-endpoint sky,T06 T07 T08 T09 T10 T16,open (T16 Eq. (78) certified; fixed-endpoint claim open)
+C1,General angular operator and rank couplings,T00 T01 T02 T03 T04 T05 T16,"open (T00 through T05 certified; T16 Eqs. (78) and (79) certified; remaining CDM and residual results open)"
+C2,Threading change and fixed-endpoint sky,T06 T07 T08 T09 T10 T16,open (T16 Eqs. (78) and (79) certified; fixed-endpoint claim open)
 C3,Scalar acceleration plus spatial connection bending,T11 T12 T13 T15,not certified
 C4,Source-distance efficiency,T14 T15,not certified
 C5,Conditional exhaustion of angularly enhanced terms,T20,not certified

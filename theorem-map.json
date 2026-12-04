@@ -6233,9 +6233,9 @@
     "explicit_hypotheses": "A three-dimensional real rest space, orthonormal basis, unit axis and unit sky direction.",
     "definition_restrictions": "Newtonian-threading screened angular term per unit acceleration amplitude. The single-mode derivative uses positive input rank. The projected coefficient covers ℓ≥2.",
     "normalisation_bridge": "Uses the plain PSTF contraction of (78); sphere tests use Δ of the target rank.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47426605390",
+    "axiom_report": "evidence/aligned-newtonian/axioms.json",
     "coverage_limits": "The CDM term, β-reweighting and residuals in (80)–(85) remain open in T16."
   },
   {
@@ -6250,9 +6250,9 @@
     "explicit_hypotheses": "A unit axis, Borel sphere area measure, orthonormal basis and arbitrary test tensor.",
     "definition_restrictions": "Newtonian-threading screened angular term per unit acceleration amplitude. The single-mode derivative uses positive input rank. The projected coefficient covers ℓ≥2.",
     "normalisation_bridge": "Uses the plain PSTF contraction of (78); sphere tests use Δ of the target rank.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47426605390",
+    "axiom_report": "evidence/aligned-newtonian/axioms.json",
     "coverage_limits": "The CDM term, β-reweighting and residuals in (80)–(85) remain open in T16."
   },
   {
@@ -6267,9 +6267,9 @@
     "explicit_hypotheses": "A unit axis, normalized sphere measure, a rank-ℓ PSTF test tensor and arbitrary independent amplitudes.",
     "definition_restrictions": "Newtonian-threading screened angular term per unit acceleration amplitude. The single-mode derivative uses positive input rank. The projected coefficient covers ℓ≥2.",
     "normalisation_bridge": "Uses the plain PSTF contraction of (78); sphere tests use Δ of the target rank.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47426605390",
+    "axiom_report": "evidence/aligned-newtonian/axioms.json",
     "coverage_limits": "The CDM term, β-reweighting and residuals in (80)–(85) remain open in T16."
   }
 ]

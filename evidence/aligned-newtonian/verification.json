@@ -1,0 +1,29 @@
+{
+  "tested_commit": "ba0587e6166cc1b53c21c0965c6ddebd1821975b",
+  "actions_run": 47426605390,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47426605390",
+  "artifact_id": 15890479944,
+  "artifact_digest": "sha256:2128f4e9434f595d304c68c0329aa5a3d0c0e8434c1c41fd8a3a5a60884fe55b",
+  "exports": 369,
+  "previous_types_preserved": 366,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.aligned_newtonian_mode",
+    "CMBLean.aligned_newtonian_mode_test",
+    "CMBLean.aligned_newtonian_coefficient"
+  ],
+  "contract": "T16",
+  "decision": "Equation (79) certified for every target rank ℓ≥2. T16 remains open.",
+  "anchors": [
+    "(7), (26), (78), (79)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "Aligned Newtonian angular derivative per unit acceleration. Independent adjacent source amplitudes and an arbitrary rank-ℓ PSTF test tensor.",
+  "independent_check": "Exact normalized Legendre projections for targets 2 through 9, including both neighbours and off-rank zeros.",
+  "outstanding": "CDM (80), β reweighting (81), stencil and finite-rank residual (82)–(85)."
+}
