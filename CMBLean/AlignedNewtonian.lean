@@ -24,7 +24,7 @@ theorem aligned_newtonian_mode (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ)
     rw [angular_single_contraction b n k hk, diagonal_tensor_smul, alignedLambda,
       angular_pstf_pairing b (angularPSTF b n k) (tensor_pstf_in_idempotent b _) e]
   have der := pstf_sky_screen_derivative (n := n) b T hT e k
-  rw [lower, real_inner_comm e k] at der
+  rw [lower, ← real_inner_comm e k] at der
   change (fderiv ℝ (diagonal T) e) (screen e k) =
     (n+1) • _ - inner (𝕜 := ℝ) k e * (n+1) • alignedLambda b (n+1) k e at der
   simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_one] at der
@@ -32,7 +32,7 @@ theorem aligned_newtonian_mode (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ)
   dsimp only at rec ⊢
   simp only [accelerationSkyTerm, zero_mul, one_mul, zero_add]
   rw [der]
-  set m : ℝ := (n:ℝ)+1 at *
+  let m : ℝ := (n:ℝ)+1
   have hc : m * (m/(2*(n:ℝ)+1) - m^2/(4*m^2-1)) =
       m^2*(m+1)/((2*m-1)*(2*m+1)) := by
     have small : 2*(n:ℝ)+1 = 2*m-1 := by dsimp [m]; ring
@@ -41,8 +41,9 @@ theorem aligned_newtonian_mode (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ)
     have h₂ : 2*m+1 ≠ 0 := by dsimp [m]; positivity
     rw [small, den]
     field_simp [h₁,h₂] <;> ring
+  dsimp only [m] at hc
   rw [← hc]
-  linear_combination -m * rec
+  linear_combination -((n:ℝ)+1) * rec
 
 variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
 
