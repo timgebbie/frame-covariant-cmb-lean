@@ -61,3 +61,4 @@ import CMBLean.AccelerationHierarchy
 import CMBLean.RotationHierarchy
 import CMBLean.HierarchyTable
 import CMBLean.AlignedRecurrence
+import CMBLean.AlignedNewtonian

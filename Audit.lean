@@ -994,3 +994,12 @@ import CMBLean
 
 #print CMBLean.aligned_lambda_quadrupole
 #print axioms CMBLean.aligned_lambda_quadrupole
+
+#print CMBLean.aligned_newtonian_mode
+#print axioms CMBLean.aligned_newtonian_mode
+
+#print CMBLean.aligned_newtonian_mode_test
+#print axioms CMBLean.aligned_newtonian_mode_test
+
+#print CMBLean.aligned_newtonian_coefficient
+#print axioms CMBLean.aligned_newtonian_coefficient
