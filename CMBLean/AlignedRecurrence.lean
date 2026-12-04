@@ -9,11 +9,14 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 def alignedLambda (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (k e : V) : ℝ :=
   tensorPairing b (angularPSTF b n e) (angularPSTF b n k)
 
+private theorem aligned_diagonal (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (k e : V) :
+    alignedLambda b n k e = diagonal (angularPSTF b n k) e :=
+  angular_pstf_pairing b (angularPSTF b n k) (tensor_pstf_in_idempotent b _) e
+
 /-- The scalar and dipole fix the normalization for arbitrary directions. -/
 theorem aligned_lambda_initial (b : OrthonormalBasis (Fin 3) ℝ V) (k e : V) :
     alignedLambda b 0 k e = 1 ∧ alignedLambda b 1 k e = inner (𝕜 := ℝ) k e := by
-  constructor <;> rw [alignedLambda, angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _),
-    angularPSTF, tensor_pstf_in_low_rank b (by decide), product_tensor_diagonal] <;> simp
+  constructor <;> rw [aligned_diagonal, angularPSTF, tensor_pstf_in_low_rank b (by decide), product_tensor_diagonal] <;> simp
 
 /-- Equation (78) at each positive rank m=n+1, with both spatial directions unit. -/
 theorem aligned_lambda_recurrence (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (k e : V)
@@ -40,8 +43,7 @@ theorem aligned_lambda_recurrence (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ)
       (((n:ℝ)+1)/(2*(n:ℝ)+1)) * alignedLambda b n k e := by
     rw [angular_pstf_pairing b _ (pstf_curry_left_fixed b T hT k)]
     dsimp only [T]
-    rw [angular_single_contraction b n k hk, diagonal_tensor_smul, alignedLambda,
-      angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _)]
+    rw [angular_single_contraction b n k hk, diagonal_tensor_smul, aligned_diagonal]
   have row := acceleration_pstf_reduction b n T hT k e he
   rw [upper, lower] at row
   have hd : 4*((n:ℝ)+1)^2-1 = (2*(n:ℝ)+3)*(2*(n:ℝ)+1) := by ring
