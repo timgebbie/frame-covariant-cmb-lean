@@ -1003,3 +1003,21 @@ import CMBLean
 
 #print CMBLean.aligned_newtonian_coefficient
 #print axioms CMBLean.aligned_newtonian_coefficient
+
+#print CMBLean.aligned_cdm_screen
+#print axioms CMBLean.aligned_cdm_screen
+
+#print CMBLean.aligned_cdm_mode
+#print axioms CMBLean.aligned_cdm_mode
+
+#print CMBLean.aligned_cdm_mode_test
+#print axioms CMBLean.aligned_cdm_mode_test
+
+#print CMBLean.aligned_cdm_coefficient
+#print axioms CMBLean.aligned_cdm_coefficient
+
+#print CMBLean.aligned_cdm_preserving_identity
+#print axioms CMBLean.aligned_cdm_preserving_identity
+
+#print CMBLean.aligned_cdm_preserving_limit
+#print axioms CMBLean.aligned_cdm_preserving_limit
