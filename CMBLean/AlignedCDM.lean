@@ -127,8 +127,10 @@ theorem aligned_cdm_mode_test {j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (n 
   have il := int n (alignedCDMLowering m)
   have im := int (n+2) (alignedCDMPreserving m)
   have ih := int (n+4) m
+  have ilm : Integrable (fun e => alignedCDMLowering m * prodMode n e +
+      alignedCDMPreserving m * prodMode (n+2) e) (sphereArea V) := il.add im
   unfold skyModeTest
-  rw [integral_congr_ae (Filter.Eventually.of_forall point), integral_sub (il.add im) ih, integral_add il im]
+  rw [integral_congr_ae (Filter.Eventually.of_forall point), integral_sub ilm ih, integral_add il im]
   simp only [integral_const_mul, prodMode, m]
   ring
 
