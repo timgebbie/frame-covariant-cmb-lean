@@ -1021,3 +1021,9 @@ import CMBLean
 
 #print CMBLean.aligned_cdm_preserving_limit
 #print axioms CMBLean.aligned_cdm_preserving_limit
+
+#print CMBLean.aligned_newtonian_beta_coefficient
+#print axioms CMBLean.aligned_newtonian_beta_coefficient
+
+#print CMBLean.aligned_cdm_beta_coefficient
+#print axioms CMBLean.aligned_cdm_beta_coefficient

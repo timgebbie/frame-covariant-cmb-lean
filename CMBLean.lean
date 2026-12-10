@@ -63,3 +63,4 @@ import CMBLean.HierarchyTable
 import CMBLean.AlignedRecurrence
 import CMBLean.AlignedNewtonian
 import CMBLean.AlignedCDM
+import CMBLean.AlignedBeta
