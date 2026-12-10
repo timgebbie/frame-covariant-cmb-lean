@@ -1048,3 +1048,15 @@ import CMBLean
 
 #print CMBLean.aligned_scaled_residual_limit
 #print axioms CMBLean.aligned_scaled_residual_limit
+
+#print CMBLean.boosted_observer_unit
+#print axioms CMBLean.boosted_observer_unit
+
+#print CMBLean.boosted_photon_energy
+#print axioms CMBLean.boosted_photon_energy
+
+#print CMBLean.photon_boost_split
+#print axioms CMBLean.photon_boost_split
+
+#print CMBLean.photon_boost_first_variation
+#print axioms CMBLean.photon_boost_first_variation
