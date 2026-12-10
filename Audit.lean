@@ -1033,3 +1033,18 @@ import CMBLean
 
 #print CMBLean.aligned_stencil_width_limits
 #print axioms CMBLean.aligned_stencil_width_limits
+
+#print CMBLean.aligned_newtonian_residual
+#print axioms CMBLean.aligned_newtonian_residual
+
+#print CMBLean.aligned_cdm_residual
+#print axioms CMBLean.aligned_cdm_residual
+
+#print CMBLean.aligned_residual_difference
+#print axioms CMBLean.aligned_residual_difference
+
+#print CMBLean.aligned_residual_limits
+#print axioms CMBLean.aligned_residual_limits
+
+#print CMBLean.aligned_scaled_residual_limit
+#print axioms CMBLean.aligned_scaled_residual_limit
