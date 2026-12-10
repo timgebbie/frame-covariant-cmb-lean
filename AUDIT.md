@@ -1,3 +1,12 @@
+# β-normalized aligned coefficients at v1.3.56
+
+1. **Statement.** Equation (81) holds for an arbitrary multipole sequence, with fℓ = βℓ τℓ and βℓ the squared norm of the angular PSTF tensor. In the Newtonian threading the projected terms involve fℓ₊₁ and fℓ₋₁ for ℓ≥2. In the CDM threading they involve fℓ₊₂ and fℓ₋₂ for ℓ≥4, with the central coefficient (85) multiplying fℓ. [Lean proof](CMBLean/AlignedBeta.lean)
+2. **Normalization.** Frozen Table III C5.2 gives βℓ = ℓ!/(2ℓ−1)!!. The tensor norm recurrence in (6) moves the target factor βℓ onto each incoming multipole, once per rank shift. A same-rank term already has the target normalization.
+3. **Newtonian threading.** The two signed coefficients on the normalized multipoles are +(ℓ+1)(ℓ+2)/(2ℓ+3) and −ℓ(ℓ−1)/(2ℓ−1). The projected equation follows from (79) per unit acceleration.
+4. **CDM threading.** The shifted terms have coefficients +(ℓ+1)(ℓ+2)(ℓ+3)/[(2ℓ+3)(2ℓ+5)] and −ℓ(ℓ−1)(ℓ−2)/[(2ℓ−1)(2ℓ−3)]. The central term is ℓ(ℓ+1)fℓ/[(2ℓ−1)(2ℓ+3)]. The projected equation follows from (80) and (85) per unit shear.
+5. **Independent checks.** Normalized Legendre projections of (1−μ²)∂μ and μ(1−μ²)∂μ gave 55 Newtonian and 63 CDM comparisons, including zero channels. Targets ran from the lower bound of each theorem through ℓ=12. The factorial expression for β independently reproduced both shifted weight ratios for every tested target.
+6. **Evidence and scope.** The pinned build checked 377 exports. All 375 earlier printed types and transitive axiom sets match v1.3.55. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-beta/verification.json) The sequence is arbitrary. The interpretation of the stencil on a slowly varying sequence belongs to (82).
+
 # Aligned CDM shear at v1.3.55
 
 1. **Statement.** For each target rank ℓ≥4, the aligned CDM shear couples the incoming ℓ+2, ℓ−2 and ℓ amplitudes to the same normalized rank-ℓ PSTF test. Per unit shear, their coefficients are (ℓ+1)²(ℓ+2)²(ℓ+3)/[(2ℓ+1)(2ℓ+3)²(2ℓ+5)], −(ℓ−2) and ℓ(ℓ+1)/[(2ℓ−1)(2ℓ+3)], respectively. The last coefficient tends to 1/4. [Lean proof](CMBLean/AlignedCDM.lean)

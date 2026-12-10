@@ -1,0 +1,29 @@
+{
+  "tested_commit": "1e257fd0d20d92261147cedcdc297866c63428d4",
+  "actions_run": 48514576727,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48514576727",
+  "artifact_id": 16390661198,
+  "artifact_digest": "sha256:7dd22f9e2b94eec65a970ea68893906ea97f839831d4a5e938a3a756e0200f56",
+  "exports": 377,
+  "previous_types_preserved": 375,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.aligned_newtonian_beta_coefficient",
+    "CMBLean.aligned_cdm_beta_coefficient"
+  ],
+  "contract": "T16",
+  "decision": "Equation (81) certified in both threadings. T16 remains open.",
+  "anchors": [
+    "(6), (79)–(81), (85)",
+    "Table III C5.2–C5.3"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "Projected angular derivatives per unit acceleration and shear for a unit axis, arbitrary multipole sequence and arbitrary PSTF target test. Newtonian targets ℓ≥2 and CDM targets ℓ≥4. The CDM projection includes the independent central term of (85).",
+  "independent_check": "Exact Legendre projections at all target ranks from each theorem’s lower bound through 12 (55 Newtonian and 63 CDM, including off-rank zeros). Both shifted beta ratios checked against the factorial expression. Frozen intake reproduced both hashes, 146 labels and 101 numbered equations.",
+  "outstanding": "Stencil decomposition (82), residual comparisons (83)–(84) and their limits."
+}

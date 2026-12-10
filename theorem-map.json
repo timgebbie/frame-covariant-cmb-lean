@@ -6386,9 +6386,9 @@
     "explicit_hypotheses": "Three-dimensional real rest space with orthonormal basis and unit axis, Borel sky measure, arbitrary multipole sequence and PSTF test at target ℓ≥2.",
     "definition_restrictions": "Aligned Newtonian angular term per unit acceleration.",
     "normalisation_bridge": "β is the tensor squared norm angularNormSq, with the proved unit-axis successor relation (6).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48514576727",
+    "axiom_report": "evidence/aligned-beta/axioms.json",
     "coverage_limits": "The stencil identity and finite-rank residual comparison in (82)–(84) remain open."
   },
   {
@@ -6403,9 +6403,9 @@
     "explicit_hypotheses": "Three-dimensional real rest space with orthonormal basis and unit axis, Borel sky measure, arbitrary multipole sequence and PSTF test at target ℓ≥4.",
     "definition_restrictions": "Aligned CDM angular term per unit shear.",
     "normalisation_bridge": "β is the tensor squared norm angularNormSq, with the proved unit-axis successor relation (6).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48514576727",
+    "axiom_report": "evidence/aligned-beta/axioms.json",
     "coverage_limits": "The stencil identity and finite-rank residual comparison in (82)–(84) remain open."
   }
 ]
