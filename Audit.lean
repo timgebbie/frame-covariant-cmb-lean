@@ -1027,3 +1027,9 @@ import CMBLean
 
 #print CMBLean.aligned_cdm_beta_coefficient
 #print axioms CMBLean.aligned_cdm_beta_coefficient
+
+#print CMBLean.aligned_stencil_split
+#print axioms CMBLean.aligned_stencil_split
+
+#print CMBLean.aligned_stencil_width_limits
+#print axioms CMBLean.aligned_stencil_width_limits

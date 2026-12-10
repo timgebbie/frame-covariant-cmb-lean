@@ -6407,5 +6407,39 @@
     "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48514576727",
     "axiom_report": "evidence/aligned-beta/axioms.json",
     "coverage_limits": "The stencil identity and finite-rank residual comparison in (82)–(84) remain open."
+  },
+  {
+    "theorem_name": "CMBLean.aligned_stencil_split",
+    "module": "CMBLean.AlignedStencil",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:stencil",
+    "equation_number": "82",
+    "claim_id": "C1",
+    "statement_scope": "Exact two-threading decomposition of the shifted terms into a first difference, a central multiple and a centred second difference, retaining (85) in CDM.",
+    "explicit_hypotheses": "Arbitrary normalized real multipole sequence, common target rank ℓ≥4.",
+    "definition_restrictions": "Aligned angular coefficients of (81); the stencil widths are two and four ranks.",
+    "normalisation_bridge": "The sequence f is the common variable βτ of (81). The stencil split also holds for any real sequence.",
+    "proof_status": "Pending pinned Lean build",
+    "build_log": "",
+    "axiom_report": "",
+    "coverage_limits": "The finite residuals (83)–(84) and their scaled difference remain open. A derivative approximation needs regularity of the sequence."
+  },
+  {
+    "theorem_name": "CMBLean.aligned_stencil_width_limits",
+    "module": "CMBLean.AlignedStencil",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:stencil",
+    "equation_number": "82",
+    "claim_id": "C1",
+    "statement_scope": "The centred first-difference weights, multiplied by their respective widths and divided by ℓ, both tend to one.",
+    "explicit_hypotheses": "Limit through natural multipole ranks.",
+    "definition_restrictions": "Aligned angular coefficients of (81); the stencil widths are two and four ranks.",
+    "normalisation_bridge": "The sequence f is the common variable βτ of (81). The stencil split also holds for any real sequence.",
+    "proof_status": "Pending pinned Lean build",
+    "build_log": "",
+    "axiom_report": "",
+    "coverage_limits": "The finite residuals (83)–(84) and their scaled difference remain open. A derivative approximation needs regularity of the sequence."
   }
 ]
