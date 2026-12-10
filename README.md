@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.54 — Aligned Newtonian angular term
+Version: v1.3.55 — Aligned CDM shear
 
 Formal verification code and evidence for:
 
@@ -12,20 +12,20 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-At every target rank ℓ≥2, Eq. (79) gives the Newtonian-threading angular term per unit acceleration. The incoming ℓ+1 amplitude has coefficient (ℓ+1)²(ℓ+2)/[(2ℓ+1)(2ℓ+3)], and the ℓ−1 amplitude has coefficient −(ℓ−1). Both multiply the same normalized pairing with an arbitrary rank-ℓ PSTF test tensor. [Lean proof](CMBLean/AlignedNewtonian.lean)
+For each target rank ℓ≥4, the aligned CDM shear couples the incoming ℓ+2, ℓ−2 and ℓ amplitudes to the same normalized rank-ℓ PSTF test. Per unit shear, their coefficients are (ℓ+1)²(ℓ+2)²(ℓ+3)/[(2ℓ+1)(2ℓ+3)²(2ℓ+5)], −(ℓ−2) and ℓ(ℓ+1)/[(2ℓ−1)(2ℓ+3)], respectively. The last coefficient tends to 1/4. [Lean proof](CMBLean/AlignedCDM.lean)
 
-The pinned build checked 369 exports. All 366 earlier printed types and transitive axiom sets matched v1.3.53. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-newtonian/verification.json)
+The pinned build checked 375 exports, including six new theorems. All 369 earlier printed types and transitive axiom sets match v1.3.54. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-cdm/verification.json)
 
 ## Future situation
 
-For the CDM threading, insert the aligned PSTF shear into the screened derivative and apply (78) twice. Derive the ℓ±2 coefficients of (80) and retain the rank-preserving term for (85). [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual)
+Derive the β-normalized coefficients in Eq. (81) from the certified plain-PSTF coefficients. Then compare the stencil and finite-rank residuals in (82)–(84), including the scaled limit required by T16. [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual)
 
 ### Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 certifies (78) and (79). The CDM, normalization and residual results remain open. |
-| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T16 certifies the aligned recursion (78) and Newtonian term (79). The fixed-endpoint claim remains open. |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 certifies (78)–(80) and (85). The β normalization and residual comparison remain open. |
+| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients. The fixed-endpoint claim remains open. |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
@@ -55,13 +55,13 @@ T00–T05 are certified. The other 15 groups remain open. This table gives princ
 | T13 | C3 | 63; 64; 65; 66; 67 | Contract specified; proof open |
 | T14 | C4 | 54; 55; 56; 68; 69; 87 | Contract specified; proof open |
 | T15 | C3 C4 | 52; 62; F | Contract specified; proof open |
-| T16 | C1 C2 | 78–85 | (78) and (79) certified. (80)–(85) remain open. [Verification](evidence/aligned-newtonian/verification.json) |
+| T16 | C1 C2 | 78–85 | (78)–(80) and (85) certified in their stated rank ranges. (81)–(84) remain open. [Verification](evidence/aligned-cdm/verification.json) |
 | T17 | C6 | 88; VII | Contract specified; proof open |
 | T18 | C6 | 90; 91; C1; C2; C3; C4 | Finite quartic algebra compiled; circle/statistical/analytic bridges open |
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/aligned-newtonian/exported-types.json) and [transitive axioms](evidence/aligned-newtonian/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/aligned-cdm/exported-types.json) and [transitive axioms](evidence/aligned-cdm/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

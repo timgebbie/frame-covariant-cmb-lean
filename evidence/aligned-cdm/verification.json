@@ -1,0 +1,32 @@
+{
+  "tested_commit": "66b2b289c8ab59889f2a5db7bdc07f5ee5bb5b5a",
+  "actions_run": 47479398449,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47479398449",
+  "artifact_id": 15916125723,
+  "artifact_digest": "sha256:b248c0324a4e2fac686782b4dfaa3604e195fbb1e347dbd1b9d5838593757f97",
+  "exports": 375,
+  "previous_types_preserved": 369,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.aligned_cdm_screen",
+    "CMBLean.aligned_cdm_mode",
+    "CMBLean.aligned_cdm_mode_test",
+    "CMBLean.aligned_cdm_coefficient",
+    "CMBLean.aligned_cdm_preserving_identity",
+    "CMBLean.aligned_cdm_preserving_limit"
+  ],
+  "contract": "T16",
+  "decision": "Equation (80) and the projected rank-preserving term (85) certified for target ℓ≥4. The scalar identity (85) holds for ℓ≥2 and the coefficient tends to 1/4. T16 remains open.",
+  "anchors": [
+    "(7), (24), (26), (78)–(80), (85)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "Aligned CDM angular derivative per unit shear, with a unit axis and unit sky direction. Independent incoming amplitudes at ℓ+2, ℓ−2 and ℓ share an arbitrary rank-ℓ PSTF test.",
+  "independent_check": "63 exact normalized Legendre projections, target ℓ=4 through 10 and incoming ranks ℓ−4 through ℓ+4, including off-channel zeros.",
+  "outstanding": "β normalization (81), stencil and finite-rank residual comparison (82)–(84), including the scaled limit."
+}

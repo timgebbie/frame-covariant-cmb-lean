@@ -1,3 +1,12 @@
+# Aligned CDM shear at v1.3.55
+
+1. **Statement.** For each target rank ℓ≥4, the aligned CDM shear couples the incoming ℓ+2, ℓ−2 and ℓ amplitudes to the same normalized rank-ℓ PSTF test. Per unit shear, their coefficients are (ℓ+1)²(ℓ+2)²(ℓ+3)/[(2ℓ+1)(2ℓ+3)²(2ℓ+5)], −(ℓ−2) and ℓ(ℓ+1)/[(2ℓ−1)(2ℓ+3)], respectively. The last coefficient tends to 1/4. [Lean proof](CMBLean/AlignedCDM.lean)
+2. **Hypotheses.** The alignment axis and sky direction are unit vectors in the three-dimensional rest space. The projected result allows three independent amplitudes and an arbitrary rank-ℓ PSTF test tensor.
+3. **Derivation.** The projected rank-two axis tensor sends e to μk−e/3, with μ the inner product of k and e. Screening removes the component along e. Multiplication of the aligned acceleration derivative by μ and use of the recurrence on both outgoing modes give the three CDM channels.
+4. **Normalization and ranks.** The angular derivative uses weights (0,1). Orthogonality eliminates unequal ranks under the normalized sphere test. Eq. (80) supplies the two shifted coefficients at ℓ≥4. The finite identity in (85) holds for ℓ≥2, and its limit is taken through natural ranks.
+5. **Independent check.** Exact integration of the plain-PSTF Legendre modes against the screened derivative μ(1−μ²)∂μ reproduced the coefficients for targets 4 through 10 and inputs ℓ−4 through ℓ+4, including every off-channel zero. All 63 comparisons passed.
+6. **Evidence and scope.** The pinned build checked 375 exports, including six new theorems. All 369 earlier printed types and transitive axiom sets match v1.3.54. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-cdm/verification.json) The β normalization (81) and the stencil and residuals (82)–(84) remain open. [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/47479398449)
+
 # Aligned Newtonian angular term at v1.3.54
 
 1. **Statement.** At every target rank ℓ≥2, Eq. (79) gives the Newtonian-threading angular term per unit acceleration. The incoming ℓ+1 amplitude has coefficient (ℓ+1)²(ℓ+2)/[(2ℓ+1)(2ℓ+3)], and the ℓ−1 amplitude has coefficient −(ℓ−1). Both multiply the same normalized pairing with an arbitrary rank-ℓ PSTF test tensor. [Lean proof](CMBLean/AlignedNewtonian.lean)

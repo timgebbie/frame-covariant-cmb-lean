@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.54
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.55
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T05 are certified. The other 15 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
@@ -123,6 +123,8 @@ Anchors: (78)–(85). Under A=A k̂, σ=σ PSTF(k̂⊗k̂), τₙ=τₙPSTF(k̂�
 **Progress at v1.3.53.** Equation (78) holds for every positive rank m and any two unit rest-space directions. Contracting the aligned PSTF tensor with the sky tensor gives Λ₀=1 and Λ₁=μ. The coefficient of Λₘ₋₁ is m²/(4m²−1), giving Λ₂=μ²−1/3 at m=1. [Lean proof](CMBLean/AlignedRecurrence.lean) The raised term follows by adjointness of projected insertion and contraction against the rank-(m+1) sky tensor. The lowered term combines m/(2m+1) from (27) and m/(2m−1) from (7). [Verification](evidence/aligned-recurrence/verification.json)
 
 **Progress at v1.3.54.** At every target rank ℓ≥2, Eq. (79) gives the Newtonian-threading angular term per unit acceleration. The incoming ℓ+1 amplitude has coefficient (ℓ+1)²(ℓ+2)/[(2ℓ+1)(2ℓ+3)], and the ℓ−1 amplitude has coefficient −(ℓ−1). Both multiply the same normalized pairing with an arbitrary rank-ℓ PSTF test tensor. [Lean proof](CMBLean/AlignedNewtonian.lean) [Verification](evidence/aligned-newtonian/verification.json)
+
+**Progress at v1.3.55.** For each target rank ℓ≥4, the aligned CDM shear couples the incoming ℓ+2, ℓ−2 and ℓ amplitudes to the same normalized rank-ℓ PSTF test. Per unit shear, their coefficients are (ℓ+1)²(ℓ+2)²(ℓ+3)/[(2ℓ+1)(2ℓ+3)²(2ℓ+5)], −(ℓ−2) and ℓ(ℓ+1)/[(2ℓ−1)(2ℓ+3)], respectively. The last coefficient tends to 1/4. [Lean proof](CMBLean/AlignedCDM.lean) The scalar identity (85) holds for ℓ≥2. Equations (81)–(84) remain open. [Verification](evidence/aligned-cdm/verification.json)
 
 ## T17 — cubic cancellation and quartic scaling
 
