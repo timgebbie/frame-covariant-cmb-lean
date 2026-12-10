@@ -6454,9 +6454,9 @@
     "explicit_hypotheses": "Real argument ℓ≥4, including all physical natural target ranks in the common stencil domain.",
     "definition_restrictions": "Residuals are differences of the shifted coefficients of (81). The central CDM coefficient is the separately derived (85).",
     "normalisation_bridge": "The common sequence for the two aligned stencils is fℓ=βℓτℓ.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48539976220",
+    "axiom_report": "evidence/aligned-residual/axioms.json",
     "coverage_limits": "Coefficient comparison only. A derivative approximation needs control of sequence differences; fixed-endpoint covariance is a separate contract."
   },
   {
@@ -6471,9 +6471,9 @@
     "explicit_hypotheses": "Real argument ℓ≥4, including all physical natural target ranks in the common stencil domain.",
     "definition_restrictions": "Residuals are differences of the shifted coefficients of (81). The central CDM coefficient is the separately derived (85).",
     "normalisation_bridge": "The common sequence for the two aligned stencils is fℓ=βℓτℓ.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48539976220",
+    "axiom_report": "evidence/aligned-residual/axioms.json",
     "coverage_limits": "Coefficient comparison only. A derivative approximation needs control of sequence differences; fixed-endpoint covariance is a separate contract."
   },
   {
@@ -6488,9 +6488,9 @@
     "explicit_hypotheses": "Real argument ℓ≥4, including all physical natural target ranks in the common stencil domain.",
     "definition_restrictions": "Residuals are differences of the shifted coefficients of (81). The central CDM coefficient is the separately derived (85).",
     "normalisation_bridge": "The common sequence for the two aligned stencils is fℓ=βℓτℓ.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48539976220",
+    "axiom_report": "evidence/aligned-residual/axioms.json",
     "coverage_limits": "Coefficient comparison only. A derivative approximation needs control of sequence differences; fixed-endpoint covariance is a separate contract."
   },
   {
@@ -6505,9 +6505,9 @@
     "explicit_hypotheses": "Limit through natural multipole ranks; finite identities used eventually at ℓ≥4.",
     "definition_restrictions": "Residuals are differences of the shifted coefficients of (81). The central CDM coefficient is the separately derived (85).",
     "normalisation_bridge": "The common sequence for the two aligned stencils is fℓ=βℓτℓ.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48539976220",
+    "axiom_report": "evidence/aligned-residual/axioms.json",
     "coverage_limits": "Coefficient comparison only. A derivative approximation needs control of sequence differences; fixed-endpoint covariance is a separate contract."
   },
   {
@@ -6522,9 +6522,9 @@
     "explicit_hypotheses": "Limit through natural multipole ranks; finite identities used eventually at ℓ≥4.",
     "definition_restrictions": "Residuals are differences of the shifted coefficients of (81). The central CDM coefficient is the separately derived (85).",
     "normalisation_bridge": "The common sequence for the two aligned stencils is fℓ=βℓτℓ.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48539976220",
+    "axiom_report": "evidence/aligned-residual/axioms.json",
     "coverage_limits": "Coefficient comparison only. A derivative approximation needs control of sequence differences; fixed-endpoint covariance is a separate contract."
   }
 ]

@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.57 — Aligned finite-difference stencils
+Version: v1.3.58 — Aligned residuals and C1 coverage
 
 Formal verification code and evidence for:
 
@@ -12,20 +12,26 @@ Formal verification code and evidence for:
 
 ## Current situation
 
-For a common target ℓ≥4, Eq. (82) splits each aligned stencil into a centred first difference, a central amplitude and a centred second difference. The coefficient of the second difference is (c₊−c₋)/2. The CDM term (85) remains a separate multiple of fℓ. For stencil widths two and four, respectively, width times the first-difference weight divided by ℓ tends to one in both threadings. [Lean proof](CMBLean/AlignedStencil.lean)
+For common target ranks ℓ≥4, the shifted Newtonian residual in (83) tends to 1 and the shifted CDM residual in (84) tends to 3/4. The CDM preserving term (85) supplies the remaining 1/4. At finite rank the signed coefficient difference is
 
-The pinned build checked 379 exports. All 377 earlier printed types and transitive axiom sets match v1.3.56. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-stencil/verification.json)
+$$
+R_N-R_C-P_\ell = \frac{-4(2\ell^2+2\ell-3)}{(2\ell-3)(2\ell-1)(2\ell+3)(2\ell+5)}.
+$$
+
+Multiplication by ℓ² gives the limit −1/2. [Lean proof](CMBLean/AlignedResidual.lean)
+
+The pinned build checked 384 exports. All 379 earlier printed types and transitive axiom sets match v1.3.57. T00–T05 and T16 cover C1 under their stated hypotheses. Seven primary claims remain open. [Verification](evidence/aligned-residual/verification.json)
 
 ## Future situation
 
-Evaluate c₊−c₋ at finite rank in each threading for (83) and (84). Subtract the CDM preserving coefficient (85) from their difference and prove that ℓ² times the result tends to −1/2. Using either first difference to approximate a derivative also requires bounds on the sequence across its stencil. [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual)
+Begin T06 with a future null momentum at one event and two future unit observers related by a subluminal boost. Derive the second observer’s positive photon energy and unit spatial direction, reconstruct the same momentum, then differentiate at zero tilt for (D1)–(D2). [T06 contract](CONTRACTS.md#t06--exact-photon-frame-map)
 
 ## Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 certifies (78)–(82) and (85). The residual comparison remains open. |
-| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), and the stencil split and width limits (82). The fixed-endpoint claim remains open. |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 completes (78)–(85), including the finite-rank comparison. Together these groups certify C1 in their stated domains. |
+| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). The fixed-endpoint claim remains open. |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
@@ -37,7 +43,7 @@ Evaluate c₊−c₋ at finite rank in each threading for (83) and (84). Subtrac
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** applies to a completed group within its hypotheses (T00–T05). **Partial** marks a claim with a relevant compiled result (C1, C2, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C3, C4, C5 and C7). All eight full claims remain open. [Verification](evidence/aligned-stencil/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T05 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1). **Partial** marks a claim with a relevant compiled result (C2, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C3, C4, C5 and C7). Seven primary claims remain open. [Verification](evidence/aligned-residual/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -60,13 +66,15 @@ flowchart TD
     C2 --> C8
     classDef partial stroke:#2563eb,stroke-width:2px
     classDef openClaim stroke:#888,stroke-dasharray:4 3
-    class C1,C2,C6,C8 partial
+    classDef certified stroke:#18713c,stroke-width:4px
+    class C1 certified
+    class C2,C6,C8 partial
     class C3,C4,C5,C7 openClaim
 ```
 
-*Arrows connect physical questions. Solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
+*Arrows connect physical questions. The heavy solid outline marks C1 as certified. Thin solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
 
-### C1 — One angular operator, multiple rank couplings · PARTIAL
+### C1 — One angular operator, multiple rank couplings · CERTIFIED
 
 **Physics.** Acceleration, shear and rotation act through the same direction-space derivative of the brightness. The redshift coefficients remain bounded; the leading angular couplings can grow with multipole rank.
 
@@ -85,9 +93,9 @@ $$
 | Shear | $\ell-2,\ \ell+2,\ \ell$ | $1,\ -1/4,\ 0$ |
 | Rotation | $\ell$ | $-1$ |
 
-**Proved — T00–T05 certified.** Differentiate the photon energy and direction along a null ray; integrate over energy with the endpoint and domination assumptions. Identify PSTF tensors with homogeneous harmonic polynomials, differentiate their sphere restriction, and project the four angular reductions against arbitrary PSTF test modes. The six Table I rows, redshift bounds and signed limits follow for $\ell\ge4$. The top-rank shear coefficient is $+(\ell+2)$ on the LHS and $-(\ell+2)$ on the RHS. The infinite-sky derivative requires the stated convergence hypotheses. For aligned data, T16 establishes (78)–(81) and (85), the exact split (82), and its width-normalized first-difference limits.
+**Proved — T00–T05 and T16 certified.** Differentiate the photon energy and direction along a null ray; integrate over energy with the endpoint and domination assumptions. Identify PSTF tensors with homogeneous harmonic polynomials, differentiate their sphere restriction, and project the four angular reductions against arbitrary PSTF test modes. The six Table I rows, redshift bounds and signed limits follow for $\ell\ge4$. The top-rank shear coefficient is $+(\ell+2)$ on the LHS and $-(\ell+2)$ on the RHS. The infinite-sky derivative requires the stated convergence hypotheses. For aligned data, T16 establishes (78)–(81) and (85), the exact split (82), and its width-normalized first-difference limits.
 
-**Remaining — T16 open.** Derive (83)–(84) and the scaled residual comparison. A derivative approximation also requires control of the multipole sequence.
+**Finite-rank comparison.** The exact residuals (83)–(85) leave a signed difference with scaled limit −1/2. Converting either centred difference to a derivative requires control of the multipole sequence across that stencil. [Lean proof](CMBLean/AlignedResidual.lean)
 
 **Paper** (1), (6)–(7), (16)–(20), (22)–(32), Table I, (78)–(85). **Lean** [`brightness_liouville`](CMBLean/BrightnessLiouville.lean#L101), [`tensor_pstf_fixed_iff_harmonic`](CMBLean/HarmonicFixedPoints.lean#L10), [`infinite_pstf_sky_screen_split`](CMBLean/InfiniteAngularSky.lean#L71), [`t03_angular_reductions`](CMBLean/AngularReductions.lean#L11), [`hierarchy_coefficient_table`](CMBLean/HierarchyTable.lean#L59), [`hierarchy_signed_limits`](CMBLean/HierarchyTable.lean#L114), [`shear_top_hierarchy_sign`](CMBLean/ShearHierarchy.lean#L126). [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual).
 
@@ -112,9 +120,9 @@ $$
 
 Here $N_\ell$ and $C_\ell$ denote the projected Newtonian and CDM angular terms per unit acceleration and shear. The four $c_\pm$ come from (81), and $P_\ell$ from (85).
 
-**Proved — T16 partial.** Derive the aligned PSTF recurrence, project the Newtonian and CDM coefficients and apply the exact norm ratios. The off-centre and central coefficients are established for the specified ranks and arbitrary multipole amplitudes (Newtonian $\ell\ge2$, CDM $\ell\ge4$). For common targets $\ell\ge4$, (82) retains the centred second difference. Its two first-difference weights, multiplied by their stencil widths and divided by $\ell$, both tend to one.
+**Proved — T16 certified.** Derive the aligned PSTF recurrence, project the Newtonian and CDM coefficients and apply the exact norm ratios. The off-centre and central coefficients are established for the specified ranks and arbitrary multipole amplitudes (Newtonian $\ell\ge2$, CDM $\ell\ge4$). For common targets $\ell\ge4$, (82) retains the centred second difference. Its two first-difference weights, multiplied by their stencil widths and divided by $\ell$, both tend to one.
 
-**Remaining — T06–T10 and T16 open.** Establish the exact photon boost and fourth-power brightness law, derive the retained moving-screen rate including the projector variation, obtain the multipole relabelling, and compose the frame maps along the same null flow with fixed endpoint observers. The finite-rank residual comparison in (83)–(84) also remains open.
+**Remaining — T06–T10 open.** Establish the exact photon boost and fourth-power brightness law, derive the retained moving-screen rate including the projector variation, obtain the multipole relabelling, and compose the frame maps along the same null flow with fixed endpoint observers.
 
 **Paper** (9), (14), (53), §VI B, (73)–(85), Appendix D. **Lean** [`aligned_lambda_recurrence`](CMBLean/AlignedRecurrence.lean#L22), [`aligned_newtonian_beta_coefficient`](CMBLean/AlignedBeta.lean#L16), [`aligned_cdm_beta_coefficient`](CMBLean/AlignedBeta.lean#L37), [`aligned_cdm_preserving_identity`](CMBLean/AlignedCDM.lean#L160). [`aligned_stencil_split`](CMBLean/AlignedStencil.lean#L15) · [`aligned_stencil_width_limits`](CMBLean/AlignedStencil.lean#L29) · [T06–T10 contracts](CONTRACTS.md#t06--exact-photon-frame-map).
 
@@ -210,11 +218,11 @@ $$
 
 ---
 
-**Verification.** The [printed types](evidence/aligned-stencil/exported-types.json) and [transitive axioms](evidence/aligned-stencil/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/aligned-residual/exported-types.json) and [transitive axioms](evidence/aligned-residual/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
-T00–T05 are certified. The other 15 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
+T00–T05 and T16 are certified. The other 14 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -234,19 +242,19 @@ T00–T05 are certified. The other 15 groups remain open. This table gives princ
 | T13 | C3 | 63; 64; 65; 66; 67 | Contract specified; proof open |
 | T14 | C4 | 54; 55; 56; 68; 69; 87 | Contract specified; proof open |
 | T15 | C3 C4 | 52; 62; F | Contract specified; proof open |
-| T16 | C1 C2 | 78–85 | (78)–(82) and (85) certified in their stated rank ranges. (83)–(84) remain open. [Verification](evidence/aligned-stencil/verification.json) |
+| T16 | C1 C2 | 78–85 | Certified for (78)–(85) in their stated rank ranges. [Verification](evidence/aligned-residual/verification.json) |
 | T17 | C6 | 88; VII | Contract specified; proof open |
 | T18 | C6 | 90; 91; C1; C2; C3; C4 | Finite quartic algebra compiled; circle/statistical/analytic bridges open |
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/aligned-stencil/exported-types.json) and [transitive axioms](evidence/aligned-stencil/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/aligned-residual/exported-types.json) and [transitive axioms](evidence/aligned-residual/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
 The immutable v1.1.6 manuscript archive has SHA-256 `bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f`. The proofs retain its strict 1+3 formulation. [Historical forecasts](PROJECT-FORECAST.md) are planning estimates, not evidence of proof completion.
 
-A kernel-checked theorem certifies its formal statement under its recorded hypotheses. It does not by itself establish that the definitions represent the manuscript's intended physics. The theorem map and historical six-part audits record that separate fidelity obligation. No complete primary claim is certified at this checkpoint, and the numerical cosmology implementation is outside scope.
+A kernel-checked theorem certifies its formal statement under its recorded hypotheses. It does not by itself establish that the definitions represent the manuscript's intended physics. The theorem map and historical six-part audits record that separate fidelity obligation. C1 is certified within the recorded physical, rank and convergence hypotheses. The numerical cosmology implementation is outside scope.
 
 ## Repository structure
 

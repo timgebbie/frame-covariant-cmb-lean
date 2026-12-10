@@ -1,0 +1,31 @@
+{
+  "tested_commit": "8cbbe4c44581619bd2a35b29e699faf9cceb58f7",
+  "actions_run": 48539976220,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48539976220",
+  "artifact_id": 16403501313,
+  "artifact_digest": "sha256:7febf01fbad8c538e0b5e962d3a9f5c435ee20f365852c96c630d1aac90df69e",
+  "exports": 384,
+  "previous_types_preserved": 379,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.aligned_newtonian_residual",
+    "CMBLean.aligned_cdm_residual",
+    "CMBLean.aligned_residual_difference",
+    "CMBLean.aligned_residual_limits",
+    "CMBLean.aligned_scaled_residual_limit"
+  ],
+  "contract": "T16",
+  "decision": "Certified for (78)–(85) under the stated rank and alignment hypotheses. T00–T05 and T16 together cover C1.",
+  "anchors": [
+    "(81)–(85)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "Residual coefficients of the beta-normalized aligned Newtonian and CDM stencils. Exact identities on real ℓ≥4 and limits through natural ranks. The fixed-endpoint observation law remains open under C2.",
+  "independent_check": "Symbolic rational simplification and limits using the coefficients of (81) and the independent preserving term (85). At ℓ=4, the signed discrepancy is −148/5005.",
+  "outstanding": "T06–T10 for C2. Approximating a stencil acting on a sequence by a derivative requires additional finite-difference bounds."
+}

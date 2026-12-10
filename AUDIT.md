@@ -1,3 +1,18 @@
+# Aligned residuals and C1 coverage at v1.3.58
+
+1. **Statement.** For common target ranks ℓ≥4, the shifted Newtonian residual in (83) tends to 1 and the shifted CDM residual in (84) tends to 3/4. The CDM preserving term (85) supplies the remaining 1/4. At finite rank the signed coefficient difference is
+
+$$
+R_N-R_C-P_\ell = \frac{-4(2\ell^2+2\ell-3)}{(2\ell-3)(2\ell-1)(2\ell+3)(2\ell+5)}.
+$$
+
+Multiplication by ℓ² gives the limit −1/2. [Lean proof](CMBLean/AlignedResidual.lean)
+2. **Finite-rank derivation.** The proof subtracts the lower weight from the upper weight of each stencil in (81) and uses the positive denominator factors on ℓ≥4. Equation (84) includes the two shifted CDM channels. The separately proved coefficient (85) enters the CDM total once.
+3. **Large-rank limits.** Partial fraction expansion reduces each remainder to affine reciprocal terms that vanish at large natural rank. The two residuals tend to 1 and 3/4, the preserving coefficient tends to 1/4, and the scaled difference tends to −1/2.
+4. **Independent check.** Symbolic simplification of the coefficients reproduced (83), (84), the exact discrepancy and its scaled limit. At the common lower endpoint ℓ=4 the signed difference is −148/5005.
+5. **Claim coverage.** T00 supplies the local null-ray and bolometric transport bridge under its chart and integration hypotheses. T01–T03 supply the PSTF basis, angular derivative and pointwise reductions. T04–T05 supply the six Table I projections and shear sign for ℓ≥4. T16 supplies the aligned coefficient comparison (78)–(85). These cover C1 as defined in the [claim index](claim-coverage.csv). A derivative approximation to a particular sequence requires additional regularity. Fixed-endpoint covariance remains open in T06–T10.
+6. **Build and provenance.** The pinned build checked 384 exports. All 379 earlier printed types and transitive axiom sets match v1.3.57. T00–T05 and T16 cover C1 under their stated hypotheses. Seven primary claims remain open. [Verification](evidence/aligned-residual/verification.json) The frozen archive and TeX hashes, 146 source labels and 101 numbered equations were verified. [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48539976220)
+
 # Aligned finite-difference stencils at v1.3.57
 
 1. **Statement.** For a common target ℓ≥4, Eq. (82) splits each aligned stencil into a centred first difference, a central amplitude and a centred second difference. The coefficient of the second difference is (c₊−c₋)/2. The CDM term (85) remains a separate multiple of fℓ. For stencil widths two and four, respectively, width times the first-difference weight divided by ℓ tends to one in both threadings. [Lean proof](CMBLean/AlignedStencil.lean)
