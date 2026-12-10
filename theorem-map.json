@@ -6539,9 +6539,9 @@
     "explicit_hypotheses": "Symmetric bilinear metric, unit timelike u, spatial v and g(v,v)<1.",
     "definition_restrictions": "Pointwise at one event in signature (−,+,+,+). The topology of the tangent space is separate from the metric pairing.",
     "normalisation_bridge": "Uses photonEnergy = −g(p,u), photonDirection = p/E−u and the positive inverse square root for γ on the subluminal domain.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48573274859",
+    "axiom_report": "evidence/photon-boost/axioms.json",
     "coverage_limits": "The bolometric brightness law, moving screen, multipole relabelling and fixed-endpoint transport belong to T07–T10."
   },
   {
@@ -6556,9 +6556,9 @@
     "explicit_hypotheses": "Symmetric metric, unit timelike u, spatial e and v, and p=E(u+e). The positive subluminal physical domain is established by photon_boost_split.",
     "definition_restrictions": "Pointwise at one event in signature (−,+,+,+). The topology of the tangent space is separate from the metric pairing.",
     "normalisation_bridge": "Uses photonEnergy = −g(p,u), photonDirection = p/E−u and the positive inverse square root for γ on the subluminal domain.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48573274859",
+    "axiom_report": "evidence/photon-boost/axioms.json",
     "coverage_limits": "The bolometric brightness law, moving screen, multipole relabelling and fixed-endpoint transport belong to T07–T10."
   },
   {
@@ -6573,9 +6573,9 @@
     "explicit_hypotheses": "Symmetric metric nonnegative on the original rest space, unit timelike observer, unit spatial direction, positive original energy, subluminal spatial velocity.",
     "definition_restrictions": "Pointwise at one event in signature (−,+,+,+). The topology of the tangent space is separate from the metric pairing.",
     "normalisation_bridge": "Uses photonEnergy = −g(p,u), photonDirection = p/E−u and the positive inverse square root for γ on the subluminal domain.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48573274859",
+    "axiom_report": "evidence/photon-boost/axioms.json",
     "coverage_limits": "The bolometric brightness law, moving screen, multipole relabelling and fixed-endpoint transport belong to T07–T10."
   },
   {
@@ -6590,9 +6590,9 @@
     "explicit_hypotheses": "Symmetric metric, unit timelike observer, spatial initial direction and velocity w, positive energy, and p=E(u+e).",
     "definition_restrictions": "Pointwise at one event in signature (−,+,+,+). The topology of the tangent space is separate from the metric pairing.",
     "normalisation_bridge": "Uses photonEnergy = −g(p,u), photonDirection = p/E−u and the positive inverse square root for γ on the subluminal domain.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48573274859",
+    "axiom_report": "evidence/photon-boost/axioms.json",
     "coverage_limits": "The bolometric brightness law, moving screen, multipole relabelling and fixed-endpoint transport belong to T07–T10."
   }
 ]

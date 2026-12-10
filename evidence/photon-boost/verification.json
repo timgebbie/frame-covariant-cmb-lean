@@ -1,0 +1,31 @@
+{
+  "tested_commit": "383324b1a1400f7fc18ee5ccc99aa73ea1c45a41",
+  "actions_run": 48573274859,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48573274859",
+  "artifact_id": 16417903793,
+  "artifact_digest": "sha256:bfc6076d6ddf9bc9e59dcd31008495813d92382fde4e4af41ed56fa258e283fa",
+  "exports": 388,
+  "previous_types_preserved": 384,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.boosted_observer_unit",
+    "CMBLean.boosted_photon_energy",
+    "CMBLean.photon_boost_split",
+    "CMBLean.photon_boost_first_variation"
+  ],
+  "contract": "T06",
+  "decision": "Certified for the finite photon frame map and both zero-tilt corollaries. C2 remains open.",
+  "anchors": [
+    "§VI B",
+    "(D1), (D2)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "One event, positive original energy, unit timelike observer, spatial unit direction and subluminal spatial tilt. The metric is nonnegative on the observer's rest space. Derivatives follow the curve v(t)=tw at zero.",
+  "independent_check": "Twenty exact Minkowski configurations, including zero, parallel, antiparallel, transverse, oblique and near-light-speed boosts. Verified finite energy, orthogonality, normalization, reconstruction and both derivatives.",
+  "outstanding": "T07 brightness boost, T08 moving screen, T09 multipole relabelling, T10 fixed-endpoint receiver sky."
+}

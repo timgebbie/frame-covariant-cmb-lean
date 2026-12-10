@@ -1,3 +1,12 @@
+# Pointwise photon frame map at v1.4.0
+
+1. **Statement.** At one event, a subluminal spatial tilt gives a future unit observer ũ = γ(u+v). The photon has measured energy Ẽ = γE(1−v·e) > 0 and unit spatial direction ẽ = p/Ẽ−ũ. Both observers reconstruct the same null momentum. Along v(t)=tw, the derivatives at zero tilt are −E(w·e) and −w+(w·e)(u+e), as in (D1)–(D2). [Lean proof](CMBLean/PhotonBoost.lean)
+2. **Metric and domain.** At the event the spacetime pairing is a symmetric continuous bilinear form with signature convention (−,+,+,+). The finite split assumes a unit timelike u, nonnegativity on its spatial complement, spatial unit e, positive E and subluminal spatial v. Normalization of the boosted observer follows from γ²(1−v²)=1. Its negative pairing with u fixes its time orientation.
+3. **Energy and direction.** The energy comes from the metric contraction −g(p,ũ). Applying rest-space nonnegativity to v−e gives v·e<1. The incoming decomposition makes p null. The existing photon_direction_split then proves orthogonality, unit length and exact reconstruction in the second frame.
+4. **First variation.** Along v(t)=tw, γ has zero derivative at t=0. Differentiate the measured energy and p/Ẽ−ũ at fixed p. The full spacetime direction variation includes the (w·e)u component required by the change of rest space.
+5. **Independent check.** Twenty exact Minkowski configurations covered zero, parallel, antiparallel, transverse and oblique boosts, including speed 99/100. The finite contractions, normalization, positive energy, reconstruction and both zero-tilt derivatives matched. The frozen archive and TeX hashes, 146 labels and 101 numbered equations passed intake verification.
+6. **Coverage.** The pinned build checked 388 exports. All 384 earlier printed types and transitive axiom sets match v1.3.58. T06 is certified for the pointwise photon map. C2 remains open for T07–T10. [Verification](evidence/photon-boost/verification.json) The fourth-power brightness law, moving-screen variation, multipole relabelling and fixed-endpoint transport remain in T07–T10. [Pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48573274859)
+
 # Aligned residuals and C1 coverage at v1.3.58
 
 1. **Statement.** For common target ranks ℓ≥4, the shifted Newtonian residual in (83) tends to 1 and the shifted CDM residual in (84) tends to 3/4. The CDM preserving term (85) supplies the remaining 1/4. At finite rank the signed coefficient difference is

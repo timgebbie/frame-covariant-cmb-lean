@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.58
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.4.0
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T05 and T16 are certified. The other 14 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T06 and T16 are certified. The other 13 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -79,6 +79,8 @@ Anchors: (16), (22), Table I row 3. For ℓ≥4 and arbitrary rank-(ℓ−2) PST
 ## T06 — exact photon frame map
 
 Anchors: §VI B (around (73)); (D1)–(D2) for the first-order corollary. In one Lorentzian tangent space let u future unit timelike, e spatial unit, E>0, v spatial with |v|²<1, γ=(1−|v|²)^(−1/2). Set ũ=γ(u+v), p=E(u+e), Ẽ=−g(p,ũ), ẽ=p/Ẽ−ũ. Prove Ẽ=γE(1−v·e)>0, g(ẽ,ũ)=0, g(ẽ,ẽ)=1, and reconstruction p=Ẽ(ũ+ẽ). For v(t)=tw, take derivatives at t=0 to obtain dẼ/dt=−Ew·e and dẽ/dt=−w+(w·e)(u+e). (D1) and (D2) are first-order formulas, not the exact finite map. No geodesic assumption is needed for this pointwise group.
+
+**Certified at v1.4.0.** At one event, a subluminal spatial tilt gives a future unit observer ũ = γ(u+v). The photon has measured energy Ẽ = γE(1−v·e) > 0 and unit spatial direction ẽ = p/Ẽ−ũ. Both observers reconstruct the same null momentum. Along v(t)=tw, the derivatives at zero tilt are −E(w·e) and −w+(w·e)(u+e), as in (D1)–(D2). [Lean proof](CMBLean/PhotonBoost.lean) The time orientation is tested by negative pairing with u. The subluminal bound and the nonnegative rest metric imply a strictly positive Doppler factor for every unit photon direction. [Verification](evidence/photon-boost/verification.json)
 
 ## T07 — fourth-power brightness boost
 
