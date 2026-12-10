@@ -28,8 +28,9 @@ theorem aligned_newtonian_beta_coefficient (b : OrthonormalBasis (Fin 3) ℝ V) 
   -- Express both sides in the norm at ℓ−1 using the tensor norm recurrence (6).
   rw [angular_norm_sq_succ b (n+2) k hk, angular_norm_sq_succ b (n+1) k hk]
   unfold alignedNewtonianPlus alignedNewtonianMinus
+  rw [show 2*((n:ℝ)+2)-1 = 2*(n:ℝ)+3 by ring]
   push_cast
-  field_simp (disch := first | positivity | linarith [Nat.cast_nonneg (α := ℝ) n]) <;> ring
+  field_simp (disch := positivity) <;> ring
 
 /-- CDM line of (81), together with the independent same-rank term (85).
 All three amplitudes are entries of an arbitrary multipole sequence. -/
@@ -55,14 +56,16 @@ theorem aligned_cdm_beta_coefficient (b : OrthonormalBasis (Fin 3) ℝ V) (n : �
     rw [angular_norm_sq_succ b (n+5) k hk, angular_norm_sq_succ b (n+4) k hk]
     unfold alignedCDMPlus
     push_cast
-    field_simp (disch := first | positivity | linarith [Nat.cast_nonneg (α := ℝ) n]) <;> ring
+    field_simp (disch := positivity) <;> ring
   have lower : angularNormSq b (n+4) k * (l-2) =
       alignedCDMMinus l * angularNormSq b (n+2) k := by
     dsimp only [l]
     rw [angular_norm_sq_succ b (n+3) k hk, angular_norm_sq_succ b (n+2) k hk]
     unfold alignedCDMMinus
+    rw [show 2*((n:ℝ)+4)-1 = 2*(n:ℝ)+7 by ring,
+      show 2*((n:ℝ)+4)-3 = 2*(n:ℝ)+5 by ring]
     push_cast
-    field_simp (disch := first | positivity | linarith [Nat.cast_nonneg (α := ℝ) n]) <;> ring
+    field_simp (disch := positivity) <;> ring
   dsimp only [l] at upper lower
   linear_combination (τ (n+6)) * upper - (τ (n+2)) * lower
 
