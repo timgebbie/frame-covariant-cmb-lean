@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.3.56 — β-normalized aligned coefficients
+Version: v1.3.57 — Aligned finite-difference stencils
 
 Formal verification code and evidence for:
 
@@ -8,24 +8,24 @@ Formal verification code and evidence for:
 > [arXiv:astro-ph/9912072v4](https://arxiv.org/abs/astro-ph/9912072v4).
 > Frozen manuscript baseline: `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`.
 
-[Resume on main](V1.3-NEXT.md) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](SOURCE-RECOVERY.md) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
+[Resume on main](V1.3-NEXT.md) · [Physics and proofs](#from-the-physics-to-the-formal-proofs) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](SOURCE-RECOVERY.md) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
 
 ## Current situation
 
-Equation (81) holds for an arbitrary multipole sequence, with fℓ = βℓ τℓ and βℓ the squared norm of the angular PSTF tensor. In the Newtonian threading the projected terms involve fℓ₊₁ and fℓ₋₁ for ℓ≥2. In the CDM threading they involve fℓ₊₂ and fℓ₋₂ for ℓ≥4, with the central coefficient (85) multiplying fℓ. [Lean proof](CMBLean/AlignedBeta.lean)
+For a common target ℓ≥4, Eq. (82) splits each aligned stencil into a centred first difference, a central amplitude and a centred second difference. The coefficient of the second difference is (c₊−c₋)/2. The CDM term (85) remains a separate multiple of fℓ. For stencil widths two and four, respectively, width times the first-difference weight divided by ℓ tends to one in both threadings. [Lean proof](CMBLean/AlignedStencil.lean)
 
-The pinned build checked 377 exports. All 375 earlier printed types and transitive axiom sets match v1.3.55. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-beta/verification.json)
+The pinned build checked 379 exports. All 377 earlier printed types and transitive axiom sets match v1.3.56. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-stencil/verification.json)
 
 ## Future situation
 
-Use the four coefficients of (81) to split each stencil in (82), retaining its centred second difference. Derive the finite-rank residuals (83) and (84) and the scaled limit for their difference after subtracting (85). A derivative approximation also requires control of the multipole sequence across the stencil. [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual)
+Evaluate c₊−c₋ at finite rank in each threading for (83) and (84). Subtract the CDM preserving coefficient (85) from their difference and prove that ℓ² times the result tends to −1/2. Using either first difference to approximate a derivative also requires bounds on the sequence across its stencil. [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual)
 
-### Eight primary claims
+## Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 certifies (78)–(81) and (85). The stencil and residual comparison remain open. |
-| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, together with their β normalization (81). The fixed-endpoint claim remains open. |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 certifies (78)–(82) and (85). The residual comparison remains open. |
+| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), and the stencil split and width limits (82). The fixed-endpoint claim remains open. |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
@@ -33,7 +33,186 @@ Use the four coefficients of (81) to split each stencil in (82), retaining its c
 | C7 | Independent homogeneous-remapping ensemble variance | T19 | Specified; proof open |
 | C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | T03 certifies the angular algebra for general STF shear and rotation. The physical reuse claim is open. |
 
-### Full certificate-group map
+## From the physics to the formal proofs
+
+Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
+
+The [current proof status](#current-situation) gives the checked export count. **Certified** applies to a completed group within its hypotheses (T00–T05). **Partial** marks a claim with a relevant compiled result (C1, C2, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C3, C4, C5 and C7). All eight full claims remain open. [Verification](evidence/aligned-stencil/verification.json) · [Certificate groups](#full-certificate-group-map)
+
+```mermaid
+flowchart TD
+    C1["C1 · Angular operator"]
+    C2["C2 · Frame covariance"]
+    C3["C3 · Scalar bending"]
+    C4["C4 · Source efficiency"]
+    C5["C5 · Enhanced terms"]
+    C6["C6 · Quartic power"]
+    C7["C7 · Ensemble variance"]
+    C8["C8 · Tensor shear"]
+    C1 --> C2
+    C1 --> C3
+    C3 --> C4
+    C2 --> C5
+    C4 --> C5
+    C4 --> C6
+    C4 --> C7
+    C1 --> C8
+    C2 --> C8
+    classDef partial stroke:#2563eb,stroke-width:2px
+    classDef openClaim stroke:#888,stroke-dasharray:4 3
+    class C1,C2,C6,C8 partial
+    class C3,C4,C5,C7 openClaim
+```
+
+*Arrows connect physical questions. Solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
+
+### C1 — One angular operator, multiple rank couplings · PARTIAL
+
+**Physics.** Acceleration, shear and rotation act through the same direction-space derivative of the brightness. The redshift coefficients remain bounded; the leading angular couplings can grow with multipole rank.
+
+$$
+\begin{aligned}
+K^a&=A^a+\sigma^a{}_be^b+\varepsilon^a{}_{bc}e^b\omega^c,\\
+K_\perp^a&=(h^a{}_b-e^ae_b)K^b,\\
+\dot\Pi+e^a D_a\Pi&=-4(\Theta/3+A_ae^a+\sigma_{ab}e^ae^b)\Pi
+ +K_\perp^a\partial_{e^a}\Pi+C[\Pi].
+\end{aligned}
+$$
+
+| Coupling | Incoming ranks at target $\ell$ | Signed LHS coefficient / $\ell$ in the limit |
+|---|---|---|
+| Acceleration | $\ell-1,\ \ell+1$ | $1,\ -1/2$ |
+| Shear | $\ell-2,\ \ell+2,\ \ell$ | $1,\ -1/4,\ 0$ |
+| Rotation | $\ell$ | $-1$ |
+
+**Proved — T00–T05 certified.** Differentiate the photon energy and direction along a null ray; integrate over energy with the endpoint and domination assumptions. Identify PSTF tensors with homogeneous harmonic polynomials, differentiate their sphere restriction, and project the four angular reductions against arbitrary PSTF test modes. The six Table I rows, redshift bounds and signed limits follow for $\ell\ge4$. The top-rank shear coefficient is $+(\ell+2)$ on the LHS and $-(\ell+2)$ on the RHS. The infinite-sky derivative requires the stated convergence hypotheses. For aligned data, T16 establishes (78)–(81) and (85), the exact split (82), and its width-normalized first-difference limits.
+
+**Remaining — T16 open.** Derive (83)–(84) and the scaled residual comparison. A derivative approximation also requires control of the multipole sequence.
+
+**Paper** (1), (6)–(7), (16)–(20), (22)–(32), Table I, (78)–(85). **Lean** [`brightness_liouville`](CMBLean/BrightnessLiouville.lean#L101), [`tensor_pstf_fixed_iff_harmonic`](CMBLean/HarmonicFixedPoints.lean#L10), [`infinite_pstf_sky_screen_split`](CMBLean/InfiniteAngularSky.lean#L71), [`t03_angular_reductions`](CMBLean/AngularReductions.lean#L11), [`hierarchy_coefficient_table`](CMBLean/HierarchyTable.lean#L59), [`hierarchy_signed_limits`](CMBLean/HierarchyTable.lean#L114), [`shear_top_hierarchy_sign`](CMBLean/ShearHierarchy.lean#L126). [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual).
+
+### C2 — Different threadings, the same fixed-endpoint sky · PARTIAL
+
+**Physics.** Newtonian acceleration and CDM shear represent direction changes in different threadings. Equation (9) gives the retained first-order rate shift. The comparison holds the physical emitter and receiver fixed and expresses the sky in the same receiver frame.
+
+$$
+\widetilde K_\perp^a-K_\perp^a\simeq
+ \left(\frac{d v^a}{dt}+Hv^a\right)_\perp \qquad (9)
+$$
+
+At the level of the aligned multipoles, with $f_\ell=\beta_\ell\tau_\ell$:
+
+$$
+\begin{aligned}
+N_\ell&=c^N_+f_{\ell+1}-c^N_-f_{\ell-1},\\
+C_\ell&=c^C_+f_{\ell+2}-c^C_-f_{\ell-2}+P_\ell f_\ell,\\
+P_\ell&=\frac{\ell(\ell+1)}{(2\ell-1)(2\ell+3)}.
+\end{aligned}
+$$
+
+Here $N_\ell$ and $C_\ell$ denote the projected Newtonian and CDM angular terms per unit acceleration and shear. The four $c_\pm$ come from (81), and $P_\ell$ from (85).
+
+**Proved — T16 partial.** Derive the aligned PSTF recurrence, project the Newtonian and CDM coefficients and apply the exact norm ratios. The off-centre and central coefficients are established for the specified ranks and arbitrary multipole amplitudes (Newtonian $\ell\ge2$, CDM $\ell\ge4$). For common targets $\ell\ge4$, (82) retains the centred second difference. Its two first-difference weights, multiplied by their stencil widths and divided by $\ell$, both tend to one.
+
+**Remaining — T06–T10 and T16 open.** Establish the exact photon boost and fourth-power brightness law, derive the retained moving-screen rate including the projector variation, obtain the multipole relabelling, and compose the frame maps along the same null flow with fixed endpoint observers. The finite-rank residual comparison in (83)–(84) also remains open.
+
+**Paper** (9), (14), (53), §VI B, (73)–(85), Appendix D. **Lean** [`aligned_lambda_recurrence`](CMBLean/AlignedRecurrence.lean#L22), [`aligned_newtonian_beta_coefficient`](CMBLean/AlignedBeta.lean#L16), [`aligned_cdm_beta_coefficient`](CMBLean/AlignedBeta.lean#L37), [`aligned_cdm_preserving_identity`](CMBLean/AlignedCDM.lean#L160). [`aligned_stencil_split`](CMBLean/AlignedStencil.lean#L15) · [`aligned_stencil_width_limits`](CMBLean/AlignedStencil.lean#L29) · [T06–T10 contracts](CONTRACTS.md#t06--exact-photon-frame-map).
+
+### C3 — Two contributions to scalar gravitational bending · OPEN
+
+**Physics.** In the weak-field scalar Newtonian threading, acceleration bends the photon direction; the perturbation of the spatial connection supplies the curvature contribution. They enter the same angular operator.
+
+$$
+\Delta e_\perp\big|_K=-\int_0^{\chi_*}\nabla_\perp\Phi_A\,d\chi,
+\qquad
+\Delta e_\perp\big|_{\rm sections}=+\int_0^{\chi_*}\nabla_\perp\Phi_C\,d\chi.
+$$
+
+**Starting point.** T01–T03 supply the angular calculus used here. The scalar connection calculation remains open.
+
+**Proof target.** Derive the conformal connection slot sum, cancel its longitudinal term through basis and coefficient scaling (70), and use the Gauss and shear relations to identify $\Phi_C=\Phi_H$ on a domain with injective PSTF Hessian (e.g. nonzero flat Fourier modes). The point-mass, straight-ray check gives $2GM/b$ per contribution and $4GM/b$ in total when $\Phi_H=-\Phi_A$ and $c=1$.
+
+**Paper** (52), (57)–(67), (70), Appendix F. **Lean targets** [T11](CONTRACTS.md#t11--conformal-spatial-connection), [T12](CONTRACTS.md#t12--conformal-normalisation-cancellation), [T13](CONTRACTS.md#t13--scalar-curvature-potential), [T15](CONTRACTS.md#t15--point-mass-normalisation). 
+
+### C4 — The source-distance lensing efficiency · OPEN
+
+**Physics.** The direction derivative contains a transverse displacement of the emitting surface as well as an intrinsic emission-direction term. The displacement weights a foreground deflection by its distance from the particular source.
+
+$$
+\psi(\boldsymbol\theta)=-\int_0^{\chi_*}d\chi\,
+\frac{\chi_*-\chi}{\chi_*\chi}(\Phi_A-\Phi_H)
+(\chi\boldsymbol\theta,\eta_0-\chi).
+$$
+
+**Proof target.** Integrate the accumulated angular deflection, exchange the triangular integrals and apply the tangent chain rule to the emitted sky, keeping its intrinsic angular derivative and endpoint term. Identify the combined scalar gradient at Born order; for distributed sources use their individual distances and justify the integrals.
+
+**Paper** (54)–(56), (68)–(69), (87), Appendix F. **Lean targets** [T14](CONTRACTS.md#t14--line-of-sight-efficiency), [T15](CONTRACTS.md#t15--point-mass-normalisation).
+
+### C5 — Which terms are angularly enhanced? · OPEN
+
+**Physics.** At retained almost-FLRW order, high angular rank can enhance lensing and receiver aberration. The classification is conditional on the observation map and scale assumptions, rather than an unrestricted statement about all radiation processes.
+
+$$
+\delta\tau_{\rm enhanced}\sim
+\delta x_\perp\cdot\nabla_\perp\tau+
+\delta e_{R,\perp}\cdot\partial_e\tau
+\quad\text{(schematic; signed shifts).}
+$$
+
+**Proof target.** Enumerate the nine observation-map components (transverse position 2, radial position 1, intrinsic direction 2, energy 1, transverse receiver velocity 2, longitudinal receiver velocity 1). Expand the retained bilinear terms. Under the radial-derivative bounds, background symmetries and low-rank emission hypotheses, isolate the two enhanced channels; collisions are tracked separately. The schematic expression does not assign an independent sign convention to the receiver velocity.
+
+**Paper** Tables II and IV, §V H, Appendices E and G. **Lean target** [T20](CONTRACTS.md#t20--conditional-enhanced-term-classification).
+
+### C6 — Quartic power and squeezed cancellation · PARTIAL
+
+**Physics.** The leading brightness perturbation due to lensing remapping is second order in perturbation amplitude, but its leading power correction is fourth order for an independent, centred deflection. In the paper the leading $\ell^2$ contributions cancel in the squeezed, smooth-spectrum regime, leaving a spectral-shape-dependent term.
+
+$$
+\Delta C_\ell\simeq\frac{1}{2\pi}\int dL\,L^5 C_L^\psi
+\left(C_\ell+\frac{17}{16}\ell C'_\ell+
+\frac{3}{16}\ell^2 C''_\ell\right).
+$$
+
+**Proved — T18 partial.** Expand the finite polynomial kernel and Taylor polynomial; extract the $L^4$ coefficient. Substituting the stipulated moments $M(\mu^2)=1/2$, $M(\mu^4)=3/8$ gives the bracket above. The circle moments and power-spectrum identity remain open.
+
+**Remaining — T17–T18 open.** Derive the cubic cancellation with the statistical hypotheses, the normalized circle moments and the Fourier convolution/subtraction (90). Justify interchanges, Taylor remainders and lens-spectrum tails before claiming (91) as an asymptotic result.
+
+**Paper** (88), (90)–(91), §VII, (C1)–(C4) of Appendix C (not claim IDs). **Lean** [`quartic_coefficient`](CMBLean/Quartic.lean#L15), [`quartic_moment_substitution`](CMBLean/Quartic.lean#L28). [T17](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) · [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder).
+
+### C7 — Remapping redistributes power without adding ensemble variance · OPEN
+
+**Physics.** Sampling an independent statistically homogeneous source at remapped positions preserves its one-point ensemble variance. The conservation statement concerns the one-point ensemble moment.
+
+$$
+\operatorname{Var}[T(B)]=\operatorname{Var}[T(x)]=m_2-m_1^2
+\quad\text{(contract statement; fixed }x\text{).}
+$$
+
+**Proof target.** Use the independent product probability law and spatially constant first and second source moments. Apply Tonelli/Fubini to the remapped field. With an integrable spectral representation, deduce zero integrated power change. No area-preserving or invertible remapping assumption is needed for the one-point result.
+
+**Paper** §VII, unnumbered *Power is conserved* passage. **Lean target** [T19](CONTRACTS.md#t19--ensemble-variance).
+
+### C8 — Reuse of the general angular operator for tensor shear · PARTIAL
+
+**Physics.** The shear contribution to the angular operator does not require scalar alignment. A general STF shear, including a tensor contribution, can enter it. The scalar conformal spatial-connection calculation does not supply the tensor lensing amplitude.
+
+$$
+\mathcal A_\sigma[\Pi]=
+(h^a{}_b-e^ae_b)\sigma^b{}_ce^c\,\partial_{e^a}\Pi
+\quad\text{(shear part of (19)–(20)).}
+$$
+
+**Proved — shared T03 certified.** For arbitrary STF shear in a three-dimensional rest space, derive the rank-raising, mixed and double-contraction angular identities without selecting a scalar wavevector. Scalar and dipole boundaries have separate proofs.
+
+**Remaining — T10 and T20 open.** Establish the fixed-endpoint transport and conditional physical reuse, maintaining the scalar/tensor boundary. No tensor-sector conformal connection theorem or tensor lensing amplitude is claimed.
+
+**Paper** (19)–(20), (27)–(30), §VI B, Tables II and IV, Appendix E. **Lean** [`t03_angular_reductions`](CMBLean/AngularReductions.lean#L11) · [boundary evidence](evidence/angular-reductions/verification.json) · [T10](CONTRACTS.md#t10--fixed-endpoint-frame-covariance) · [T20](CONTRACTS.md#t20--conditional-enhanced-term-classification).
+
+---
+
+**Verification.** The [printed types](evidence/aligned-stencil/exported-types.json) and [transitive axioms](evidence/aligned-stencil/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+
+## Full certificate-group map
 
 T00–T05 are certified. The other 15 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
@@ -55,13 +234,13 @@ T00–T05 are certified. The other 15 groups remain open. This table gives princ
 | T13 | C3 | 63; 64; 65; 66; 67 | Contract specified; proof open |
 | T14 | C4 | 54; 55; 56; 68; 69; 87 | Contract specified; proof open |
 | T15 | C3 C4 | 52; 62; F | Contract specified; proof open |
-| T16 | C1 C2 | 78–85 | (78)–(81) and (85) certified in their stated rank ranges. (82)–(84) remain open. [Verification](evidence/aligned-beta/verification.json) |
+| T16 | C1 C2 | 78–85 | (78)–(82) and (85) certified in their stated rank ranges. (83)–(84) remain open. [Verification](evidence/aligned-stencil/verification.json) |
 | T17 | C6 | 88; VII | Contract specified; proof open |
 | T18 | C6 | 90; 91; C1; C2; C3; C4 | Finite quartic algebra compiled; circle/statistical/analytic bridges open |
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/aligned-beta/exported-types.json) and [transitive axioms](evidence/aligned-beta/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/aligned-stencil/exported-types.json) and [transitive axioms](evidence/aligned-stencil/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

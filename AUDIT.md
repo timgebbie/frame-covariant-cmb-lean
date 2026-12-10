@@ -1,3 +1,12 @@
+# Aligned finite-difference stencils at v1.3.57
+
+1. **Statement.** For a common target ℓ≥4, Eq. (82) splits each aligned stencil into a centred first difference, a central amplitude and a centred second difference. The coefficient of the second difference is (c₊−c₋)/2. The CDM term (85) remains a separate multiple of fℓ. For stencil widths two and four, respectively, width times the first-difference weight divided by ℓ tends to one in both threadings. [Lean proof](CMBLean/AlignedStencil.lean)
+2. **Hypotheses.** The two stencils share a natural target ℓ=n+4 and an arbitrary real sequence f. The physical use takes fℓ=βℓτℓ from (81).
+3. **Exact split.** Expand each bracket c₊f₊−c₋f₋ about fℓ. The remainder after the centred first difference and (c₊−c₋)fℓ is exactly (c₊−c₋)(f₊−2fℓ+f₋)/2. In CDM the term (85) is carried through the split.
+4. **Limits.** Factor the four rational coefficients divided by rank into affine ratios. The signed bracket uses the difference of amplitudes, so its first-difference weight is the mean of the two positive coefficients. Width times that weight divided by rank tends to one for each threading.
+5. **Independent check.** Symbolic rational simplification reproduces both finite identities for independent high, central and low amplitudes and both width limits. An approximation by a common derivative requires additional control of the sequence.
+6. **Evidence and scope.** The pinned build checked 379 exports. All 377 earlier printed types and transitive axiom sets match v1.3.56. T00–T05 are certified. T16 and all eight primary claims remain open. [Verification](evidence/aligned-stencil/verification.json) The finite residuals and their scaled comparison in (83)–(84) remain open.
+
 # β-normalized aligned coefficients at v1.3.56
 
 1. **Statement.** Equation (81) holds for an arbitrary multipole sequence, with fℓ = βℓ τℓ and βℓ the squared norm of the angular PSTF tensor. In the Newtonian threading the projected terms involve fℓ₊₁ and fℓ₋₁ for ℓ≥2. In the CDM threading they involve fℓ₊₂ and fℓ₋₂ for ℓ≥4, with the central coefficient (85) multiplying fℓ. [Lean proof](CMBLean/AlignedBeta.lean)

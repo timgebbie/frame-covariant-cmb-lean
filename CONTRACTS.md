@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.56
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.3.57
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T05 are certified. The other 15 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
@@ -127,6 +127,8 @@ Anchors: (78)–(85). Under A=A k̂, σ=σ PSTF(k̂⊗k̂), τₙ=τₙPSTF(k̂�
 **Progress at v1.3.55.** For each target rank ℓ≥4, the aligned CDM shear couples the incoming ℓ+2, ℓ−2 and ℓ amplitudes to the same normalized rank-ℓ PSTF test. Per unit shear, their coefficients are (ℓ+1)²(ℓ+2)²(ℓ+3)/[(2ℓ+1)(2ℓ+3)²(2ℓ+5)], −(ℓ−2) and ℓ(ℓ+1)/[(2ℓ−1)(2ℓ+3)], respectively. The last coefficient tends to 1/4. [Lean proof](CMBLean/AlignedCDM.lean) The scalar identity (85) holds for ℓ≥2. Equations (81)–(84) remain open. [Verification](evidence/aligned-cdm/verification.json)
 
 **Progress at v1.3.56.** Equation (81) holds for an arbitrary multipole sequence, with fℓ = βℓ τℓ and βℓ the squared norm of the angular PSTF tensor. In the Newtonian threading the projected terms involve fℓ₊₁ and fℓ₋₁ for ℓ≥2. In the CDM threading they involve fℓ₊₂ and fℓ₋₂ for ℓ≥4, with the central coefficient (85) multiplying fℓ. [Lean proof](CMBLean/AlignedBeta.lean) Both identities retain the target-rank pairing with an arbitrary PSTF test. [Verification](evidence/aligned-beta/verification.json)
+
+**Progress at v1.3.57.** For a common target ℓ≥4, Eq. (82) splits each aligned stencil into a centred first difference, a central amplitude and a centred second difference. The coefficient of the second difference is (c₊−c₋)/2. The CDM term (85) remains a separate multiple of fℓ. For stencil widths two and four, respectively, width times the first-difference weight divided by ℓ tends to one in both threadings. [Lean proof](CMBLean/AlignedStencil.lean) Both identities allow arbitrary normalized sequence entries. The coefficient residuals (83)–(84) remain open. [Verification](evidence/aligned-stencil/verification.json)
 
 ## T17 — cubic cancellation and quartic scaling
 

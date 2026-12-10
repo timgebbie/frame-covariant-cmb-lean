@@ -1,0 +1,28 @@
+{
+  "tested_commit": "1f4bfec7557d81f963e182a65cb229f9d1cebe03",
+  "actions_run": 48518395346,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48518395346",
+  "artifact_id": 16391024279,
+  "artifact_digest": "sha256:1a28c2b5be15b7c8c4862014c6aad1afb536459994f9e5a4b3fa2d4dcc3abb00",
+  "exports": 379,
+  "previous_types_preserved": 377,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.aligned_stencil_split",
+    "CMBLean.aligned_stencil_width_limits"
+  ],
+  "contract": "T16",
+  "decision": "The finite stencil identity (82) and both width-normalized weight limits are certified. T16 remains open.",
+  "anchors": [
+    "(81), (82), (85)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "An arbitrary real multipole sequence at common target rank ℓ≥4. Each exact bracket retains the centred second difference. Both normalized first-difference weights have natural-rank limit one. A derivative approximation requires separate regularity hypotheses.",
+  "independent_check": "Symbolic simplification of both exact identities on independent high, central and low values, and both natural-rank width limits using the rational coefficients of (81).",
+  "outstanding": "The finite-rank residuals (83) and (84), their limits and the comparison after including (85)."
+}

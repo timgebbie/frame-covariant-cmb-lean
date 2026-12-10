@@ -6420,9 +6420,9 @@
     "explicit_hypotheses": "Arbitrary normalized real multipole sequence, common target rank ℓ≥4.",
     "definition_restrictions": "Aligned angular coefficients of (81); the stencil widths are two and four ranks.",
     "normalisation_bridge": "The sequence f is the common variable βτ of (81). The stencil split also holds for any real sequence.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48518395346",
+    "axiom_report": "evidence/aligned-stencil/axioms.json",
     "coverage_limits": "The finite residuals (83)–(84) and their scaled difference remain open. A derivative approximation needs regularity of the sequence."
   },
   {
@@ -6437,9 +6437,9 @@
     "explicit_hypotheses": "Limit through natural multipole ranks.",
     "definition_restrictions": "Aligned angular coefficients of (81); the stencil widths are two and four ranks.",
     "normalisation_bridge": "The sequence f is the common variable βτ of (81). The stencil split also holds for any real sequence.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/48518395346",
+    "axiom_report": "evidence/aligned-stencil/axioms.json",
     "coverage_limits": "The finite residuals (83)–(84) and their scaled difference remain open. A derivative approximation needs regularity of the sequence."
   }
 ]
