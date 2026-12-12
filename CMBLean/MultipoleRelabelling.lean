@@ -48,8 +48,8 @@ theorem photon_label_variation {M : Type*} [NormedAddCommGroup M] [NormedSpace �
     simp [observer, boostedObserver, photonBoostGamma]
   · have h := r.hasFDerivAt.comp_hasDerivAt (0:ℝ) hd
     have hvec : r (-w + g w e • (u+e)) = -screen (r e) (r w) := by
-      simp only [screen, real_inner_comm (r e) (r w), hpair, map_add, map_smul, map_neg,
-        hr, zero_add]
+      rw [screen, real_inner_comm, hpair]
+      simp only [map_add, map_smul, map_neg, hr, zero_add]
       abel
     rw [hvec] at h
     exact h
@@ -90,55 +90,12 @@ theorem fixed_label_variation (F : ℝ × V → ℝ) (label : ℝ → V) (e v : 
     ext <;> simp]
   exact h.comp_hasDerivAt (0:ℝ) ((hasDerivAt_id (0:ℝ)).prodMk (hasDerivAt_const (0:ℝ) e))
 
-variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
-
-private theorem test_integrable {j : ℕ} (U : RestSpaceForm V j) {f : V → ℝ}
-    (hf : Continuous f) :
-    Integrable (fun e : sphere (0 : V) 1 => f e.val * diagonal U e.val) (sphereArea V) := by
-  have hu : Continuous (diagonal U) :=
-    continuous_iff_continuousAt.mpr fun x => (diagonal_hasFDerivAt U x).continuousAt
-  letI : IsFiniteMeasure (sphereArea V) := by unfold sphereArea; infer_instance
-  exact ((hf.comp continuous_subtype_val).mul
-    (hu.comp continuous_subtype_val)).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
-
-private theorem test_sub_dipole {j : ℕ} (U : RestSpaceForm V j) (v : V)
-    (f : V → ℝ) (hf : Continuous f) :
-    skyModeTest U (fun e => f e - inner (𝕜 := ℝ) v e) =
-    skyModeTest U f - skyModeTest U (fun e => inner (𝕜 := ℝ) v e) := by
-  have hv : Continuous (fun e => inner (𝕜 := ℝ) v e) := continuous_const.inner continuous_id
-  unfold skyModeTest
-  simp only [sub_mul]
-  rw [integral_sub (test_integrable U hf) (test_integrable U hv), sub_div]
-
 private theorem dipole_diagonal (v : V) :
     (fun e => inner (𝕜 := ℝ) v e) =
       diagonal (productTensor (n := 1) (fun _ => innerSL ℝ v)) := by
   funext e
   simp [diagonal, productTensor, ContinuousMultilinearMap.compContinuousLinearMap_apply,
     ContinuousMultilinearMap.mkPiAlgebra_apply]
-
-/-- Equation (74) above the dipole, after removing the two unenhanced
-corrections from the common-label variation. -/
-theorem common_label_higher_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
-    (U : RestSpaceForm V (m+2)) (hU : tensorPSTFIn b U = U)
-    (v : V) (f : V → ℝ) (hf : Continuous f) :
-    skyModeTest U (fun e => f e - inner (𝕜 := ℝ) v e) = skyModeTest U f := by
-  rw [test_sub_dipole U v f hf, dipole_diagonal,
-    sky_mode_test_distinct_ranks b (productTensor (n := 1) (fun _ => innerSL ℝ v)) U
-      (by omega) (tensor_pstf_in_low_rank b (by decide) _) hU,
-    sub_zero]
-
-/-- The rank-one common-label shift is exactly minus the tilt covector. -/
-theorem common_label_dipole_test (b : OrthonormalBasis (Fin 3) ℝ V)
-    (U : RestSpaceForm V 1) (v : V) (f : V → ℝ) (hf : Continuous f) :
-    skyModeTest U (fun e => f e - inner (𝕜 := ℝ) v e) =
-      skyModeTest U f - U (fun _ => v) := by
-  rw [test_sub_dipole U v f hf, dipole_diagonal,
-    sky_mode_test_same_rank b (productTensor (n := 1) (fun _ => innerSL ℝ v)) U
-      (tensor_pstf_in_low_rank b (by decide) _)
-      (tensor_pstf_in_low_rank b (by decide) _),
-    tensor_pairing_test_covectors b (fun _ => v) U]
 
 /-- Index i stores the coefficient of rank i+1. The monopole c is arbitrary. -/
 def finiteTemperatureSky (s : Finset ℕ) (T : ∀ i : ℕ, RestSpaceForm V (i+1))
@@ -169,6 +126,49 @@ private theorem angular_continuous (b : OrthonormalBasis (Fin 3) ℝ V) {i : ℕ
   simp only [nsmul_eq_mul]
   exact (continuous_const.mul (hc _)).sub
     ((continuous_id.inner continuous_const).mul (continuous_const.mul (hc _)))
+
+variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
+
+private theorem test_integrable {j : ℕ} (U : RestSpaceForm V j) {f : V → ℝ}
+    (hf : Continuous f) :
+    Integrable (fun e : sphere (0 : V) 1 => f e.val * diagonal U e.val) (sphereArea V) := by
+  have hu : Continuous (diagonal U) :=
+    continuous_iff_continuousAt.mpr fun x => (diagonal_hasFDerivAt U x).continuousAt
+  letI : IsFiniteMeasure (sphereArea V) := by unfold sphereArea; infer_instance
+  exact ((hf.comp continuous_subtype_val).mul
+    (hu.comp continuous_subtype_val)).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+
+private theorem test_sub_dipole {j : ℕ} (U : RestSpaceForm V j) (v : V)
+    (f : V → ℝ) (hf : Continuous f) :
+    skyModeTest U (fun e => f e - inner (𝕜 := ℝ) v e) =
+    skyModeTest U f - skyModeTest U (fun e => inner (𝕜 := ℝ) v e) := by
+  have hv : Continuous (fun e => inner (𝕜 := ℝ) v e) := continuous_const.inner continuous_id
+  unfold skyModeTest
+  simp only [sub_mul]
+  rw [integral_sub (test_integrable U hf) (test_integrable U hv), sub_div]
+
+/-- Equation (74) above the dipole, after removing the two unenhanced
+corrections from the common-label variation. -/
+theorem common_label_higher_test (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (U : RestSpaceForm V (m+2)) (hU : tensorPSTFIn b U = U)
+    (v : V) (f : V → ℝ) (hf : Continuous f) :
+    skyModeTest U (fun e => f e - inner (𝕜 := ℝ) v e) = skyModeTest U f := by
+  rw [test_sub_dipole U v f hf, dipole_diagonal,
+    sky_mode_test_distinct_ranks b (productTensor (n := 1) (fun _ => innerSL ℝ v)) U
+      (by omega) (tensor_pstf_in_low_rank b (by decide) _) hU,
+    sub_zero]
+
+/-- The rank-one common-label shift is exactly minus the tilt covector. -/
+theorem common_label_dipole_test (b : OrthonormalBasis (Fin 3) ℝ V)
+    (U : RestSpaceForm V 1) (v : V) (f : V → ℝ) (hf : Continuous f) :
+    skyModeTest U (fun e => f e - inner (𝕜 := ℝ) v e) =
+      skyModeTest U f - U (fun _ => v) := by
+  rw [test_sub_dipole U v f hf, dipole_diagonal,
+    sky_mode_test_same_rank b (productTensor (n := 1) (fun _ => innerSL ℝ v)) U
+      (tensor_pstf_in_low_rank b (by decide) _)
+      (tensor_pstf_in_low_rank b (by decide) _),
+    tensor_pairing_test_covectors b (fun _ => v) U]
 
 private theorem finite_angular_projection {j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V)
     (s : Finset ℕ) (T : ∀ i : ℕ, RestSpaceForm V (i+1))
@@ -210,7 +210,7 @@ theorem finite_relabelling_test (b : OrthonormalBasis (Fin 3) ℝ V)
     rw [acceleration_other_mode_test b i v (T i) U (hT i hi) hU (by omega) (by omega),
       if_neg h, if_neg k, add_zero]
   rw [finite_angular_projection b s T hT c v U, Finset.sum_congr rfl point, Finset.sum_add_distrib]
-  simp [Finset.sum_ite_eq, a, d]
+  simp only [Finset.sum_ite_eq, a, d]
 
 /-- At rank one, undoing the label adds the quadrupole contraction with
 coefficient 6/5 to the Doppler dipole. The monopole derivative vanishes. -/
@@ -232,7 +232,7 @@ theorem finite_relabelling_dipole (b : OrthonormalBasis (Fin 3) ℝ V)
     · subst i
       rw [acceleration_contracted_mode_test b 1 v (T 1) U (hT 1 hi) hU, if_pos rfl]
       norm_num
-    rw [acceleration_other_mode_test b i v (T i) U (hT i hi) hU (by omega) h.symm, if_neg h]
+    rw [acceleration_other_mode_test b i v (T i) U (hT i hi) hU (by omega) (by omega), if_neg h]
   rw [Finset.sum_congr rfl point]
   simp [Finset.sum_ite_eq]
 
