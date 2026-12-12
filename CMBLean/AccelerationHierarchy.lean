@@ -106,6 +106,18 @@ theorem acceleration_contracted_mode_test (b : OrthonormalBasis (Fin 3) ℝ V) (
   apply congrArg (fun c : ℝ => c * tensorPairing b (T.curryLeft A) U)
   field_simp [hd] <;> ring
 
+/-- No other target rank receives a contribution from this positive-rank mode. -/
+theorem acceleration_other_mode_test {j : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
+    (A : V) (T : RestSpaceForm V (m+1)) (U : RestSpaceForm V j)
+    (hT : tensorPSTFIn b T = T) (hU : tensorPSTFIn b U = U)
+    (hu : m+2 ≠ j) (hl : m ≠ j) (a d : ℝ) :
+    skyModeTest U (accelerationSkyTerm A T a d) = 0 := by
+  simp only [acceleration_test_expansion b m A T U hT a d,
+    sky_mode_test_distinct_ranks b (accelerationRaised b A T) U hu
+      (tensor_pstf_in_idempotent b _) hU,
+    sky_mode_test_distinct_ranks b (T.curryLeft A) U hl (pstf_curry_left_fixed b T hT A) hU,
+    mul_zero, zero_add]
+
 /-- Table I row 1, with the LHS redshift, aberration and combined tests. -/
 theorem acceleration_raised_hierarchy_row (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ)
     (A : V) (T : RestSpaceForm V (m+1)) (U : RestSpaceForm V (m+2))

@@ -69,3 +69,4 @@ import CMBLean.AlignedResidual
 import CMBLean.PhotonBoost
 import CMBLean.BrightnessBoost
 import CMBLean.MovingScreen
+import CMBLean.MultipoleRelabelling

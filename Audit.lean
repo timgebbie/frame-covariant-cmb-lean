@@ -1099,3 +1099,24 @@ import CMBLean
 
 #print CMBLean.photon_screen_rest_components
 #print axioms CMBLean.photon_screen_rest_components
+
+#print CMBLean.acceleration_other_mode_test
+#print axioms CMBLean.acceleration_other_mode_test
+
+#print CMBLean.photon_label_variation
+#print axioms CMBLean.photon_label_variation
+
+#print CMBLean.fixed_label_variation
+#print axioms CMBLean.fixed_label_variation
+
+#print CMBLean.common_label_higher_test
+#print axioms CMBLean.common_label_higher_test
+
+#print CMBLean.common_label_dipole_test
+#print axioms CMBLean.common_label_dipole_test
+
+#print CMBLean.finite_relabelling_test
+#print axioms CMBLean.finite_relabelling_test
+
+#print CMBLean.finite_relabelling_dipole
+#print axioms CMBLean.finite_relabelling_dipole
