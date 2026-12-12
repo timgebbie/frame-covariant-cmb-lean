@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.4.2
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.4.3
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T08 and T16 are certified. The other 11 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T09 and T16 are certified. The other 10 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -97,6 +97,8 @@ Anchors: (8)–(9), (76), (D3)–(D5). Let the fields and tilted congruence form
 ## T09 — multipole relabelling
 
 Anchors: (53), (73)–(75). Let τ be a finite PSTF sky expansion and v spatial. The rank-ℓ coefficient (ℓ≥2) of v⊥·∂eτ is exactly −(ℓ−1)PSTF(v⊗τ_{ℓ−1})+(ℓ+1)(ℓ+2)/(2ℓ+3) v⌟τ_{ℓ+1}. Derive by T03, then identify this as the angular part of the retained-order boost using T06/T07. Doppler modulation −(v·e)τ and the mean-normalisation correction are excluded only at the specified angularly enhanced order, not identically zero. Include the dipole separately. Infinite expansions require T02's convergence bridge.
+
+**Certified at v1.4.3.** At the order retained in (73), the common label shifts the dipole by $-v_a$ and preserves all higher multipoles. Undoing the change of argument adds $v_\perp^a\partial_{e^a}\tau$. For a finite PSTF sky, the lower and upper neighbours in (75) have coefficients $-(\ell-1)$ and $(\ell+1)(\ell+2)/(2\ell+3)$ for $\ell\ge2$. At rank one the quadrupole contraction has coefficient $6/5$. [Relabelling proof](CMBLean/MultipoleRelabelling.lean) The reference-ratio derivative and joint differentiability of the sky are inputs. The full first variation retains both modulation and the reference correction. The angular projection uses arbitrary target PSTF tests and finite support. [Verification](evidence/multipole-relabelling/verification.json)
 
 ## T10 — fixed-endpoint frame covariance
 

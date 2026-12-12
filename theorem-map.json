@@ -6828,9 +6828,9 @@
     "explicit_hypotheses": "PSTF input and test tensors, target distinct from both neighbours, arbitrary scalar weights.",
     "definition_restrictions": "Three-dimensional rest space. Tests use the sphere measure normalised by skyDelta at the target rank.",
     "normalisation_bridge": "Pairings against arbitrary PSTF tests use the manuscript tensor normalisation. In the finite sum index i represents source rank i+1.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49016927040",
+    "axiom_report": "evidence/multipole-relabelling/axioms.json",
     "coverage_limits": "The retained relabelling omits Doppler modulation and the reference correction only at the specified order. Infinite sums and fixed-endpoint propagation require separate hypotheses."
   },
   {
@@ -6845,9 +6845,9 @@
     "explicit_hypotheses": "Symmetric pairing, unit observer, unit rest direction, spatial tilt, compatible rest components, integrable third moment, positive references and radiation constant, subluminal family with nonnegative bolometric temperatures and differentiable reference ratio.",
     "definition_restrictions": "At zero tilt in an identified rest frame. The reference derivative is supplied.",
     "normalisation_bridge": "D is the boosted energy for a unit-energy photon. The contrast is T/R − 1 and ρ differentiates R/R′.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49016927040",
+    "axiom_report": "evidence/multipole-relabelling/axioms.json",
     "coverage_limits": "The retained relabelling omits Doppler modulation and the reference correction only at the specified order. Infinite sums and fixed-endpoint propagation require separate hypotheses."
   },
   {
@@ -6862,9 +6862,9 @@
     "explicit_hypotheses": "Joint differentiability at the event and direction. Differentiable label through e with specified tangent and common-label variation.",
     "definition_restrictions": "At zero tilt in an identified rest frame. The reference derivative is supplied.",
     "normalisation_bridge": "D is the boosted energy for a unit-energy photon. The contrast is T/R − 1 and ρ differentiates R/R′.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49016927040",
+    "axiom_report": "evidence/multipole-relabelling/axioms.json",
     "coverage_limits": "The retained relabelling omits Doppler modulation and the reference correction only at the specified order. Infinite sums and fixed-endpoint propagation require separate hypotheses."
   },
   {
@@ -6879,9 +6879,9 @@
     "explicit_hypotheses": "Continuous sky, arbitrary tilt and PSTF test of rank m+2.",
     "definition_restrictions": "Three-dimensional rest space. Tests use the sphere measure normalised by skyDelta at the target rank.",
     "normalisation_bridge": "Pairings against arbitrary PSTF tests use the manuscript tensor normalisation. In the finite sum index i represents source rank i+1.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49016927040",
+    "axiom_report": "evidence/multipole-relabelling/axioms.json",
     "coverage_limits": "The retained relabelling omits Doppler modulation and the reference correction only at the specified order. Infinite sums and fixed-endpoint propagation require separate hypotheses."
   },
   {
@@ -6896,9 +6896,9 @@
     "explicit_hypotheses": "Continuous sky and arbitrary rank-one test.",
     "definition_restrictions": "Three-dimensional rest space. Tests use the sphere measure normalised by skyDelta at the target rank.",
     "normalisation_bridge": "Pairings against arbitrary PSTF tests use the manuscript tensor normalisation. In the finite sum index i represents source rank i+1.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49016927040",
+    "axiom_report": "evidence/multipole-relabelling/axioms.json",
     "coverage_limits": "The retained relabelling omits Doppler modulation and the reference correction only at the specified order. Infinite sums and fixed-endpoint propagation require separate hypotheses."
   },
   {
@@ -6913,9 +6913,9 @@
     "explicit_hypotheses": "Arbitrary finite support of positive-rank PSTF modes and constant monopole. Arbitrary tilt and target PSTF test of rank ℓ=m+2.",
     "definition_restrictions": "Three-dimensional rest space. Tests use the sphere measure normalised by skyDelta at the target rank.",
     "normalisation_bridge": "Pairings against arbitrary PSTF tests use the manuscript tensor normalisation. In the finite sum index i represents source rank i+1.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49016927040",
+    "axiom_report": "evidence/multipole-relabelling/axioms.json",
     "coverage_limits": "The retained relabelling omits Doppler modulation and the reference correction only at the specified order. Infinite sums and fixed-endpoint propagation require separate hypotheses."
   },
   {
@@ -6930,9 +6930,9 @@
     "explicit_hypotheses": "Finite positive-rank PSTF sky with constant monopole, arbitrary tilt and rank-one test.",
     "definition_restrictions": "Three-dimensional rest space. Tests use the sphere measure normalised by skyDelta at the target rank.",
     "normalisation_bridge": "Pairings against arbitrary PSTF tests use the manuscript tensor normalisation. In the finite sum index i represents source rank i+1.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49016927040",
+    "axiom_report": "evidence/multipole-relabelling/axioms.json",
     "coverage_limits": "The retained relabelling omits Doppler modulation and the reference correction only at the specified order. Infinite sums and fixed-endpoint propagation require separate hypotheses."
   }
 ]

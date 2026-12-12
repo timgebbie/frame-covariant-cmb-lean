@@ -1,0 +1,34 @@
+{
+  "tested_commit": "992000b21e2adbc71153c6a4dfeabe76598945a1",
+  "actions_run": 49016927040,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49016927040",
+  "artifact_id": 16635446670,
+  "artifact_digest": "sha256:bef7203b63121776d5469e23592596f4aedc59152ea42e494d1e6fd3f9c5297e",
+  "exports": 408,
+  "previous_types_preserved": 401,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.acceleration_other_mode_test",
+    "CMBLean.photon_label_variation",
+    "CMBLean.fixed_label_variation",
+    "CMBLean.common_label_higher_test",
+    "CMBLean.common_label_dipole_test",
+    "CMBLean.finite_relabelling_test",
+    "CMBLean.finite_relabelling_dipole"
+  ],
+  "contract": "T09",
+  "decision": "Certified for the retained-order relabelling of a finite PSTF sky. C2 remains open for T10.",
+  "anchors": [
+    "(53)",
+    "(73)–(75)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "One event, corresponding photon directions, subluminal spatial boost near zero and differentiable reference-temperature ratio. The fixed-label chain rule requires joint differentiability. Angular coefficients are tested against arbitrary PSTF modes of a finite sky in three rest dimensions.",
+  "independent_check": "Exact sphere moments reproduced 396 angular projections and 396 Doppler projections for four skies at target ranks 1–9. Sixteen separate inverse-boost examples reproduced the common-label and fixed-label derivatives with a varying reference ratio.",
+  "outstanding": "T10 fixed-endpoint transport. Infinite sky extensions need the T02 convergence hypotheses."
+}
