@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.4.1
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.4.2
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T07 and T16 are certified. The other 12 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T08 and T16 are certified. The other 11 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -91,6 +91,8 @@ Anchors: §VI B following (73), (14). With T06, a measurable nonnegative scalar 
 ## T08 — moving-screen rate shift
 
 Anchors: (8)–(9), (76), (D3)–(D5). Let the fields and tilted congruence form differentiable families through FLRW, with ũ=u+v to first order, u·v=0 and the T00 direction equations. Compare screen vectors by the original screen projection. Prove the first retained variation of K⊥ is P(∇ᵤv+∇ₑv+Hv). In particular derive the projector contribution P(v⊗u♭+u⊗v♭)∇ₚe=−EH Pv at retained order, using the background value of (D4). Differentiate the projector as well as the direction. Record that products of v with first-order A,σ or nonbackground Θ are omitted in this rate statement; retaining them requires the exact finite-family expression. The kinematic route via (8) must reproduce the same result independently.
+
+**Certified at v1.4.2.** At first order about FLRW, differentiating the two direction equations (D3) on the original screen gives $P(\nabla_u v+\nabla_e v+Hv)$. The variation of the observer projector contributes $-EH\,Pv$ before division by $-E$. The acceleration, shear and vorticity terms in (8) give the same rate independently. [Lean proof](CMBLean/MovingScreen.lean) The family data identify the differences of the observer and gradient variations with the tilt and its covariant gradient. The local direction law and the three kinematic variations are hypotheses. The result is the derivative at the FLRW member. [Verification](evidence/moving-screen/verification.json)
 
 ## T09 — multipole relabelling
 

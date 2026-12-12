@@ -1,0 +1,36 @@
+{
+  "tested_commit": "bc1d65ff506159c4b5c650931ba73086be7b779b",
+  "actions_run": 49012485402,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+  "artifact_id": 16633807368,
+  "artifact_digest": "sha256:faaf902618d95facb0fa9ebe12d0f09c9c9c990a39660d961c12297020e5eba1",
+  "exports": 401,
+  "previous_types_preserved": 393,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.photon_screen_kernel",
+    "CMBLean.projected_tilt_derivative",
+    "CMBLean.flrw_direction_pairing",
+    "CMBLean.moving_projector_derivative",
+    "CMBLean.screened_rate_first_variation",
+    "CMBLean.moving_screen_rate_shift",
+    "CMBLean.kinematic_screen_rate_shift",
+    "CMBLean.photon_screen_rest_components"
+  ],
+  "contract": "T08",
+  "decision": "Certified at first order under the local family and kinematic hypotheses. C2 remains open.",
+  "anchors": [
+    "(8)–(9)",
+    "(76)",
+    "(D3)–(D5)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "First variation in a common frame through FLRW, with one differentiable photon family, a common base observer gradient and the direction equations (D3). The independent kinematic calculation takes the three variations in (8) as inputs.",
+  "independent_check": "Sixteen exact rational examples with varying null momentum and normalized observers, including longitudinal, transverse, mixed and zero relative tilts. Both the projector term and the kinematic reduction agree with the direct derivative.",
+  "outstanding": "T09 multipole relabelling, T10 fixed-endpoint receiver sky."
+}

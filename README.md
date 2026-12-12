@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.4.1 — Bolometric brightness under a finite boost
+Version: v1.4.2 — Moving-screen rate at first order
 
 Formal verification code and evidence for:
 
@@ -14,18 +14,18 @@ Formal verification code and evidence for:
 
 For a fixed event and corresponding photon directions, the Doppler factor $\mathcal D=\gamma(1-v_a e^a)$ is positive and independent of energy. The scalar distribution gives $\widetilde\Pi(\widetilde e)=\mathcal D^4\Pi(e)$ and hence $\widetilde T(\widetilde e)=\mathcal D T(e)$ for nonnegative bolometric temperatures. The ratio in (14) also carries the factor $T_R/\widetilde T_R$. [Lean proof](CMBLean/BrightnessBoost.lean)
 
-The pinned build checked 393 exports. All 388 earlier printed types and transitive axiom sets match v1.4.0. T07 is certified. C2 remains open for T08–T10. [Verification](evidence/brightness-boost/verification.json)
+The pinned build checked 401 exports. All 393 earlier printed types and transitive axiom sets match v1.4.1. T08 certifies the [moving-screen rate (9)](CMBLean/MovingScreen.lean) at first order about FLRW. C2 remains open for T09 and T10. [Verification](evidence/moving-screen/verification.json)
 
 ## Future situation
 
-Derive the moving-screen rate shift (9) at retained order. Track the variation of the projector in (D3)–(D5) that supplies the Hv term, and check the result independently from the kinematic transformation (8). [T08 contract](CONTRACTS.md#t08--moving-screen-rate-shift)
+Derive the two neighbouring-rank coefficients in (73)–(75) for a finite PSTF sky from T03. Use T06 and T07 to identify the angular part of the boost, keeping the dipole, Doppler modulation and mean normalisation explicit. [T09 contract](CONTRACTS.md#t09--multipole-relabelling)
 
 ## Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
 | C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 completes (78)–(85), including the finite-rank comparison. Together these groups certify C1 in their stated domains. |
-| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). The fixed-endpoint claim remains open. |
+| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T08 certifies the first-order rate (9) by both routes. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). The fixed-endpoint claim remains open. |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
@@ -37,7 +37,7 @@ Derive the moving-screen rate shift (9) at retained order. Track the variation o
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T07 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1). **Partial** marks a claim with a relevant compiled result (C2, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C3, C4, C5 and C7). Seven primary claims remain open. [Verification](evidence/brightness-boost/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T08 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1). **Partial** marks a claim with a relevant compiled result (C2, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C3, C4, C5 and C7). Seven primary claims remain open. [Verification](evidence/moving-screen/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -114,7 +114,7 @@ P_\ell&=\frac{\ell(\ell+1)}{(2\ell-1)(2\ell+3)}.
 
 Here $N_\ell$ and $C_\ell$ denote the projected Newtonian and CDM angular terms per unit acceleration and shear. The four $c_\pm$ come from (81), and $P_\ell$ from (85).
 
-**Proved — T06, T07 and T16 certified.** The finite observer map reconstructs the same null momentum and its zero-tilt derivatives give (D1)–(D2). [Photon map](CMBLean/PhotonBoost.lean)
+**Proved — T06, T07, T08 and T16 certified.** The finite observer map reconstructs the same null momentum and its zero-tilt derivatives give (D1)–(D2). [Photon map](CMBLean/PhotonBoost.lean)
 
 For one scalar distribution, the energy substitution $\widetilde E=\mathcal D E$ contributes three powers of $\mathcal D$ from the moment and one from the integration measure. For $\mathcal D=\gamma(1-v_a e^a)$ the exact laws are
 
@@ -127,9 +127,11 @@ For one scalar distribution, the energy substitution $\widetilde E=\mathcal D E$
 
 The last identity displays both reference temperatures in (14). Equation (73) uses the retained-order approximation. [Brightness and temperature proof](CMBLean/BrightnessBoost.lean)
 
+At first order about FLRW, differentiating the two direction equations (D3) on the original screen gives $P(\nabla_u v+\nabla_e v+Hv)$. The variation of the observer projector contributes $-EH\,Pv$ before division by $-E$. The acceleration, shear and vorticity terms in (8) give the same rate independently. [Lean proof](CMBLean/MovingScreen.lean)
+
 The aligned PSTF recurrence, the Newtonian and CDM projections and the exact norm ratios give (78)–(81). The off-centre and central coefficients are established for the specified ranks and arbitrary multipole amplitudes (Newtonian $\ell\ge2$, CDM $\ell\ge4$). For common targets $\ell\ge4$, (82) retains the centred second difference. Its two first-difference weights, multiplied by their stencil widths and divided by $\ell$, both tend to one.
 
-**Remaining — T08–T10 open.** Derive the retained moving-screen rate including the projector variation, obtain the multipole relabelling, and compose the frame maps along the same null flow with fixed endpoint observers.
+**Remaining — T09 and T10 open.** Obtain the multipole relabelling, and compose the frame maps along the same null flow with fixed endpoint observers.
 
 **Paper** (9), (14), (53), §VI B, (73)–(85), Appendix D. **Lean** [`aligned_lambda_recurrence`](CMBLean/AlignedRecurrence.lean#L22), [`aligned_newtonian_beta_coefficient`](CMBLean/AlignedBeta.lean#L16), [`aligned_cdm_beta_coefficient`](CMBLean/AlignedBeta.lean#L37), [`aligned_cdm_preserving_identity`](CMBLean/AlignedCDM.lean#L160). [`aligned_stencil_split`](CMBLean/AlignedStencil.lean#L15) · [`aligned_stencil_width_limits`](CMBLean/AlignedStencil.lean#L29) · [T06–T10 contracts](CONTRACTS.md#t06--exact-photon-frame-map).
 
@@ -225,11 +227,11 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 
 ---
 
-**Verification.** The [printed types](evidence/brightness-boost/exported-types.json) and [transitive axioms](evidence/brightness-boost/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/moving-screen/exported-types.json) and [transitive axioms](evidence/moving-screen/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
-T00–T07 and T16 are certified. The other 12 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
+T00–T08 and T16 are certified. The other 11 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -241,7 +243,7 @@ T00–T07 and T16 are certified. The other 12 groups remain open. This table giv
 | T05 | C1 | 16; 22; I | Certified for ℓ≥4. [Verification](evidence/shear-top-hierarchy/verification.json) |
 | T06 | C2 | VI B; D1; D2 | Certified for a fixed photon at one event and a subluminal spatial boost. [Verification](evidence/photon-boost/verification.json) |
 | T07 | C2 | VI B; 14 | Certified for an integrable third energy moment and corresponding directions. [Verification](evidence/brightness-boost/verification.json) |
-| T08 | C2 | 9; 76; D3; D4; D5 | Contract specified; proof open |
+| T08 | C2 | 8; 9; 76; D3; D4; D5 | Certified at first order about FLRW under the local direction and kinematic hypotheses. [Verification](evidence/moving-screen/verification.json) |
 | T09 | C2 | 53; 73; 74; 75 | Contract specified; proof open |
 | T10 | C2 C8 | VI B | Contract specified; proof open |
 | T11 | C3 | 57; 58; 59; 60; 61 | Contract specified; proof open |
@@ -255,7 +257,7 @@ T00–T07 and T16 are certified. The other 12 groups remain open. This table giv
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/brightness-boost/exported-types.json) and [transitive axioms](evidence/brightness-boost/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/moving-screen/exported-types.json) and [transitive axioms](evidence/moving-screen/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

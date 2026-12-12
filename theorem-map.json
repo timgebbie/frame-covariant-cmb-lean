@@ -6692,9 +6692,9 @@
     "explicit_hypotheses": "Symmetric pairing and orthogonal unit timelike and spacelike vectors.",
     "definition_restrictions": "Local identified frame. Rate variations are evaluated at the FLRW member of the family.",
     "normalisation_bridge": "p = E(u+e), g(u,u) = −1. Compare both rates on the original screen. The observer and gradient differences at first order represent v and ∇v.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+    "axiom_report": "evidence/moving-screen/axioms.json",
     "coverage_limits": "First variation only. The local rate law and the input kinematic variations are hypotheses. Multipole relabelling and endpoint transport are separate."
   },
   {
@@ -6709,9 +6709,9 @@
     "explicit_hypotheses": "A parallel frame along the ray, background direction derivative H u, differentiable tilt and longitudinal coefficient, original screen killing u and e.",
     "definition_restrictions": "Local identified frame. Rate variations are evaluated at the FLRW member of the family.",
     "normalisation_bridge": "p = E(u+e), g(u,u) = −1. Compare both rates on the original screen. The observer and gradient differences at first order represent v and ∇v.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+    "axiom_report": "evidence/moving-screen/axioms.json",
     "coverage_limits": "First variation only. The local rate law and the input kinematic variations are hypotheses. Multipole relabelling and endpoint transport are separate."
   },
   {
@@ -6726,9 +6726,9 @@
     "explicit_hypotheses": "Unit timelike u orthogonal to e, split photon and background gradient evaluated on the photon.",
     "definition_restrictions": "Local identified frame. Rate variations are evaluated at the FLRW member of the family.",
     "normalisation_bridge": "p = E(u+e), g(u,u) = −1. Compare both rates on the original screen. The observer and gradient differences at first order represent v and ∇v.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+    "axiom_report": "evidence/moving-screen/axioms.json",
     "coverage_limits": "First variation only. The local rate law and the input kinematic variations are hypotheses. Multipole relabelling and endpoint transport are separate."
   },
   {
@@ -6743,9 +6743,9 @@
     "explicit_hypotheses": "Differentiable observer and affine direction derivative, continuous bilinear pairing, original screen killing the base observer.",
     "definition_restrictions": "Local identified frame. Rate variations are evaluated at the FLRW member of the family.",
     "normalisation_bridge": "p = E(u+e), g(u,u) = −1. Compare both rates on the original screen. The observer and gradient differences at first order represent v and ∇v.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+    "axiom_report": "evidence/moving-screen/axioms.json",
     "coverage_limits": "First variation only. The local rate law and the input kinematic variations are hypotheses. Multipole relabelling and endpoint transport are separate."
   },
   {
@@ -6760,9 +6760,9 @@
     "explicit_hypotheses": "ScreenRateFamily with local rate identity, FLRW data, differentiable photon, energy split and screen killing u and e.",
     "definition_restrictions": "Local identified frame. Rate variations are evaluated at the FLRW member of the family.",
     "normalisation_bridge": "p = E(u+e), g(u,u) = −1. Compare both rates on the original screen. The observer and gradient differences at first order represent v and ∇v.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+    "axiom_report": "evidence/moving-screen/axioms.json",
     "coverage_limits": "First variation only. The local rate law and the input kinematic variations are hypotheses. Multipole relabelling and endpoint transport are separate."
   },
   {
@@ -6777,9 +6777,9 @@
     "explicit_hypotheses": "Two differentiable ScreenRateFamily records with common base gradient, same differentiable photon, positive base energy and orthonormal split in a symmetric pairing.",
     "definition_restrictions": "Local identified frame. Rate variations are evaluated at the FLRW member of the family.",
     "normalisation_bridge": "p = E(u+e), g(u,u) = −1. Compare both rates on the original screen. The observer and gradient differences at first order represent v and ∇v.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+    "axiom_report": "evidence/moving-screen/axioms.json",
     "coverage_limits": "First variation only. The local rate law and the input kinematic variations are hypotheses. Multipole relabelling and endpoint transport are separate."
   },
   {
@@ -6794,9 +6794,9 @@
     "explicit_hypotheses": "Oriented three-dimensional rest space, unit e and the acceleration, symmetric trace-free shear and volume-form curl slots of (8).",
     "definition_restrictions": "Local identified frame. Rate variations are evaluated at the FLRW member of the family.",
     "normalisation_bridge": "p = E(u+e), g(u,u) = −1. Compare both rates on the original screen. The observer and gradient differences at first order represent v and ∇v.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+    "axiom_report": "evidence/moving-screen/axioms.json",
     "coverage_limits": "First variation only. The local rate law and the input kinematic variations are hypotheses. Multipole relabelling and endpoint transport are separate."
   },
   {
@@ -6811,9 +6811,9 @@
     "explicit_hypotheses": "Rest map killing u and pulling back the Euclidean metric to h, with e orthogonal to u.",
     "definition_restrictions": "Local identified frame. Rate variations are evaluated at the FLRW member of the family.",
     "normalisation_bridge": "p = E(u+e), g(u,u) = −1. Compare both rates on the original screen. The observer and gradient differences at first order represent v and ∇v.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49012485402",
+    "axiom_report": "evidence/moving-screen/axioms.json",
     "coverage_limits": "First variation only. The local rate law and the input kinematic variations are hypotheses. Multipole relabelling and endpoint transport are separate."
   }
 ]
