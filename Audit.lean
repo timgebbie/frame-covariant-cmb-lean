@@ -1060,3 +1060,18 @@ import CMBLean
 
 #print CMBLean.photon_boost_first_variation
 #print axioms CMBLean.photon_boost_first_variation
+
+#print CMBLean.photon_boost_energy_ray
+#print axioms CMBLean.photon_boost_energy_ray
+
+#print CMBLean.bolometric_moment_boost
+#print axioms CMBLean.bolometric_moment_boost
+
+#print CMBLean.photon_brightness_boost
+#print axioms CMBLean.photon_brightness_boost
+
+#print CMBLean.bolometric_temperature_boost
+#print axioms CMBLean.bolometric_temperature_boost
+
+#print CMBLean.photon_directional_temperature
+#print axioms CMBLean.photon_directional_temperature

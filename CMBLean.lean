@@ -67,3 +67,4 @@ import CMBLean.AlignedBeta
 import CMBLean.AlignedStencil
 import CMBLean.AlignedResidual
 import CMBLean.PhotonBoost
+import CMBLean.BrightnessBoost
