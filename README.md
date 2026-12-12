@@ -72,14 +72,14 @@ flowchart TD
 
 **Physics.** Acceleration, shear and rotation act through the same direction-space derivative of the brightness. The redshift coefficients remain bounded; the leading angular couplings can grow with multipole rank.
 
-$$
+```math
 \begin{aligned}
 K^a&=A^a+\sigma^a{}_be^b+\varepsilon^a{}_{bc}e^b\omega^c,\\
 K_\perp^a&=(h^a{}_b-e^ae_b)K^b,\\
 \dot\Pi+e^a D_a\Pi&=-4(\Theta/3+A_ae^a+\sigma_{ab}e^ae^b)\Pi
  +K_\perp^a\partial_{e^a}\Pi+C[\Pi].
 \end{aligned}
-$$
+```
 
 | Coupling | Incoming ranks at target $\ell$ | Signed LHS coefficient / $\ell$ in the limit |
 |---|---|---|
@@ -97,20 +97,20 @@ $$
 
 **Physics.** Newtonian acceleration and CDM shear represent direction changes in different threadings. Equation (9) gives the retained first-order rate shift. The comparison holds the physical emitter and receiver fixed and expresses the sky in the same receiver frame.
 
-$$
+```math
 \widetilde K_\perp^a-K_\perp^a\simeq
  \left(\frac{d v^a}{dt}+Hv^a\right)_\perp \qquad (9)
-$$
+```
 
 At the level of the aligned multipoles, with $f_\ell=\beta_\ell\tau_\ell$:
 
-$$
+```math
 \begin{aligned}
 N_\ell&=c^N_+f_{\ell+1}-c^N_-f_{\ell-1},\\
 C_\ell&=c^C_+f_{\ell+2}-c^C_-f_{\ell-2}+P_\ell f_\ell,\\
 P_\ell&=\frac{\ell(\ell+1)}{(2\ell-1)(2\ell+3)}.
 \end{aligned}
-$$
+```
 
 Here $N_\ell$ and $C_\ell$ denote the projected Newtonian and CDM angular terms per unit acceleration and shear. The four $c_\pm$ come from (81), and $P_\ell$ from (85).
 
@@ -118,12 +118,12 @@ Here $N_\ell$ and $C_\ell$ denote the projected Newtonian and CDM angular terms 
 
 For one scalar distribution, the energy substitution $\widetilde E=\mathcal D E$ contributes three powers of $\mathcal D$ from the moment and one from the integration measure. For $\mathcal D=\gamma(1-v_a e^a)$ the exact laws are
 
-$$
+```math
 \widetilde\Pi(\widetilde e)=\mathcal D^4\Pi(e),\qquad
 \widetilde T(\widetilde e)=\mathcal D T(e),\qquad
 \frac{\widetilde T(\widetilde e)}{\widetilde T_R}
 =\mathcal D\,\frac{T_R}{\widetilde T_R}\,\frac{T(e)}{T_R}.
-$$
+```
 
 The last identity displays both reference temperatures in (14). Equation (73) uses the retained-order approximation. [Brightness and temperature proof](CMBLean/BrightnessBoost.lean)
 
@@ -137,11 +137,11 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 
 **Physics.** In the weak-field scalar Newtonian threading, acceleration bends the photon direction; the perturbation of the spatial connection supplies the curvature contribution. They enter the same angular operator.
 
-$$
-\Delta e_\perp\big|_K=-\int_0^{\chi_*}\nabla_\perp\Phi_A\,d\chi,
+```math
+\Delta e_\perp\big|_K=-\int_0^{\chi_{\ast}}\nabla_\perp\Phi_A\,d\chi,
 \qquad
-\Delta e_\perp\big|_{\rm sections}=+\int_0^{\chi_*}\nabla_\perp\Phi_C\,d\chi.
-$$
+\Delta e_\perp\big|_{\rm sections}=+\int_0^{\chi_{\ast}}\nabla_\perp\Phi_C\,d\chi.
+```
 
 **Starting point.** T01–T03 supply the angular calculus used here. The scalar connection calculation remains open.
 
@@ -153,11 +153,11 @@ $$
 
 **Physics.** The direction derivative contains a transverse displacement of the emitting surface as well as an intrinsic emission-direction term. The displacement weights a foreground deflection by its distance from the particular source.
 
-$$
-\psi(\boldsymbol\theta)=-\int_0^{\chi_*}d\chi\,
-\frac{\chi_*-\chi}{\chi_*\chi}(\Phi_A-\Phi_H)
+```math
+\psi(\boldsymbol\theta)=-\int_0^{\chi_{\ast}}d\chi\,
+\frac{\chi_{\ast}-\chi}{\chi_{\ast}\chi}(\Phi_A-\Phi_H)
 (\chi\boldsymbol\theta,\eta_0-\chi).
-$$
+```
 
 **Proof target.** Integrate the accumulated angular deflection, exchange the triangular integrals and apply the tangent chain rule to the emitted sky, keeping its intrinsic angular derivative and endpoint term. Identify the combined scalar gradient at Born order; for distributed sources use their individual distances and justify the integrals.
 
@@ -167,12 +167,12 @@ $$
 
 **Physics.** At retained almost-FLRW order, high angular rank can enhance lensing and receiver aberration. The classification is conditional on the observation map and scale assumptions, rather than an unrestricted statement about all radiation processes.
 
-$$
+```math
 \delta\tau_{\rm enhanced}\sim
 \delta x_\perp\cdot\nabla_\perp\tau+
 \delta e_{R,\perp}\cdot\partial_e\tau
 \quad\text{(schematic; signed shifts).}
-$$
+```
 
 **Proof target.** Enumerate the nine observation-map components (transverse position 2, radial position 1, intrinsic direction 2, energy 1, transverse receiver velocity 2, longitudinal receiver velocity 1). Expand the retained bilinear terms. Under the radial-derivative bounds, background symmetries and low-rank emission hypotheses, isolate the two enhanced channels; collisions are tracked separately. The schematic expression does not assign an independent sign convention to the receiver velocity.
 
@@ -182,11 +182,11 @@ $$
 
 **Physics.** The leading brightness perturbation due to lensing remapping is second order in perturbation amplitude, but its leading power correction is fourth order for an independent, centred deflection. In the paper the leading $\ell^2$ contributions cancel in the squeezed, smooth-spectrum regime, leaving a spectral-shape-dependent term.
 
-$$
+```math
 \Delta C_\ell\simeq\frac{1}{2\pi}\int dL\,L^5 C_L^\psi
 \left(C_\ell+\frac{17}{16}\ell C'_\ell+
 \frac{3}{16}\ell^2 C''_\ell\right).
-$$
+```
 
 **Proved — T18 partial.** Expand the finite polynomial kernel and Taylor polynomial; extract the $L^4$ coefficient. Substituting the stipulated moments $M(\mu^2)=1/2$, $M(\mu^4)=3/8$ gives the bracket above. The circle moments and power-spectrum identity remain open.
 
@@ -198,10 +198,10 @@ $$
 
 **Physics.** Sampling an independent statistically homogeneous source at remapped positions preserves its one-point ensemble variance. The conservation statement concerns the one-point ensemble moment.
 
-$$
+```math
 \operatorname{Var}[T(B)]=\operatorname{Var}[T(x)]=m_2-m_1^2
 \quad\text{(contract statement; fixed }x\text{).}
-$$
+```
 
 **Proof target.** Use the independent product probability law and spatially constant first and second source moments. Apply Tonelli/Fubini to the remapped field. With an integrable spectral representation, deduce zero integrated power change. No area-preserving or invertible remapping assumption is needed for the one-point result.
 
@@ -211,11 +211,11 @@ $$
 
 **Physics.** The shear contribution to the angular operator does not require scalar alignment. A general STF shear, including a tensor contribution, can enter it. The scalar conformal spatial-connection calculation does not supply the tensor lensing amplitude.
 
-$$
+```math
 \mathcal A_\sigma[\Pi]=
 (h^a{}_b-e^ae_b)\sigma^b{}_ce^c\,\partial_{e^a}\Pi
 \quad\text{(shear part of (19)–(20)).}
-$$
+```
 
 **Proved — shared T03 certified.** For arbitrary STF shear in a three-dimensional rest space, derive the rank-raising, mixed and double-contraction angular identities without selecting a scalar wavevector. Scalar and dipole boundaries have separate proofs.
 

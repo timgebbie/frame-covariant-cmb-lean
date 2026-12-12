@@ -1075,3 +1075,27 @@ import CMBLean
 
 #print CMBLean.photon_directional_temperature
 #print axioms CMBLean.photon_directional_temperature
+
+#print CMBLean.photon_screen_kernel
+#print axioms CMBLean.photon_screen_kernel
+
+#print CMBLean.projected_tilt_derivative
+#print axioms CMBLean.projected_tilt_derivative
+
+#print CMBLean.flrw_direction_pairing
+#print axioms CMBLean.flrw_direction_pairing
+
+#print CMBLean.moving_projector_derivative
+#print axioms CMBLean.moving_projector_derivative
+
+#print CMBLean.screened_rate_first_variation
+#print axioms CMBLean.screened_rate_first_variation
+
+#print CMBLean.moving_screen_rate_shift
+#print axioms CMBLean.moving_screen_rate_shift
+
+#print CMBLean.kinematic_screen_rate_shift
+#print axioms CMBLean.kinematic_screen_rate_shift
+
+#print CMBLean.photon_screen_rest_components
+#print axioms CMBLean.photon_screen_rest_components
