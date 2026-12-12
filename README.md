@@ -199,7 +199,7 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 **Physics.** Sampling an independent statistically homogeneous source at remapped positions preserves its one-point ensemble variance. The conservation statement concerns the one-point ensemble moment.
 
 ```math
-\operatorname{Var}[T(B)]=\operatorname{Var}[T(x)]=m_2-m_1^2
+\mathrm{Var}[T(B)]=\mathrm{Var}[T(x)]=m_2-m_1^2
 \quad\text{(contract statement; fixed }x\text{).}
 ```
 
