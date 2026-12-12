@@ -6607,9 +6607,9 @@
     "explicit_hypotheses": "Symmetric metric nonnegative on the rest space of a unit timelike observer, unit spatial direction and subluminal spatial tilt.",
     "definition_restrictions": "At a fixed event the distribution is evaluated at the same photon momentum in each frame. The integral is over positive energies.",
     "normalisation_bridge": "Brightness is the E³ moment. The physical directional temperature uses a common positive constant in Π=aT⁴. The two monopole reference temperatures are frame dependent.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49009009951",
+    "axiom_report": "evidence/brightness-boost/axioms.json",
     "coverage_limits": "The retained-order multipole relation (73), moving-screen variation and fixed-endpoint transport remain separate."
   },
   {
@@ -6624,9 +6624,9 @@
     "explicit_hypotheses": "Positive scale, a common momentum ray and integrability of the original weighted distribution on positive energies.",
     "definition_restrictions": "At a fixed event the distribution is evaluated at the same photon momentum in each frame. The integral is over positive energies.",
     "normalisation_bridge": "Brightness is the E³ moment. The physical directional temperature uses a common positive constant in Π=aT⁴. The two monopole reference temperatures are frame dependent.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49009009951",
+    "axiom_report": "evidence/brightness-boost/axioms.json",
     "coverage_limits": "The retained-order multipole relation (73), moving-screen variation and fixed-endpoint transport remain separate."
   },
   {
@@ -6641,9 +6641,9 @@
     "explicit_hypotheses": "Symmetric metric nonnegative on the rest space of a unit timelike observer, unit spatial direction and subluminal spatial tilt. Integrability of the original third energy moment.",
     "definition_restrictions": "At a fixed event the distribution is evaluated at the same photon momentum in each frame. The integral is over positive energies.",
     "normalisation_bridge": "Brightness is the E³ moment. The physical directional temperature uses a common positive constant in Π=aT⁴. The two monopole reference temperatures are frame dependent.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49009009951",
+    "axiom_report": "evidence/brightness-boost/axioms.json",
     "coverage_limits": "The retained-order multipole relation (73), moving-screen variation and fixed-endpoint transport remain separate."
   },
   {
@@ -6658,9 +6658,9 @@
     "explicit_hypotheses": "Positive Doppler factor and common radiation constant, nonnegative directional temperatures and the fourth-power relation.",
     "definition_restrictions": "At a fixed event the distribution is evaluated at the same photon momentum in each frame. The integral is over positive energies.",
     "normalisation_bridge": "Brightness is the E³ moment. The physical directional temperature uses a common positive constant in Π=aT⁴. The two monopole reference temperatures are frame dependent.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49009009951",
+    "axiom_report": "evidence/brightness-boost/axioms.json",
     "coverage_limits": "The retained-order multipole relation (73), moving-screen variation and fixed-endpoint transport remain separate."
   },
   {
@@ -6675,9 +6675,9 @@
     "explicit_hypotheses": "Symmetric metric nonnegative on the rest space of a unit timelike observer, unit spatial direction and subluminal spatial tilt. Integrable original third moment, common positive radiation constant and nonnegative directional temperatures.",
     "definition_restrictions": "At a fixed event the distribution is evaluated at the same photon momentum in each frame. The integral is over positive energies.",
     "normalisation_bridge": "Brightness is the E³ moment. The physical directional temperature uses a common positive constant in Π=aT⁴. The two monopole reference temperatures are frame dependent.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49009009951",
+    "axiom_report": "evidence/brightness-boost/axioms.json",
     "coverage_limits": "The retained-order multipole relation (73), moving-screen variation and fixed-endpoint transport remain separate."
   }
 ]

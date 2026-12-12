@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.4.0
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.4.1
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T06 and T16 are certified. The other 13 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T07 and T16 are certified. The other 12 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -85,6 +85,8 @@ Anchors: §VI B (around (73)); (D1)–(D2) for the first-order corollary. In one
 ## T07 — fourth-power brightness boost
 
 Anchors: §VI B following (73), (14). With T06, a measurable nonnegative scalar phase-space f and finite brightness at the event/direction, substitute Ẽ=𝒟E into ∫Ẽ³f dẼ, with 𝒟>0 independent of E at fixed direction. Prove Π̃(ẽ)=𝒟⁴Π(e). Bolometric directional temperatures transform as T̃(ẽ)=𝒟T(e) for the same positive radiation constant. The monopole-normalised τ needs the transformed directional mean; do not infer τ̃=τ−v·e exactly.
+
+**Certified at v1.4.1.** For a fixed event and corresponding photon directions, the Doppler factor $\mathcal D=\gamma(1-v_a e^a)$ is positive and independent of energy. The scalar distribution gives $\widetilde\Pi(\widetilde e)=\mathcal D^4\Pi(e)$ and hence $\widetilde T(\widetilde e)=\mathcal D T(e)$ for nonnegative bolometric temperatures. The ratio in (14) also carries the factor $T_R/\widetilde T_R$. [Lean proof](CMBLean/BrightnessBoost.lean) The original weighted distribution is integrable over positive energies. Rescaling proves integrability in the second frame. The reference temperatures are positive inputs in the ratio identity. [Verification](evidence/brightness-boost/verification.json)
 
 ## T08 — moving-screen rate shift
 

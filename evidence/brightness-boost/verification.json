@@ -1,0 +1,32 @@
+{
+  "tested_commit": "ec8c8ef4d60d55039df30950846918a32016498e",
+  "actions_run": 49009009951,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49009009951",
+  "artifact_id": 16632272041,
+  "artifact_digest": "sha256:10cd03e533f2a63d077aea99124a57b97c745fed87e1c56553ee11ebae62c88f",
+  "exports": 393,
+  "previous_types_preserved": 388,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.photon_boost_energy_ray",
+    "CMBLean.bolometric_moment_boost",
+    "CMBLean.photon_brightness_boost",
+    "CMBLean.bolometric_temperature_boost",
+    "CMBLean.photon_directional_temperature"
+  ],
+  "contract": "T07",
+  "decision": "Certified for corresponding directions at one event. C2 remains open.",
+  "anchors": [
+    "§VI B following (73)",
+    "(14)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "One scalar distribution evaluated on the T06 photon ray with integrable original E³ moment. A common positive radiation constant and nonnegative directional temperatures. Positive reference temperatures for the normalized ratio.",
+  "independent_check": "Twenty exact Minkowski configurations with an anisotropic distribution integrated in both frames, including direct fourth-root comparisons.",
+  "outstanding": "T08 moving screen, T09 multipole relabelling, T10 fixed-endpoint receiver sky."
+}
