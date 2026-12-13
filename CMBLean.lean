@@ -70,3 +70,5 @@ import CMBLean.PhotonBoost
 import CMBLean.BrightnessBoost
 import CMBLean.MovingScreen
 import CMBLean.MultipoleRelabelling
+import CMBLean.FixedEndpoint
+import CMBLean.ReceiverHierarchy

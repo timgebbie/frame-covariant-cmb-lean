@@ -1120,3 +1120,54 @@ import CMBLean
 
 #print CMBLean.finite_relabelling_dipole
 #print axioms CMBLean.finite_relabelling_dipole
+
+#print CMBLean.observer_read_write
+#print axioms CMBLean.observer_read_write
+
+#print CMBLean.through_observers_momentum
+#print axioms CMBLean.through_observers_momentum
+
+#print CMBLean.photon_label_composition
+#print axioms CMBLean.photon_label_composition
+
+#print CMBLean.threaded_momentum_eq
+#print axioms CMBLean.threaded_momentum_eq
+
+#print CMBLean.scalar_trace_derivative
+#print axioms CMBLean.scalar_trace_derivative
+
+#print CMBLean.scalar_arrival_formula
+#print axioms CMBLean.scalar_arrival_formula
+
+#print CMBLean.fixed_endpoint_arrival
+#print axioms CMBLean.fixed_endpoint_arrival
+
+#print CMBLean.fixed_endpoint_distribution
+#print axioms CMBLean.fixed_endpoint_distribution
+
+#print CMBLean.fixed_receiver_brightness
+#print axioms CMBLean.fixed_receiver_brightness
+
+#print CMBLean.fixed_receiver_temperature
+#print axioms CMBLean.fixed_receiver_temperature
+
+#print CMBLean.fixed_receiver_multipoles
+#print axioms CMBLean.fixed_receiver_multipoles
+
+#print CMBLean.transported_brightness_multipoles
+#print axioms CMBLean.transported_brightness_multipoles
+
+#print CMBLean.transported_temperature_multipoles
+#print axioms CMBLean.transported_temperature_multipoles
+
+#print CMBLean.receiver_mode_reduction
+#print axioms CMBLean.receiver_mode_reduction
+
+#print CMBLean.receiver_angular_hierarchy
+#print axioms CMBLean.receiver_angular_hierarchy
+
+#print CMBLean.arrival_chart_derivative
+#print axioms CMBLean.arrival_chart_derivative
+
+#print CMBLean.transported_receiver_hierarchy
+#print axioms CMBLean.transported_receiver_hierarchy
