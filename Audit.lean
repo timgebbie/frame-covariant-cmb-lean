@@ -1208,3 +1208,49 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.conformal_streaming_split
 #print axioms CMBLean.conformal_streaming_split
+
+#print CMBLean.conformal_unit_direction
+#print axioms CMBLean.conformal_unit_direction
+
+#print CMBLean.conformal_upper_pstf
+#print axioms CMBLean.conformal_upper_pstf
+
+#print CMBLean.conformal_angular_basis
+#print axioms CMBLean.conformal_angular_basis
+
+#print CMBLean.conformal_mode_value
+#print axioms CMBLean.conformal_mode_value
+
+#print CMBLean.conformal_lower_coefficient
+#print axioms CMBLean.conformal_lower_coefficient
+
+#print CMBLean.conformal_raise_coefficient
+#print axioms CMBLean.conformal_raise_coefficient
+
+#print CMBLean.conformal_lower_derivative
+#print axioms CMBLean.conformal_lower_derivative
+
+#print CMBLean.conformal_raised_rate
+#print axioms CMBLean.conformal_raised_rate
+
+#print CMBLean.conformal_time_action
+#print axioms CMBLean.conformal_time_action
+
+#print CMBLean.conformal_time_slots
+#print axioms CMBLean.conformal_time_slots
+
+set_option pp.deepTerms.threshold 120 in
+#print CMBLean.conformal_transport_cancellation
+#print axioms CMBLean.conformal_transport_cancellation
+
+#print CMBLean.conformal_gradient_pairing
+#print axioms CMBLean.conformal_gradient_pairing
+
+#print CMBLean.conformal_screen_projection
+#print axioms CMBLean.conformal_screen_projection
+
+#print CMBLean.conformal_screen_weight
+#print axioms CMBLean.conformal_screen_weight
+
+#print CMBLean.conformal_screen_first_order
+#print axioms CMBLean.conformal_screen_first_order
