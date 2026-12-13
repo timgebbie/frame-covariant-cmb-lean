@@ -1335,3 +1335,21 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.point_mass_magnitude
 #print axioms CMBLean.point_mass_magnitude
+
+#print CMBLean.remap_power_eval
+#print axioms CMBLean.remap_power_eval
+
+#print CMBLean.remap_power_cubic
+#print axioms CMBLean.remap_power_cubic
+
+#print CMBLean.remap_power_quartic
+#print axioms CMBLean.remap_power_quartic
+
+#print CMBLean.remap_local_coefficients
+#print axioms CMBLean.remap_local_coefficients
+
+#print CMBLean.remap_cubic_cancellation
+#print axioms CMBLean.remap_cubic_cancellation
+
+#print CMBLean.remap_quartic_factor
+#print axioms CMBLean.remap_quartic_factor
