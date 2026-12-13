@@ -1,0 +1,33 @@
+{
+  "tested_commit": "e13a44e882cccf41e708763c32485e53a32bf23e",
+  "actions_run": 49129139595,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49129139595",
+  "artifact_id": 16683087363,
+  "artifact_digest": "sha256:9fc7707daa8abe5f06c62eabdc795ad3f89be0ea90a34b80c47e67dce18febf6",
+  "exports": 479,
+  "previous_types_preserved": 475,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.point_mass_integrable",
+    "CMBLean.point_mass_half",
+    "CMBLean.point_mass_signed_bending",
+    "CMBLean.point_mass_magnitude"
+  ],
+  "contract": "T15",
+  "decision": "Certified at v1.6.0. T11–T13 and T15 cover C3 in the stated scalar sector. T14 and T15 cover C4 for the prescribed source and integration hypotheses.",
+  "anchors": [
+    "(52)",
+    "(62)",
+    "Appendix F",
+    "Figure 1"
+  ],
+  "scope": "Straight ray, weak-field scalar point mass and c = 1. The prescribed one-component gradient is absolutely integrable for b > 0 with real G and M. The curvature gradient is assumed opposite to the acceleration gradient. The signed sum is −4GM/b. The stated positive magnitude uses GM ≥ 0.",
+  "independent_check": "Composite Simpson quadrature after z = b tan(t), with 4096 subintervals, G in {−1,1,2}, M in {0,0.5,3} and b in {0.25,1,3,12}. Maximum absolute error against 2GM/b across 36 cases was below 7 × 10⁻¹⁴.",
+  "outstanding": "T17–T20 remain open. This check does not model zero impact, finite-distance corrections to the point-mass integral or general optical propagation.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

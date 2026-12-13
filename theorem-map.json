@@ -8086,9 +8086,9 @@
     "explicit_hypotheses": "Positive impact parameter and arbitrary real G and M.",
     "definition_restrictions": "Straight weak-field ray, scalar point mass, c = 1. The transverse force profile is specified.",
     "normalisation_bridge": "The acceleration integral enters with a minus sign and the curvature integral with a plus sign.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49129139595",
+    "axiom_report": "evidence/point-mass/axioms.json",
     "coverage_limits": "T15 shared by C3 and C4. This normalisation test excludes zero impact and does not imply the general optical equations."
   },
   {
@@ -8103,9 +8103,9 @@
     "explicit_hypotheses": "Positive impact parameter and arbitrary real G and M.",
     "definition_restrictions": "Straight weak-field ray, scalar point mass, c = 1. The transverse force profile is specified.",
     "normalisation_bridge": "The acceleration integral enters with a minus sign and the curvature integral with a plus sign.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49129139595",
+    "axiom_report": "evidence/point-mass/axioms.json",
     "coverage_limits": "T15 shared by C3 and C4. This normalisation test excludes zero impact and does not imply the general optical equations."
   },
   {
@@ -8120,9 +8120,9 @@
     "explicit_hypotheses": "Positive impact parameter and curvature gradient opposite to the acceleration gradient.",
     "definition_restrictions": "Straight weak-field ray, scalar point mass, c = 1. The transverse force profile is specified.",
     "normalisation_bridge": "The acceleration integral enters with a minus sign and the curvature integral with a plus sign.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49129139595",
+    "axiom_report": "evidence/point-mass/axioms.json",
     "coverage_limits": "T15 shared by C3 and C4. This normalisation test excludes zero impact and does not imply the general optical equations."
   },
   {
@@ -8137,9 +8137,9 @@
     "explicit_hypotheses": "Positive impact parameter, nonnegative GM and equal opposite gradients.",
     "definition_restrictions": "Straight weak-field ray, scalar point mass, c = 1. The transverse force profile is specified.",
     "normalisation_bridge": "The acceleration integral enters with a minus sign and the curvature integral with a plus sign.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49129139595",
+    "axiom_report": "evidence/point-mass/axioms.json",
     "coverage_limits": "T15 shared by C3 and C4. This normalisation test excludes zero impact and does not imply the general optical equations."
   }
 ]

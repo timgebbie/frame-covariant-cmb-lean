@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.4
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.0
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T14 and T16 are certified. The other 5 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T16 are certified. The other 4 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -133,6 +133,8 @@ Anchors: (54)–(56), (68)–(69), (87). Let s>0, F:[0,s]→ℝ² continuous, Δ
 ## T15 — point-mass normalisation
 
 Anchors: (52), (62), Appendix F, Figure 1. For real G,M and b>0 prove the absolutely convergent improper integral ∫ℝ GMb/(b²+z²)^(3/2) dz=2GM/b. The scalar, weak-field, straight-ray, c=1 point-mass specialisation has Φ_H=−Φ_A (vanishing anisotropic stress) and hence total magnitude 4GM/b. This is a special-case normalisation check, not the general optical theorem or a treatment of a ray through the mass.
+
+**Certified at v1.6.0.** For a straight ray with impact parameter $b>0$, the transverse point-mass gradient is absolutely integrable. Its integral is $2GM/b$. With $\Phi_H=-\Phi_A$ the signs in (52) and (62) give the same inward contribution. The signed sum is $-4GM/b$ and its magnitude is $4GM/b$ when $GM\geq0$, in units $c=1$. [Point-mass proof](CMBLean/PointMass.lean) The opposite gradients are the no-stress specialisation. The signed result allows either sign of the real prefactor. [Verification](evidence/point-mass/verification.json)
 
 ## T16 — aligned coefficients and residual
 

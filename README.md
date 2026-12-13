@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.5.4 — Source-distance efficiency and the emitter term
+Version: v1.6.0 — Scalar bending and source-distance efficiency
 
 Formal verification code and evidence for:
 
@@ -24,11 +24,13 @@ The irrotational Gauss and shear equations give (66) with the quadratic shear te
 
 For a source at distance $s$, a change of direction at $r$ contributes with displacement weight $s-r$ and angular weight $(s-r)/s$. The primary signal also contains the intrinsic directional derivative at the emitter. Its coefficient is $-\Delta e_\perp(s)$ with the convention $\Delta e_\perp(0)=0$. [Line-of-sight proof](CMBLean/LineOfSight.lean)
 
-The pinned build checked 475 exports. All 463 earlier printed types and transitive axiom sets match v1.5.3. T14 brings the total to 16 of 21 certified groups. C3 and C4 still require T15. [Verification](evidence/line-of-sight/verification.json)
+For a straight ray with impact parameter $b>0$, the transverse point-mass gradient is absolutely integrable. Its integral is $2GM/b$. With $\Phi_H=-\Phi_A$ the signs in (52) and (62) give the same inward contribution. The signed sum is $-4GM/b$ and its magnitude is $4GM/b$ when $GM\geq0$, in units $c=1$. [Point-mass proof](CMBLean/PointMass.lean)
+
+The pinned build checked 479 exports. All 475 earlier printed types and transitive axiom sets match v1.5.4. T00–T16 are certified, covering 17 of 21 groups and claims C1–C4 within their stated hypotheses. [Verification](evidence/point-mass/verification.json)
 
 ## Future situation
 
-For $b>0$, establish absolute convergence of the straight-ray point-mass integral and derive $2GM/b$ for one contribution. With $\Phi_H=-\Phi_A$ the two signed deflections add. Recover the magnitude $4GM/b$ for $GM\geq0$ in units $c=1$. [T15 contract](CONTRACTS.md#t15--point-mass-normalisation)
+For (88), expand the squared modulus through fourth order. Separate the cubic cross term from the two quartic terms. Prove the vanishing cubic expectation under centring, independence and explicit integrability hypotheses. Keep the quartic factorisation and the kernel estimates distinct. [T17 contract](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling)
 
 ## Eight primary claims
 
@@ -36,8 +38,8 @@ For $b>0$, establish absolute convergence of the straight-ray point-mass integra
 |---|---|---|---|
 | C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 completes (78)–(85), including the finite-rank comparison. Together these groups certify C1 in their stated domains. |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T08 certifies the first-order rate (9) by both routes. T09 certifies the finite-sky relabelling (73)–(75) at retained order. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). T10 establishes the fixed-endpoint sky for a common ray selection and prescribed scalar source. |
-| C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12 proves longitudinal cancellation in (70) and the first-order screen result. T13 establishes (67) on an injective domain. T15 remains open. |
-| C4 | Source-distance efficiency | T14 T15 | T14 establishes the source weight and endpoint terms under its stated hypotheses. T15 remains open. |
+| C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12 proves longitudinal cancellation in (70) and the first-order screen result. T13 establishes (67) on an injective domain. T15 checks the point-mass normalisation. Certified in the stated domain. |
+| C4 | Source-distance efficiency | T14 T15 | T14 establishes the source weight and endpoint terms under its stated hypotheses. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
 | C6 | Quartic power and squeezed cancellation | T17 T18 | Finite quartic algebra only; claim open |
 | C7 | Independent homogeneous-remapping ensemble variance | T19 | Specified; proof open |
@@ -47,7 +49,7 @@ For $b>0$, establish absolute convergence of the straight-ray point-mass integra
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T14 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1 and C2). **Partial** marks a claim with a relevant compiled result (C3, C4, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/line-of-sight/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T16) or a claim covered by all of its mapped groups within their hypotheses (C1–C4). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/point-mass/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -71,12 +73,12 @@ flowchart TD
     classDef partial stroke:#2563eb,stroke-width:2px
     classDef openClaim stroke:#888,stroke-dasharray:4 3
     classDef certified stroke:#18713c,stroke-width:4px
-    class C1,C2 certified
-    class C3,C4,C6,C8 partial
+    class C1,C2,C3,C4 certified
+    class C6,C8 partial
     class C5,C7 openClaim
 ```
 
-*Arrows connect physical questions. Heavy solid outlines mark C1 and C2 as certified. Thin solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
+*Arrows connect physical questions. Heavy solid outlines mark C1–C4 as certified. Thin solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
 
 ### C1 — One angular operator, multiple rank couplings · CERTIFIED
 
@@ -147,7 +149,7 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 
 **Paper** (9), (14), (53), §VI B, (73)–(85), Appendix D. **Lean** [`aligned_lambda_recurrence`](CMBLean/AlignedRecurrence.lean#L22), [`aligned_newtonian_beta_coefficient`](CMBLean/AlignedBeta.lean#L16), [`aligned_cdm_beta_coefficient`](CMBLean/AlignedBeta.lean#L37), [`aligned_cdm_preserving_identity`](CMBLean/AlignedCDM.lean#L160). [`aligned_stencil_split`](CMBLean/AlignedStencil.lean#L15) · [`aligned_stencil_width_limits`](CMBLean/AlignedStencil.lean#L29) · [T06–T10 contracts](CONTRACTS.md#t06--exact-photon-frame-map).
 
-### C3 — Two contributions to scalar gravitational bending · PARTIAL
+### C3 — Two contributions to scalar gravitational bending · CERTIFIED
 
 **Physics.** In the weak-field scalar Newtonian threading, acceleration bends the photon direction; the perturbation of the spatial connection supplies the curvature contribution. They enter the same angular operator.
 
@@ -185,11 +187,11 @@ For corresponding directions and a fixed gradient covector, the screened derivat
 
 On a flat patch $a+v_i x^i+k|x|^2$ has vanishing PSTF Hessian and ordinary Hessian trace $6k$. The PSTF equation alone therefore leaves the isotropic part undetermined. No boundary condition is imposed to remove these modes.
 
-**Proof target.** The point-mass, straight-ray check gives $2GM/b$ per contribution and $4GM/b$ in total when $\Phi_H=-\Phi_A$ and $c=1$.
+**Proved — T15 certified.** For a straight ray with impact parameter $b>0$, the transverse point-mass gradient is absolutely integrable. Its integral is $2GM/b$. With $\Phi_H=-\Phi_A$ the signs in (52) and (62) give the same inward contribution. The signed sum is $-4GM/b$ and its magnitude is $4GM/b$ when $GM\geq0$, in units $c=1$. [Point-mass proof](CMBLean/PointMass.lean)
 
 **Paper** (52), (57)–(67), (70), Appendix F. **Contracts** [T11](CONTRACTS.md#t11--conformal-spatial-connection), [T12](CONTRACTS.md#t12--conformal-normalisation-cancellation), [T13](CONTRACTS.md#t13--scalar-curvature-potential), [T15](CONTRACTS.md#t15--point-mass-normalisation). 
 
-### C4 — The source-distance lensing efficiency · PARTIAL
+### C4 — The source-distance lensing efficiency · CERTIFIED
 
 **Physics.** The direction derivative contains a transverse displacement of the emitting surface as well as an intrinsic emission-direction term. The displacement weights a foreground deflection by its distance from the particular source.
 
@@ -203,7 +205,7 @@ On a flat patch $a+v_i x^i+k|x|^2$ has vanishing PSTF Hessian and ordinary Hessi
 
 The scalar Born force is $\nabla_\perp(\Phi_A-\Phi_H)$ on the T13 domain. In (87) the angular derivative supplies a factor $r$ at $r>0$. For distributed sources the exchange of integration order requires absolute integrability of the weighted field on $0<r\leq s\leq s_{\max}$. The proof of (68) uses the product rule for the angular covector evaluated on the accumulated deflection. Differentiating the remaining distance times the deflection yields (69) without assuming the triangular identity.
 
-**Proof target.** The point-mass normalisation remains open.
+**Proved — T15 certified.** The [point-mass integral](CMBLean/PointMass.lean) checks the full-ray normalisation. The weight for each finite source follows separately from T14.
 
 **Paper** (54)–(56), (68)–(69), (87), Appendix F. **Contracts** [T14](CONTRACTS.md#t14--line-of-sight-efficiency), [T15](CONTRACTS.md#t15--point-mass-normalisation).
 
@@ -269,11 +271,11 @@ The scalar Born force is $\nabla_\perp(\Phi_A-\Phi_H)$ on the T13 domain. In (87
 
 ---
 
-**Verification.** The [printed types](evidence/line-of-sight/exported-types.json) and [transitive axioms](evidence/line-of-sight/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/point-mass/exported-types.json) and [transitive axioms](evidence/point-mass/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
-T00–T14 and T16 are certified. The other 5 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
+T00–T16 are certified. The other 4 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -292,14 +294,14 @@ T00–T14 and T16 are certified. The other 5 groups remain open. This table give
 | T12 | C3 | 70 | Certified for a differentiable ray and a nonrotating scalar conformal comparison at each rank. [Verification](evidence/conformal-normalisation/verification.json) |
 | T13 | C3 | 63; 64; 65; 66; 67; E1 | Certified for the irrotational reduction and restricted scalar identification. [Verification](evidence/curvature-potential/verification.json) |
 | T14 | C4 | 54; 55; 56; 68; 69; 87 | Certified for the primary chain rule, emitter term, individual source weight and integrable distributed sources. [Verification](evidence/line-of-sight/verification.json) |
-| T15 | C3 C4 | 52; 62; F | Contract specified; proof open |
+| T15 | C3 C4 | 52; 62; F | Certified for positive impact parameter on the weak-field straight ray. [Verification](evidence/point-mass/verification.json) |
 | T16 | C1 C2 | 78–85 | Certified for (78)–(85) in their stated rank ranges. [Verification](evidence/aligned-residual/verification.json) |
 | T17 | C6 | 88; VII | Contract specified; proof open |
 | T18 | C6 | 90; 91; C1; C2; C3; C4 | Finite quartic algebra compiled; circle/statistical/analytic bridges open |
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/line-of-sight/exported-types.json) and [transitive axioms](evidence/line-of-sight/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/point-mass/exported-types.json) and [transitive axioms](evidence/point-mass/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
