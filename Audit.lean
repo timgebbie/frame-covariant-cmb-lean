@@ -1169,5 +1169,6 @@ import CMBLean
 #print CMBLean.arrival_chart_derivative
 #print axioms CMBLean.arrival_chart_derivative
 
+set_option pp.deepTerms.threshold 120 in
 #print CMBLean.transported_receiver_hierarchy
 #print axioms CMBLean.transported_receiver_hierarchy
