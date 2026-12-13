@@ -1,0 +1,40 @@
+{
+  "tested_commit": "feb047e0e307e7d152951bbe38c94b32e381e938",
+  "actions_run": 49127627994,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+  "artifact_id": 16682586954,
+  "artifact_digest": "sha256:0beb506d8e47f18d60099e59f86bf47075ce2714fb1a5ed6ceb2c5b0c388dbf0",
+  "exports": 475,
+  "previous_types_preserved": 463,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.emission_direction_chain",
+    "CMBLean.ray_deflection_zero",
+    "CMBLean.ray_deflection_rate",
+    "CMBLean.ray_emitter_term",
+    "CMBLean.source_displacement",
+    "CMBLean.primary_emission_integral",
+    "CMBLean.scalar_born_displacement",
+    "CMBLean.source_angular_efficiency",
+    "CMBLean.lens_potential_weight",
+    "CMBLean.distributed_source_swap",
+    "CMBLean.lens_potential_direction",
+    "CMBLean.born_screen_force"
+  ],
+  "contract": "T14",
+  "decision": "Certified at v1.5.4 for prescribed Born rays, the scalar identification domain and integrable weighted sources. C4 still requires T15.",
+  "anchors": [
+    "(54)–(56)",
+    "(68)–(69)",
+    "(87)"
+  ],
+  "scope": "The position and direction covectors of the primary emitter are evaluated at the same endpoint. The derivative in (68) is taken along a C¹ ray pairing with continuous force. For (69) the force need only be continuous on the source interval. The signed spatial and acceleration contributions use the first-order scalar comparison and the T13 injectivity domain. The angular potential integrand is differentiated at positive lens distance. Fubini assumes Bochner integrability of the full weighted source field.",
+  "independent_check": "Exact rational checks with F(r)=r^n, G(r)=r^m, n=0,…,5, m=0,…,4 and s=1,…,5. All 150 endpoint identities agree and all fail with the emitter sign reversed. Both integration orders agree for all 150 triangles with weight s^m. Replacing the source distance by 5 changes the efficiency in all 24 distinct cases with s<5.",
+  "outstanding": "T15 for C3 and C4. No general interchange of angular differentiation and an improper integral at the observer is claimed.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

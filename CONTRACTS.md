@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.2
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.4
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T13 and T16 are certified. The other 6 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T14 and T16 are certified. The other 5 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -127,6 +127,8 @@ Anchors: (63)–(67), (E1). For an irrotational congruence, take the exact Gauss
 ## T14 — line-of-sight efficiency
 
 Anchors: (54)–(56), (68)–(69), (87). Let s>0, F:[0,s]→ℝ² continuous, Δe(χ)=−∫₀χF(r)dr. Prove ∫₀ˢΔe(χ)dχ=−∫₀ˢ(s−r)F(r)dr. For C¹ emitted τ_E(x,e), prove the tangent-direction chain rule for τ_E(x−(s−χ)e,e), retaining both −(s−χ)∇⊥τ_E and the intrinsic angular derivative. Prove (68) with C¹ factors (or absolutely continuous functions and integrable derivatives), including the sign and endpoint Δe(0)=0. Identify F=aK⊥ and subsequently the scalar combined gradient under T11–T13 at Born order. Dividing displacement by s gives the source's efficiency. For distributed sources require absolute integrability on 0≤r≤s≤s_max before Fubini. Do not give every source the recombination distance.
+
+**Certified at v1.5.4.** For a source at distance $s$, a change of direction at $r$ contributes with displacement weight $s-r$ and angular weight $(s-r)/s$. The primary signal also contains the intrinsic directional derivative at the emitter. Its coefficient is $-\Delta e_\perp(s)$ with the convention $\Delta e_\perp(0)=0$. [Line-of-sight proof](CMBLean/LineOfSight.lean) The scalar Born force is $\nabla_\perp(\Phi_A-\Phi_H)$ on the T13 domain. In (87) the angular derivative supplies a factor $r$ at $r>0$. For distributed sources the exchange of integration order requires absolute integrability of the weighted field on $0<r\leq s\leq s_{\max}$. The potential calculation is pointwise in lens distance. [Verification](evidence/line-of-sight/verification.json)
 
 ## T15 — point-mass normalisation
 

@@ -7882,9 +7882,9 @@
     "explicit_hypotheses": "Differentiable curve with prescribed tangent and a Fréchet derivative at the emission point. Interpret a unit-sky curve for tangency.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -7899,9 +7899,9 @@
     "explicit_hypotheses": "The integral has coincident endpoints.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -7916,9 +7916,9 @@
     "explicit_hypotheses": "Continuous force on the real line.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -7933,9 +7933,9 @@
     "explicit_hypotheses": "Continuous force and C¹ angular covector along the ray.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -7950,9 +7950,9 @@
     "explicit_hypotheses": "Positive distance and continuity on the closed ray segment only.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -7967,9 +7967,9 @@
     "explicit_hypotheses": "Continuous force and fixed position and direction covectors at the emitter.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -7984,9 +7984,9 @@
     "explicit_hypotheses": "Linear transverse gradient, aK equals the acceleration gradient, (63), the second part of (64), shear-free (66), injectivity and segment continuity.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -8001,9 +8001,9 @@
     "explicit_hypotheses": "Positive distance and continuity on the closed ray segment.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -8018,9 +8018,9 @@
     "explicit_hypotheses": "Positive lens distance. The angular derivative supplies r times the transverse derivative.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -8035,9 +8035,9 @@
     "explicit_hypotheses": "Bochner integrability of the zero-extended weighted field on the product measure.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -8052,9 +8052,9 @@
     "explicit_hypotheses": "Positive lens distance and a differentiable curve and potential. No differentiation through the radial integral.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   },
   {
@@ -8069,9 +8069,9 @@
     "explicit_hypotheses": "One scalar conformal rank and aK equal to the transverse acceleration gradient at the selected point.",
     "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
     "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49127627994",
+    "axiom_report": "evidence/line-of-sight/axioms.json",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   }
 ]
