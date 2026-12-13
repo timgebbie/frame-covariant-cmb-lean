@@ -45,7 +45,7 @@ Path('evidence/exported-types.json').write_text(
     json.dumps(printed, indent=2, ensure_ascii=False) + '\n')
 
 # Compare against the accepted checkpoint, without rewriting its files.
-baseline = Path('evidence/curvature-potential')
+baseline = Path('evidence/line-of-sight')
 old = json.loads((baseline / 'exported-types.json').read_text())
 old_ax = json.loads((baseline / 'axioms.json').read_text())
 if set(old) != set(old_ax):

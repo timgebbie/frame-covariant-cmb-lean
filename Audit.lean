@@ -1323,3 +1323,15 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.born_screen_force
 #print axioms CMBLean.born_screen_force
+
+#print CMBLean.point_mass_integrable
+#print axioms CMBLean.point_mass_integrable
+
+#print CMBLean.point_mass_half
+#print axioms CMBLean.point_mass_half
+
+#print CMBLean.point_mass_signed_bending
+#print axioms CMBLean.point_mass_signed_bending
+
+#print CMBLean.point_mass_magnitude
+#print axioms CMBLean.point_mass_magnitude

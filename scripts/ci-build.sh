@@ -30,6 +30,21 @@ actual_mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
 printf '%s\n' "$actual_mathlib" > evidence/mathlib-revision.txt
 test "$actual_mathlib" = c44e0c8ee63ca166450922a373c7409c5d26b00b
 run_logged cache lake exe cache get
-run_logged build lake build
+# Check pending modules first. Every passing run still builds the full library.
+build_proofs() {
+  local pending
+  pending=$(python3 -c 'import csv
+with open("theorem-map.csv") as f:
+    for module in sorted({r["module"] for r in csv.DictReader(f)
+                          if r["proof_status"] == "Pending pinned Lean build"}):
+        print(module)') || return 1
+  if [[ -n "$pending" ]]; then
+    local -a modules
+    mapfile -t modules <<< "$pending"
+    lake build "${modules[@]}" || return $?
+  fi
+  lake build
+}
+run_logged build build_proofs
 run_logged types-and-axioms lake env lean Audit.lean
 run_logged axiom-policy python3 scripts/check-axioms.py
