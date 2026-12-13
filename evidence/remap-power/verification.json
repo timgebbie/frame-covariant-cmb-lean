@@ -1,0 +1,33 @@
+{
+  "tested_commit": "52b34c1a3209d1b9e61e5040819a8769bbe9cb9a",
+  "actions_run": 49133001245,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49133001245",
+  "artifact_id": 16684109834,
+  "artifact_digest": "sha256:50cfe328bea6949b7125de83d1b5f9dbdecd6e7f125f8b6e82164007d42dc59d",
+  "exports": 485,
+  "previous_types_preserved": 479,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.remap_power_eval",
+    "CMBLean.remap_power_cubic",
+    "CMBLean.remap_power_quartic",
+    "CMBLean.remap_local_coefficients",
+    "CMBLean.remap_cubic_cancellation",
+    "CMBLean.remap_quartic_factor"
+  ],
+  "contract": "T17",
+  "decision": "Certified at v1.6.1 under the independence hypotheses of T17. C6 remains partial pending T18.",
+  "anchors": [
+    "(88)",
+    "§VII"
+  ],
+  "scope": "Exact coefficients of the squared modulus of a complex amplitude truncated at third order. Real pointwise specialisation to the temperature, deflection, gradient and Hessian. For the cubic mean the deflection is centred and independent of the joint temperature and gradient. The quartic factorisation uses independence from the joint source including the Hessian, with integrability of the indicated products.",
+  "independent_check": "Exact polynomial convolution for 15,625 complex triples and 6,561 real two-dimensional examples with symmetric Hessian. A centred three-point deflection with a dependent Hessian has zero cubic mean and fourth coefficient 4/3 versus 10/9 after invalid factorisation.",
+  "outstanding": "T18 circle moments, spectral derivation and remainder. No Gaussian alternative or general nonzero fourth-order correction is asserted. T19 and T20 remain open.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

@@ -8154,9 +8154,9 @@
     "explicit_hypotheses": "Arbitrary complex amplitudes and a real perturbation parameter.",
     "definition_restrictions": "Retained amplitude in (88). Local contractions use a finite orthonormal screen basis with n = 2 for the sky.",
     "normalisation_bridge": "The polynomial variable counts perturbative order. The Taylor factor 1/2 in the Hessian contribution cancels the cross-term factor 2.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49133001245",
+    "axiom_report": "evidence/remap-power/axioms.json",
     "coverage_limits": "T17 only. No general Gaussian alternative, Fourier convolution, circle moments or analytic remainder bound is claimed."
   },
   {
@@ -8171,9 +8171,9 @@
     "explicit_hypotheses": "Arbitrary complex amplitudes.",
     "definition_restrictions": "Retained amplitude in (88). Local contractions use a finite orthonormal screen basis with n = 2 for the sky.",
     "normalisation_bridge": "The polynomial variable counts perturbative order. The Taylor factor 1/2 in the Hessian contribution cancels the cross-term factor 2.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49133001245",
+    "axiom_report": "evidence/remap-power/axioms.json",
     "coverage_limits": "T17 only. No general Gaussian alternative, Fourier convolution, circle moments or analytic remainder bound is claimed."
   },
   {
@@ -8188,9 +8188,9 @@
     "explicit_hypotheses": "Arbitrary complex amplitudes.",
     "definition_restrictions": "Retained amplitude in (88). Local contractions use a finite orthonormal screen basis with n = 2 for the sky.",
     "normalisation_bridge": "The polynomial variable counts perturbative order. The Taylor factor 1/2 in the Hessian contribution cancels the cross-term factor 2.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49133001245",
+    "axiom_report": "evidence/remap-power/axioms.json",
     "coverage_limits": "T17 only. No general Gaussian alternative, Fourier convolution, circle moments or analytic remainder bound is claimed."
   },
   {
@@ -8205,9 +8205,9 @@
     "explicit_hypotheses": "Real temperature, deflection, gradient and Hessian in finitely many components.",
     "definition_restrictions": "Retained amplitude in (88). Local contractions use a finite orthonormal screen basis with n = 2 for the sky.",
     "normalisation_bridge": "The polynomial variable counts perturbative order. The Taylor factor 1/2 in the Hessian contribution cancels the cross-term factor 2.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49133001245",
+    "axiom_report": "evidence/remap-power/axioms.json",
     "coverage_limits": "T17 only. No general Gaussian alternative, Fourier convolution, circle moments or analytic remainder bound is claimed."
   },
   {
@@ -8222,9 +8222,9 @@
     "explicit_hypotheses": "Joint measurability, independence of deflection from the temperature and gradient pair, integrable centred deflection components and integrable temperature–gradient products.",
     "definition_restrictions": "Retained amplitude in (88). Local contractions use a finite orthonormal screen basis with n = 2 for the sky.",
     "normalisation_bridge": "The polynomial variable counts perturbative order. The Taylor factor 1/2 in the Hessian contribution cancels the cross-term factor 2.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49133001245",
+    "axiom_report": "evidence/remap-power/axioms.json",
     "coverage_limits": "T17 only. No general Gaussian alternative, Fourier convolution, circle moments or analytic remainder bound is claimed."
   },
   {
@@ -8239,9 +8239,9 @@
     "explicit_hypotheses": "Independence of deflection from the joint temperature, gradient and Hessian data. The deflection pair, gradient pair and temperature–Hessian products are integrable.",
     "definition_restrictions": "Retained amplitude in (88). Local contractions use a finite orthonormal screen basis with n = 2 for the sky.",
     "normalisation_bridge": "The polynomial variable counts perturbative order. The Taylor factor 1/2 in the Hessian contribution cancels the cross-term factor 2.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49133001245",
+    "axiom_report": "evidence/remap-power/axioms.json",
     "coverage_limits": "T17 only. No general Gaussian alternative, Fourier convolution, circle moments or analytic remainder bound is claimed."
   }
 ]
