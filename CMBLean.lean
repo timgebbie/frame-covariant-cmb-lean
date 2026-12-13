@@ -82,3 +82,5 @@ import CMBLean.CircleMoments
 import CMBLean.SkySpectrum
 import CMBLean.SkyPairPower
 import CMBLean.SkyDerivatives
+import CMBLean.SkyRadial
+import CMBLean.SkyScalarPower

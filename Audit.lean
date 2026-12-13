@@ -1431,3 +1431,18 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_hessian_scalar
 #print axioms CMBLean.sky_hessian_scalar
+
+#print CMBLean.sky_polar_trace
+#print axioms CMBLean.sky_polar_trace
+
+#print CMBLean.sky_radial_zero_lag
+#print axioms CMBLean.sky_radial_zero_lag
+
+#print CMBLean.sky_radial_deflection
+#print axioms CMBLean.sky_radial_deflection
+
+#print CMBLean.sky_radial_variance
+#print axioms CMBLean.sky_radial_variance
+
+#print CMBLean.sky_scalar_remapping
+#print axioms CMBLean.sky_scalar_remapping
