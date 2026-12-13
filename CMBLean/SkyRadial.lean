@@ -68,10 +68,11 @@ private theorem mixed_zero (P : ℝ → ℝ)
     (plane_product.integrable_comp_emb
       MeasurableEquiv.finTwoArrow.symm.measurableEmbedding).mpr hi
   rw [← plane_product.integral_comp']
-  change (∫ p, f p) = 0
+  change (∫ p, f p ∂(volume.prod volume)) = 0
   rw [integral_prod f hf]
   apply integral_eq_zero_of_ae
   filter_upwards with x
+  change (∫ y, f (x,y)) = 0
   have he (y : ℝ) : f (x,-y) = -f (x,y) := by
     simp only [f, skyMoment, skyRadial, skyDot, Fin.sum_univ_two]
     change x * -y * P (Real.sqrt (x*x + -y * -y)) = -(x*y * P (Real.sqrt (x*x + y*y)))
@@ -96,7 +97,8 @@ theorem sky_radial_zero_lag (P : ℝ → ℝ)
     have hx : (∫ k, skyMoment (skyRadial P) 1 1 k) = π * ∫ L in Ioi (0 : ℝ), L^3 * P L := by
       linarith only [ht]
     rw [hx]
-    field_simp [Real.pi_ne_zero] <;> ring
+    field_simp [Real.pi_ne_zero]
+    ring
   have hm : skyMoment (skyRadial P) 1 0 = skyMoment (skyRadial P) 0 1 := by
     funext k
     unfold skyMoment
