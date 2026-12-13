@@ -13,9 +13,9 @@ namespace CMBLean
 private def skyPairing : SkyPlane →ₗ[ℝ] SkyPlane →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ skyDot
     (by intros; simp [skyDot, add_mul, Finset.sum_add_distrib])
-    (by intros; simp [skyDot, Finset.mul_sum, mul_assoc])
+    (by intros; simp [skyDot, Fin.sum_univ_two, mul_add, mul_assoc])
     (by intros; simp [skyDot, mul_add, Finset.sum_add_distrib])
-    (by intros; simp [skyDot, Finset.mul_sum, mul_left_comm])
+    (by intros; simp [skyDot, Fin.sum_univ_two, mul_add, mul_left_comm])
 
 private theorem separating_pairing (k : SkyPlane) (hk : k ≠ 0) : skyPairing k ≠ 0 := by
   intro h
