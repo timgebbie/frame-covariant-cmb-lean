@@ -42,11 +42,15 @@ theorem sky_polar_trace (P : ℝ → ℝ) :
   filter_upwards with L
   ring
 
+private theorem plane_product :
+    MeasurePreserving (MeasurableEquiv.finTwoArrow : SkyPlane ≃ᵐ ℝ × ℝ).symm volume volume :=
+  MeasurePreserving.symm _ (volume_preserving_finTwoArrow ℝ)
+
 private theorem diagonal_equal (P : ℝ → ℝ) :
     (∫ k, skyMoment (skyRadial P) 0 0 k) = ∫ k, skyMoment (skyRadial P) 1 1 k := by
   let f (p : ℝ × ℝ) := p.1 * p.1 * P (Real.sqrt (p.1 * p.1 + p.2 * p.2))
-  rw [← (volume_preserving_finTwoArrow ℝ).symm.integral_comp',
-    ← (volume_preserving_finTwoArrow ℝ).symm.integral_comp' (skyMoment (skyRadial P) 1 1)]
+  rw [← plane_product.integral_comp',
+    ← plane_product.integral_comp' (skyMoment (skyRadial P) 1 1)]
   simp only [skyMoment, skyRadial, skyDot, Fin.sum_univ_two]
   change (∫ p, f p) = ∫ p : ℝ × ℝ, p.2 * p.2 * P (Real.sqrt (p.1 * p.1 + p.2 * p.2))
   have he : (∫ p : ℝ × ℝ, f p.swap) = ∫ p, f p :=
@@ -61,9 +65,9 @@ private theorem mixed_zero (P : ℝ → ℝ)
     (∫ k, skyMoment (skyRadial P) 0 1 k) = 0 := by
   let f (p : ℝ × ℝ) := skyMoment (skyRadial P) 0 1 (MeasurableEquiv.finTwoArrow.symm p)
   have hf : Integrable f :=
-    ((volume_preserving_finTwoArrow ℝ).symm.integrable_comp_emb
+    (plane_product.integrable_comp_emb
       MeasurableEquiv.finTwoArrow.symm.measurableEmbedding).mpr hi
-  rw [← (volume_preserving_finTwoArrow ℝ).symm.integral_comp']
+  rw [← plane_product.integral_comp']
   change (∫ p, f p) = 0
   rw [integral_prod f hf]
   apply integral_eq_zero_of_ae
@@ -89,8 +93,10 @@ theorem sky_radial_zero_lag (P : ℝ → ℝ)
   rw [integral_add (hi 0 0) (hi 1 1), diagonal_equal P] at ht
   have hd : skyWeight * (∫ k, skyMoment (skyRadial P) 1 1 k) = skyR P := by
     unfold skyWeight skyR
-    field_simp [Real.pi_ne_zero]
-    <;> linarith
+    have hx : (∫ k, skyMoment (skyRadial P) 1 1 k) = π * ∫ L in Ioi (0 : ℝ), L^3 * P L := by
+      linarith only [ht]
+    rw [hx]
+    field_simp [Real.pi_ne_zero] <;> ring
   have hm : skyMoment (skyRadial P) 1 0 = skyMoment (skyRadial P) 0 1 := by
     funext k
     unfold skyMoment
