@@ -8039,5 +8039,39 @@
     "build_log": "",
     "axiom_report": "",
     "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
+  },
+  {
+    "theorem_name": "CMBLean.lens_potential_direction",
+    "module": "CMBLean.LineOfSight",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:psi",
+    "equation_number": "87",
+    "claim_id": "C4",
+    "statement_scope": "Differentiate the weighted potential along an angular curve at fixed lens distance.",
+    "explicit_hypotheses": "Positive lens distance and a differentiable curve and potential. No differentiation through the radial integral.",
+    "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
+    "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
+    "proof_status": "Pending pinned Lean build",
+    "build_log": "",
+    "axiom_report": "",
+    "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
+  },
+  {
+    "theorem_name": "CMBLean.born_screen_force",
+    "module": "CMBLean.LineOfSight",
+    "paper_version": "v1.1.6-arxiv",
+    "paper_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+    "paper_label": "eq:curvop eq:deltax eq:basisfactor",
+    "equation_number": "61; 56; 70",
+    "claim_id": "C4",
+    "statement_scope": "Use the T12 first variation in the difference of the two angular terms.",
+    "explicit_hypotheses": "One scalar conformal rank and aK equal to the transverse acceleration gradient at the selected point.",
+    "definition_restrictions": "A prescribed Born ray in a real normed space. The integrated field takes values in a complete space.",
+    "normalisation_bridge": "The observer is at zero. The accumulated deflection is minus the integral of the transverse force. Source distance is s.",
+    "proof_status": "Pending pinned Lean build",
+    "build_log": "",
+    "axiom_report": "",
+    "coverage_limits": "T14. Scalar geometry is restricted to the retained order. The point-mass check is separate."
   }
 ]

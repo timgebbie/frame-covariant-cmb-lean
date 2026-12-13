@@ -1317,3 +1317,9 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.distributed_source_swap
 #print axioms CMBLean.distributed_source_swap
+
+#print CMBLean.lens_potential_direction
+#print axioms CMBLean.lens_potential_direction
+
+#print CMBLean.born_screen_force
+#print axioms CMBLean.born_screen_force

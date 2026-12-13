@@ -1,4 +1,5 @@
 import CMBLean.CurvaturePotential
+import CMBLean.ConformalNormalisation
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -22,11 +23,13 @@ theorem emission_direction_chain (τ : V × V → ℝ) (x : V) (s r : ℝ)
   have hp := ((he.const_smul (s-r)).const_sub x).prodMk he
   have h := hτ.comp_hasDerivAt 0 hp
   have hv : (-((s-r) • v), v) = (-(s-r)) • (v, (0 : V)) + ((0 : V), v) := by
-    apply Prod.ext <;> simp
+    apply Prod.ext
+    · change -((s-r) • v) = (-(s-r)) • v + 0
+      rw [neg_smul, add_zero]
+    · change v = (-(s-r)) • (0 : V) + v
+      rw [smul_zero, zero_add]
   rw [hv, map_add, map_smul, smul_eq_mul] at h
   exact h
-
-variable [CompleteSpace V]
 
 /-- Accumulated change of direction with the observer at zero. -/
 def rayDeflection (F : ℝ → V) (x : ℝ) : V := -(∫ r in (0:ℝ)..x, F r)
@@ -34,6 +37,8 @@ def rayDeflection (F : ℝ → V) (x : ℝ) : V := -(∫ r in (0:ℝ)..x, F r)
 @[simp]
 theorem ray_deflection_zero (F : ℝ → V) : rayDeflection F 0 = 0 := by
   simp [rayDeflection]
+
+variable [CompleteSpace V]
 
 theorem ray_deflection_rate (F : ℝ → V) (hF : Continuous F) (x : ℝ) :
     HasDerivAt (rayDeflection F) (-F x) x := by
@@ -55,8 +60,10 @@ theorem ray_emitter_term (F : ℝ → V) (hF : Continuous F) (s : ℝ)
   have hd (x : ℝ) : HasDerivAt (fun r => G r (rayDeflection F r))
       (dG x (rayDeflection F x) - G x (F x)) x := by
     simpa only [map_neg, sub_eq_add_neg] using (hG x).clm_apply (ray_deflection_rate F hF x)
-  have hi := (hdG.clm_apply (ray_cont F hF)).intervalIntegrable 0 s
-  have hj := (cG.clm_apply hF).intervalIntegrable 0 s
+  have hi : IntervalIntegrable (fun r => dG r (rayDeflection F r)) volume 0 s :=
+    (hdG.clm_apply (ray_cont F hF)).intervalIntegrable 0 s
+  have hj : IntervalIntegrable (fun r => G r (F r)) volume 0 s :=
+    (cG.clm_apply hF).intervalIntegrable 0 s
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x) (hi.sub hj)
   rw [intervalIntegral.integral_sub hi hj, ray_deflection_zero, map_zero, sub_zero] at h
   linarith
@@ -69,8 +76,10 @@ private theorem displacement_cont (F : ℝ → V) (hF : Continuous F) (s : ℝ) 
       ((hasDerivAt_id x).const_sub s).smul (ray_deflection_rate F hF x)
   have cw : Continuous (fun r => (s-r) • F r) :=
     (continuous_const.sub continuous_id).smul hF
-  have hi := cw.neg.intervalIntegrable 0 s
-  have hj := (ray_cont F hF).intervalIntegrable 0 s
+  have hi : IntervalIntegrable (fun r => -((s-r) • F r)) volume 0 s :=
+    cw.neg.intervalIntegrable 0 s
+  have hj : IntervalIntegrable (rayDeflection F) volume 0 s :=
+    (ray_cont F hF).intervalIntegrable 0 s
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x) (hi.sub hj)
   rw [intervalIntegral.integral_sub hi hj, intervalIntegral.integral_neg, sub_self,
     zero_smul, ray_deflection_zero, smul_zero, sub_zero] at h
@@ -115,8 +124,11 @@ theorem primary_emission_integral (s : ℝ) (F : ℝ → V) (hF : Continuous F)
       (fun r => -X ((s-r) • F r) + B (F r)) := by
     funext r
     rw [map_smul, smul_eq_mul, neg_mul]
-  rw [hv, intervalIntegral.integral_add ((X.continuous.comp cw).neg.intervalIntegrable 0 s)
-    ((B.continuous.comp hF).intervalIntegrable 0 s), intervalIntegral.integral_neg,
+  have hi : IntervalIntegrable (fun r => -X ((s-r) • F r)) volume 0 s :=
+    (X.continuous.comp cw).neg.intervalIntegrable 0 s
+  have hj : IntervalIntegrable (fun r => B (F r)) volume 0 s :=
+    (B.continuous.comp hF).intervalIntegrable 0 s
+  rw [hv, intervalIntegral.integral_add hi hj, intervalIntegral.integral_neg,
     X.intervalIntegral_comp_comm (cw.intervalIntegrable 0 s),
     B.intervalIntegral_comp_comm (hF.intervalIntegrable 0 s), displacement_cont F hF s]
   simp [rayDeflection, map_neg, sub_eq_add_neg]
@@ -152,6 +164,7 @@ theorem source_angular_efficiency (s : ℝ) (hs : 0 < s) (F : ℝ → V)
   intro r _
   simp only [smul_smul, div_eq_mul_inv, mul_comm s⁻¹]
 
+omit [CompleteSpace V] in
 /-- Eq. (87) off the observer. The angular gradient contributes a factor r. -/
 theorem lens_potential_weight (s r : ℝ) (hr : 0 < r) (g : V) :
     ((s-r)/(s*r)) • (r • g) = ((s-r)/s) • g := by
@@ -176,5 +189,35 @@ theorem distributed_source_swap (S : ℝ) (w : ℝ → ℝ) (F : ℝ → ℝ →
       (w s * ((s-r)/s)) • F s r else 0 := by
   exact integral_integral_swap (f := fun s r : ℝ => if 0 < r ∧ r ≤ s ∧ s ≤ S then
     (w s * ((s-r)/s)) • F s r else 0) h
+
+omit [CompleteSpace V] in
+/-- Pull back the scalar potential integrand along the angular curve at a
+fixed positive lens distance. This is a pointwise derivative, with no
+interchange of the observer limit and an integral. -/
+theorem lens_potential_direction (s r : ℝ) (hr : 0 < r)
+    (U : V → ℝ) (D : V →L[ℝ] ℝ) (θ : ℝ → V) (v : V)
+    (hθ : HasDerivAt θ v 0) (hU : HasFDerivAt U D (r • θ 0)) :
+    HasDerivAt (fun t => -((s-r)/(s*r)) * U (r • θ t))
+      (-((s-r)/s) * D v) 0 := by
+  have h := (hU.comp_hasDerivAt 0 (hθ.const_smul r)).const_mul (-((s-r)/(s*r)))
+  have hw := lens_potential_weight s r hr (D v)
+  simp only [smul_eq_mul] at hw
+  simpa only [Function.comp_apply, map_smul, smul_eq_mul, neg_mul, hw] using h
+
+/-- Apply the conformal first variation from T12 to the angular operator
+on one rank. The acceleration acts on the right and the spatial connection
+on the left of the ray equation. -/
+theorem born_screen_force {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    {n : ℕ} (P : RestSpaceForm W n) (φ a : ℝ) (e K gA gC : W)
+    (hK : a • K = screen e gA) :
+    HasDerivAt (fun ε : ℝ =>
+      ε * fderiv ℝ (diagonal P) e (a • K) -
+      fderiv ℝ (diagonal (Real.exp ((n:ℝ)*(ε*φ)) • P)) (Real.exp (-(ε*φ)) • e)
+        (sectionScreen (ε*φ) e (ε • gC)))
+      (fderiv ℝ (diagonal P) e (screen e gA - screen e gC)) 0 := by
+  rw [hK, map_sub]
+  simpa only [one_mul, id_eq] using
+    (((hasDerivAt_id (0:ℝ)).mul_const (fderiv ℝ (diagonal P) e (screen e gA))).sub
+      (conformal_screen_first_order P φ e gC))
 
 end CMBLean
