@@ -1386,3 +1386,18 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.circle_quartic_power_law
 #print axioms CMBLean.circle_quartic_power_law
+
+#print CMBLean.sky_inverse_convolution
+#print axioms CMBLean.sky_inverse_convolution
+
+#print CMBLean.sky_lens_variable
+#print axioms CMBLean.sky_lens_variable
+
+#print CMBLean.sky_component_sum
+#print axioms CMBLean.sky_component_sum
+
+#print CMBLean.sky_correction_integrable
+#print axioms CMBLean.sky_correction_integrable
+
+#print CMBLean.sky_correction_inverse
+#print axioms CMBLean.sky_correction_inverse
