@@ -8885,9 +8885,9 @@
     "explicit_hypotheses": "Integrable L³P(L) on L > 0. Arbitrary real ℓ and scalar value.",
     "definition_restrictions": "Quadratic term only.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -8902,9 +8902,9 @@
     "explicit_hypotheses": "Positive ℓ and integrable L³P(L) and L⁵P(L) on L > 0. Arbitrary real Taylor data.",
     "definition_restrictions": "Retained angular expression through degree four. L is the lens radius and ℓ is positive.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -8919,9 +8919,9 @@
     "explicit_hypotheses": "Positive ℓ and integrable L³P(L) and L⁵P(L) on L > 0. The weighted angular function L P(L) F(L) is integrable.",
     "definition_restrictions": "Retained angular expression through degree four. L is the lens radius and ℓ is positive.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -8936,9 +8936,9 @@
     "explicit_hypotheses": "SkyLocalBound for 0 < d < ℓ, |u| ≤ 1. Differentiability on positive arguments, twice at ℓ. The radial composition is C³ on [0,d] with a uniform bound M on its third derivative.",
     "definition_restrictions": "The exact scalar argument is √(ℓ²−2ℓLu+L²) with u = cos θ.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -8953,9 +8953,9 @@
     "explicit_hypotheses": "SkyLocalBound for 0 < d < ℓ, |u| ≤ 1. Differentiability on positive arguments, twice at ℓ. The radial composition is C³ on [0,d] with a uniform bound M on its third derivative. The lens radius belongs to [0,d].",
     "definition_restrictions": "The exact scalar argument is √(ℓ²−2ℓLu+L²) with u = cos θ.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -8970,9 +8970,9 @@
     "explicit_hypotheses": "ℓ > 0.",
     "definition_restrictions": "Polynomial calculation only. The fifth degree vanishes on the circle.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -8987,9 +8987,9 @@
     "explicit_hypotheses": "Uniform bound B on directions with |u| ≤ 1.",
     "definition_restrictions": "Real functions of the cosine of the polar angle.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -9004,9 +9004,9 @@
     "explicit_hypotheses": "ℓ > 0, L ≥ 0, |u| ≤ 1.",
     "definition_restrictions": "Real radial variables and the direction cosine.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -9021,9 +9021,9 @@
     "explicit_hypotheses": "Continuous C and SkyLocalBound with third derivative bound M on 0 ≤ L ≤ d < ℓ.",
     "definition_restrictions": "Local in L. Includes the sixth-degree term of the Taylor product.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -9038,9 +9038,9 @@
     "explicit_hypotheses": "ℓ > 0, 0 < d ≤ L and nonnegative bound B for |C| on nonnegative arguments.",
     "definition_restrictions": "Bounded spectrum and the derivative values at ℓ. No smoothness away from the local interval is used to estimate the tail.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -9055,9 +9055,9 @@
     "explicit_hypotheses": "SkyLocalBound, continuous C bounded by B on nonnegative arguments, integrable third and fifth lens moments and integrable exact weighted mean.",
     "definition_restrictions": "Finite radial estimate for 0 < d < ℓ. No limit or plane-to-polar identity for the exact kernel.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Finite identities and estimates under explicit bounds. No unrestricted asymptotic equivalence in (91)."
   },
   {
@@ -9072,9 +9072,9 @@
     "explicit_hypotheses": "Continuous C bounded on nonnegative arguments, common SkyLocalBound for dₙ → 0, integrable third and fifth lens moments and exact weighted means, positive absolute fifth moments Jₙ with tail beyond dₙ of order o(dₙ² Jₙ).",
     "definition_restrictions": "Sufficient regime for a family of radial spectra. The normalisation does not divide by the quartic coefficient.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+    "axiom_report": "evidence/sky-retained/axioms.json",
     "coverage_limits": "T18 partial. Qualified radial limit for concentrating spectra only. The polar change of variables in the exact convolution is separate."
   }
 ]

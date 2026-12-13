@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Accepted checkpoint: v1.6.5 — Identification of the signed spectral correction
+Accepted checkpoint: v1.6.6 — Radial cancellation and a controlled limit for (91)
 
 `NEXT.md` is the sole live handoff for all versions; earlier design and progress are preserved in [history/HANDOFF.md](history/HANDOFF.md).
 
@@ -51,11 +51,17 @@ The scalar fields have homogeneous second moments and integrable spectral moment
 
 The [spectral identification theorem](CMBLean/SkyUniqueness.lean) proves that the density in (90) represents the fourth-order remapping mean at every separation. An integrable real density represents that same mean if and only if it agrees almost everywhere with (90). The change of variables gives (C1) with the same qualification. The correction may have either sign.
 
-The pinned build checked 522 exports. All 516 earlier printed types and transitive axiom sets match v1.6.4. T00–T17 are certified, covering 18 of 21 groups. C1–C4 are certified within their stated hypotheses. T18 remains open and C6 partial. [Verification](evidence/sky-uniqueness/verification.json)
+The [retained radial integral](CMBLean/SkyRetained.lean) cancels the quadratic contribution in (C4) against $-\ell^2 R C_\ell$ using (89). For $\ell>0$ the remaining weight is $L^5 C^\psi_L/(2\pi)$ multiplying $C_\ell+17\ell C'_\ell/16+3\ell^2 C''_\ell/16$. This is an exact identity for the retained terms.
+
+The [radial error bound](CMBLean/SkyRadialError.lean) separates $0<L\le d<\ell$ from the tail. For fixed $\ell$ let $J_n(d)=\int_d^\infty |L^5 P_n(L)|\,dL$, with $P_n$ the lens spectrum and $J_n(0)>0$. If $d_n\to0$ and $J_n(d_n)=o(d_n^2 J_n(0))$, the [radial error in (91)](CMBLean/SkySqueezed.lean) is $o(J_n(0))$. This also covers a vanishing quartic bracket.
+
+The third and fifth radial moments and the exact weighted angular mean must be integrable. The temperature spectrum has a continuous extension to $\mathbb R$, is bounded on nonnegative radii, differentiable at positive arguments and twice differentiable at $\ell$. The [shifted spectrum](CMBLean/SkyLocal.lean) is $C^3$ on each $[0,d_n]$ with a common third derivative bound over all directions and cuts. [Detailed hypotheses](CONTRACTS.md#t18--quartic-kernel-and-remainder)
+
+The pinned build checked 534 exports. All 522 earlier printed types and transitive axiom sets match v1.6.5. T00–T17 are certified, covering 18 of 21 groups. C1–C4 are certified within their stated hypotheses. T18 remains open and C6 partial. [Verification](evidence/sky-retained/verification.json)
 
 ## Future situation
 
-Continue T18 with the passage from (C1) and (C4) to (91). Use the [radial normalisation](CMBLean/SkyRadial.lean) and [retained angular mean](CMBLean/CircleMoments.lean) to prove cancellation of the quadratic term against $-\ell^2 R C_\ell$ and recover the $L^5 C^\psi_L/(2\pi)$ weight under explicit integrability hypotheses. Separate that finite calculation from an estimate for the exact integrand. Specify the local domain with $\ell>0$, derivative bounds and a lens-spectrum tail condition before asserting an asymptotic result. [T18 contract](CONTRACTS.md#t18--quartic-kernel-and-remainder)
+Continue T18 by proving the polar change of variables for the exact convolution in [sky_lens_variable](CMBLean/SkySpectrum.lean) with radial temperature and lens spectra. At $|k|=\ell>0$ identify the explicit density with [skyRadialChange](CMBLean/SkyRetained.lean) applied to [skyExactMean](CMBLean/SkyAngularError.lean). Justify rotation, the Jacobian, integrability and the angular integral with the Fourier weight $(2\pi)^{-2}$. Transfer the estimate and limit to this representative, keeping the [almost-everywhere qualification](CMBLean/SkyUniqueness.lean) for other densities. Review the scope of (91) before closing [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder).
 
 ## Eight primary claims
 
@@ -66,7 +72,7 @@ Continue T18 with the passage from (C1) and (C4) to (91). Use the [radial normal
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12 proves longitudinal cancellation in (70) and the first-order screen result. T13 establishes (67) on an injective domain. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C4 | Source-distance efficiency | T14 T15 | T14 establishes the source weight and endpoint terms under its stated hypotheses. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
-| C6 | Quartic power and squeezed cancellation | T17 T18 | T17 certifies the power coefficients and conditional moment identities. T18 gives the retained angular mean and the unique integrable correction in (90) up to equality almost everywhere. |
+| C6 | Quartic power and squeezed cancellation | T17 T18 | T17 certifies the power coefficients and conditional moment identities. T18 gives the spectral identity almost everywhere, exact radial cancellation and a limit for concentrating lens spectra at fixed ℓ. |
 | C7 | Independent homogeneous-remapping ensemble variance | T19 | Specified; proof open |
 | C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | T03 certifies the angular algebra for general STF shear and rotation. T10 establishes fixed-endpoint covariance. T20 remains open. |
 
@@ -74,7 +80,7 @@ Continue T18 with the passage from (C1) and (C4) to (91). Use the [radial normal
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T17) or a claim covered by all of its mapped groups within their hypotheses (C1–C4). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/sky-uniqueness/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T17) or a claim covered by all of its mapped groups within their hypotheses (C1–C4). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/sky-retained/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -281,7 +287,11 @@ The scalar fields have homogeneous second moments and integrable spectral moment
 
 The [spectral identification theorem](CMBLean/SkyUniqueness.lean) proves that the density in (90) represents the fourth-order remapping mean at every separation. An integrable real density represents that same mean if and only if it agrees almost everywhere with (90). The change of variables gives (C1) with the same qualification. The correction may have either sign. For this identification the independence hypothesis holds at every pair of positions.
 
-**Remaining — T18 open.** The integrated approximation in (91) still requires a local Taylor error estimate, a specified small-L regime and control of the lens-spectrum tail.
+The [retained radial integral](CMBLean/SkyRetained.lean) cancels the quadratic contribution in (C4) against $-\ell^2 R C_\ell$ using (89). For $\ell>0$ the remaining weight is $L^5 C^\psi_L/(2\pi)$ multiplying $C_\ell+17\ell C'_\ell/16+3\ell^2 C''_\ell/16$. This is an exact identity for the retained terms.
+
+The [radial error bound](CMBLean/SkyRadialError.lean) separates $0<L\le d<\ell$ from the tail. For fixed $\ell$ let $J_n(d)=\int_d^\infty |L^5 P_n(L)|\,dL$, with $P_n$ the lens spectrum and $J_n(0)>0$. If $d_n\to0$ and $J_n(d_n)=o(d_n^2 J_n(0))$, the [radial error in (91)](CMBLean/SkySqueezed.lean) is $o(J_n(0))$. This also covers a vanishing quartic bracket. The third and fifth radial moments and the exact weighted angular mean must be integrable. The temperature spectrum has a continuous extension to $\mathbb R$, is bounded on nonnegative radii, differentiable at positive arguments and twice differentiable at $\ell$. The [shifted spectrum](CMBLean/SkyLocal.lean) is $C^3$ on each $[0,d_n]$ with a common third derivative bound over all directions and cuts. [Detailed hypotheses](CONTRACTS.md#t18--quartic-kernel-and-remainder)
+
+**Remaining — T18 open.** The exact plane integral in (C1) still needs to be identified with the radial integral for isotropic spectra. The limit here concerns a concentrating family at fixed ℓ. A general large-ℓ limit would require separate hypotheses.
 
 **Paper** (88)–(91), §VII, (C1)–(C4) of Appendix C (not claim IDs). **Lean** [`quartic_coefficient`](CMBLean/Quartic.lean#L15), [`quartic_moment_substitution`](CMBLean/Quartic.lean#L28), [circle_retained and circle_quartic_power_law](CMBLean/CircleMoments.lean). [T17](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) · [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder).
 
@@ -316,7 +326,7 @@ The [spectral identification theorem](CMBLean/SkyUniqueness.lean) proves that th
 
 ---
 
-**Verification.** The [printed types](evidence/sky-uniqueness/exported-types.json) and [transitive axioms](evidence/sky-uniqueness/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/sky-retained/exported-types.json) and [transitive axioms](evidence/sky-retained/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
@@ -342,11 +352,11 @@ T00–T17 are certified. The other 3 groups remain open. This table gives princi
 | T15 | C3 C4 | 52; 62; F | Certified for positive impact parameter on the weak-field straight ray. [Verification](evidence/point-mass/verification.json) |
 | T16 | C1 C2 | 78–85 | Certified for (78)–(85) in their stated rank ranges. [Verification](evidence/aligned-residual/verification.json) |
 | T17 | C6 | 88; VII | Certified for the retained amplitude and the independent, centred deflection model. [Verification](evidence/remap-power/verification.json) |
-| T18 | C6 | 90; 91; C1; C2; C3; C4 | Retained angular average and Eqs. (90) and (C1) proved under the stated hypotheses, with densities identified almost everywhere. Remainder in (91) open. [Verification](evidence/sky-uniqueness/verification.json) |
+| T18 | C6 | 90; 91; C1; C2; C3; C4 | Eqs. (90) and (C1) proved under the stated hypotheses almost everywhere. Radial limit in (91) proved for concentrating spectra. Polar reduction open. [Verification](evidence/sky-retained/verification.json) |
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/sky-uniqueness/exported-types.json) and [transitive axioms](evidence/sky-uniqueness/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/sky-retained/exported-types.json) and [transitive axioms](evidence/sky-retained/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

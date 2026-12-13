@@ -1,3 +1,25 @@
+# Radial cancellation and a controlled limit for (91) at v1.6.6
+
+1. **Cancellation.** The circle mean in (C4) contains $\ell^2L^2 C_\ell/2$. Integrating it with $L P(L)/(2\pi)$ gives $\ell^2 R C_\ell$ by (89). The [radial identity](CMBLean/SkyRetained.lean) subtracts exactly this term. The residual quartic bracket $Q=C_\ell+17\ell C'_\ell/16+3\ell^2 C''_\ell/16$ multiplies $\int_0^\infty L^5 P(L)\,dL/(2\pi)$. Integrability of both moments is explicit.
+2. **Local Taylor estimate.** Write $u=\cos\theta$ and $g_u(t)=C(\sqrt{\ell^2-2\ell ut+t^2})$. For $0\le t\le d<\ell$ the distance is at least $\ell-t>0$. The [derivative calculation](CMBLean/SkyLocal.lean) gives $g'_u(0)=-uC'_\ell$ and $g''_u(0)=(1-u^2)C'_\ell/\ell+u^2 C''_\ell$. With a uniform third derivative bound $M$, Mathlib's second-order Taylor estimate bounds the absolute error by $M L^3/2$. The bound is sufficient and need not be sharp.
+3. **Full product.** The exact kernel is $(\ell L u-L^2)^2$. Multiplication by the quadratic expansion introduces powers up to six. The degree-five term is odd in $u$. The [full circle mean](CMBLean/SkyAngularError.lean) differs from the retained expression by $L^6 S$, where $S=C'_\ell/(4\ell)+C''_\ell/4$. The absolute difference between the exact mean and the retained one is bounded locally by $(\ell+d)^2 M L^5/2 + |S|L^6$.
+4. **Integration and limit.** For $L>d$ use $\ell\le(\ell/d)L$ and $|C|\le B$. Write $J(d)=\int_d^\infty |L^5P(L)|\,dL$ and let $D$ be the exact radial correction with the subtraction in (C1). The [finite estimate](CMBLean/SkyRadialError.lean) is
+
+$$
+\begin{aligned}
+\left|D-\frac{Q}{2\pi}\int_0^\infty L^5P(L)\,dL\right|
+&\le \frac{A(d)[J(0)-J(d)]+T(d)J(d)}{2\pi},\\
+A(d)&=(\ell+d)^2 M d/2+d^2 |S|,\\
+T(d)&=(\ell/d+1)^2 B+(\ell/d)^2 |C_\ell|/2+|Q|.
+\end{aligned}
+$$
+
+The inner integral in Lean is over $(0,d]$. The [limit theorem](CMBLean/SkySqueezed.lean) uses its upper bound $J(0)$. For fixed $\ell>0$ and fixed $C$, let $d_n\to0$ with a common $M$ and positive $J_n(0)$ for lens spectra $P_n$. Then $A(d_n)\to0$ and $d_n^2T(d_n)$ stays bounded. A sufficient tail condition is $J_n(d_n)/(d_n^2 J_n(0))\to0$. This controls the absolute error divided by $J_n(0)$ even when $Q=0$. The family, regularity and concentration condition specify one regime for (91). They are additional hypotheses. The exact plane integral in (C1) still needs to be identified with the radial integral for isotropic spectra. The limit here concerns a concentrating family at fixed ℓ. A general large-ℓ limit would require separate hypotheses.
+
+5. **Independent calculation.** Across 30 Gaussian cases, quadrature of the exact kernel agreed with the closed plane formula to within 2 × 10⁻¹⁵ in absolute value. Separately, quadrature of the retained terms agreed with the quartic prediction to the same tolerance. The actual difference between the exact and quartic formulae was below 2.31% of the derived upper bound in all cases. Use $C(r)=e^{-ar^2}$ and $P(L)=e^{-bL^2}$ with $(a,\ell)=(1,1),(1/4,2),(1/2,3),(2,1/2),(1/8,1)$ and $b=16^j$ for $j=0,\ldots,5$. Compare with the plane formula from the v1.6.5 audit below and with $Q/(2\pi b^3)$. Integrate in $y=\sqrt b L$ by Simpson's rule on $[0,8]$ with 1024 subintervals and 128 equispaced angles. Subtract the quadratic contribution in the integrand and, for the Taylor product, the sixth-degree contribution. To evaluate the bound take $d=\min(\ell/2,b^{-1/4})$, $B=1$, $M=8a^3(\ell+d)^3+12a^2(\ell+d)$ and $J(d)=e^{-z}(1+z+z^2/2)/b^3$ with $z=bd^2$.
+
+6. **Evidence.** The [pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906) checked 534 exports, preserving all 522 earlier printed types and transitive axiom sets. Both maps agree with the audited names. The acceptance record reuses the tested source at `a73ca59f6e81cbda4b008f8a3fab79e47c70f9bb` with identical Lean sources, Audit.lean, scripts and dependency pins. [Verification](evidence/sky-retained/verification.json)
+
 # Identification of the signed spectral correction at v1.6.5
 
 1. **Statement.** [SkyUniqueness.lean](CMBLean/SkyUniqueness.lean) characterises the integrable real densities whose synthesis represents the fourth-order term in the mean product of two copies of (88). The equivalence is with equality to (90) almost everywhere for plane volume. In particular the result permits a signed correction.

@@ -1,0 +1,43 @@
+{
+  "tested_commit": "a73ca59f6e81cbda4b008f8a3fab79e47c70f9bb",
+  "actions_run": 49165719906,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49165719906",
+  "artifact_id": 16698147410,
+  "artifact_digest": "sha256:0df997d1e90d7b12d9504fbea327286289a016e78a196ee6ab054783c6809761",
+  "exports": 534,
+  "previous_types_preserved": 522,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.sky_quadratic_integral",
+    "CMBLean.sky_retained_cancellation",
+    "CMBLean.sky_radial_error_identity",
+    "CMBLean.sky_along_derivatives",
+    "CMBLean.sky_along_error",
+    "CMBLean.sky_full_taylor_mean",
+    "CMBLean.sky_mean_abs_le",
+    "CMBLean.sky_kernel_bound",
+    "CMBLean.sky_local_mean_error",
+    "CMBLean.sky_tail_mean_error",
+    "CMBLean.sky_radial_error_bound",
+    "CMBLean.sky_squeezed_limit"
+  ],
+  "contract": "T18(iii) (partial)",
+  "decision": "Accept radial cancellation, the integrated error bound and the fixed-ℓ radial limit at v1.6.6. T18 remains open and C6 partial.",
+  "anchors": [
+    "(89)",
+    "(C1)",
+    "(C2)",
+    "(C3)",
+    "(C4)",
+    "(91)"
+  ],
+  "scope": "For the degree-four truncation the radial quadratic term cancels exactly with (89). The full product of the kernel with the quadratic expansion has a sixth-degree correction. Assume C continuous on ℝ and bounded on nonnegative arguments, differentiable at positive arguments and twice at fixed ℓ, uniform C³ control of the shifted spectrum over the cuts, integrable third and fifth lens moments and integrable exact weighted means. For cuts 0 < dₙ < ℓ tending to zero and positive absolute fifth moments Jₙ, the radial error is o(Jₙ) when the absolute fifth moment beyond dₙ is o(dₙ² Jₙ).",
+  "independent_check": "Across 30 Gaussian cases, quadrature of the exact kernel agreed with the closed plane formula to within 2 × 10⁻¹⁵ in absolute value. Separately, quadrature of the retained terms agreed with the quartic prediction to the same tolerance. The actual difference between the exact and quartic formulae was below 2.31% of the derived upper bound in all cases.",
+  "outstanding": "The exact plane integral in (C1) still needs to be identified with the radial integral for isotropic spectra. The limit here concerns a concentrating family at fixed ℓ. A general large-ℓ limit would require separate hypotheses.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
