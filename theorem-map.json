@@ -7236,9 +7236,9 @@
     "explicit_hypotheses": "Continuous multilinear tensor and transpose action on tests.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Each upper index contributes with a positive sign. Test slots carry the metric transpose.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7253,9 +7253,9 @@
     "explicit_hypotheses": "Common component derivative and two transpose connection actions.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Each upper index contributes with a positive sign. Test slots carry the metric transpose.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7270,9 +7270,9 @@
     "explicit_hypotheses": "Common component derivative. The difference on tests is dual to the difference C on vectors.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Each upper index contributes with a positive sign. Test slots carry the metric transpose.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7287,9 +7287,9 @@
     "explicit_hypotheses": "Symmetry of C in its arguments and first-order conformal metric compatibility for g = D Φ_C.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Each upper index contributes with a positive sign. Test slots carry the metric transpose.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7304,9 +7304,9 @@
     "explicit_hypotheses": "Rest metric identification of vectors and covectors.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Each upper index contributes with a positive sign. Test slots carry the metric transpose.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7321,9 +7321,9 @@
     "explicit_hypotheses": "Common component derivative, transpose relation, torsion-free difference and linearised conformal metric compatibility.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Each upper index contributes with a positive sign. Test slots carry the metric transpose.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7338,9 +7338,9 @@
     "explicit_hypotheses": "Positive rank, symmetric tensor, PSTF test and orthonormal triad.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Full tensor pairing in three dimensions using the manuscript PSTF angular basis.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7355,9 +7355,9 @@
     "explicit_hypotheses": "PSTF tensor of rank ℓ = m+2, unit direction and orthonormal triad.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Full tensor pairing in three dimensions using the manuscript PSTF angular basis.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7372,9 +7372,9 @@
     "explicit_hypotheses": "PSTF tensor of rank ℓ = m+2 and orthonormal triad.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Full tensor pairing in three dimensions using the manuscript PSTF angular basis.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7389,9 +7389,9 @@
     "explicit_hypotheses": "Rank one, PSTF, unit direction and orthonormal triad.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Full tensor pairing in three dimensions using the manuscript PSTF angular basis.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7406,9 +7406,9 @@
     "explicit_hypotheses": "PSTF tensor, unit direction and orthonormal triad.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Full tensor pairing in three dimensions using the manuscript PSTF angular basis.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   },
   {
@@ -7423,9 +7423,9 @@
     "explicit_hypotheses": "Common component derivative, transpose relation, torsion-free difference, first-order conformal metric compatibility, PSTF tensor, unit direction and orthonormal triad.",
     "definition_restrictions": "Local rest-space calculation at a fixed event and streaming direction.",
     "normalisation_bridge": "Full tensor pairing in three dimensions using the manuscript PSTF angular basis.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+    "axiom_report": "evidence/conformal-connection/axioms.json",
     "coverage_limits": "T11 only. Basis and coefficient scaling in (70) is a separate step."
   }
 ]

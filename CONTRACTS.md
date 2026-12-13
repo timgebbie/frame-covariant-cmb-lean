@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.0
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.1
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T10 and T16 are certified. The other 9 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T11 and T16 are certified. The other 8 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -109,6 +109,8 @@ Anchors: §VI B, (73)–(75), (D1)–(D5). For a single scalar distribution tran
 ## T11 — conformal spatial connection
 
 Anchors: (57)–(61). For a torsion-free spatial connection and its background connection, C=∇−∇̊, prove the tensor-slot sum (57) for contravariant tensors. In the first-order scalar conformal sector impose Cᶜ_ab=δᶜ_a g_b+δᶜ_b g_a−h_ab gᶜ, g=DΦ_C, and derive (59). For a rank-ℓ PSTF brightness tensor, track the basis and metric contractions and derive (60), then use T02 on degree ℓ−1 to obtain g·∂eΠ. Treat ℓ=0 separately and ℓ=1 without negative slots. This ambient derivative has a longitudinal component. Certification of (61) requires the tensor/basis bridge; Euler algebra alone is insufficient.
+
+**Certified at v1.5.1.** For each PSTF brightness multipole, the scalar conformal connection in the free-streaming term gives the ambient derivative $g^a\partial\Pi/\partial e^a$ with unit coefficient, where $g_a=D_a\Phi_C$. Its longitudinal part is $\ell(g_a e^a)\Pi$ at rank $\ell$. [Connection proof](CMBLean/ConformalConnection.lean) The local proof uses a common component derivative and the metric transpose on each test slot. Torsion symmetry and first-order conformal metric compatibility give (58)–(59). The two contractions in (60) are derived for rank at least two. The scalar and dipole are treated separately. The cancellation in (70) belongs to T12. [Verification](evidence/conformal-connection/verification.json)
 
 ## T12 — conformal normalisation cancellation
 

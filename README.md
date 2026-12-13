@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.5.0 — Fixed-endpoint frame covariance
+Version: v1.5.1 — Conformal spatial connection
 
 Formal verification code and evidence for:
 
@@ -16,11 +16,13 @@ For a fixed event and corresponding photon directions, the Doppler factor $\math
 
 For a fixed physical emitter and receiver, every intermediate observer recovers the same null momentum from the measured energy and direction. The scalar arrival value is the emitted value plus the integral of the prescribed source along the selected ray. Brightness, temperature and all well-defined multipoles therefore agree in the receiver’s basis. [Endpoint proof](CMBLean/FixedEndpoint.lean)
 
-The pinned build checked 425 exports. All 408 earlier printed types and transitive axiom sets match v1.4.3. T10 completes C2 under the stated hypotheses. [Verification](evidence/fixed-endpoint/verification.json)
+For each PSTF brightness multipole, the scalar conformal connection in the free-streaming term gives the ambient derivative $g^a\partial\Pi/\partial e^a$ with unit coefficient, where $g_a=D_a\Phi_C$. Its longitudinal part is $\ell(g_a e^a)\Pi$ at rank $\ell$. [Connection proof](CMBLean/ConformalConnection.lean)
+
+The pinned build checked 437 exports. All 425 earlier printed types and transitive axiom sets match v1.5.0. T11 brings the total to 13 of 21 certified groups. C3 is partially proved. [Verification](evidence/conformal-connection/verification.json)
 
 ## Future situation
 
-Derive the conformal spatial connection contribution in (57)–(61). Sum the connection difference over the tensor slots, track the basis and metric factors through the PSTF contraction and recover the ambient angular derivative, including its longitudinal part. Check the scalar and dipole separately. [T11 contract](CONTRACTS.md#t11--conformal-spatial-connection)
+Derive the conformal scaling of the angular basis and the corresponding multipole coefficients in (70). Differentiate along the ray, track the sign from lowering indices and combine the temporal and spatial terms to prove longitudinal cancellation. Check the screen term at retained order. [T12 contract](CONTRACTS.md#t12--conformal-normalisation-cancellation)
 
 ## Eight primary claims
 
@@ -28,7 +30,7 @@ Derive the conformal spatial connection contribution in (57)–(61). Sum the con
 |---|---|---|---|
 | C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 completes (78)–(85), including the finite-rank comparison. Together these groups certify C1 in their stated domains. |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T08 certifies the first-order rate (9) by both routes. T09 certifies the finite-sky relabelling (73)–(75) at retained order. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). T10 establishes the fixed-endpoint sky for a common ray selection and prescribed scalar source. |
-| C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
+| C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12, T13 and T15 remain open. |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
 | C6 | Quartic power and squeezed cancellation | T17 T18 | Finite quartic algebra only; claim open |
@@ -39,7 +41,7 @@ Derive the conformal spatial connection contribution in (57)–(61). Sum the con
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T10 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1 and C2). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C3, C4, C5 and C7). Six primary claims remain open. [Verification](evidence/fixed-endpoint/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T11 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1 and C2). **Partial** marks a claim with a relevant compiled result (C3, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C4, C5 and C7). [Verification](evidence/conformal-connection/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -64,8 +66,8 @@ flowchart TD
     classDef openClaim stroke:#888,stroke-dasharray:4 3
     classDef certified stroke:#18713c,stroke-width:4px
     class C1,C2 certified
-    class C6,C8 partial
-    class C3,C4,C5,C7 openClaim
+    class C3,C6,C8 partial
+    class C4,C5,C7 openClaim
 ```
 
 *Arrows connect physical questions. Heavy solid outlines mark C1 and C2 as certified. Thin solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
@@ -139,7 +141,7 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 
 **Paper** (9), (14), (53), §VI B, (73)–(85), Appendix D. **Lean** [`aligned_lambda_recurrence`](CMBLean/AlignedRecurrence.lean#L22), [`aligned_newtonian_beta_coefficient`](CMBLean/AlignedBeta.lean#L16), [`aligned_cdm_beta_coefficient`](CMBLean/AlignedBeta.lean#L37), [`aligned_cdm_preserving_identity`](CMBLean/AlignedCDM.lean#L160). [`aligned_stencil_split`](CMBLean/AlignedStencil.lean#L15) · [`aligned_stencil_width_limits`](CMBLean/AlignedStencil.lean#L29) · [T06–T10 contracts](CONTRACTS.md#t06--exact-photon-frame-map).
 
-### C3 — Two contributions to scalar gravitational bending · OPEN
+### C3 — Two contributions to scalar gravitational bending · PARTIAL
 
 **Physics.** In the weak-field scalar Newtonian threading, acceleration bends the photon direction; the perturbation of the spatial connection supplies the curvature contribution. They enter the same angular operator.
 
@@ -149,11 +151,21 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 \Delta e_\perp\big|_{\rm sections}=+\int_0^{\chi_{\ast}}\nabla_\perp\Phi_C\,d\chi.
 ```
 
-**Starting point.** T01–T03 supply the angular calculus used here. The scalar connection calculation remains open.
+**Proved — T11 certified.** Each upper index contributes once to (57). Contracting with the symmetric angular basis gives the factor $\ell$. For $\ell\ge 2$, a single contraction and a projected metric insertion give the two coefficients in (60), $\ell^2/(2\ell-1)$ and $\ell(\ell-1)/(2\ell-1)$. The radial identity at degree $\ell-1$ makes the two lower-rank pairings equal. Their combined coefficient is $\ell$, exactly the factor in the ambient derivative (61). The scalar has an empty slot sum. The dipole uses only the scalar basis.
 
-**Proof target.** Derive the conformal connection slot sum, cancel its longitudinal term through basis and coefficient scaling (70), and use the Gauss and shear relations to identify $\Phi_C=\Phi_H$ on a domain with injective PSTF Hessian (e.g. nonzero flat Fourier modes). The point-mass, straight-ray check gives $2GM/b$ per contribution and $4GM/b$ in total when $\Phi_H=-\Phi_A$ and $c=1$.
+For a single rank, the split (26) therefore gives
 
-**Paper** (52), (57)–(67), (70), Appendix F. **Lean targets** [T11](CONTRACTS.md#t11--conformal-spatial-connection), [T12](CONTRACTS.md#t12--conformal-normalisation-cancellation), [T13](CONTRACTS.md#t13--scalar-curvature-potential), [T15](CONTRACTS.md#t15--point-mass-normalisation). 
+```math
+g^a\frac{\partial\Pi}{\partial e^a}
+= g_{\perp}^{a}\frac{\partial\Pi}{\partial e^a}
++ \ell(g_a e^a)\Pi .
+```
+
+[`upper_connection_slots`](CMBLean/ConformalConnection.lean#L51) · [`conformal_two_terms`](CMBLean/ConformalConnection.lean#L200) · [`conformal_streaming_split`](CMBLean/ConformalConnection.lean#L289)
+
+**Proof target.** Cancel the longitudinal term through basis and coefficient scaling (70), and use the Gauss and shear relations to identify $\Phi_C=\Phi_H$ on a domain with injective PSTF Hessian (e.g. nonzero flat Fourier modes). The point-mass, straight-ray check gives $2GM/b$ per contribution and $4GM/b$ in total when $\Phi_H=-\Phi_A$ and $c=1$.
+
+**Paper** (52), (57)–(67), (70), Appendix F. **Contracts** [T11](CONTRACTS.md#t11--conformal-spatial-connection), [T12](CONTRACTS.md#t12--conformal-normalisation-cancellation), [T13](CONTRACTS.md#t13--scalar-curvature-potential), [T15](CONTRACTS.md#t15--point-mass-normalisation). 
 
 ### C4 — The source-distance lensing efficiency · OPEN
 
@@ -231,11 +243,11 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 
 ---
 
-**Verification.** The [printed types](evidence/fixed-endpoint/exported-types.json) and [transitive axioms](evidence/fixed-endpoint/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/conformal-connection/exported-types.json) and [transitive axioms](evidence/conformal-connection/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
-T00–T10 and T16 are certified. The other 9 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
+T00–T11 and T16 are certified. The other 8 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -250,7 +262,7 @@ T00–T10 and T16 are certified. The other 9 groups remain open. This table give
 | T08 | C2 | 8; 9; 76; D3; D4; D5 | Certified at first order about FLRW under the local direction and kinematic hypotheses. [Verification](evidence/moving-screen/verification.json) |
 | T09 | C2 | 53; 73; 74; 75 | Certified for finite PSTF skies at retained order, including the dipole. [Verification](evidence/multipole-relabelling/verification.json) |
 | T10 | C2 C8 | VI B | Certified for a common selected null flow, emission data and prescribed scalar source with fixed physical endpoints. [Verification](evidence/fixed-endpoint/verification.json) |
-| T11 | C3 | 57; 58; 59; 60; 61 | Contract specified; proof open |
+| T11 | C3 | 57; 58; 59; 60; 61 | Certified for each PSTF rank in the first-order scalar conformal sector. [Verification](evidence/conformal-connection/verification.json) |
 | T12 | C3 | 70 | Contract specified; proof open |
 | T13 | C3 | 63; 64; 65; 66; 67 | Contract specified; proof open |
 | T14 | C4 | 54; 55; 56; 68; 69; 87 | Contract specified; proof open |
@@ -261,7 +273,7 @@ T00–T10 and T16 are certified. The other 9 groups remain open. This table give
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/fixed-endpoint/exported-types.json) and [transitive axioms](evidence/fixed-endpoint/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/conformal-connection/exported-types.json) and [transitive axioms](evidence/conformal-connection/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

@@ -1,0 +1,38 @@
+{
+  "tested_commit": "bf019683af97a1e7bc028495a5387675714a6131",
+  "actions_run": 49100073636,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49100073636",
+  "artifact_id": 16670906251,
+  "artifact_digest": "sha256:f63ef7730b7f4224e7b687d6e29850e4cdf088b998172a60b938a3745b15edaf",
+  "exports": 437,
+  "previous_types_preserved": 425,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.upper_slot_sum_apply",
+    "CMBLean.upper_derivative_difference",
+    "CMBLean.upper_connection_slots",
+    "CMBLean.conformal_connection_direction",
+    "CMBLean.conformal_dual_apply",
+    "CMBLean.conformal_upper_difference",
+    "CMBLean.conformal_slot_pairing",
+    "CMBLean.conformal_two_terms",
+    "CMBLean.conformal_degree_lower",
+    "CMBLean.conformal_dipole",
+    "CMBLean.conformal_ambient_derivative",
+    "CMBLean.conformal_streaming_split"
+  ],
+  "contract": "T11",
+  "decision": "Certified at v1.5.1. The connection difference yields the ambient direction derivative with unit coefficient at each rank. C3 is partial.",
+  "anchors": [
+    "(57)–(61)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "At a fixed event use a common directional component derivative and transpose connection matrices on test slots. Assume torsion-free symmetry and first-order conformal metric compatibility for g = D Φ_C. Contract in an orthonormal triad with a unit sky direction and a PSTF source at each rank.",
+  "independent_check": "Exact rational polynomial checks in three dimensions at ranks 0 through 7. For e = (2,3,6)/7 and g equal to e, (3,−2,0) or (1,−2,5), the ambient derivative and screen split agree in all 24 cases. Both terms of (60) were evaluated separately for the 18 cases at rank at least two. The longitudinal term is nonzero in all seven positive-rank parallel tests. Reversing the transpose spoils all 14 nonparallel positive-rank tests. Direct enumeration of all tensor components and slot replacements also agrees in the 18 cases through rank five, with equal paired contributions from each occupied slot.",
+  "outstanding": "T12 longitudinal cancellation in (70), T13 potential identification and T15 point-mass normalisation."
+}
