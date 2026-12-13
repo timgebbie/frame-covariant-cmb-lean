@@ -1,0 +1,43 @@
+{
+  "tested_commit": "4ed6d6a99f64ad1256079dadeea4c6b4b00b1051",
+  "actions_run": 49106375769,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49106375769",
+  "artifact_id": 16672779064,
+  "artifact_digest": "sha256:f73b6ac134d73dd21a1ff78720ffb4d352c00fbf90f6b1ba1227ceb5ad3b6132",
+  "exports": 452,
+  "previous_types_preserved": 437,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.conformal_unit_direction",
+    "CMBLean.conformal_upper_pstf",
+    "CMBLean.conformal_angular_basis",
+    "CMBLean.conformal_mode_value",
+    "CMBLean.conformal_lower_coefficient",
+    "CMBLean.conformal_raise_coefficient",
+    "CMBLean.conformal_lower_derivative",
+    "CMBLean.conformal_raised_rate",
+    "CMBLean.conformal_time_action",
+    "CMBLean.conformal_time_slots",
+    "CMBLean.conformal_transport_cancellation",
+    "CMBLean.conformal_gradient_pairing",
+    "CMBLean.conformal_screen_projection",
+    "CMBLean.conformal_screen_weight",
+    "CMBLean.conformal_screen_first_order"
+  ],
+  "contract": "T12",
+  "decision": "Certified at v1.5.2. Both longitudinal contributions cancel in the normalised ray equation. The transverse first variation is invariant. C3 is partial.",
+  "anchors": [
+    "(70)",
+    "§V G",
+    "(57), (61), (26)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "One common brightness mode on corresponding unit skies. Use a reference orthonormal triad and differentiable potential and coefficient along a ray. The potential rate is the sum of its temporal and directional derivatives. Assume a symmetric metric-compatible temporal comparison and the spatial hypotheses of T11.",
+  "independent_check": "The combined transport and the exact screen weight agree in 24 rational cases at ranks zero to five. Using the lower coefficient derivative in the upper-index equation fails all 15 positive-rank cases with nonzero ray rate. Projecting out the spatial longitudinal term before the cancellation fails all 10 positive-rank cases with nonzero directional rate. Symbolic first variations agree at ranks zero to eight.",
+  "outstanding": "T13 potential identification and T15 point-mass normalisation."
+}

@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.1
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.2
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T11 and T16 are certified. The other 8 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T12 and T16 are certified. The other 7 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -115,6 +115,8 @@ Anchors: (57)–(61). For a torsion-free spatial connection and its background c
 ## T12 — conformal normalisation cancellation
 
 Anchor: (70), §V G. For h=e^(2Φ_C)h̊ and corresponding unit vectors e=e^(−Φ_C)e̊, prove Oₙ=e^(−nΦ_C)O̊ₙ and corresponding coefficient scaling Πₙ=e^(nΦ_C)Π̊ₙ for the same brightness. Along a differentiable ray, prove d(e^(nΦ_C)Π̊ₙ)/dt=e^(nΦ_C)(dΠ̊ₙ/dt+n(dΦ_C/dt)Π̊ₙ). Substitute into the complete temporal plus spatial transport to identify cancellation of the longitudinal term isolated in T11. Do not discard that term by definition; prove the sign after index lowering and time/spatial split. The screen term's retained-order invariance is a distinct corollary. No tensor-sector conformal geometry is assumed.
+
+**Certified at v1.5.2.** In (70) the upper angular basis and lower coefficients acquire reciprocal factors. Differentiating the raised coefficient along the ray cancels both the temporal normalisation term and the longitudinal spatial term of (61). The transverse derivative survives with unit coefficient at first order in the scalar geometry. [Normalisation proof](CMBLean/ConformalNormalisation.lean) The proof compares one common rank mode on the two unit skies. It uses the ray split into temporal and directional rates, a symmetric metric-compatible temporal comparison, and T11’s spatial hypotheses. Common connection terms are expressed in the reference triad. The first variation scales the potential and gradient together with the reference mode fixed. [Verification](evidence/conformal-normalisation/verification.json)
 
 ## T13 — scalar curvature potential
 
