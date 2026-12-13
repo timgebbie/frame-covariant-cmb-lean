@@ -26,7 +26,7 @@ For a source at distance $s$, a change of direction at $r$ contributes with disp
 
 For a straight ray with impact parameter $b>0$, the transverse point-mass gradient is absolutely integrable. Its integral is $2GM/b$. With $\Phi_H=-\Phi_A$ the signs in (52) and (62) give the same inward contribution. The signed sum is $-4GM/b$ and its magnitude is $4GM/b$ when $GM\geq0$, in units $c=1$. [Point-mass proof](CMBLean/PointMass.lean)
 
-For the retained amplitude in (88), the cubic power coefficient is $2\operatorname{Re}(t_1\overline{t_2})$ and the quartic coefficient is $|t_2|^2+2\operatorname{Re}(t_1\overline{t_3})$. For a real temperature field the cubic expectation vanishes when the deflection is centred and independent of the joint temperature and gradient, with the stated measurability and integrability assumptions. [Remapping proof](CMBLean/RemapPower.lean)
+For the retained amplitude in (88), the cubic power coefficient is $2\mathrm{Re}(t_1\overline{t_2})$ and the quartic coefficient is $|t_2|^2+2\mathrm{Re}(t_1\overline{t_3})$. For a real temperature field the cubic expectation vanishes when the deflection is centred and independent of the joint temperature and gradient, with the stated measurability and integrability assumptions. [Remapping proof](CMBLean/RemapPower.lean)
 
 With $\mu=\cos\theta$ and measure $d\theta/(2\pi)$ over a full turn, all odd moments vanish and the second and fourth moments are $1/2$ and $3/8$. For $\ell>0$ the angular mean of the terms through degree four in $L$ is
 
@@ -167,7 +167,7 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 ```math
 \Delta e_\perp\big|_K=-\int_0^{\chi_{\ast}}\nabla_\perp\Phi_A\,d\chi,
 \qquad
-\Delta e_\perp\big|_{\rm sections}=+\int_0^{\chi_{\ast}}\nabla_\perp\Phi_C\,d\chi.
+\Delta e_\perp\big|_{\mathrm{sections}}=+\int_0^{\chi_{\ast}}\nabla_\perp\Phi_C\,d\chi.
 ```
 
 **Proved — T11 certified.** Each upper index contributes once to (57). Contracting with the symmetric angular basis gives the factor $\ell$. For $\ell\ge 2$, a single contraction and a projected metric insertion give the two coefficients in (60), $\ell^2/(2\ell-1)$ and $\ell(\ell-1)/(2\ell-1)$. The radial identity at degree $\ell-1$ makes the two lower-rank pairings equal. Their combined coefficient is $\ell$, exactly the factor in the ambient derivative (61). The scalar has an empty slot sum. The dipole uses only the scalar basis.
@@ -225,7 +225,7 @@ The scalar Born force is $\nabla_\perp(\Phi_A-\Phi_H)$ on the T13 domain. In (87
 **Physics.** At retained almost-FLRW order, high angular rank can enhance lensing and receiver aberration. The classification is conditional on the observation map and scale assumptions, rather than an unrestricted statement about all radiation processes.
 
 ```math
-\delta\tau_{\rm enhanced}\sim
+\delta\tau_{\mathrm{enhanced}}\sim
 \delta x_\perp\cdot\nabla_\perp\tau+
 \delta e_{R,\perp}\cdot\partial_e\tau
 \quad\text{(schematic; signed shifts).}
@@ -245,7 +245,7 @@ The scalar Born force is $\nabla_\perp(\Phi_A-\Phi_H)$ on the T13 domain. In (87
 \frac{3}{16}\ell^2 C''_\ell\right).
 ```
 
-**Proved — T17 certified.** For the retained amplitude in (88), the cubic power coefficient is $2\operatorname{Re}(t_1\overline{t_2})$ and the quartic coefficient is $|t_2|^2+2\operatorname{Re}(t_1\overline{t_3})$. For a real temperature field the cubic expectation vanishes when the deflection is centred and independent of the joint temperature and gradient, with the stated measurability and integrability assumptions. [Remapping proof](CMBLean/RemapPower.lean)
+**Proved — T17 certified.** For the retained amplitude in (88), the cubic power coefficient is $2\mathrm{Re}(t_1\overline{t_2})$ and the quartic coefficient is $|t_2|^2+2\mathrm{Re}(t_1\overline{t_3})$. For a real temperature field the cubic expectation vanishes when the deflection is centred and independent of the joint temperature and gradient, with the stated measurability and integrability assumptions. [Remapping proof](CMBLean/RemapPower.lean)
 
 The fourth-order contraction contains both the gradient product and the temperature times the Hessian. The proof factors its expectation by assuming that the deflection is independent of the temperature, gradient and Hessian taken jointly. The vanishing of the cubic mean alone does not imply that factorisation.
 
