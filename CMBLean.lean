@@ -74,3 +74,4 @@ import CMBLean.FixedEndpoint
 import CMBLean.ReceiverHierarchy
 import CMBLean.ConformalConnection
 import CMBLean.ConformalNormalisation
+import CMBLean.CurvaturePotential

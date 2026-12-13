@@ -1254,3 +1254,36 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.conformal_screen_first_order
 #print axioms CMBLean.conformal_screen_first_order
+
+#print CMBLean.gauss_pstf_reduction
+#print axioms CMBLean.gauss_pstf_reduction
+
+#print CMBLean.gauss_shear_free
+#print axioms CMBLean.gauss_shear_free
+
+#print CMBLean.gauss_tensor_expansion
+#print axioms CMBLean.gauss_tensor_expansion
+
+#print CMBLean.curvature_hessian_kernel
+#print axioms CMBLean.curvature_hessian_kernel
+
+#print CMBLean.curvature_potential_on_domain
+#print axioms CMBLean.curvature_potential_on_domain
+
+#print CMBLean.flat_profile_hessian
+#print axioms CMBLean.flat_profile_hessian
+
+#print CMBLean.flat_profile_kernel
+#print axioms CMBLean.flat_profile_kernel
+
+#print CMBLean.flat_wave_hessian
+#print axioms CMBLean.flat_wave_hessian
+
+#print CMBLean.flat_mode_symbol_ne_zero
+#print axioms CMBLean.flat_mode_symbol_ne_zero
+
+#print CMBLean.flat_mode_hessian_injective
+#print axioms CMBLean.flat_mode_hessian_injective
+
+#print CMBLean.curvature_potential_flat_mode
+#print axioms CMBLean.curvature_potential_flat_mode
