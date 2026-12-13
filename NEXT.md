@@ -1,24 +1,17 @@
 # Continue on main
 
-**Current situation.** The accepted checkpoint is v1.6.2, tested at `1de554a6ed7e27bf72c89c34341627025a24d95a`. [Pinned Lean build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904)
+**Current situation.** The accepted checkpoint is v1.6.3, tested at `8895a5fc0fb4e180f793e6bc38876128bdfa1a08`. [Pinned Lean build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840)
 
-With $\mu=\cos\theta$ and measure $d\theta/(2\pi)$ over a full turn, all odd moments vanish and the second and fourth moments are $1/2$ and $3/8$. For $\ell>0$ the angular mean of the terms through degree four in $L$ is
+At separation $r$, the mean fourth-order term in the product of two copies of (88) equals the Fourier synthesis of the correction in (90) under the covariance hypotheses below. The gradient product gives the squared kernel. The two temperature–Hessian terms each supply half of $-\ell^2 R C_\ell$. The substitution $\boldsymbol{L}=\boldsymbol{\ell}-\boldsymbol{\ell}'$ gives (C1). [Two-position proof](CMBLean/SkyPairPower.lean) · [Fourier proof](CMBLean/SkySpectrum.lean)
 
-$$
-\frac{\ell^2L^2}{2} C_\ell +
-L^4\left(C_\ell+\frac{17}{16}\ell C'_\ell+\frac{3}{16}\ell^2 C''_\ell\right).
-$$
+The deflection pair is independent of the joint source data at both positions. The proof assumes the indicated products are integrable, the same-position deflection covariance is $R\delta_{ij}$, and the differentiated two-point functions have the stated spectral representations. Integrable second spectral moments justify the convolution and its synthesis with $d^2 k/(2\pi)^2$. The component identity holds almost everywhere.
 
-For $C_\ell=A\ell^{-n}$ the quartic coefficient reduces to $(n-2)(3n-8)C_\ell/16$. [Angular proof](CMBLean/CircleMoments.lean)
+The [angular proof](CMBLean/CircleMoments.lean) at v1.6.2 gives (C4) for the retained Taylor polynomial. The integrated remainder in (91) remains open.
 
-The calculation uses the retained Taylor polynomial in [Quartic.lean](CMBLean/Quartic.lean). It establishes the angular expression in (C4). The statistical derivation and the integrated remainder remain open.
+The pinned build checked 506 exports. All 496 earlier printed types and transitive axiom sets match v1.6.2. T00–T17 are certified, covering 18 of 21 groups. C1–C4 are certified within their stated hypotheses. T18 remains open and C6 partial. [Verification](evidence/sky-pair-power/verification.json) [Physics-to-proofs map](README.md#from-the-physics-to-the-formal-proofs)
 
-The pinned build checked 496 exports. All 485 earlier printed types and transitive axiom sets match v1.6.1. T00–T17 are certified, covering 18 of 21 groups. C1–C4 are certified within their stated hypotheses. T18 remains open and C6 partial. [Verification](evidence/circle-moments/verification.json) [Physics-to-proofs map](README.md#from-the-physics-to-the-formal-proofs)
+**Future situation.** Continue T18(iii) with the covariance hypotheses of [sky_pair_spectrum](CMBLean/SkyPairPower.lean). Starting from homogeneous scalar covariances, justify differentiation under the spectral integral and identify the derivatives with the corresponding field products. Check the opposite signs for the gradient pair and the temperature–Hessian pair. Recover $R=(4\pi)^{-1}\int_0^\infty L^3 C^\psi_L\,dL$ in (89) from isotropy. Distinguish a density identified almost everywhere from a pointwise formula. Keep the derivative bounds and lens-spectrum tail needed for (91) separate. [T18 contract](CONTRACTS.md#t18--quartic-kernel-and-remainder)
 
-**Working situation.** The package is v1.6.3; flat-sky spectral synthesis and two-position remapping extensions are pending (ten theorem-map entries). The latest proof-development commit at migration is `90fd6283b9bd0dadaf8564089646b7bf4c2841bc`. No new certification is inferred from the package version or committed declarations. Check the pinned build and compare with the accepted v1.6.2 evidence before advancing acceptance.
-
-**Future situation.** Continue T18(iii) from [the remapping calculation](CMBLean/RemapPower.lean). Fix the flat-sky Fourier convention and express the two-point temperature and deflection covariances for independent homogeneous isotropic fields. Derive the gradient product and temperature–Hessian terms of (90), checking the measure $d^2\ell'/(2\pi)^2$, the subtraction $-\ell^2 R C_\ell$ and the integrability needed for each interchange. Then verify the change of variables to (C1). Keep the estimate in (91) separate until the derivative bounds, integration domain and lens-spectrum tail are explicit. [T18 contract](CONTRACTS.md#t18--quartic-kernel-and-remainder)
-
-Compare the next proof build with the [v1.6.2 evidence](evidence/circle-moments/). Set the baseline in [the axiom check](scripts/check-axioms.py) to `evidence/circle-moments`. Check the new statements and their transitive axioms, retain all previous printed types and update both theorem maps. T19 and T20 are separate.
+Compare the next proof build with the [v1.6.3 evidence](evidence/sky-pair-power/). Set the baseline in [the axiom check](scripts/check-axioms.py) to `evidence/sky-pair-power`. Check the new statements and their transitive axioms, retain all previous printed types and update both theorem maps. T19 and T20 are separate.
 
 **Recovery references.** [Version policy](VERSION_POLICY.md) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Source recovery](SOURCE-RECOVERY.md). Earlier design and progress are preserved in [historical handoff](history/HANDOFF.md).

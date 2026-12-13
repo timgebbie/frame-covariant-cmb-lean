@@ -1,8 +1,8 @@
 # Frame-covariant CMB Lean certification bundle
 
-Accepted checkpoint: v1.6.2 — Circle moments and the retained angular average
+Accepted checkpoint: v1.6.3 — Two-point remapping and the flat-sky spectrum
 
-Working package: v1.6.3 at the documentation migration; see [NEXT.md](NEXT.md) for pending work. `NEXT.md` is the sole live handoff for all versions; earlier design and progress are preserved in [history/HANDOFF.md](history/HANDOFF.md).
+`NEXT.md` is the sole live handoff for all versions; earlier design and progress are preserved in [history/HANDOFF.md](history/HANDOFF.md).
 
 Formal verification code and evidence for:
 
@@ -39,11 +39,15 @@ $$
 
 For $C_\ell=A\ell^{-n}$ the quartic coefficient reduces to $(n-2)(3n-8)C_\ell/16$. [Angular proof](CMBLean/CircleMoments.lean)
 
-The pinned build checked 496 exports. All 485 earlier printed types and transitive axiom sets match v1.6.1. T00–T17 are certified, covering 18 of 21 groups. C1–C4 are certified within their stated hypotheses. T18 remains open and C6 partial. [Verification](evidence/circle-moments/verification.json)
+At separation $r$, the mean fourth-order term in the product of two copies of (88) equals the Fourier synthesis of the correction in (90) under the covariance hypotheses below. The gradient product gives the squared kernel. The two temperature–Hessian terms each supply half of $-\ell^2 R C_\ell$. The substitution $\boldsymbol{L}=\boldsymbol{\ell}-\boldsymbol{\ell}'$ gives (C1). [Two-position proof](CMBLean/SkyPairPower.lean) · [Fourier proof](CMBLean/SkySpectrum.lean)
+
+The deflection pair is independent of the joint source data at both positions. The proof assumes the indicated products are integrable, the same-position deflection covariance is $R\delta_{ij}$, and the differentiated two-point functions have the stated spectral representations. Integrable second spectral moments justify the convolution and its synthesis with $d^2 k/(2\pi)^2$. The component identity holds almost everywhere.
+
+The pinned build checked 506 exports. All 496 earlier printed types and transitive axiom sets match v1.6.2. T00–T17 are certified, covering 18 of 21 groups. C1–C4 are certified within their stated hypotheses. T18 remains open and C6 partial. [Verification](evidence/sky-pair-power/verification.json)
 
 ## Future situation
 
-Continue T18(iii) from [the remapping calculation](CMBLean/RemapPower.lean). Fix the flat-sky Fourier convention and express the two-point temperature and deflection covariances for independent homogeneous isotropic fields. Derive the gradient product and temperature–Hessian terms of (90), checking the measure $d^2\ell'/(2\pi)^2$, the subtraction $-\ell^2 R C_\ell$ and the integrability needed for each interchange. Then verify the change of variables to (C1). Keep the estimate in (91) separate until the derivative bounds, integration domain and lens-spectrum tail are explicit. [T18 contract](CONTRACTS.md#t18--quartic-kernel-and-remainder)
+Continue T18(iii) with the covariance hypotheses of [sky_pair_spectrum](CMBLean/SkyPairPower.lean). Starting from homogeneous scalar covariances, justify differentiation under the spectral integral and identify the derivatives with the corresponding field products. Check the opposite signs for the gradient pair and the temperature–Hessian pair. Recover $R=(4\pi)^{-1}\int_0^\infty L^3 C^\psi_L\,dL$ in (89) from isotropy. Distinguish a density identified almost everywhere from a pointwise formula. Keep the derivative bounds and lens-spectrum tail needed for (91) separate. [T18 contract](CONTRACTS.md#t18--quartic-kernel-and-remainder)
 
 ## Eight primary claims
 
@@ -54,7 +58,7 @@ Continue T18(iii) from [the remapping calculation](CMBLean/RemapPower.lean). Fix
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12 proves longitudinal cancellation in (70) and the first-order screen result. T13 establishes (67) on an injective domain. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C4 | Source-distance efficiency | T14 T15 | T14 establishes the source weight and endpoint terms under its stated hypotheses. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
-| C6 | Quartic power and squeezed cancellation | T17 T18 | T17 certifies the power coefficients and conditional moment identities. T18 gives the retained angular average and power-law reduction. The full spectrum and remainder remain open. |
+| C6 | Quartic power and squeezed cancellation | T17 T18 | T17 certifies the power coefficients and conditional moment identities. T18 gives the retained angular mean and the synthesis of (90) under differentiated covariance hypotheses. |
 | C7 | Independent homogeneous-remapping ensemble variance | T19 | Specified; proof open |
 | C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | T03 certifies the angular algebra for general STF shear and rotation. T10 establishes fixed-endpoint covariance. T20 remains open. |
 
@@ -62,7 +66,7 @@ Continue T18(iii) from [the remapping calculation](CMBLean/RemapPower.lean). Fix
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T17) or a claim covered by all of its mapped groups within their hypotheses (C1–C4). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/circle-moments/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T17) or a claim covered by all of its mapped groups within their hypotheses (C1–C4). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/sky-pair-power/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -253,9 +257,13 @@ The fourth-order contraction contains both the gradient product and the temperat
 
 **Proved — T18 partial.** With $\mu=\cos\theta$, the full-circle integral gives zero for all odd moments and $1/2$ and $3/8$ for the second and fourth moments. Applied to the retained product in (C4), the quadratic term averages to $\ell^2L^2 C_\ell/2$, the cubic term vanishes and the quartic coefficient is the bracket above. For $C_\ell=A\ell^{-n}$ this coefficient vanishes at $n=2$ and $n=8/3$.
 
-**Remaining — T18 open.** Derive the Fourier convolution and subtraction in (90) for independent homogeneous isotropic fields. Justify the changes of variables, integrals and limits. A separate estimate for (91) requires derivative bounds and control of the lens-spectrum tail.
+At separation $r$, the mean fourth-order term in the product of two copies of (88) equals the Fourier synthesis of the correction in (90) under the covariance hypotheses below. The gradient product gives the squared kernel. The two temperature–Hessian terms each supply half of $-\ell^2 R C_\ell$. The substitution $\boldsymbol{L}=\boldsymbol{\ell}-\boldsymbol{\ell}'$ gives (C1). [Two-position proof](CMBLean/SkyPairPower.lean) · [Fourier proof](CMBLean/SkySpectrum.lean)
 
-**Paper** (88), (90)–(91), §VII, (C1)–(C4) of Appendix C (not claim IDs). **Lean** [`quartic_coefficient`](CMBLean/Quartic.lean#L15), [`quartic_moment_substitution`](CMBLean/Quartic.lean#L28), [circle_retained and circle_quartic_power_law](CMBLean/CircleMoments.lean). [T17](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) · [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder).
+The deflection pair is independent of the joint source data at both positions. The proof assumes the indicated products are integrable, the same-position deflection covariance is $R\delta_{ij}$, and the differentiated two-point functions have the stated spectral representations. Integrable second spectral moments justify the convolution and its synthesis with $d^2 k/(2\pi)^2$. The component identity holds almost everywhere.
+
+**Remaining — T18 open.** Derive the differentiated covariance representations from scalar field hypotheses, identify R with the radial moment in (89) and justify the identification of spectral densities up to equality almost everywhere. The asymptotic error and radial tail in (91) remain separate.
+
+**Paper** (88)–(91), §VII, (C1)–(C4) of Appendix C (not claim IDs). **Lean** [`quartic_coefficient`](CMBLean/Quartic.lean#L15), [`quartic_moment_substitution`](CMBLean/Quartic.lean#L28), [circle_retained and circle_quartic_power_law](CMBLean/CircleMoments.lean). [T17](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) · [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder).
 
 ### C7 — Remapping redistributes power without adding ensemble variance · OPEN
 
@@ -288,7 +296,7 @@ The fourth-order contraction contains both the gradient product and the temperat
 
 ---
 
-**Verification.** The [printed types](evidence/circle-moments/exported-types.json) and [transitive axioms](evidence/circle-moments/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/sky-pair-power/exported-types.json) and [transitive axioms](evidence/sky-pair-power/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
@@ -314,11 +322,11 @@ T00–T17 are certified. The other 3 groups remain open. This table gives princi
 | T15 | C3 C4 | 52; 62; F | Certified for positive impact parameter on the weak-field straight ray. [Verification](evidence/point-mass/verification.json) |
 | T16 | C1 C2 | 78–85 | Certified for (78)–(85) in their stated rank ranges. [Verification](evidence/aligned-residual/verification.json) |
 | T17 | C6 | 88; VII | Certified for the retained amplitude and the independent, centred deflection model. [Verification](evidence/remap-power/verification.json) |
-| T18 | C6 | 90; 91; C1; C2; C3; C4 | Retained angular mean and power-law reduction proved. Spectral derivation and remainder open. [Verification](evidence/circle-moments/verification.json) |
+| T18 | C6 | 90; 91; C1; C2; C3; C4 | Retained angular average, conditional synthesis of (90) and (C1) proved. Covariance hypotheses and remainder open. [Verification](evidence/sky-pair-power/verification.json) |
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/circle-moments/exported-types.json) and [transitive axioms](evidence/circle-moments/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/sky-pair-power/exported-types.json) and [transitive axioms](evidence/sky-pair-power/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

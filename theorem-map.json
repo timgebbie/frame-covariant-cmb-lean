@@ -8443,9 +8443,9 @@
     "explicit_hypotheses": "Both real spectra are integrable.",
     "definition_restrictions": "Real densities on a two-dimensional orthonormal Fourier plane. Isotropy corresponds to radial densities.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8460,9 +8460,9 @@
     "explicit_hypotheses": "Translation and reflection invariance of plane volume. Integral identity with the Bochner integral convention.",
     "definition_restrictions": "Real densities on a two-dimensional orthonormal Fourier plane. Isotropy corresponds to radial densities.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8477,9 +8477,9 @@
     "explicit_hypotheses": "Every coordinate second moment kᵢkⱼC and kᵢkⱼC^ψ is integrable on the plane.",
     "definition_restrictions": "Real densities on a two-dimensional orthonormal Fourier plane. Isotropy corresponds to radial densities.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8494,9 +8494,9 @@
     "explicit_hypotheses": "Every coordinate second moment kᵢkⱼC and kᵢkⱼC^ψ is integrable on the plane.",
     "definition_restrictions": "Real densities on a two-dimensional orthonormal Fourier plane. Isotropy corresponds to radial densities.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8511,9 +8511,9 @@
     "explicit_hypotheses": "Every coordinate second moment kᵢkⱼC and kᵢkⱼC^ψ is integrable on the plane.",
     "definition_restrictions": "Real densities on a two-dimensional orthonormal Fourier plane. Isotropy corresponds to radial densities.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8528,9 +8528,9 @@
     "explicit_hypotheses": "Real deflections and source data at two positions.",
     "definition_restrictions": "Two real sightlines with two orthonormal screen coordinates. Source data are the temperature, its gradient and its Hessian.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8545,9 +8545,9 @@
     "explicit_hypotheses": "Identical deflection, temperature, gradient and Hessian at the two positions.",
     "definition_restrictions": "Two real sightlines with two orthonormal screen coordinates. Source data are the temperature, its gradient and its Hessian.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8562,9 +8562,9 @@
     "explicit_hypotheses": "Both same-position diagonal second moments exist and equal R.",
     "definition_restrictions": "Two real sightlines with two orthonormal screen coordinates. Source data are the temperature, its gradient and its Hessian.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8579,9 +8579,9 @@
     "explicit_hypotheses": "The two deflections jointly are independent of the pair of source jets. Deflection pairs, gradient pairs and both Hessian–temperature products are integrable.",
     "definition_restrictions": "Two real sightlines with two orthonormal screen coordinates. Source data are the temperature, its gradient and its Hessian.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   },
   {
@@ -8596,9 +8596,9 @@
     "explicit_hypotheses": "The two deflections jointly are independent of the pair of source jets. Deflection pairs, gradient pairs and both Hessian–temperature products are integrable. Every coordinate second moment kᵢkⱼC and kᵢkⱼC^ψ is integrable on the plane. Same-position deflection covariance Rδᵢⱼ and the stated spectral representations of deflection, gradient and both Hessian–temperature covariances at separation r.",
     "definition_restrictions": "Two real sightlines with two orthonormal screen coordinates. Source data are the temperature, its gradient and its Hessian.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². R is the one-component deflection variance.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+    "axiom_report": "evidence/sky-pair-power/axioms.json",
     "coverage_limits": "T18 partial. No construction of differentiated fields from scalar spectra, radial reduction of (89) or asymptotic estimate in (91)."
   }
 ]

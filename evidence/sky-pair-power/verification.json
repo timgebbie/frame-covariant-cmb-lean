@@ -1,0 +1,39 @@
+{
+  "tested_commit": "8895a5fc0fb4e180f793e6bc38876128bdfa1a08",
+  "actions_run": 49156993840,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840",
+  "artifact_id": 16693804151,
+  "artifact_digest": "sha256:5841282540d146b6dab36bd16d6e0939bf668a62719d13e9671d1823d76808ec",
+  "exports": 506,
+  "previous_types_preserved": 496,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.sky_inverse_convolution",
+    "CMBLean.sky_lens_variable",
+    "CMBLean.sky_component_sum",
+    "CMBLean.sky_correction_integrable",
+    "CMBLean.sky_correction_inverse",
+    "CMBLean.sky_pair_expansion",
+    "CMBLean.sky_pair_coincident",
+    "CMBLean.sky_variance_trace",
+    "CMBLean.sky_pair_factor",
+    "CMBLean.sky_pair_spectrum"
+  ],
+  "contract": "T18(iii) (partial)",
+  "decision": "Accept the two-position calculation, conditional synthesis of (90) and lens-variable change (C1) at v1.6.3. T18 remains open and C6 partial.",
+  "anchors": [
+    "(88)",
+    "(89) half-trace",
+    "(90)",
+    "(C1)"
+  ],
+  "scope": "For independent deflection and source pairs with integrable products, the expectation at order four equals the synthesis of the integrable correction density in (90) at the given separation. Assumes zero-lag covariance Rδᵢⱼ and the two-point spectral representations of deflection, gradient and both Hessian–temperature products. Each coordinate second moment of each spectrum is integrable. The tensor decomposition holds almost everywhere. The Fourier measure is d²k/(2π)².",
+  "independent_check": "Exact finite Fourier check on the 2π-periodic square. Enumerating 256 temperature and 256 potential realisations independently at 16 separations gives the same mean gradient product and both mean Hessian terms as the separate spectral sums. At zero separation R = 6 and the contributions are 108, −54 and −54. At (π/2, 0) they are 4, −3 and −3.",
+  "outstanding": "Derive the differentiated covariance representations from scalar field hypotheses, identify R with the radial moment in (89) and justify the identification of spectral densities up to equality almost everywhere. The asymptotic error and radial tail in (91) remain separate.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
