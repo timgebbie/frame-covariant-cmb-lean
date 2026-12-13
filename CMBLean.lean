@@ -87,3 +87,6 @@ import CMBLean.SkyScalarPower
 import CMBLean.SkyUniqueness
 import CMBLean.SkyRetained
 import CMBLean.SkyLocal
+import CMBLean.SkyAngularError
+import CMBLean.SkyRadialError
+import CMBLean.SkySqueezed

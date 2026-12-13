@@ -1479,3 +1479,24 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_along_error
 #print axioms CMBLean.sky_along_error
+
+#print CMBLean.sky_full_taylor_mean
+#print axioms CMBLean.sky_full_taylor_mean
+
+#print CMBLean.sky_mean_abs_le
+#print axioms CMBLean.sky_mean_abs_le
+
+#print CMBLean.sky_kernel_bound
+#print axioms CMBLean.sky_kernel_bound
+
+#print CMBLean.sky_local_mean_error
+#print axioms CMBLean.sky_local_mean_error
+
+#print CMBLean.sky_tail_mean_error
+#print axioms CMBLean.sky_tail_mean_error
+
+#print CMBLean.sky_radial_error_bound
+#print axioms CMBLean.sky_radial_error_bound
+
+#print CMBLean.sky_squeezed_limit
+#print axioms CMBLean.sky_squeezed_limit
