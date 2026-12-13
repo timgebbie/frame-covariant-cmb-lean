@@ -214,10 +214,14 @@ theorem conformal_two_terms (b : OrthonormalBasis (Fin 3) ℝ V) (m : ℕ) (g e 
     pair_swap b ((angularPSTF b (m+2) e).curryLeft g) (T.curryLeft e),
     angular_pstf_pairing b _ hE, curry_diag, real_inner_comm g e] at hsplit
   dsimp only
-  rw [conformal_slot_pairing b g e T _ hs (tensor_pstf_in_idempotent b _),
+  have hO : tensorPSTFIn b (angularPSTF b (m+2) e) = angularPSTF b (m+2) e :=
+    tensor_pstf_in_idempotent b _
+  rw [conformal_slot_pairing b g e T _ hs hO,
     angular_single_contraction b (m+1) e he, pair_swap b (T.curryLeft g) _, pair_scale,
     pair_swap b T _, angular_pstf_pairing b T hT, hsplit]
-  push_cast
+  simp only [Nat.cast_add, Nat.cast_one]
+  rw [show 2*((m:ℝ)+1)+1 = 2*(m:ℝ)+3 by ring,
+      show 2*((m:ℝ)+2)-1 = 2*(m:ℝ)+3 by ring]
   ring
 
 /-- The two lower-rank pairings agree by the radial derivative of the
@@ -244,7 +248,9 @@ theorem conformal_dipole (b : OrthonormalBasis (Fin 3) ℝ V) (g e : V)
     tensorPairing b (upperSlotSum T (conformalDual g e)) (angularPSTF b 1 e) =
       fderiv ℝ (diagonal T) e g := by
   have hs : SlotSymmetric T := by simpa only [hT] using tensor_pstf_in_symmetric b T
-  rw [conformal_slot_pairing (n := 0) b g e T _ hs (tensor_pstf_in_idempotent b _),
+  have hO : tensorPSTFIn b (angularPSTF b 1 e) = angularPSTF b 1 e :=
+    tensor_pstf_in_idempotent b _
+  rw [conformal_slot_pairing (n := 0) b g e T _ hs hO,
     ← angular_raising_zero b e e, ← angular_raising_zero b e g, he, one_smul,
     pair_swap b (T.curryLeft g) _, pair_swap b (T.curryLeft e) _, pair_scale, pair_swap b T _,
     angular_pstf_pairing b T hT, angular_pstf_pairing b _ (pstf_curry_left_fixed b T hT e),
@@ -275,7 +281,8 @@ theorem conformal_ambient_derivative {n : ℕ} (b : OrthonormalBasis (Fin 3) ℝ
       have hd : 2*((m:ℝ)+2)-1 ≠ 0 := by
         have : 0 ≤ (m:ℝ) := by positivity
         linarith
-      field_simp [hd] <;> ring
+      field_simp [hd]
+      ring
 
 /-- The original connection difference acts by the ambient derivative.
 Its longitudinal term remains present before the scaling calculation in (70). -/
