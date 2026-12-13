@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.6.1 — Cubic cancellation and quartic remapping power
+Version: v1.6.2 — Circle moments and the retained angular average
 
 Formal verification code and evidence for:
 
@@ -28,11 +28,20 @@ For a straight ray with impact parameter $b>0$, the transverse point-mass gradie
 
 For the retained amplitude in (88), the cubic power coefficient is $2\operatorname{Re}(t_1\overline{t_2})$ and the quartic coefficient is $|t_2|^2+2\operatorname{Re}(t_1\overline{t_3})$. For a real temperature field the cubic expectation vanishes when the deflection is centred and independent of the joint temperature and gradient, with the stated measurability and integrability assumptions. [Remapping proof](CMBLean/RemapPower.lean)
 
-The pinned build checked 485 exports. All 479 earlier printed types and transitive axiom sets match v1.6.0. T00–T17 are certified, covering 18 of 21 groups. C1–C4 are certified within their stated hypotheses. C6 remains partial pending T18. [Verification](evidence/remap-power/verification.json)
+With $\mu=\cos\theta$ and measure $d\theta/(2\pi)$ over a full turn, all odd moments vanish and the second and fourth moments are $1/2$ and $3/8$. For $\ell>0$ the angular mean of the terms through degree four in $L$ is
+
+$$
+\frac{\ell^2L^2}{2} C_\ell +
+L^4\left(C_\ell+\frac{17}{16}\ell C'_\ell+\frac{3}{16}\ell^2 C''_\ell\right).
+$$
+
+For $C_\ell=A\ell^{-n}$ the quartic coefficient reduces to $(n-2)(3n-8)C_\ell/16$. [Angular proof](CMBLean/CircleMoments.lean)
+
+The pinned build checked 496 exports. All 485 earlier printed types and transitive axiom sets match v1.6.1. T00–T17 are certified, covering 18 of 21 groups. C1–C4 are certified within their stated hypotheses. T18 remains open and C6 partial. [Verification](evidence/circle-moments/verification.json)
 
 ## Future situation
 
-For T18, take the normalised circle average with $\mu=\cos\theta$ and measure $d\theta/(2\pi)$. Prove that the odd moments vanish and that the second and fourth moments are $1/2$ and $3/8$. Apply these results to the coefficient in [Quartic.lean](CMBLean/Quartic.lean) and check the power-law reduction. Keep the spectral identity (90) and the analytic remainder in (91) separate. [T18 contract](CONTRACTS.md#t18--quartic-kernel-and-remainder)
+Continue T18(iii) from [the remapping calculation](CMBLean/RemapPower.lean). Fix the flat-sky Fourier convention and express the two-point temperature and deflection covariances for independent homogeneous isotropic fields. Derive the gradient product and temperature–Hessian terms of (90), checking the measure $d^2\ell'/(2\pi)^2$, the subtraction $-\ell^2 R C_\ell$ and the integrability needed for each interchange. Then verify the change of variables to (C1). Keep the estimate in (91) separate until the derivative bounds, integration domain and lens-spectrum tail are explicit. [T18 contract](CONTRACTS.md#t18--quartic-kernel-and-remainder)
 
 ## Eight primary claims
 
@@ -43,7 +52,7 @@ For T18, take the normalised circle average with $\mu=\cos\theta$ and measure $d
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12 proves longitudinal cancellation in (70) and the first-order screen result. T13 establishes (67) on an injective domain. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C4 | Source-distance efficiency | T14 T15 | T14 establishes the source weight and endpoint terms under its stated hypotheses. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
-| C6 | Quartic power and squeezed cancellation | T17 T18 | T17 certifies the power coefficients and conditional moment identities. T18 has finite algebra with stipulated moments. The full spectrum and remainder remain open. |
+| C6 | Quartic power and squeezed cancellation | T17 T18 | T17 certifies the power coefficients and conditional moment identities. T18 gives the retained angular average and power-law reduction. The full spectrum and remainder remain open. |
 | C7 | Independent homogeneous-remapping ensemble variance | T19 | Specified; proof open |
 | C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | T03 certifies the angular algebra for general STF shear and rotation. T10 establishes fixed-endpoint covariance. T20 remains open. |
 
@@ -51,7 +60,7 @@ For T18, take the normalised circle average with $\mu=\cos\theta$ and measure $d
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T17) or a claim covered by all of its mapped groups within their hypotheses (C1–C4). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/remap-power/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T17) or a claim covered by all of its mapped groups within their hypotheses (C1–C4). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/circle-moments/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -240,11 +249,11 @@ The scalar Born force is $\nabla_\perp(\Phi_A-\Phi_H)$ on the T13 domain. In (87
 
 The fourth-order contraction contains both the gradient product and the temperature times the Hessian. The proof factors its expectation by assuming that the deflection is independent of the temperature, gradient and Hessian taken jointly. The vanishing of the cubic mean alone does not imply that factorisation.
 
-**Proved — T18 partial.** Expand the finite polynomial kernel and Taylor polynomial; extract the $L^4$ coefficient. Substituting the stipulated moments $M(\mu^2)=1/2$, $M(\mu^4)=3/8$ gives the bracket above. The circle moments and power-spectrum identity remain open.
+**Proved — T18 partial.** With $\mu=\cos\theta$, the full-circle integral gives zero for all odd moments and $1/2$ and $3/8$ for the second and fourth moments. Applied to the retained product in (C4), the quadratic term averages to $\ell^2L^2 C_\ell/2$, the cubic term vanishes and the quartic coefficient is the bracket above. For $C_\ell=A\ell^{-n}$ this coefficient vanishes at $n=2$ and $n=8/3$.
 
-**Remaining — T18 open.** Derive the normalised circle moments and the Fourier convolution and subtraction in (90). Justify interchanges, Taylor remainders and lens-spectrum tails before claiming (91) as an asymptotic result.
+**Remaining — T18 open.** Derive the Fourier convolution and subtraction in (90) for independent homogeneous isotropic fields. Justify the changes of variables, integrals and limits. A separate estimate for (91) requires derivative bounds and control of the lens-spectrum tail.
 
-**Paper** (88), (90)–(91), §VII, (C1)–(C4) of Appendix C (not claim IDs). **Lean** [`quartic_coefficient`](CMBLean/Quartic.lean#L15), [`quartic_moment_substitution`](CMBLean/Quartic.lean#L28). [T17](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) · [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder).
+**Paper** (88), (90)–(91), §VII, (C1)–(C4) of Appendix C (not claim IDs). **Lean** [`quartic_coefficient`](CMBLean/Quartic.lean#L15), [`quartic_moment_substitution`](CMBLean/Quartic.lean#L28), [circle_retained and circle_quartic_power_law](CMBLean/CircleMoments.lean). [T17](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) · [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder).
 
 ### C7 — Remapping redistributes power without adding ensemble variance · OPEN
 
@@ -277,7 +286,7 @@ The fourth-order contraction contains both the gradient product and the temperat
 
 ---
 
-**Verification.** The [printed types](evidence/remap-power/exported-types.json) and [transitive axioms](evidence/remap-power/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/circle-moments/exported-types.json) and [transitive axioms](evidence/circle-moments/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
@@ -303,11 +312,11 @@ T00–T17 are certified. The other 3 groups remain open. This table gives princi
 | T15 | C3 C4 | 52; 62; F | Certified for positive impact parameter on the weak-field straight ray. [Verification](evidence/point-mass/verification.json) |
 | T16 | C1 C2 | 78–85 | Certified for (78)–(85) in their stated rank ranges. [Verification](evidence/aligned-residual/verification.json) |
 | T17 | C6 | 88; VII | Certified for the retained amplitude and the independent, centred deflection model. [Verification](evidence/remap-power/verification.json) |
-| T18 | C6 | 90; 91; C1; C2; C3; C4 | Finite quartic algebra compiled; circle/statistical/analytic bridges open |
+| T18 | C6 | 90; 91; C1; C2; C3; C4 | Retained angular mean and power-law reduction proved. Spectral derivation and remainder open. [Verification](evidence/circle-moments/verification.json) |
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/remap-power/exported-types.json) and [transitive axioms](evidence/remap-power/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/circle-moments/exported-types.json) and [transitive axioms](evidence/circle-moments/axioms.json) for the accepted build.
 
 ## Scientific boundary
 

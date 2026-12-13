@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.1
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.2
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T17 are certified. The other 3 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
@@ -168,7 +168,7 @@ Anchor: (88), §VII. For complex t₁,t₂,t₃ and real λ, prove the coefficie
 
 Anchors: (90)–(91), (C1)–(C4). Separate three levels. (i) Exact polynomial kernel (ℓLμ−L²)²=ℓ²L²μ²−2ℓL³μ+L⁴. For ℓ>0 multiply this by C+C′[−Lμ+L²(1−μ²)/(2ℓ)]+C″L²μ²/2. Its coefficient of L⁴ is C+(5ℓC′/2)μ²+(ℓ²C″/2−ℓC′/2)μ⁴. Under the linear moment functional with M(1)=1, M(μ²)=1/2, M(μ⁴)=3/8, prove its mean is C+17ℓC′/16+3ℓ²C″/16. (ii) Prove these moments for normalised circle measure and vanishing odd moments. (iii) Derive (90) for independent homogeneous isotropic fields with the stated Fourier measure, integrable covariance/spectral moments, and justified interchanges/limits. An actual asymptotic theorem for (91) needs ℓ>0, smooth C, derivative bounds near ℓ, and lens-spectrum tail estimates as L/ℓ→0. Those constants/domains are not supplied by the manuscript; the initial target is the finite coefficient identity only. Power-law substitution yields (n−2)(3n−8)C/16.
 
-**Partial evidence.** The two exported theorems in [Quartic.lean](CMBLean/Quartic.lean) establish the finite coefficient and the substitution of specified moments. The circle moments, the statistical derivation and the analytic remainder remain open.
+**Partial evidence at v1.6.2.** [Quartic.lean](CMBLean/Quartic.lean) extracts the coefficient. [CircleMoments.lean](CMBLean/CircleMoments.lean) proves the scalar square identity, the normalised moments and the mean of the retained terms in (C4) for $\ell>0$. Two derivatives of $A\ell^{-n}$ give the stated power-law reduction. Parts (i) and (ii) are covered. Part (iii) and the analytic estimate in (91) remain open. [Verification](evidence/circle-moments/verification.json)
 
 ## T19 — ensemble variance
 

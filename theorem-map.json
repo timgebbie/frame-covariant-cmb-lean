@@ -8256,9 +8256,9 @@
     "explicit_hypotheses": "Real constant.",
     "definition_restrictions": "Integer powers of the direction cosine.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8273,9 +8273,9 @@
     "explicit_hypotheses": "Natural k.",
     "definition_restrictions": "Integer powers of the direction cosine.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8290,9 +8290,9 @@
     "explicit_hypotheses": "Natural k, moment order 2k+1.",
     "definition_restrictions": "Integer powers of the direction cosine.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8307,9 +8307,9 @@
     "explicit_hypotheses": "None.",
     "definition_restrictions": "Integer powers of the direction cosine.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8324,9 +8324,9 @@
     "explicit_hypotheses": "None.",
     "definition_restrictions": "Integer powers of the direction cosine.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8341,9 +8341,9 @@
     "explicit_hypotheses": "Real ℓ, L and μ.",
     "definition_restrictions": "Scalar kernel in Appendix C.",
     "normalisation_bridge": "L is the polynomial variable, μ the direction cosine.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8358,9 +8358,9 @@
     "explicit_hypotheses": "Real ℓ and Taylor data.",
     "definition_restrictions": "Coefficients of the kernel times the retained quadratic Taylor polynomial in L.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8375,9 +8375,9 @@
     "explicit_hypotheses": "Real ℓ and Taylor data.",
     "definition_restrictions": "Coefficients of the kernel times the retained quadratic Taylor polynomial in L.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8392,9 +8392,9 @@
     "explicit_hypotheses": "Positive ℓ and real Taylor data.",
     "definition_restrictions": "Coefficients of the kernel times the retained quadratic Taylor polynomial in L.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8409,9 +8409,9 @@
     "explicit_hypotheses": "Positive ℓ, real L and real Taylor data.",
     "definition_restrictions": "Coefficients of the kernel times the retained quadratic Taylor polynomial in L.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   },
   {
@@ -8426,9 +8426,9 @@
     "explicit_hypotheses": "Positive ℓ, real amplitude and exponent.",
     "definition_restrictions": "Coefficients of the kernel times the retained quadratic Taylor polynomial in L.",
     "normalisation_bridge": "μ = cos θ, integrated from 0 to 2π with measure dθ/(2π).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+    "axiom_report": "evidence/circle-moments/axioms.json",
     "coverage_limits": "T18 partial. No statistical derivation of (90), Taylor error estimate or integrated remainder in (91)."
   }
 ]

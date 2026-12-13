@@ -1,0 +1,40 @@
+{
+  "tested_commit": "1de554a6ed7e27bf72c89c34341627025a24d95a",
+  "actions_run": 49134930904,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49134930904",
+  "artifact_id": 16685591616,
+  "artifact_digest": "sha256:b9bfe6a5314c87c84a74b1be2ca6e82e68cfb53af5e114a6022e10983458d752",
+  "exports": 496,
+  "previous_types_preserved": 485,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.circle_mean_const",
+    "CMBLean.circle_moment_step",
+    "CMBLean.circle_moment_odd",
+    "CMBLean.circle_moment_two",
+    "CMBLean.circle_moment_four",
+    "CMBLean.kernel_eval_square",
+    "CMBLean.circle_quadratic",
+    "CMBLean.circle_cubic",
+    "CMBLean.circle_quartic",
+    "CMBLean.circle_retained",
+    "CMBLean.circle_quartic_power_law"
+  ],
+  "contract": "T18 (partial)",
+  "decision": "Accept the finite kernel and angular calculation of T18(i–ii) and the power-law reduction at v1.6.2. T18 remains open and C6 partial.",
+  "anchors": [
+    "(C2)",
+    "(C3) retained terms",
+    "(C4)",
+    "(91) bracket only"
+  ],
+  "scope": "The scalar kernel evaluates to (ℓLμ−L²)². Integrate with μ = cos θ and dθ/(2π) over a full turn. Odd moments vanish. The second and fourth moments are 1/2 and 3/8. For ℓ > 0 the retained terms of degrees two through four average to (C4). Actual differentiation of Aℓ^(−n) gives the quartic coefficient (n−2)(3n−8)C(ℓ)/16.",
+  "independent_check": "A Laurent polynomial calculation with 2μ = z + z⁻¹ extracts the constant Fourier mode. It gives the moments 1, 0, 1/2, 0, 3/8 and zero for every odd order tested through 31. Direct multiplication gives the three retained coefficients for 7,290 integer inputs. All 780 power-law cases agree, including the zeros at n = 2 and n = 8/3.",
+  "outstanding": "Derive the Fourier convolution and subtraction in (90) for independent homogeneous isotropic fields. Justify the changes of variables, integrals and limits. A separate estimate for (91) requires derivative bounds and control of the lens-spectrum tail.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
