@@ -5,10 +5,20 @@ run_logged() {
   local label="$1"
   shift
   set +e
-  "$@" 2>&1 | tee "evidence/$label.log"
-  local result=${PIPESTATUS[0]}
+  # Keep complete output in the artifact. Limit the console to diagnostics
+  # and the comparison report so the printed proof terms do not hide errors.
+  "$@" > "evidence/$label.log" 2>&1
+  local result=$?
   set -e
   printf '%s\t%s\n' "$label" "$result" >> evidence/exit-codes.tsv
+  if (( result != 0 )); then
+    grep -A 16 -E '(^error:|: error:|^✖)' "evidence/$label.log" | head -n 300 || true
+    tail -n 35 "evidence/$label.log"
+  elif [[ "$label" == axiom-policy ]]; then
+    cat "evidence/$label.log"
+  else
+    echo "$label passed"
+  fi
   return "$result"
 }
 printf '%s\n' "${GITHUB_SHA:-unknown}" > evidence/repository-commit.txt

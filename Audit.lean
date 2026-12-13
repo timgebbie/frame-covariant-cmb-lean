@@ -1287,3 +1287,33 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.curvature_potential_flat_mode
 #print axioms CMBLean.curvature_potential_flat_mode
+
+#print CMBLean.emission_direction_chain
+#print axioms CMBLean.emission_direction_chain
+
+#print CMBLean.ray_deflection_zero
+#print axioms CMBLean.ray_deflection_zero
+
+#print CMBLean.ray_deflection_rate
+#print axioms CMBLean.ray_deflection_rate
+
+#print CMBLean.ray_emitter_term
+#print axioms CMBLean.ray_emitter_term
+
+#print CMBLean.source_displacement
+#print axioms CMBLean.source_displacement
+
+#print CMBLean.primary_emission_integral
+#print axioms CMBLean.primary_emission_integral
+
+#print CMBLean.scalar_born_displacement
+#print axioms CMBLean.scalar_born_displacement
+
+#print CMBLean.source_angular_efficiency
+#print axioms CMBLean.source_angular_efficiency
+
+#print CMBLean.lens_potential_weight
+#print axioms CMBLean.lens_potential_weight
+
+#print CMBLean.distributed_source_swap
+#print axioms CMBLean.distributed_source_swap
