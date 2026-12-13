@@ -1446,3 +1446,21 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_scalar_remapping
 #print axioms CMBLean.sky_scalar_remapping
+
+#print CMBLean.sky_wave_measure_unique
+#print axioms CMBLean.sky_wave_measure_unique
+
+#print CMBLean.sky_synthesis_unique
+#print axioms CMBLean.sky_synthesis_unique
+
+#print CMBLean.sky_synthesis_eq_iff
+#print axioms CMBLean.sky_synthesis_eq_iff
+
+#print CMBLean.sky_correction_represents
+#print axioms CMBLean.sky_correction_represents
+
+#print CMBLean.sky_spectrum_iff
+#print axioms CMBLean.sky_spectrum_iff
+
+#print CMBLean.sky_lens_spectrum_ae
+#print axioms CMBLean.sky_lens_spectrum_ae
