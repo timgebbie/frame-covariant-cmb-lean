@@ -2,7 +2,7 @@
 
 Accepted checkpoint: v1.6.2 — Circle moments and the retained angular average
 
-Working package: v1.6.3 at the documentation migration; see [NEXT.md](NEXT.md) for pending work.
+Working package: v1.6.3 at the documentation migration; see [NEXT.md](NEXT.md) for pending work. `NEXT.md` is the sole live handoff for all versions; earlier design and progress are preserved in [history/HANDOFF.md](history/HANDOFF.md).
 
 Formal verification code and evidence for:
 

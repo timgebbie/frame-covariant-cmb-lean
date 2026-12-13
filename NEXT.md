@@ -21,4 +21,4 @@ The pinned build checked 496 exports. All 485 earlier printed types and transiti
 
 Compare the next proof build with the [v1.6.2 evidence](evidence/circle-moments/). Set the baseline in [the axiom check](scripts/check-axioms.py) to `evidence/circle-moments`. Check the new statements and their transitive axioms, retain all previous printed types and update both theorem maps. T19 and T20 are separate.
 
-**Recovery references.** [Version policy](VERSION_POLICY.md) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Source recovery](SOURCE-RECOVERY.md). Earlier design and progress are preserved in [historical handoff](history/V1.3-HANDOFF.md).
+**Recovery references.** [Version policy](VERSION_POLICY.md) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Source recovery](SOURCE-RECOVERY.md). Earlier design and progress are preserved in [historical handoff](history/HANDOFF.md).
