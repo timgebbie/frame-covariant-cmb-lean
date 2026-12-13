@@ -1,0 +1,34 @@
+{
+  "tested_commit": "f6c88dca9596f260d49d05208378ff9ce2cf80bf",
+  "actions_run": 49162217768,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49162217768",
+  "artifact_id": 16697281478,
+  "artifact_digest": "sha256:be8f292b5333b5346f620efd757dc4558b8352ef6eeefa27bf2e81601abc10eb",
+  "exports": 522,
+  "previous_types_preserved": 516,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.sky_wave_measure_unique",
+    "CMBLean.sky_synthesis_unique",
+    "CMBLean.sky_synthesis_eq_iff",
+    "CMBLean.sky_correction_represents",
+    "CMBLean.sky_spectrum_iff",
+    "CMBLean.sky_lens_spectrum_ae"
+  ],
+  "contract": "T18(iii) (partial)",
+  "decision": "Accept the almost-everywhere spectral identity in (90) and its form (C1) at v1.6.5. T18 remains open and C6 partial pending (91).",
+  "anchors": [
+    "(88)",
+    "(90)",
+    "(C1)"
+  ],
+  "scope": "Two integrable real densities have the same synthesis at every separation if and only if they agree almost everywhere for plane volume. With the scalar covariance, derivative and moment hypotheses of v1.6.4, a radial potential spectrum and independence of the deflection pair from the joint source data for every position pair, the explicit correction is integrable and represents the fourth-order mean. Every other such density agrees with it almost everywhere. No pointwise uniqueness at exceptional wavevectors is asserted.",
+  "independent_check": "Five pairs of Gaussian spectra, seven separations each. Numerical synthesis of the signed correction agreed with the real-space contraction to within 5 × 10⁻¹⁷ in absolute value. All five corrections had both signs. The zero-separation value alone cannot identify the spectrum.",
+  "outstanding": "The integrated approximation in (91) still requires a local Taylor error estimate, a specified small-L regime and control of the lens-spectrum tail.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

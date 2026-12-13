@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.4
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.5
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T17 are certified. The other 3 groups are open. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
@@ -179,6 +179,8 @@ R=\tfrac12\langle |\boldsymbol{\alpha}|^2\rangle=\frac{1}{4\pi}\int_0^\infty L^3
 $$
 
 The [remapping theorem](CMBLean/SkyScalarPower.lean) now derives the Fourier synthesis of (90) at the selected separation directly from the two scalar second moments. The scalar fields have homogeneous second moments and integrable spectral moments through order two. For each product, the derivative of the moving factor times the fixed factor has a local integrable bound. The deflection pair is independent of the joint temperature, gradient and Hessian data at both positions. Only the temperature requires second sample derivatives. Establish uniqueness up to equality almost everywhere from synthesis at every separation. Keep the small-L estimate, smoothness bounds and lens-spectrum tail required for (91) separate. [Verification](evidence/sky-scalar-power/verification.json)
+
+**Partial evidence at v1.6.5.** The [spectral identification theorem](CMBLean/SkyUniqueness.lean) proves that the density in (90) represents the fourth-order remapping mean at every separation. An integrable real density represents that same mean if and only if it agrees almost everywhere with (90). The change of variables gives (C1) with the same qualification. The correction may have either sign. The [scalar covariance hypotheses](CMBLean/SkyScalarPower.lean) include homogeneous second moments, integrable spectral moments through second order, locally dominated sample derivatives in the indicated products and a radial potential spectrum. The two deflections jointly are independent of the source data at both positions for every position pair. Synthesis uses $e^{i k\cdot r}$ and $d^2 k/(2\pi)^2$. The integrated approximation in (91) still requires a local Taylor error estimate, a specified small-L regime and control of the lens-spectrum tail. [Verification](evidence/sky-uniqueness/verification.json)
 
 ## T19 — ensemble variance
 

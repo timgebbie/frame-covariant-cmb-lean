@@ -1,3 +1,19 @@
+# Identification of the signed spectral correction at v1.6.5
+
+1. **Statement.** [SkyUniqueness.lean](CMBLean/SkyUniqueness.lean) characterises the integrable real densities whose synthesis represents the fourth-order term in the mean product of two copies of (88). The equivalence is with equality to (90) almost everywhere for plane volume. In particular the result permits a signed correction.
+2. **Normalisation and separation.** The nonzero weight $(2\pi)^{-2}$ cancels from an equality of syntheses. The positive phase $e^{i k\cdot r}$ agrees with the probability character for the unscaled coordinate pairing. This pairing is continuous and separates points, as testing the coordinate vectors shows. Uniqueness of character integrals therefore applies to finite Borel measures on the plane.
+3. **Signed densities.** Given integrable $f,g$, add $|f|+|g|$ to each. The resulting densities are nonnegative and integrable. Their finite measures have equal character integrals, so their densities agree almost everywhere. Cancelling the common shift gives the claim. Conversely, changing a density on a null set leaves every synthesis integral unchanged.
+4. **Application.** The [integrability proof](CMBLean/SkySpectrum.lean) and [two-position theorem](CMBLean/SkyScalarPower.lean) give existence for the explicit density. For any separation $r$ choose the pair $(r,0)$. The independence assumption applies to every pair, and the scalar regularity assumptions remain those of v1.6.4. The lens-variable identity for the explicit expression transfers to any representing density almost everywhere. No continuity of that density is assumed. The integrated approximation in (91) still requires a local Taylor error estimate, a specified small-L regime and control of the lens-spectrum tail.
+5. **Independent check.** Five pairs of Gaussian spectra, seven separations each. Numerical synthesis of the signed correction agreed with the real-space contraction to within 5 × 10⁻¹⁷ in absolute value. All five corrections had both signs. The zero-separation value alone cannot identify the spectrum. Take $C(k)=e^{-a|k|^2}$ and $C^\psi(k)=e^{-b|k|^2}$. For $s=a+b$ and $t=|k|^2$, completing the square gives
+
+$$
+D(k)=\frac{e^{-abt/s}}{4\pi s}\left[\frac{a^2 b^2 t^2}{s^4}+\frac{((a-b)^2/2-2ab)t}{s^3}+\frac{2}{s^2}\right]-\frac{t e^{-at}}{8\pi b^2}.
+$$
+
+Use 256 midpoint cells per axis on $[-8\sqrt{s/(ab)},8\sqrt{s/(ab)}]^2$ and the weight $(2\pi)^{-2}$. Compare with the contraction of the negative Hessian of $e^{-|r|^2/(4a)}/(4\pi a)$ against the corresponding tensor for $b$ minus its value at zero. The pairs $(a,b)$ are $(1,1),(1/4,1),(1,1/2),(1/2,2),(2,1/4)$ and the separations are $(0,0),(1/4,-3/8),(3/4,5/4),(1,-2),(-5/4,3/4),(2,1/4),(5/2,1)$. This check tests the sign and normalisation. The uniqueness argument uses all separations.
+
+6. **Evidence.** The [pinned build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49162217768) checked 522 exports, preserving all 516 earlier printed types and transitive axiom sets. Both maps agree with the audited names. All 45 C6 entries match the declarations across nine modules and carry the frozen manuscript digest. The acceptance record reuses the tested source at `f6c88dca9596f260d49d05208378ff9ce2cf80bf` with identical Lean sources, Audit.lean, scripts and dependency pins. [Verification](evidence/sky-uniqueness/verification.json)
+
 # Scalar covariance derivatives and radial deflection variance at v1.6.4
 
 1. **Statement.** For two positions $x,y$ the separation is $r=x-y$. The starting data are the uncentred scalar second moments represented by the temperature and potential spectra. These are covariances for centred fields. [Differentiation proof](CMBLean/SkyDerivatives.lean)

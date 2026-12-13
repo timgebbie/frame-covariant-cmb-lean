@@ -8783,9 +8783,9 @@
     "explicit_hypotheses": "Both Borel measures on the screen are finite. Their character integrals agree for all r.",
     "definition_restrictions": "The real coordinate pairing separates wavevectors.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49162217768",
+    "axiom_report": "evidence/sky-uniqueness/axioms.json",
     "coverage_limits": "T18 partial. Equality of spectral densities is almost everywhere. The analytic remainder in (91) remains open."
   },
   {
@@ -8800,9 +8800,9 @@
     "explicit_hypotheses": "Both real densities are integrable. The syntheses agree at every separation.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49162217768",
+    "axiom_report": "evidence/sky-uniqueness/axioms.json",
     "coverage_limits": "T18 partial. Equality of spectral densities is almost everywhere. The analytic remainder in (91) remains open."
   },
   {
@@ -8817,9 +8817,9 @@
     "explicit_hypotheses": "Both real densities are integrable.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49162217768",
+    "axiom_report": "evidence/sky-uniqueness/axioms.json",
     "coverage_limits": "T18 partial. Equality of spectral densities is almost everywhere. The analytic remainder in (91) remains open."
   },
   {
@@ -8834,9 +8834,9 @@
     "explicit_hypotheses": "SkyScalarCov for both fields with radial potential spectrum, SkyHessianDiff for temperature, and joint independence of deflections from source data at every pair of positions.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49162217768",
+    "axiom_report": "evidence/sky-uniqueness/axioms.json",
     "coverage_limits": "T18 partial. Equality of spectral densities is almost everywhere. The analytic remainder in (91) remains open."
   },
   {
@@ -8851,9 +8851,9 @@
     "explicit_hypotheses": "SkyScalarCov for both fields with radial potential spectrum, SkyHessianDiff for temperature, and joint independence of deflections from source data at every pair of positions. SkyRepresents includes integrability and tests every pair of positions.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49162217768",
+    "axiom_report": "evidence/sky-uniqueness/axioms.json",
     "coverage_limits": "T18 partial. Equality of spectral densities is almost everywhere. The analytic remainder in (91) remains open."
   },
   {
@@ -8868,9 +8868,9 @@
     "explicit_hypotheses": "SkyScalarCov for both fields with radial potential spectrum, SkyHessianDiff for temperature, and joint independence of deflections from source data at every pair of positions. The candidate density represents the fourth-order mean at every pair of positions.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49162217768",
+    "axiom_report": "evidence/sky-uniqueness/axioms.json",
     "coverage_limits": "T18 partial. Equality of spectral densities is almost everywhere. The analytic remainder in (91) remains open."
   }
 ]
