@@ -1416,3 +1416,18 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_pair_spectrum
 #print axioms CMBLean.sky_pair_spectrum
+
+#print CMBLean.sky_synthesis_derivative
+#print axioms CMBLean.sky_synthesis_derivative
+
+#print CMBLean.sky_product_derivative
+#print axioms CMBLean.sky_product_derivative
+
+#print CMBLean.sky_gradient_scalar
+#print axioms CMBLean.sky_gradient_scalar
+
+#print CMBLean.sky_gradient_pair
+#print axioms CMBLean.sky_gradient_pair
+
+#print CMBLean.sky_hessian_scalar
+#print axioms CMBLean.sky_hessian_scalar
