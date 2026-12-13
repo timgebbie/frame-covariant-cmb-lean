@@ -40,8 +40,7 @@ theorem receiver_mode_reduction (b : OrthonormalBasis (Fin 3) ℝ W)
   rw [split, split, map_add, map_add]
   simp only [pstf_sky_screen_derivative (n := m+1) b T hT, shear_endomorphism_diagonal,
     rotation_action_tangent, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
-  unfold reducedReceiverMode
-  dsimp only
+  dsimp only [reducedReceiverMode]
   rw [← hA, ← hS, ← hM, ← hR, real_inner_comm A x]
   ring
 
@@ -81,8 +80,8 @@ theorem receiver_angular_hierarchy (b : OrthonormalBasis (Fin 3) ℝ W)
   cases i with
   | zero => simp [receiverAngularTerm, K]
   | succ m =>
-    rw [← pstf_sky_screen_derivative (n := m+1) b (T (m+1)) (hT _ hi) x K]
-    exact receiver_mode_reduction b o A ω x σ m (T (m+1)) hx hσ (hT _ hi)
+    exact (pstf_sky_screen_derivative (n := m+1) b (T (m+1)) (hT _ hi) x K).symm.trans
+      (receiver_mode_reduction b o A ω x σ m (T (m+1)) hx hσ (hT _ hi))
 
 variable {u : V} {embedDir : W → V} {f₁ f₂ : V → ℝ}
 

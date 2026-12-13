@@ -190,7 +190,7 @@ theorem fixed_receiver_multipoles {j : ℕ} (U : RestSpaceForm W j)
   have hx : inner (𝕜 := ℝ) x.val x.val = 1 := by
     rw [real_inner_self_eq_norm_sq, show ‖x.val‖ = 1 from
       (by simpa only [mem_sphere, dist_zero_right] using x.property), one_pow]
-  rw [h x.val hx]
+  exact congrArg (fun a : ℝ => a * diagonal U x.val) (h x.val hx)
 
 theorem transported_brightness_multipoles {j : ℕ} (U : RestSpaceForm W j)
     (c : ReceiverComparison u embedDir f₁ f₂) :
