@@ -21,9 +21,9 @@ theorem conformal_unit_direction (φ : ℝ) (e : V) (he : inner (𝕜 := ℝ) e 
   exact cancel_metric_scale φ
 
 /-- The upper trace uses h, hence a factor exp(2φ) multiplying the reference
-trace. Its kernel is the same at every rank, including zero and one. -/
+trace. Ranks zero and one have no trace slots (tensor_pstf_in_low_rank). -/
 theorem conformal_upper_pstf {n : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V)
-    (φ : ℝ) (T : RestSpaceForm V n) :
+    (φ : ℝ) (T : RestSpaceForm V (n+2)) :
     (SlotSymmetric T ∧ Real.exp (2*φ) • tensorMetricTrace b T = 0) ↔
       tensorPSTFIn b T = T := by
   rw [tensor_pstf_in_fixed_iff]
@@ -189,7 +189,7 @@ theorem conformal_screen_weight {n : ℕ} (P : RestSpaceForm V n) (φ : ℝ) (e 
   rw [hv, diagonal_fderiv, conformal_screen_projection,
     show Real.exp (-(2*φ)) = Real.exp (-φ) * Real.exp (-φ) by
       rw [← Real.exp_add, show -φ + -φ = -(2*φ) by ring],
-    ← mul_smul]
+    mul_smul]
   exact map_smul (diagonalDeriv Q (L e)) (Real.exp (-φ)) (L (screen e g))
 
 /-- With both potential and gradient first order, the scale factor makes
