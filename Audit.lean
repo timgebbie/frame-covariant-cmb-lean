@@ -1172,3 +1172,39 @@ import CMBLean
 set_option pp.deepTerms.threshold 120 in
 #print CMBLean.transported_receiver_hierarchy
 #print axioms CMBLean.transported_receiver_hierarchy
+
+#print CMBLean.upper_slot_sum_apply
+#print axioms CMBLean.upper_slot_sum_apply
+
+#print CMBLean.upper_derivative_difference
+#print axioms CMBLean.upper_derivative_difference
+
+#print CMBLean.upper_connection_slots
+#print axioms CMBLean.upper_connection_slots
+
+#print CMBLean.conformal_connection_direction
+#print axioms CMBLean.conformal_connection_direction
+
+#print CMBLean.conformal_dual_apply
+#print axioms CMBLean.conformal_dual_apply
+
+#print CMBLean.conformal_upper_difference
+#print axioms CMBLean.conformal_upper_difference
+
+#print CMBLean.conformal_slot_pairing
+#print axioms CMBLean.conformal_slot_pairing
+
+#print CMBLean.conformal_two_terms
+#print axioms CMBLean.conformal_two_terms
+
+#print CMBLean.conformal_degree_lower
+#print axioms CMBLean.conformal_degree_lower
+
+#print CMBLean.conformal_dipole
+#print axioms CMBLean.conformal_dipole
+
+#print CMBLean.conformal_ambient_derivative
+#print axioms CMBLean.conformal_ambient_derivative
+
+#print CMBLean.conformal_streaming_split
+#print axioms CMBLean.conformal_streaming_split

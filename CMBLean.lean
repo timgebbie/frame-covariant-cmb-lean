@@ -72,3 +72,4 @@ import CMBLean.MovingScreen
 import CMBLean.MultipoleRelabelling
 import CMBLean.FixedEndpoint
 import CMBLean.ReceiverHierarchy
+import CMBLean.ConformalConnection
