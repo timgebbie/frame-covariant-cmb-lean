@@ -38,8 +38,8 @@ theorem receiver_mode_reduction (b : OrthonormalBasis (Fin 3) ℝ W)
   dsimp only at red
   obtain ⟨hA,hS,hM,hR⟩ := red
   rw [split, split, map_add, map_add]
-  simp only [pstf_sky_screen_derivative (n := m+1) b T hT, shear_endomorphism_diagonal,
-    rotation_action_tangent, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
+  simp only [pstf_sky_screen_derivative (n := m+1) b T hT,
+    shear_endomorphism_diagonal b σ x, rotation_action_tangent, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
   dsimp only [reducedReceiverMode]
   rw [← hA, ← hS, ← hM, ← hR, real_inner_comm A x]
   ring
