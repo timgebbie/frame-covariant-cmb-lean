@@ -8613,9 +8613,9 @@
     "explicit_hypotheses": "The density and its coordinate first moment are integrable.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8630,9 +8630,9 @@
     "explicit_hypotheses": "SkyProductDiff requires local measurability, integrability at zero and a common local integrable bound for the derivative times the fixed factor.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8647,9 +8647,9 @@
     "explicit_hypotheses": "Homogeneous scalar second moments with integrable zeroth, first and second spectral moments. SkyScalarCov requires measurable products, base integrability and locally dominated sample derivatives for the indicated pairs.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8664,9 +8664,9 @@
     "explicit_hypotheses": "Homogeneous scalar second moments with integrable zeroth, first and second spectral moments. SkyScalarCov requires measurable products, base integrability and locally dominated sample derivatives for the indicated pairs.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8681,9 +8681,9 @@
     "explicit_hypotheses": "Homogeneous scalar second moments with integrable zeroth, first and second spectral moments. SkyScalarCov requires measurable products, base integrability and locally dominated sample derivatives for the indicated pairs. SkyHessianDiff supplies the local differentiated product conditions for the gradient against the scalar.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8698,9 +8698,9 @@
     "explicit_hypotheses": "Arbitrary real radial profile. Equality of Bochner integrals with the zero convention outside integrability.",
     "definition_restrictions": "Plane radius is √(k·k). The radial integral is over positive L.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8715,9 +8715,9 @@
     "explicit_hypotheses": "Every coordinate second moment of the radial potential density is integrable.",
     "definition_restrictions": "R is the radial third moment divided by 4π.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8732,9 +8732,9 @@
     "explicit_hypotheses": "SkyScalarCov for the scalar potential, gradient and radial spectrum with locally dominated derivative products and integrable spectral moments.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8749,9 +8749,9 @@
     "explicit_hypotheses": "A probability measure and SkyScalarCov for the potential with radial spectrum.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   },
   {
@@ -8766,9 +8766,9 @@
     "explicit_hypotheses": "SkyScalarCov for both real fields, radial potential density and SkyHessianDiff for temperature. The two deflections jointly are independent of the joint source data at both positions. Locally dominated derivative products and integrable zeroth, first and second spectral moments.",
     "definition_restrictions": "Real scalar fields on an orthonormal two-dimensional screen. The separation is x−y.",
     "normalisation_bridge": "Positive synthesis phase exp(i k·r) with d²k/(2π)². The radial coordinate is the Euclidean length.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+    "axiom_report": "evidence/sky-scalar-power/axioms.json",
     "coverage_limits": "T18 partial. Spectral uniqueness and the asymptotic remainder in (91) are separate obligations."
   }
 ]

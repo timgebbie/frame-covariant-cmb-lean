@@ -1,0 +1,38 @@
+{
+  "tested_commit": "5b437a929fe6d7f2dd74edfb728f5c9de5145987",
+  "actions_run": 49159887847,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847",
+  "artifact_id": 16695883169,
+  "artifact_digest": "sha256:143fd6f0f5b07f5b0bc50f7a71bfb0c45f2b281ead29161b82b621074d589488",
+  "exports": 516,
+  "previous_types_preserved": 506,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.sky_synthesis_derivative",
+    "CMBLean.sky_product_derivative",
+    "CMBLean.sky_gradient_scalar",
+    "CMBLean.sky_gradient_pair",
+    "CMBLean.sky_hessian_scalar",
+    "CMBLean.sky_polar_trace",
+    "CMBLean.sky_radial_zero_lag",
+    "CMBLean.sky_radial_deflection",
+    "CMBLean.sky_radial_variance",
+    "CMBLean.sky_scalar_remapping"
+  ],
+  "contract": "T18(iii) (partial)",
+  "decision": "Accept the differentiated covariance identities, radial normalisation (89) and synthesis of (90) from scalar second moments at v1.6.4. T18 remains open and C6 partial.",
+  "anchors": [
+    "(88)",
+    "(89)",
+    "(90)"
+  ],
+  "scope": "Homogeneous real scalar fields with locally dominated sample derivatives in the relevant products and integrable spectral moments through order two. A radial potential spectrum gives the same-position diagonal variance. Joint independence of the deflection pair and the source data at both positions gives the remapped fourth-order mean at that separation. The Fourier measure is d²k/(2π)².",
+  "independent_check": "For P(L) = exp(−aL²), a two-dimensional midpoint sum reproduces the Gaussian covariance, both first derivatives and three independent second moments at 30 combinations of scale and separation. The largest absolute difference was below 6 × 10⁻¹⁵. Independent radial Simpson integration gives 1/(8πa²) within 1.2 × 10⁻¹⁴.",
+  "outstanding": "Establish uniqueness up to equality almost everywhere from synthesis at every separation. Keep the small-L estimate, smoothness bounds and lens-spectrum tail required for (91) separate.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

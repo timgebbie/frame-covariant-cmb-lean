@@ -1,4 +1,4 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.3
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.4
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T17 are certified. The other 3 groups are open. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
@@ -171,6 +171,14 @@ Anchors: (90)–(91), (C1)–(C4). Separate three levels. (i) Exact polynomial k
 **Partial evidence at v1.6.2.** [Quartic.lean](CMBLean/Quartic.lean) extracts the coefficient. [CircleMoments.lean](CMBLean/CircleMoments.lean) proves the scalar square identity, the normalised moments and the mean of the retained terms in (C4) for $\ell>0$. Two derivatives of $A\ell^{-n}$ give the stated power-law reduction. Parts (i) and (ii) are covered. Part (iii) and the analytic estimate in (91) remain open. [Verification](evidence/circle-moments/verification.json)
 
 **Partial evidence at v1.6.3.** At separation $r$, the mean fourth-order term in the product of two copies of (88) equals the Fourier synthesis of the correction in (90) under the covariance hypotheses below. The gradient product gives the squared kernel. The two temperature–Hessian terms each supply half of $-\ell^2 R C_\ell$. The substitution $\boldsymbol{L}=\boldsymbol{\ell}-\boldsymbol{\ell}'$ gives (C1). [Two-position proof](CMBLean/SkyPairPower.lean) · [Fourier proof](CMBLean/SkySpectrum.lean) The deflection pair is independent of the joint source data at both positions. The proof assumes the indicated products are integrable, the same-position deflection covariance is $R\delta_{ij}$, and the differentiated two-point functions have the stated spectral representations. Integrable second spectral moments justify the convolution and its synthesis with $d^2 k/(2\pi)^2$. The component identity holds almost everywhere. Derive the differentiated covariance representations from scalar field hypotheses, identify R with the radial moment in (89) and justify the identification of spectral densities up to equality almost everywhere. The asymptotic error and radial tail in (91) remain separate. [Verification](evidence/sky-pair-power/verification.json)
+
+**Partial evidence at v1.6.4.** The [scalar covariance proof](CMBLean/SkyDerivatives.lean) gives opposite signs for the gradient pair and the temperature–Hessian pair. For a radial potential spectrum, [reflection, coordinate exchange and polar integration](CMBLean/SkyRadial.lean) give the variance in (89),
+
+$$
+R=\tfrac12\langle |\boldsymbol{\alpha}|^2\rangle=\frac{1}{4\pi}\int_0^\infty L^3 C^\psi_L\,dL.
+$$
+
+The [remapping theorem](CMBLean/SkyScalarPower.lean) now derives the Fourier synthesis of (90) at the selected separation directly from the two scalar second moments. The scalar fields have homogeneous second moments and integrable spectral moments through order two. For each product, the derivative of the moving factor times the fixed factor has a local integrable bound. The deflection pair is independent of the joint temperature, gradient and Hessian data at both positions. Only the temperature requires second sample derivatives. Establish uniqueness up to equality almost everywhere from synthesis at every separation. Keep the small-L estimate, smoothness bounds and lens-spectrum tail required for (91) separate. [Verification](evidence/sky-scalar-power/verification.json)
 
 ## T19 — ensemble variance
 

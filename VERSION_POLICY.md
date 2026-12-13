@@ -139,6 +139,7 @@ This table transcribes the recorded version assignments from `certificate-groups
 | v1.6.3 | Commit `4e7e8baafe1dea52fe36202518fcf9fc91a034ea`; subsequent pending work `90fd6283b9bd0dadaf8564089646b7bf4c2841bc` | Source/commit-evidenced pending T18 work; not an accepted release. |
 | Documentation correction | Commit `b6909be0a4cce96167825c8a14b958cf6b9a2fca` | README LaTeX formatting only; no scientific version increment. |
 | v1.6.3 checkpoint | Tested SHA `8895a5fc0fb4e180f793e6bc38876128bdfa1a08` · [run 49156993840](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49156993840) · [verification](evidence/sky-pair-power/verification.json) | Accepted after the planning snapshot. 506 exports with 496 earlier types and axiom sets preserved. Conditional synthesis of (90) and lens-variable change. T18 remains open. |
+| v1.6.4 checkpoint | Tested SHA `5b437a929fe6d7f2dd74edfb728f5c9de5145987` · [run 49159887847](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49159887847) · [verification](evidence/sky-scalar-power/verification.json) | Accepted after the planning snapshot. 516 exports with 506 earlier types and axiom sets preserved. Scalar covariance derivatives, radial variance (89) and synthesis of (90). T18 remains open. |
 
 ### 5.5 Completion of the backfill
 
