@@ -1,6 +1,6 @@
 # Historical completion forecast
 
-The estimates below began at v1.3.8 and their last update was v1.3.24. Use the [current handoff](V1.3-NEXT.md) for the accepted checkpoint and next proof.
+The estimates below began at v1.3.8 and their last update was v1.3.24. Use the [current handoff](../NEXT.md) for the accepted checkpoint and next proof.
 
 Planning date: 29 October 2026. Baseline for the estimate: delivered v1.3.8, with 88 compiled theorems and no complete primary claim certified. v1.3.9 is the next working checkpoint. The original eight-step version policy remains unchanged.
 

@@ -1,6 +1,6 @@
 # CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.2
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T17 are certified. The other 3 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T17 are certified. The other 3 groups are open. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -180,7 +180,7 @@ Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map 
 
 ## Historical situation at v1.3.24
 
-For current proof status, see [the short handoff](V1.3-NEXT.md).
+For current proof status, see [the short handoff](NEXT.md).
 
 All 21 group contracts remain open. The 221 supporting exports include T02 extension independence for an orthogonal tangent vector and for the screen projection. Full angular reductions and integration remain open.
 

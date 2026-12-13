@@ -228,7 +228,7 @@ The accepted checkpoint is [c2fd5da](https://github.com/timgebbie/frame-covarian
 | Do the registered exports link to the proof evidence? | The JSON and CSV theorem maps agree on all 343 rows. Every declaration was located in its recorded Lean module (54 modules), in the printed audit and in the reported axioms. Each row's frozen source digest, equation label and number agree with the intake index. Each of its referenced axiom entries across 28 report files agrees with the accepted build. All 339 prior printed types and axiom sets are preserved. [Theorem map](theorem-map.json) · [Accepted build evidence](evidence/shear-top-hierarchy/verification.json) |
 | Can the historical certificate evidence be followed? | Of 24 verification records, 21 identify a successful Actions run at the recorded proof head. Three older local Linux runs have a matching repository commit file, successful retained build log and zero exit codes for the recorded checks. These are the [shear contraction](evidence/shear-contraction/verification.json), [longitudinal shear](evidence/shear-longitudinal/verification.json) and [joint angular reductions](evidence/angular-reductions/verification.json). Their scope statements describe the original checkpoints. |
 | Are the contract and claim links sufficiently precise? | All 21 groups now link to their individual contract sections. Their index includes the manuscript's supporting anchors, the evidence for each certified group and partial evidence for T04 and T18. T15 also points to the point-mass figure. T19 points to the unnumbered variance paragraph. T20 now includes §V H and Appendix G as well as the Appendix E tensor comparison. T03 contributes to both C1 and C8. T18 proves finite quartic identities for C6; circle moments, ensemble assumptions and remainder estimates remain open. [Group index](certificate-groups.csv) · [Claim index](claim-coverage.csv) |
-| Does the startup sequence lead to the next proof? | The current handoff gives the two remaining shear projections, their source ranks and acceptance conditions. The v1.3.25 design history and v1.3.24 forecast are marked as historical. A contract reference to an absent recovery directory was removed. [Current handoff](V1.3-NEXT.md) |
+| Does the startup sequence lead to the next proof? | The current handoff gives the two remaining shear projections, their source ranks and acceptance conditions. The v1.3.25 design history and v1.3.24 forecast are marked as historical. A contract reference to an absent recovery directory was removed. [Current handoff](NEXT.md) |
 
 # T05 closure review at v1.3.48
 
@@ -672,7 +672,7 @@ All 106 exported statements passed run 40865713920, printed-type inspection and 
 
 ## Historical v1.3.10 next step
 
-Prove the coefficient/monomial bridge for arbitrary homogeneous coordinate polynomials, then general-rank basis-independent trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone provisional forecast remains in PROJECT-FORECAST.md; it is not a certification or deadline.
+Prove the coefficient/monomial bridge for arbitrary homogeneous coordinate polynomials, then general-rank basis-independent trace/Laplacian, independently characterized PSTF and sphere/physical bridges. The six-milestone provisional forecast remains in history/PROJECT-FORECAST.md; it is not a certification or deadline.
 
 ## Historical v1.3.10 review
 
@@ -691,7 +691,7 @@ All 97 exported statements passed cloud run 40830253493; all printed types and t
 
 ## Historical v1.3.9 next step
 
-Complete finite-sum/coordinate reconstruction for arbitrary homogeneous polynomials, then general-rank basis-independent trace, the trace–Laplacian identity, PSTF projection and contractions, intrinsic sphere derivatives and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. See PROJECT-FORECAST.md for the provisional hours estimate; it has no proof status.
+Complete finite-sum/coordinate reconstruction for arbitrary homogeneous polynomials, then general-rank basis-independent trace, the trace–Laplacian identity, PSTF projection and contractions, intrinsic sphere derivatives and normalization integrals. Physical transport and observer/threading transformations retain their separate contracts. See history/PROJECT-FORECAST.md for the provisional hours estimate; it has no proof status.
 
 ## Historical v1.3.9 review
 

@@ -1,6 +1,8 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.6.2 — Circle moments and the retained angular average
+Accepted checkpoint: v1.6.2 — Circle moments and the retained angular average
+
+Working package: v1.6.3 at the documentation migration; see [NEXT.md](NEXT.md) for pending work.
 
 Formal verification code and evidence for:
 
@@ -8,7 +10,7 @@ Formal verification code and evidence for:
 > [arXiv:astro-ph/9912072v4](https://arxiv.org/abs/astro-ph/9912072v4).
 > Frozen manuscript baseline: `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`.
 
-[Resume on main](V1.3-NEXT.md) · [Physics and proofs](#from-the-physics-to-the-formal-proofs) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](SOURCE-RECOVERY.md) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
+[Resume on main](NEXT.md) · [Physics and proofs](#from-the-physics-to-the-formal-proofs) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](SOURCE-RECOVERY.md) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
 
 ## Current situation
 
@@ -320,7 +322,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 
 ## Scientific boundary
 
-The immutable v1.1.6 manuscript archive has SHA-256 `bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f`. The proofs retain its strict 1+3 formulation. [Historical forecasts](PROJECT-FORECAST.md) are planning estimates, not evidence of proof completion.
+The immutable v1.1.6 manuscript archive has SHA-256 `bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f`. The proofs retain its strict 1+3 formulation. [Historical forecasts](history/PROJECT-FORECAST.md) are planning estimates, not evidence of proof completion.
 
 A kernel-checked theorem certifies its formal statement under its recorded hypotheses. It does not by itself establish that the definitions represent the manuscript's intended physics. The theorem map and historical six-part audits record that separate fidelity obligation. C1 and C2 are certified within the recorded physical, rank, transport and convergence hypotheses. The numerical cosmology implementation is outside scope.
 
