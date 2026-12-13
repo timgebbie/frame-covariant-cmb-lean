@@ -94,7 +94,9 @@ private theorem profile_line (a : ℝ) (v : Fin 3 → ℝ) (k : ℝ) (x : Fin 3 
   rw [hf]
   have h := (hasDerivAt_id (0:ℝ)).const_add (x i)
   have hd := (((h.const_mul (v i)).add ((h.pow 2).const_mul k)).add_const c).const_add a
-  convert hd using 1 <;> simp <;> ring
+  convert hd using 1
+  simp
+  ring
 
 /-- Constant, affine and isotropic quadratic freedom. The ordinary Hessian
 of the quadratic survives even though its PSTF projection vanishes. -/
@@ -116,8 +118,11 @@ theorem flat_profile_kernel (a : ℝ) (v : Fin 3 → ℝ) (k : ℝ) (x : Fin 3 �
       Matrix.trace (flatHessian (flatProfile a v k) x) = 6*k := by
   rw [flat_profile_hessian, project_scale]
   have h : pstf2 (1 : RestMatrix) = 0 := by
-    simp only [pstf2, Matrix.transpose_one, Matrix.trace_one, Fintype.card_fin]
-    norm_num <;> module
+    rw [pstf2, Matrix.transpose_one, Matrix.trace_one, Fintype.card_fin]
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.add_apply, Matrix.zero_apply,
+      smul_eq_mul, Nat.cast_ofNat]
+    ring
   rw [h, smul_zero]
   simp [Matrix.trace_smul, Matrix.trace_one] <;> ring
 
