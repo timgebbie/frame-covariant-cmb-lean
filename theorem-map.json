@@ -6947,9 +6947,9 @@
     "explicit_hypotheses": "Symmetric metric, null momentum, unit observer with positive measured energy.",
     "definition_restrictions": "Observer changes at the same event.",
     "normalisation_bridge": "E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -6964,9 +6964,9 @@
     "explicit_hypotheses": "Finite list of admissible observers for the same null photon and symmetric metric.",
     "definition_restrictions": "Observer changes at the same event.",
     "normalisation_bridge": "E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -6981,9 +6981,9 @@
     "explicit_hypotheses": "Fixed first and last observers and any finite intermediate list with positive energies.",
     "definition_restrictions": "Observer changes at the same event.",
     "normalisation_bridge": "E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -6998,9 +6998,9 @@
     "explicit_hypotheses": "Common selected null path with a finite list of admissible observers at each point.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7015,9 +7015,9 @@
     "explicit_hypotheses": "A RaySolution satisfies the microscopic law in its own labels on the selected interval.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7032,9 +7032,9 @@
     "explicit_hypotheses": "A solution on the selected characteristic with prescribed emission and interval-integrable source.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7049,9 +7049,9 @@
     "explicit_hypotheses": "Two RaySolution witnesses over the same SelectedRay including endpoint observers, emission and source.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7066,9 +7066,9 @@
     "explicit_hypotheses": "RayComparison identifies the two terminal values with the respective receiver distributions.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7083,9 +7083,9 @@
     "explicit_hypotheses": "A common selected ray with two scalar histories for every unit direction and positive energy. Integrable third moments.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "Brightness uses the E³ moment. The same target rank and sphere normalisation apply to both receiver skies.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7100,9 +7100,9 @@
     "explicit_hypotheses": "ReceiverComparison, common positive radiation constant and nonnegative bolometric temperatures.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "Brightness uses the E³ moment. The same target rank and sphere normalisation apply to both receiver skies.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7117,9 +7117,9 @@
     "explicit_hypotheses": "A common rest space, sphere measure, arbitrary test tensor and pointwise equality on the unit sphere.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "Brightness uses the E³ moment. The same target rank and sphere normalisation apply to both receiver skies.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7134,9 +7134,9 @@
     "explicit_hypotheses": "ReceiverComparison and a common tensor test at any rank.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "Brightness uses the E³ moment. The same target rank and sphere normalisation apply to both receiver skies.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7151,9 +7151,9 @@
     "explicit_hypotheses": "ReceiverComparison with physical bolometric temperatures and a common tensor test at any rank.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "Brightness uses the E³ moment. The same target rank and sphere normalisation apply to both receiver skies.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "Physical moments require convergent integrals. Existence and branch selection are inputs. Changing a physical endpoint is outside this comparison."
   },
   {
@@ -7168,9 +7168,9 @@
     "explicit_hypotheses": "Unit rest direction, oriented orthonormal data, PSTF shear and input of rank at least two.",
     "definition_restrictions": "Three-dimensional receiver rest space. The hierarchy reduction uses the sphere restriction and the sign on the right of (20).",
     "normalisation_bridge": "The scalar monopole differentiates to zero. Source rank i+1 is tested using the manuscript PSTF convention.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "The explicit angular sum is finite. Infinite derivative series require the T02 convergence bridge."
   },
   {
@@ -7185,9 +7185,9 @@
     "explicit_hypotheses": "Differentiable extension, finite positive-rank PSTF expansion plus monopole, unit rest direction and PSTF shear.",
     "definition_restrictions": "Three-dimensional receiver rest space. The hierarchy reduction uses the sphere restriction and the sign on the right of (20).",
     "normalisation_bridge": "The scalar monopole differentiates to zero. Source rank i+1 is tested using the manuscript PSTF convention.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "The explicit angular sum is finite. Infinite derivative series require the T02 convergence bridge."
   },
   {
@@ -7202,9 +7202,9 @@
     "explicit_hypotheses": "Local agreement of the chart phase curve with the left solution in the shifted affine parameter.",
     "definition_restrictions": "Fixed physical endpoints, same selected null characteristic and prescribed scalar source for the comparison.",
     "normalisation_bridge": "The scalar monopole differentiates to zero. Source rank i+1 is tested using the manuscript PSTF convention.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "The explicit angular sum is finite. Infinite derivative series require the T02 convergence bridge."
   },
   {
@@ -7219,9 +7219,9 @@
     "explicit_hypotheses": "Shared receiver comparison and local chart identification with a selected characteristic. T00 ray, domination, differentiability and energy endpoint conditions. Finite PSTF expansion of the other receiver sky and PSTF shear.",
     "definition_restrictions": "Three-dimensional receiver rest space. The hierarchy reduction uses the sphere restriction and the sign on the right of (20).",
     "normalisation_bridge": "The scalar monopole differentiates to zero. Source rank i+1 is tested using the manuscript PSTF convention.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+    "axiom_report": "evidence/fixed-endpoint/axioms.json",
     "coverage_limits": "The explicit angular sum is finite. Infinite derivative series require the T02 convergence bridge."
   }
 ]

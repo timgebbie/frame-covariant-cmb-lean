@@ -1,0 +1,47 @@
+{
+  "tested_commit": "33034121606d649dfbf6d9300dd0f6c7528abeea",
+  "actions_run": 49071857433,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49071857433",
+  "artifact_id": 16659295103,
+  "artifact_digest": "sha256:fdcbe5119b4bb27c27688121bb90b7ff8943cf64a99586cedbf10e37d30e1505",
+  "exports": 425,
+  "previous_types_preserved": 408,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.observer_read_write",
+    "CMBLean.through_observers_momentum",
+    "CMBLean.photon_label_composition",
+    "CMBLean.threaded_momentum_eq",
+    "CMBLean.scalar_trace_derivative",
+    "CMBLean.scalar_arrival_formula",
+    "CMBLean.fixed_endpoint_arrival",
+    "CMBLean.fixed_endpoint_distribution",
+    "CMBLean.fixed_receiver_brightness",
+    "CMBLean.fixed_receiver_temperature",
+    "CMBLean.fixed_receiver_multipoles",
+    "CMBLean.transported_brightness_multipoles",
+    "CMBLean.transported_temperature_multipoles",
+    "CMBLean.receiver_mode_reduction",
+    "CMBLean.receiver_angular_hierarchy",
+    "CMBLean.arrival_chart_derivative",
+    "CMBLean.transported_receiver_hierarchy"
+  ],
+  "contract": "T10",
+  "decision": "T10 certified under the recorded transport hypotheses. T06–T10 and T16 complete C2 within their respective scopes. T20 remains open for C8.",
+  "anchors": [
+    "§VI B after (75)",
+    "(D1)–(D5)",
+    "(14)",
+    "(20)",
+    "(24)–(30)"
+  ],
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3",
+  "scope": "The two solutions share the selected affine null characteristic, fixed physical endpoints, emission law and prescribed integrable scalar source, including zero source. Solution existence and common branch selection are inputs. Receiver moments require convergent integrals. The chart reduction uses the local T00 hypotheses and a finite PSTF expansion.",
+  "independent_check": "In a time-dependent frame, 120 exact photon reconstructions and 48 third energy moments with zero or nonzero source agreed. At ranks 2 through 7 the angular reductions agreed with the direct screened derivative as polynomials modulo the unit-sphere relation.",
+  "outstanding": "T11 conformal spatial connection. Self-consistent collision dynamics and caustic selection are external to the transport result."
+}

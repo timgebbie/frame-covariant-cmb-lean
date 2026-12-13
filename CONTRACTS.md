@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.4.3
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.0
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T09 and T16 are certified. The other 10 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T10 and T16 are certified. The other 9 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -103,6 +103,8 @@ Anchors: (53), (73)–(75). Let τ be a finite PSTF sky expansion and v spatial.
 ## T10 — fixed-endpoint frame covariance
 
 Anchors: §VI B, (73)–(75), (D1)–(D5). For a single scalar distribution transported by the same null flow (or a covariant collision transport law), prove that expressing photon data successively through intermediate future-unit observers composes to the direct expression between fixed physical emitter and receiver observers. Prove Π_R and T_R as functions of the receiver's unit direction agree for all intermediate threadings. For every well-defined multipole integral, deduce equality in that fixed receiver basis. The transport-to-hierarchy identification must use T00–T03, not an assumption that two hierarchy solutions are already equal. Raw skies in different physical receiver frames are not asserted equal. Existence/uniqueness of the transport solution and any caustic ray-selection rule must be explicit hypotheses until separately proved.
+
+**Certified at v1.5.0.** For a fixed physical emitter and receiver, every intermediate observer recovers the same null momentum from the measured energy and direction. The scalar arrival value is the emitted value plus the integral of the prescribed source along the selected ray. Brightness, temperature and all well-defined multipoles therefore agree in the receiver’s basis. [Endpoint proof](CMBLean/FixedEndpoint.lean) The two descriptions require solutions on the same ray, including a common branch choice at a caustic. The receiver equality holds at every rank. The explicit reduction of (20) uses the local transport hypotheses and a finite PSTF sky. [Hierarchy proof](CMBLean/ReceiverHierarchy.lean) The arrival formula proves uniqueness of the terminal scalar for the given initial data and source. Existence and a common scalar source are inputs. [Verification](evidence/fixed-endpoint/verification.json)
 
 ## T11 — conformal spatial connection
 

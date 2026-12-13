@@ -1,9 +1,9 @@
 claim,statement,groups,coverage
 C1,General angular operator and rank couplings,T00 T01 T02 T03 T04 T05 T16,"certified under the hypotheses of T00 through T05 and T16 (general angular hierarchy and aligned comparison)"
-C2,Threading change and fixed-endpoint sky,T06 T07 T08 T09 T10 T16,"open (T06 photon map, T07 bolometric boost, T08 moving-screen rate, T09 finite multipole relabelling and T16 aligned coefficients certified; T10 open)"
+C2,Threading change and fixed-endpoint sky,T06 T07 T08 T09 T10 T16,"certified under the T06–T10 and T16 hypotheses (common selected ray and source, fixed physical endpoints, finite angular reduction)"
 C3,Scalar acceleration plus spatial connection bending,T11 T12 T13 T15,not certified
 C4,Source-distance efficiency,T14 T15,not certified
 C5,Conditional exhaustion of angularly enhanced terms,T20,not certified
 C6,Quartic power and squeezed cancellation,T17 T18,open (T18 finite coefficient and conditional moment substitution proved; circle moments and statistical and analytic obligations open)
 C7,Independent homogeneous-remapping ensemble variance,T19,not certified
-C8,General operator reuse for tensor shear; scalar connection excluded,T03 T10 T20,open (T03 angular reduction certified; T10 and T20 open)
+C8,General operator reuse for tensor shear; scalar connection excluded,T03 T10 T20,open (T03 and T10 certified with T20 outstanding)

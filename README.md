@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.4.3 — Multipole relabelling for a finite PSTF sky
+Version: v1.5.0 — Fixed-endpoint frame covariance
 
 Formal verification code and evidence for:
 
@@ -14,30 +14,32 @@ Formal verification code and evidence for:
 
 For a fixed event and corresponding photon directions, the Doppler factor $\mathcal D=\gamma(1-v_a e^a)$ is positive and independent of energy. The scalar distribution gives $\widetilde\Pi(\widetilde e)=\mathcal D^4\Pi(e)$ and hence $\widetilde T(\widetilde e)=\mathcal D T(e)$ for nonnegative bolometric temperatures. The ratio in (14) also carries the factor $T_R/\widetilde T_R$. [Lean proof](CMBLean/BrightnessBoost.lean)
 
-The pinned build checked 408 exports. All 401 earlier printed types and transitive axiom sets match v1.4.2. T09 is certified for finite skies. C2 remains open for T10. [Verification](evidence/multipole-relabelling/verification.json)
+For a fixed physical emitter and receiver, every intermediate observer recovers the same null momentum from the measured energy and direction. The scalar arrival value is the emitted value plus the integral of the prescribed source along the selected ray. Brightness, temperature and all well-defined multipoles therefore agree in the receiver’s basis. [Endpoint proof](CMBLean/FixedEndpoint.lean)
+
+The pinned build checked 425 exports. All 408 earlier printed types and transitive axiom sets match v1.4.3. T10 completes C2 under the stated hypotheses. [Verification](evidence/fixed-endpoint/verification.json)
 
 ## Future situation
 
-Show that intermediate observer changes compose to the direct photon map for a common null flow and fixed physical emitter and receiver. Derive equality of the receiver brightness, temperature and multipoles in that receiver’s basis, with the transport assumptions explicit. [T10 contract](CONTRACTS.md#t10--fixed-endpoint-frame-covariance)
+Derive the conformal spatial connection contribution in (57)–(61). Sum the connection difference over the tensor slots, track the basis and metric factors through the PSTF contraction and recover the ambient angular derivative, including its longitudinal part. Check the scalar and dipole separately. [T11 contract](CONTRACTS.md#t11--conformal-spatial-connection)
 
 ## Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
 | C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 completes (78)–(85), including the finite-rank comparison. Together these groups certify C1 in their stated domains. |
-| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T08 certifies the first-order rate (9) by both routes. T09 certifies the finite-sky relabelling (73)–(75) at retained order. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). The fixed-endpoint claim remains open. |
+| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T08 certifies the first-order rate (9) by both routes. T09 certifies the finite-sky relabelling (73)–(75) at retained order. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). T10 establishes the fixed-endpoint sky for a common ray selection and prescribed scalar source. |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | Specified; proof open |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
 | C6 | Quartic power and squeezed cancellation | T17 T18 | Finite quartic algebra only; claim open |
 | C7 | Independent homogeneous-remapping ensemble variance | T19 | Specified; proof open |
-| C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | T03 certifies the angular algebra for general STF shear and rotation. The physical reuse claim is open. |
+| C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | T03 certifies the angular algebra for general STF shear and rotation. T10 establishes fixed-endpoint covariance. T20 remains open. |
 
 ## From the physics to the formal proofs
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T09 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1). **Partial** marks a claim with a relevant compiled result (C2, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C3, C4, C5 and C7). Seven primary claims remain open. [Verification](evidence/multipole-relabelling/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T10 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1 and C2). **Partial** marks a claim with a relevant compiled result (C6 and C8). **Open** marks a claim whose specific proof is outstanding (C3, C4, C5 and C7). Six primary claims remain open. [Verification](evidence/fixed-endpoint/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -61,12 +63,12 @@ flowchart TD
     classDef partial stroke:#2563eb,stroke-width:2px
     classDef openClaim stroke:#888,stroke-dasharray:4 3
     classDef certified stroke:#18713c,stroke-width:4px
-    class C1 certified
-    class C2,C6,C8 partial
+    class C1,C2 certified
+    class C6,C8 partial
     class C3,C4,C5,C7 openClaim
 ```
 
-*Arrows connect physical questions. The heavy solid outline marks C1 as certified. Thin solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
+*Arrows connect physical questions. Heavy solid outlines mark C1 and C2 as certified. Thin solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
 
 ### C1 — One angular operator, multiple rank couplings · CERTIFIED
 
@@ -93,7 +95,7 @@ K_\perp^a&=(h^a{}_b-e^ae_b)K^b,\\
 
 **Paper** (1), (6)–(7), (16)–(20), (22)–(32), Table I, (78)–(85). **Lean** [`brightness_liouville`](CMBLean/BrightnessLiouville.lean#L101), [`tensor_pstf_fixed_iff_harmonic`](CMBLean/HarmonicFixedPoints.lean#L10), [`infinite_pstf_sky_screen_split`](CMBLean/InfiniteAngularSky.lean#L71), [`t03_angular_reductions`](CMBLean/AngularReductions.lean#L11), [`hierarchy_coefficient_table`](CMBLean/HierarchyTable.lean#L59), [`hierarchy_signed_limits`](CMBLean/HierarchyTable.lean#L114), [`shear_top_hierarchy_sign`](CMBLean/ShearHierarchy.lean#L126). [T16 contract](CONTRACTS.md#t16--aligned-coefficients-and-residual).
 
-### C2 — Different threadings, the same fixed-endpoint sky · PARTIAL
+### C2 — Different threadings, the same fixed-endpoint sky · CERTIFIED
 
 **Physics.** Newtonian acceleration and CDM shear represent direction changes in different threadings. Equation (9) gives the retained first-order rate shift. The comparison holds the physical emitter and receiver fixed and expresses the sky in the same receiver frame.
 
@@ -114,7 +116,7 @@ P_\ell&=\frac{\ell(\ell+1)}{(2\ell-1)(2\ell+3)}.
 
 Here $N_\ell$ and $C_\ell$ denote the projected Newtonian and CDM angular terms per unit acceleration and shear. The four $c_\pm$ come from (81), and $P_\ell$ from (85).
 
-**Proved — T06–T09 and T16 certified.** The finite observer map reconstructs the same null momentum and its zero-tilt derivatives give (D1)–(D2). [Photon map](CMBLean/PhotonBoost.lean)
+**Proved — T06–T10 and T16 certified.** The finite observer map reconstructs the same null momentum and its zero-tilt derivatives give (D1)–(D2). [Photon map](CMBLean/PhotonBoost.lean)
 
 For one scalar distribution, the energy substitution $\widetilde E=\mathcal D E$ contributes three powers of $\mathcal D$ from the moment and one from the integration measure. For $\mathcal D=\gamma(1-v_a e^a)$ the exact laws are
 
@@ -133,7 +135,7 @@ At the order retained in (73), the common label shifts the dipole by $-v_a$ and 
 
 The aligned PSTF recurrence, the Newtonian and CDM projections and the exact norm ratios give (78)–(81). The off-centre and central coefficients are established for the specified ranks and arbitrary multipole amplitudes (Newtonian $\ell\ge2$, CDM $\ell\ge4$). For common targets $\ell\ge4$, (82) retains the centred second difference. Its two first-difference weights, multiplied by their stencil widths and divided by $\ell$, both tend to one.
 
-**Remaining — T10 open.** Compose the frame maps along the same null flow with fixed endpoint observers.
+**Fixed endpoints.** The two descriptions require solutions on the same ray, including a common branch choice at a caustic. The receiver equality holds at every rank. The explicit reduction of (20) uses the local transport hypotheses and a finite PSTF sky. [Hierarchy proof](CMBLean/ReceiverHierarchy.lean)
 
 **Paper** (9), (14), (53), §VI B, (73)–(85), Appendix D. **Lean** [`aligned_lambda_recurrence`](CMBLean/AlignedRecurrence.lean#L22), [`aligned_newtonian_beta_coefficient`](CMBLean/AlignedBeta.lean#L16), [`aligned_cdm_beta_coefficient`](CMBLean/AlignedBeta.lean#L37), [`aligned_cdm_preserving_identity`](CMBLean/AlignedCDM.lean#L160). [`aligned_stencil_split`](CMBLean/AlignedStencil.lean#L15) · [`aligned_stencil_width_limits`](CMBLean/AlignedStencil.lean#L29) · [T06–T10 contracts](CONTRACTS.md#t06--exact-photon-frame-map).
 
@@ -221,19 +223,19 @@ The aligned PSTF recurrence, the Newtonian and CDM projections and the exact nor
 \quad\text{(shear part of (19)–(20)).}
 ```
 
-**Proved — shared T03 certified.** For arbitrary STF shear in a three-dimensional rest space, derive the rank-raising, mixed and double-contraction angular identities without selecting a scalar wavevector. Scalar and dipole boundaries have separate proofs.
+**Proved — shared T03 and T10 certified.** For arbitrary STF shear in a three-dimensional rest space, derive the rank-raising, mixed and double-contraction angular identities without selecting a scalar wavevector. Scalar and dipole boundaries have separate proofs.
 
-**Remaining — T10 and T20 open.** Establish the fixed-endpoint transport and conditional physical reuse, maintaining the scalar/tensor boundary. No tensor-sector conformal connection theorem or tensor lensing amplitude is claimed.
+**Remaining — T20 open.** Establish conditional physical reuse, maintaining the scalar/tensor boundary. No tensor-sector conformal connection theorem or tensor lensing amplitude is claimed.
 
 **Paper** (19)–(20), (27)–(30), §VI B, Tables II and IV, Appendix E. **Lean** [`t03_angular_reductions`](CMBLean/AngularReductions.lean#L11) · [boundary evidence](evidence/angular-reductions/verification.json) · [T10](CONTRACTS.md#t10--fixed-endpoint-frame-covariance) · [T20](CONTRACTS.md#t20--conditional-enhanced-term-classification).
 
 ---
 
-**Verification.** The [printed types](evidence/multipole-relabelling/exported-types.json) and [transitive axioms](evidence/multipole-relabelling/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/fixed-endpoint/exported-types.json) and [transitive axioms](evidence/fixed-endpoint/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
-T00–T09 and T16 are certified. The other 10 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
+T00–T10 and T16 are certified. The other 9 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -247,7 +249,7 @@ T00–T09 and T16 are certified. The other 10 groups remain open. This table giv
 | T07 | C2 | VI B; 14 | Certified for an integrable third energy moment and corresponding directions. [Verification](evidence/brightness-boost/verification.json) |
 | T08 | C2 | 8; 9; 76; D3; D4; D5 | Certified at first order about FLRW under the local direction and kinematic hypotheses. [Verification](evidence/moving-screen/verification.json) |
 | T09 | C2 | 53; 73; 74; 75 | Certified for finite PSTF skies at retained order, including the dipole. [Verification](evidence/multipole-relabelling/verification.json) |
-| T10 | C2 C8 | VI B | Contract specified; proof open |
+| T10 | C2 C8 | VI B | Certified for a common selected null flow, emission data and prescribed scalar source with fixed physical endpoints. [Verification](evidence/fixed-endpoint/verification.json) |
 | T11 | C3 | 57; 58; 59; 60; 61 | Contract specified; proof open |
 | T12 | C3 | 70 | Contract specified; proof open |
 | T13 | C3 | 63; 64; 65; 66; 67 | Contract specified; proof open |
@@ -259,13 +261,13 @@ T00–T09 and T16 are certified. The other 10 groups remain open. This table giv
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/multipole-relabelling/exported-types.json) and [transitive axioms](evidence/multipole-relabelling/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/fixed-endpoint/exported-types.json) and [transitive axioms](evidence/fixed-endpoint/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
 The immutable v1.1.6 manuscript archive has SHA-256 `bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f`. The proofs retain its strict 1+3 formulation. [Historical forecasts](PROJECT-FORECAST.md) are planning estimates, not evidence of proof completion.
 
-A kernel-checked theorem certifies its formal statement under its recorded hypotheses. It does not by itself establish that the definitions represent the manuscript's intended physics. The theorem map and historical six-part audits record that separate fidelity obligation. C1 is certified within the recorded physical, rank and convergence hypotheses. The numerical cosmology implementation is outside scope.
+A kernel-checked theorem certifies its formal statement under its recorded hypotheses. It does not by itself establish that the definitions represent the manuscript's intended physics. The theorem map and historical six-part audits record that separate fidelity obligation. C1 and C2 are certified within the recorded physical, rank, transport and convergence hypotheses. The numerical cosmology implementation is outside scope.
 
 ## Repository structure
 
