@@ -1401,3 +1401,18 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_correction_inverse
 #print axioms CMBLean.sky_correction_inverse
+
+#print CMBLean.sky_pair_expansion
+#print axioms CMBLean.sky_pair_expansion
+
+#print CMBLean.sky_pair_coincident
+#print axioms CMBLean.sky_pair_coincident
+
+#print CMBLean.sky_variance_trace
+#print axioms CMBLean.sky_variance_trace
+
+#print CMBLean.sky_pair_factor
+#print axioms CMBLean.sky_pair_factor
+
+#print CMBLean.sky_pair_spectrum
+#print axioms CMBLean.sky_pair_spectrum

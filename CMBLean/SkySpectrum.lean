@@ -2,6 +2,7 @@ import CMBLean.RemapPower
 import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-! Flat-sky synthesis with positive phase and d²k/(2π)².
 The coordinates are orthonormal. Squared lengths use the explicit dot
@@ -141,8 +142,9 @@ theorem sky_component_sum (R : ℝ) :
     ring
   unfold skyCorrection
   simp_rw [he]
-  rw [integral_add (h00.add h01) (h10.add h11), integral_add h00 h01, integral_add h10 h11]
-  simp [t, skyComponent, skyConv, skyMoment, skyDot, skyDiag, Fin.sum_univ_two]
+  unfold t
+  rw [integral_add (h00.add'' h01) (h10.add'' h11), integral_add h00 h01, integral_add h10 h11]
+  simp [skyComponent, skyConv, skyMoment, skyDot, skyDiag, Fin.sum_univ_two]
   <;> ring
 
 theorem sky_correction_integrable (R : ℝ) : Integrable (skyCorrection C P R) := by
