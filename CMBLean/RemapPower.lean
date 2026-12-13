@@ -25,6 +25,7 @@ theorem remap_power_eval (u v w : ℂ) (t : ℝ) :
   simp only [remapPower, remapPart, eval_add, eval_mul, eval_C, eval_X, eval_pow,
     Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
     Complex.ofReal_im, zero_mul, add_zero, sub_zero]
+  ring
 
 private theorem part_cubic (a b c : ℝ) :
     (remapPart a b c * remapPart a b c).coeff 3 = 2*a*b := by
@@ -33,7 +34,7 @@ private theorem part_cubic (a b c : ℝ) :
   rw [h]
   simp only [remapPart, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X]
   norm_num
-  <;> ring
+  ring
 
 private theorem part_quartic (a b c : ℝ) :
     (remapPart a b c * remapPart a b c).coeff 4 = b^2 + 2*a*c := by
@@ -42,7 +43,7 @@ private theorem part_quartic (a b c : ℝ) :
   rw [h]
   simp only [remapPart, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X]
   norm_num
-  <;> ring
+  ring
 
 theorem remap_power_cubic (u v w : ℂ) :
     (remapPower u v w).coeff 3 = 2 * (u * conj v).re := by
@@ -94,8 +95,9 @@ theorem remap_cubic_cancellation (a : Ω → Fin n → ℝ) (T : Ω → ℝ) (g 
     Integrable (fun ω => T ω * ∑ i, a ω i * g ω i) μ ∧
     (∫ ω, T ω * ∑ i, a ω i * g ω i ∂μ) = 0 := by
   have h (i : Fin n) : IndepFun (fun ω => a ω i) (fun ω => T ω * g ω i) μ := by
-    exact hi.comp (φ := fun x => x i) (ψ := fun y => y.1 * y.2 i)
-      (measurable_pi_apply i) (measurable_fst.mul ((measurable_pi_apply i).comp measurable_snd))
+    have hφ : Measurable (fun x : Fin n → ℝ => x i) := by fun_prop
+    have hψ : Measurable (fun y : ℝ × (Fin n → ℝ) => y.1 * y.2 i) := by fun_prop
+    exact hi.comp hφ hψ
   let f (i : Fin n) (ω : Ω) := a ω i * (T ω * g ω i)
   have hint (i : Fin n) : Integrable (f i) μ := (h i).integrable_mul (ha i) (hg i)
   have he (ω : Ω) : T ω * (∑ i, a ω i * g ω i) = ∑ i, f i ω := by
@@ -108,8 +110,9 @@ theorem remap_cubic_cancellation (a : Ω → Fin n → ℝ) (T : Ω → ℝ) (g 
   refine ⟨Finset.measurable_sum Finset.univ (f := f) ?_,
     integrable_finset_sum Finset.univ (f := f) (fun i _ => hint i), ?_⟩
   · intro i _
-    exact ((measurable_pi_apply i).comp hm.fst).mul
-      (hm.snd.fst.mul ((measurable_pi_apply i).comp hm.snd.snd))
+    have hp : Measurable (fun x : (Fin n → ℝ) × ℝ × (Fin n → ℝ) =>
+        x.1 i * (x.2.1 * x.2.2 i)) := by fun_prop
+    exact hp.comp hm
   · rw [integral_finset_sum Finset.univ (f := f) (fun i _ => hint i)]
     apply Finset.sum_eq_zero
     intro i _
@@ -135,8 +138,8 @@ theorem remap_quartic_factor (a : Ω → Fin n → ℝ) (S : Ω → RemapSource 
   have hm : Measurable (remapSourcePair i j) := by
     unfold remapSourcePair
     fun_prop
-  have h := hi.comp (φ := fun x => x i * x j) (ψ := remapSourcePair i j)
-    ((measurable_pi_apply i).mul (measurable_pi_apply j)) hm
+  have hp : Measurable (fun x : Fin n → ℝ => x i * x j) := by fun_prop
+  have h := hi.comp hp hm
   have hs : Integrable (remapSourcePair i j ∘ S) μ := hg.add hh
   exact ⟨h.integrable_mul ha hs, h.integral_mul_of_integrable ha hs⟩
 
