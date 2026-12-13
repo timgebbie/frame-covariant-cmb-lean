@@ -1,6 +1,6 @@
 # CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.5.2
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T12 and T16 are certified. The other 7 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T13 and T16 are certified. The other 6 groups are open. See the [current handoff](V1.3-NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -121,6 +121,8 @@ Anchor: (70), §V G. For h=e^(2Φ_C)h̊ and corresponding unit vectors e=e^(−�
 ## T13 — scalar curvature potential
 
 Anchors: (63)–(67), (E1). For an irrotational congruence, take the exact Gauss equation (65) and the stated shear propagation equation as named hypotheses and algebraically derive (66), including σ². At σ=0 conclude ³R_PSTF=E+π/2. Separately, under the first-order conformal scalar curvature relation (63) and potential definition (64), derive Hess_PSTF(Φ_C−Φ_H)=0. Conclude Φ_C=Φ_H only on a specified domain on which this Hessian is injective. A concrete target is a nonzero flat Fourier mode with wavevector q≠0; show q⊗q−|q|²h/3≠0. An unrestricted flat-patch assertion is false: constants, linear functions and |x|² lie in the kernel. A uniform convergence is not zero optical distortion. This qualification is a fidelity issue in the prose, not a reason to change the manuscript.
+
+**Certified at v1.5.3.** The irrotational Gauss and shear equations give (66) with the quadratic shear term retained. In the shear-free scalar sector, (63) and (64) then give $D_{\langle a}D_{b\rangle}(\Phi_C-\Phi_H)=0$. Equation (67) identifies the potentials on an injective domain, including each nonzero flat Fourier mode. [Curvature proof](CMBLean/CurvaturePotential.lean) On a flat patch $a+v_i x^i+k|x|^2$ has vanishing PSTF Hessian and ordinary Hessian trace $6k$. The PSTF equation alone therefore leaves the isotropic part undetermined. No boundary condition is imposed to remove these modes. The first-order tensor coefficient in (E1) uses a supplied linear projection and retains the second-order remainder explicitly. [Verification](evidence/curvature-potential/verification.json)
 
 ## T14 — line-of-sight efficiency
 

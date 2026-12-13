@@ -7695,9 +7695,9 @@
     "explicit_hypotheses": "Irrotational Gauss and shear propagation equations in the stated sign convention.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The quadratic shear term uses the rank-two PSTF projection of the contracted shear product. H = Θ/3.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7712,9 +7712,9 @@
     "explicit_hypotheses": "Both irrotational equations and zero shear.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The quadratic shear term uses the rank-two PSTF projection of the contracted shear product. H = Θ/3.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7729,9 +7729,9 @@
     "explicit_hypotheses": "Eq. (66) at scaled amplitudes, fixed expansion and a linear tensor-sector projection.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The quadratic shear term uses the rank-two PSTF projection of the contracted shear product. H = Θ/3.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7746,9 +7746,9 @@
     "explicit_hypotheses": "Linear Hessian, retained-order scalar curvature and Weyl plus stress potential relations, shear-free Ricci identity.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The scalar signs are R = −Hess_PSTF Φ_C and E + π/2 = −Hess_PSTF Φ_H.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7763,9 +7763,9 @@
     "explicit_hypotheses": "Both potentials in the specified set, injectivity there, both scalar relations and the shear-free Ricci identity.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The scalar signs are R = −Hess_PSTF Φ_C and E + π/2 = −Hess_PSTF Φ_H.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7780,9 +7780,9 @@
     "explicit_hypotheses": "Flat Cartesian coordinates. Arbitrary real coefficients.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The scalar signs are R = −Hess_PSTF Φ_C and E + π/2 = −Hess_PSTF Φ_H.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7797,9 +7797,9 @@
     "explicit_hypotheses": "Flat Cartesian coordinates. Arbitrary constant, linear and isotropic quadratic coefficients.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The scalar signs are R = −Hess_PSTF Φ_C and E + π/2 = −Hess_PSTF Φ_H.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7814,9 +7814,9 @@
     "explicit_hypotheses": "Real wave of arbitrary phase and amplitude in a flat rest triad.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The scalar signs are R = −Hess_PSTF Φ_C and E + π/2 = −Hess_PSTF Φ_H.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7831,9 +7831,9 @@
     "explicit_hypotheses": "Nonzero wavevector.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The scalar signs are R = −Hess_PSTF Φ_C and E + π/2 = −Hess_PSTF Φ_H.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7848,9 +7848,9 @@
     "explicit_hypotheses": "Nonzero wavevector. Applies independently to both real quadratures.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The scalar signs are R = −Hess_PSTF Φ_C and E + π/2 = −Hess_PSTF Φ_H.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   },
   {
@@ -7865,9 +7865,9 @@
     "explicit_hypotheses": "Irrotational Gauss and shear equations, zero shear, both retained-order potential relations and nonzero flat wavevector.",
     "definition_restrictions": "PSTF components in an orthonormal rest triad. Scalar potential relations apply at first order.",
     "normalisation_bridge": "The scalar signs are R = −Hess_PSTF Φ_C and E + π/2 = −Hess_PSTF Φ_H.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+    "axiom_report": "evidence/curvature-potential/axioms.json",
     "coverage_limits": "T13. The potential identification requires a kernel restriction. Point-mass normalisation belongs to T15."
   }
 ]

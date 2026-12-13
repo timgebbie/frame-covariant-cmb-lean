@@ -1,0 +1,38 @@
+{
+  "tested_commit": "a545b3f1a0cbfb505afb683ea06267ff366cb94a",
+  "actions_run": 49110538774,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49110538774",
+  "artifact_id": 16675665031,
+  "artifact_digest": "sha256:95f1e57338e4ed8ee237a0899b075889eef62a6fdbb51a143d9c66b5c2d10bab",
+  "exports": 463,
+  "previous_types_preserved": 452,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.gauss_pstf_reduction",
+    "CMBLean.gauss_shear_free",
+    "CMBLean.gauss_tensor_expansion",
+    "CMBLean.curvature_hessian_kernel",
+    "CMBLean.curvature_potential_on_domain",
+    "CMBLean.flat_profile_hessian",
+    "CMBLean.flat_profile_kernel",
+    "CMBLean.flat_wave_hessian",
+    "CMBLean.flat_mode_symbol_ne_zero",
+    "CMBLean.flat_mode_hessian_injective",
+    "CMBLean.curvature_potential_flat_mode"
+  ],
+  "contract": "T13",
+  "decision": "Certified at v1.5.3 for the stated irrotational equations and the restricted scalar domain. C3 is partial.",
+  "anchors": [
+    "(63)–(67)",
+    "(E1)"
+  ],
+  "scope": "Exact algebraic elimination in an orthonormal rest triad. At retained scalar order the PSTF Hessian determines the difference only modulo its kernel. Equality follows on an injective domain, in particular for each real quadrature at fixed nonzero flat wavevector. E1 uses a supplied linear projection.",
+  "independent_check": "Exact rational elimination on 2187 component assignments with seven inputs in {−1,0,1}. Omitting the quadratic term fails 1458 cases. The squared PSTF symbol norm equals 2|q|⁴/3 on the integer cube [−2,2]³, positive for its 124 nonzero vectors.",
+  "outstanding": "T15 point-mass normalisation for C3. T14 and T15 for C4.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Version: v1.5.2 — Conformal normalisation and longitudinal cancellation
+Version: v1.5.3 — Scalar curvature potential and the PSTF Hessian
 
 Formal verification code and evidence for:
 
@@ -20,11 +20,13 @@ For each PSTF brightness multipole, the scalar conformal connection in the free-
 
 In (70) the upper angular basis and lower coefficients acquire reciprocal factors. Differentiating the raised coefficient along the ray cancels both the temporal normalisation term and the longitudinal spatial term of (61). The transverse derivative survives with unit coefficient at first order in the scalar geometry. [Normalisation proof](CMBLean/ConformalNormalisation.lean)
 
-The pinned build checked 452 exports. All 437 earlier printed types and transitive axiom sets match v1.5.1. T12 brings the total to 14 of 21 certified groups. C3 is partially proved. [Verification](evidence/conformal-normalisation/verification.json)
+The irrotational Gauss and shear equations give (66) with the quadratic shear term retained. In the shear-free scalar sector, (63) and (64) then give $D_{\langle a}D_{b\rangle}(\Phi_C-\Phi_H)=0$. Equation (67) identifies the potentials on an injective domain, including each nonzero flat Fourier mode. [Curvature proof](CMBLean/CurvaturePotential.lean)
+
+The pinned build checked 463 exports. All 452 earlier printed types and transitive axiom sets match v1.5.2. T13 brings the total to 15 of 21 certified groups. C3 still requires T15. [Verification](evidence/curvature-potential/verification.json)
 
 ## Future situation
 
-Derive (66) from the Gauss and shear propagation equations, retaining the quadratic shear term until the shear-free restriction. Use (63)–(64) to identify $\Phi_C=\Phi_H$ in (67) on a domain where the PSTF Hessian is injective. Check the nonzero flat Fourier modes and characterise the obstruction on an unrestricted patch. [T13 contract](CONTRACTS.md#t13--scalar-curvature-potential)
+For a source at $s>0$, integrate $\Delta e_\perp(\chi)=-\int_0^\chi F(r)\,dr$ to obtain the weight $s-r$ in (69). Retain the emitter term in (68) and both derivatives in (54). Recover (55)–(56) at Born order and the efficiency in (87). For distributed sources, establish absolute integrability on the source triangle before exchanging integrals. [T14 contract](CONTRACTS.md#t14--line-of-sight-efficiency)
 
 ## Eight primary claims
 
@@ -32,7 +34,7 @@ Derive (66) from the Gauss and shear propagation equations, retaining the quadra
 |---|---|---|---|
 | C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 completes (78)–(85), including the finite-rank comparison. Together these groups certify C1 in their stated domains. |
 | C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T08 certifies the first-order rate (9) by both routes. T09 certifies the finite-sky relabelling (73)–(75) at retained order. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). T10 establishes the fixed-endpoint sky for a common ray selection and prescribed scalar source. |
-| C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12 proves longitudinal cancellation in (70) and the first-order screen result. T13 and T15 remain open. |
+| C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12 proves longitudinal cancellation in (70) and the first-order screen result. T13 establishes (67) on an injective domain. T15 remains open. |
 | C4 | Source-distance efficiency | T14 T15 | Specified; proof open |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
 | C6 | Quartic power and squeezed cancellation | T17 T18 | Finite quartic algebra only; claim open |
@@ -43,7 +45,7 @@ Derive (66) from the Gauss and shear propagation equations, retaining the quadra
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T12 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1 and C2). **Partial** marks a claim with a relevant compiled result (C3, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C4, C5 and C7). [Verification](evidence/conformal-normalisation/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T13 and T16) or a claim covered by all of its mapped groups within their hypotheses (C1 and C2). **Partial** marks a claim with a relevant compiled result (C3, C6 and C8). **Open** marks a claim whose specific proof is outstanding (C4, C5 and C7). [Verification](evidence/curvature-potential/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -177,7 +179,11 @@ For corresponding directions and a fixed gradient covector, the screened derivat
 
 [`conformal_lower_coefficient`](CMBLean/ConformalNormalisation.lean#L47) · [`conformal_raised_rate`](CMBLean/ConformalNormalisation.lean#L91) · [`conformal_transport_cancellation`](CMBLean/ConformalNormalisation.lean#L126) · [`conformal_screen_first_order`](CMBLean/ConformalNormalisation.lean#L197)
 
-**Proof target.** Use the Gauss and shear relations to identify $\Phi_C=\Phi_H$ on a domain with injective PSTF Hessian (e.g. nonzero flat Fourier modes). The point-mass, straight-ray check gives $2GM/b$ per contribution and $4GM/b$ in total when $\Phi_H=-\Phi_A$ and $c=1$.
+**Proved — T13 certified.** The irrotational Gauss and shear equations give (66) with the quadratic shear term retained. In the shear-free scalar sector, (63) and (64) then give $D_{\langle a}D_{b\rangle}(\Phi_C-\Phi_H)=0$. Equation (67) identifies the potentials on an injective domain, including each nonzero flat Fourier mode. [Curvature proof](CMBLean/CurvaturePotential.lean)
+
+On a flat patch $a+v_i x^i+k|x|^2$ has vanishing PSTF Hessian and ordinary Hessian trace $6k$. The PSTF equation alone therefore leaves the isotropic part undetermined. No boundary condition is imposed to remove these modes.
+
+**Proof target.** The point-mass, straight-ray check gives $2GM/b$ per contribution and $4GM/b$ in total when $\Phi_H=-\Phi_A$ and $c=1$.
 
 **Paper** (52), (57)–(67), (70), Appendix F. **Contracts** [T11](CONTRACTS.md#t11--conformal-spatial-connection), [T12](CONTRACTS.md#t12--conformal-normalisation-cancellation), [T13](CONTRACTS.md#t13--scalar-curvature-potential), [T15](CONTRACTS.md#t15--point-mass-normalisation). 
 
@@ -257,11 +263,11 @@ For corresponding directions and a fixed gradient covector, the screened derivat
 
 ---
 
-**Verification.** The [printed types](evidence/conformal-normalisation/exported-types.json) and [transitive axioms](evidence/conformal-normalisation/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/curvature-potential/exported-types.json) and [transitive axioms](evidence/curvature-potential/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
-T00–T12 and T16 are certified. The other 7 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
+T00–T13 and T16 are certified. The other 6 groups remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -278,7 +284,7 @@ T00–T12 and T16 are certified. The other 7 groups remain open. This table give
 | T10 | C2 C8 | VI B | Certified for a common selected null flow, emission data and prescribed scalar source with fixed physical endpoints. [Verification](evidence/fixed-endpoint/verification.json) |
 | T11 | C3 | 57; 58; 59; 60; 61 | Certified for each PSTF rank in the first-order scalar conformal sector. [Verification](evidence/conformal-connection/verification.json) |
 | T12 | C3 | 70 | Certified for a differentiable ray and a nonrotating scalar conformal comparison at each rank. [Verification](evidence/conformal-normalisation/verification.json) |
-| T13 | C3 | 63; 64; 65; 66; 67 | Contract specified; proof open |
+| T13 | C3 | 63; 64; 65; 66; 67; E1 | Certified for the irrotational reduction and restricted scalar identification. [Verification](evidence/curvature-potential/verification.json) |
 | T14 | C4 | 54; 55; 56; 68; 69; 87 | Contract specified; proof open |
 | T15 | C3 C4 | 52; 62; F | Contract specified; proof open |
 | T16 | C1 C2 | 78–85 | Certified for (78)–(85) in their stated rank ranges. [Verification](evidence/aligned-residual/verification.json) |
@@ -287,7 +293,7 @@ T00–T12 and T16 are certified. The other 7 groups remain open. This table give
 | T19 | C7 | VII | Contract specified; proof open |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/conformal-normalisation/exported-types.json) and [transitive axioms](evidence/conformal-normalisation/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/curvature-potential/exported-types.json) and [transitive axioms](evidence/curvature-potential/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
