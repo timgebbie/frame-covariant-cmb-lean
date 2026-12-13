@@ -85,3 +85,5 @@ import CMBLean.SkyDerivatives
 import CMBLean.SkyRadial
 import CMBLean.SkyScalarPower
 import CMBLean.SkyUniqueness
+import CMBLean.SkyRetained
+import CMBLean.SkyLocal

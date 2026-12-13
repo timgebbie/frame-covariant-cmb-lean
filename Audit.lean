@@ -1464,3 +1464,18 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_lens_spectrum_ae
 #print axioms CMBLean.sky_lens_spectrum_ae
+
+#print CMBLean.sky_quadratic_integral
+#print axioms CMBLean.sky_quadratic_integral
+
+#print CMBLean.sky_retained_cancellation
+#print axioms CMBLean.sky_retained_cancellation
+
+#print CMBLean.sky_radial_error_identity
+#print axioms CMBLean.sky_radial_error_identity
+
+#print CMBLean.sky_along_derivatives
+#print axioms CMBLean.sky_along_derivatives
+
+#print CMBLean.sky_along_error
+#print axioms CMBLean.sky_along_error
