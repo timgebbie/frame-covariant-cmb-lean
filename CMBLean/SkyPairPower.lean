@@ -91,6 +91,7 @@ theorem sky_pair_factor (i j : Fin 2) :
     ig.integral_mul_of_integrable (ha 0 1 i j) (hg i j),
     (ih 0).integral_mul_of_integrable (ha 0 0 i j) (hh 0 i j),
     (ih 1).integral_mul_of_integrable (ha 1 1 i j) (hh 1 i j)]
+  rfl
 
 /-- Synthesis form of (90). The potential and temperature spectra enter
 only through the covariance representations of the differentiated fields. -/
@@ -98,11 +99,11 @@ theorem sky_pair_spectrum (r : SkyPlane) (C P : SkyPlane → ℝ) (R : ℝ)
     (hC : ∀ i j, Integrable (skyMoment C i j))
     (hP : ∀ i j, Integrable (skyMoment P i j))
     (hd : ∀ b i j, (∫ ω, skyAA b b i j (A ω) ∂μ) = skyDiag R i j)
-    (hα : ∀ i j, ((∫ ω, skyAA 0 1 i j (A ω) ∂μ) : ℂ) = skyInv r (skyMoment P i j))
-    (hG : ∀ i j, ((∫ ω, skyGG i j (S ω) ∂μ) : ℂ) = skyInv r (skyMoment C i j))
-    (hH : ∀ b i j, ((∫ ω, skyHT b i j (S ω) ∂μ) : ℂ) = -skyInv r (skyMoment C i j)) :
+    (hα : ∀ i j, Complex.ofReal (∫ ω, skyAA 0 1 i j (A ω) ∂μ) = skyInv r (skyMoment P i j))
+    (hG : ∀ i j, Complex.ofReal (∫ ω, skyGG i j (S ω) ∂μ) = skyInv r (skyMoment C i j))
+    (hH : ∀ b i j, Complex.ofReal (∫ ω, skyHT b i j (S ω) ∂μ) = -skyInv r (skyMoment C i j)) :
     Integrable (fun ω => skyPairPower (A ω) (S ω)) μ ∧
-    ((∫ ω, skyPairPower (A ω) (S ω) ∂μ) : ℂ) = skyInv r (skyCorrection C P R) := by
+    Complex.ofReal (∫ ω, skyPairPower (A ω) (S ω) ∂μ) = skyInv r (skyCorrection C P R) := by
   let f (i j : Fin 2) (ω : Ω) := skyPairEntry i j (A ω) (S ω)
   have h (i j : Fin 2) : Integrable (f i j) μ := (sky_pair_factor hi ha hg hh i j).1
   have hs (i : Fin 2) : Integrable (fun ω => ∑ j, f i j ω) μ :=
