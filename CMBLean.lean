@@ -78,3 +78,4 @@ import CMBLean.CurvaturePotential
 import CMBLean.LineOfSight
 import CMBLean.PointMass
 import CMBLean.RemapPower
+import CMBLean.CircleMoments

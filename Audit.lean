@@ -1353,3 +1353,36 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.remap_quartic_factor
 #print axioms CMBLean.remap_quartic_factor
+
+#print CMBLean.circle_mean_const
+#print axioms CMBLean.circle_mean_const
+
+#print CMBLean.circle_moment_step
+#print axioms CMBLean.circle_moment_step
+
+#print CMBLean.circle_moment_odd
+#print axioms CMBLean.circle_moment_odd
+
+#print CMBLean.circle_moment_two
+#print axioms CMBLean.circle_moment_two
+
+#print CMBLean.circle_moment_four
+#print axioms CMBLean.circle_moment_four
+
+#print CMBLean.kernel_eval_square
+#print axioms CMBLean.kernel_eval_square
+
+#print CMBLean.circle_quadratic
+#print axioms CMBLean.circle_quadratic
+
+#print CMBLean.circle_cubic
+#print axioms CMBLean.circle_cubic
+
+#print CMBLean.circle_quartic
+#print axioms CMBLean.circle_quartic
+
+#print CMBLean.circle_retained
+#print axioms CMBLean.circle_retained
+
+#print CMBLean.circle_quartic_power_law
+#print axioms CMBLean.circle_quartic_power_law
