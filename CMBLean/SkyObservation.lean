@@ -34,8 +34,12 @@ theorem sky_nine_slots (F : SkyArguments → ℝ) (x v : SkyArguments) :
     _ = _ := by
       simp only [map_sum, map_smul, smul_eq_mul, Fin.sum_univ_succ, Finset.univ_eq_empty,
         Finset.sum_empty, add_zero, skyScreen, skyPartial]
-      norm_num
-      <;> ring
+      change v 0 * skyPartial F x 0 + (v 1 * skyPartial F x 1 +
+        (v 2 * skyPartial F x 2 + (v 3 * skyPartial F x 3 +
+        (v 4 * skyPartial F x 4 + (v 5 * skyPartial F x 5 +
+        (v 6 * skyPartial F x 6 + (v 7 * skyPartial F x 7 + v 8 * skyPartial F x 8))))))) = _
+      unfold skyPartial
+      ring
 
 /-- The mixed coefficient of the first-order field times the first-order
 map shift. Intrinsic second-order emission and the separate collision
@@ -125,12 +129,11 @@ theorem sky_screen_asymptotic (F : ℕ → SkyArguments → ℝ) (x v : SkyArgum
     (h : ∀ n ≥ n₀, |fderiv ℝ (F n) x v - skyScreen (F n) x v| ≤ B) :
     Tendsto (fun n : ℕ => (fderiv ℝ (F n) x v - skyScreen (F n) x v) / (n : ℝ))
       atTop (𝓝 0) := by
-  apply tendsto_iff_norm_tendsto_zero.mpr
-  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_
-    (tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop :
-      Tendsto (fun n : ℕ => B / (n : ℝ)) atTop (𝓝 0))
-  filter_upwards [eventually_ge_atTop n₀] with n hn
-  rw [Real.norm_eq_abs, abs_div, abs_of_nonneg (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-  exact div_le_div_of_nonneg_right (h n hn) (Nat.cast_nonneg n)
+  refine tendsto_bdd_div_atTop_nhds_zero (b := -B) (B := B) ?_ ?_
+    tendsto_natCast_atTop_atTop
+  · filter_upwards [eventually_ge_atTop n₀] with n hn
+    exact (abs_le.mp (h n hn)).1
+  · filter_upwards [eventually_ge_atTop n₀] with n hn
+    exact (abs_le.mp (h n hn)).2
 
 end CMBLean
