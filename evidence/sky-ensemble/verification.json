@@ -1,0 +1,39 @@
+{
+  "tested_commit": "c6aa6377be11d8323db2988ff294914d7b5d87cc",
+  "actions_run": 49218804554,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+  "artifact_id": 16720388275,
+  "artifact_digest": "sha256:45410ea0073cacf233264cfab3dd57181af8a017035f745e2f89bb79fe19c3d0",
+  "exports": 554,
+  "previous_types_preserved": 543,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.sky_sample_measurable",
+    "CMBLean.sky_sample_memLp",
+    "CMBLean.sky_sample_second",
+    "CMBLean.sky_sample_mean",
+    "CMBLean.sky_sample_variance",
+    "CMBLean.sky_variance_preserved",
+    "CMBLean.sky_integrated_change_iff",
+    "CMBLean.sky_sample_integrated_change",
+    "CMBLean.sky_correction_zero_lag",
+    "CMBLean.sky_correction_integral_zero",
+    "CMBLean.sky_represented_integral_zero"
+  ],
+  "contract": "T19",
+  "decision": "Certify T19 and C7 at v1.7.0 under the stated one-point and separate spectral hypotheses.",
+  "anchors": [
+    "§VII, Power is conserved (unnumbered, line 2419)",
+    "(89)",
+    "(90)"
+  ],
+  "scope": "For a jointly measurable real field with square integrability and constant first and second moments at every position, sampling at a measurable position on an independent probability space preserves the first two moments and variance. Integrable spectra representing the two variances at zero lag have equal integrals. Separately, the explicit fourth-order correction (90) is integrable with zero integral under integrable coordinate second moments and a radial potential spectrum. The result extends to other representing densities under the T18 covariance and pair independence hypotheses. It does not imply conservation for individual modes or for each sky realisation.",
+  "independent_check": "All 256 independent maps on a four-position grid preserved the three moments exactly. A dependent selector with a uniform marginal gave zero variance. A non-injective map redistributed discrete power. For five Gaussian pairs the largest absolute residual in the plane integral of (90) was below 1.5 × 10⁻¹⁵ at the finer mesh.",
+  "outstanding": "T20 remains open for C5 and C8. Variance conservation does not imply conservation on each realised sky or at each multipole.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

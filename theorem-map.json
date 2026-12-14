@@ -9242,9 +9242,9 @@
     "explicit_hypotheses": "Jointly measurable real field T on the source and position spaces, measurable position B on the second space.",
     "definition_restrictions": "One-point ensemble statement on the product space. No reference measure on positions.",
     "normalisation_bridge": "Product of probability measures. Sample the source at B before averaging over the position law.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9259,9 +9259,9 @@
     "explicit_hypotheses": "Jointly measurable real field T on the source and position spaces, measurable position B on the second space. Product probability law. Every source section has integrable square and second moment m₂.",
     "definition_restrictions": "One-point ensemble statement on the product space. No reference measure on positions.",
     "normalisation_bridge": "Product of probability measures. Sample the source at B before averaging over the position law.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9276,9 +9276,9 @@
     "explicit_hypotheses": "Jointly measurable real field T on the source and position spaces, measurable position B on the second space. Product probability law. Every source section has integrable square and second moment m₂.",
     "definition_restrictions": "One-point ensemble statement on the product space. No reference measure on positions.",
     "normalisation_bridge": "Product of probability measures. Sample the source at B before averaging over the position law.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9293,9 +9293,9 @@
     "explicit_hypotheses": "Jointly measurable real field T on the source and position spaces, measurable position B on the second space. Product probability law. Every source section has integrable square and second moment m₂. The mean m₁ is also common to all positions.",
     "definition_restrictions": "One-point ensemble statement on the product space. No reference measure on positions.",
     "normalisation_bridge": "Product of probability measures. Sample the source at B before averaging over the position law.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9310,9 +9310,9 @@
     "explicit_hypotheses": "Jointly measurable real field T on the source and position spaces, measurable position B on the second space. Product probability law. Every source section has integrable square and second moment m₂. The mean m₁ is also common to all positions.",
     "definition_restrictions": "One-point ensemble statement on the product space. No reference measure on positions.",
     "normalisation_bridge": "Product of probability measures. Sample the source at B before averaging over the position law.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9327,9 +9327,9 @@
     "explicit_hypotheses": "Jointly measurable real field T on the source and position spaces, measurable position B on the second space. Product probability law. Every source section has integrable square and second moment m₂. The mean m₁ is also common to all positions.",
     "definition_restrictions": "One-point ensemble statement on the product space. No reference measure on positions.",
     "normalisation_bridge": "Product of probability measures. Sample the source at B before averaging over the position law.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9344,9 +9344,9 @@
     "explicit_hypotheses": "Two integrable real densities on the Fourier plane.",
     "definition_restrictions": "Integrable spectra only. No claim of equality at each wavevector.",
     "normalisation_bridge": "Synthesis at zero separation is the plane integral times (2π)⁻². The common nonzero factor cancels.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9361,9 +9361,9 @@
     "explicit_hypotheses": "Jointly measurable real field T on the source and position spaces, measurable position B on the second space. Product probability law. Every source section has integrable square and second moment m₂. The mean m₁ is also common to all positions. Integrable source and remapped spectra representing the respective variances at zero lag.",
     "definition_restrictions": "Assumes the zero-lag spectral representations. Does not construct spectra.",
     "normalisation_bridge": "Synthesis at zero separation is the plane integral times (2π)⁻². The common nonzero factor cancels.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9378,9 +9378,9 @@
     "explicit_hypotheses": "Integrable second spectral moments of the temperature and radial potential densities in each coordinate pair.",
     "definition_restrictions": "The explicit convolution with R from (89). No Taylor truncation in L.",
     "normalisation_bridge": "Synthesis at zero separation is the plane integral times (2π)⁻². The common nonzero factor cancels.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9395,9 +9395,9 @@
     "explicit_hypotheses": "Integrable second spectral moments of the temperature and radial potential densities in each coordinate pair.",
     "definition_restrictions": "Full plane integral of the explicit signed correction.",
     "normalisation_bridge": "Synthesis at zero separation is the plane integral times (2π)⁻². The common nonzero factor cancels.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   },
   {
@@ -9412,9 +9412,9 @@
     "explicit_hypotheses": "Scalar covariance, Hessian and pair independence hypotheses of sky_spectrum_iff. D represents the fourth-order mean at all separations.",
     "definition_restrictions": "Transfer by equality almost everywhere for plane volume.",
     "normalisation_bridge": "Synthesis at zero separation is the plane integral times (2π)⁻². The common nonzero factor cancels.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554",
+    "axiom_report": "evidence/sky-ensemble/axioms.json",
     "coverage_limits": "No conservation of a single realised sky’s area integral or of each multipole. The spectral conclusion requires integrability."
   }
 ]

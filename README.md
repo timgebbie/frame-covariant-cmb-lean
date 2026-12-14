@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Accepted checkpoint: v1.6.7 — Exact polar reduction and the squeezed limit on the plane
+Accepted checkpoint: v1.7.0 — Ensemble variance and integrated power under independent remapping
 
 `NEXT.md` is the sole live handoff for all versions; earlier design and progress are preserved in [history/HANDOFF.md](history/HANDOFF.md).
 
@@ -61,11 +61,15 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 Under the [two-position covariance and independence hypotheses](CMBLean/SkyUniqueness.lean), any other representing density agrees with this radial expression almost everywhere for plane volume. A whole circle has plane measure zero, so this identification alone gives no value on a prescribed circle. The [plane error estimate and limit](CMBLean/SkyPlaneLimit.lean) now give (91) for the explicit density under the concentration and smoothness conditions above.
 
-The pinned build checked 543 exports. All 534 earlier printed types and transitive axiom sets match v1.6.6. T00–T18 are certified, covering 19 of 21 groups. C1–C4 and C6 are certified within their stated hypotheses. C8 remains partial. C5 and C7 remain open. [Verification](evidence/sky-polar/verification.json)
+The [ensemble theorem](CMBLean/SkyEnsemble.lean) proves that sampling a real field at an independent measurable position preserves its mean $m_1$, second moment $m_2$ and variance $m_2-m_1^2$. The field is jointly measurable and square integrable at each position, with the same two moments everywhere. Independence is expressed by the product probability law. The position map may be many-to-one or constant.
+
+The [integrated power theorem](CMBLean/SkyIntegratedPower.lean) gives zero integrated change when integrable spectra represent the two variances at zero separation. For the fourth-order correction in (90), the proof uses (89) to establish cancellation directly under the second spectral moment and radial potential hypotheses. Neither argument requires the squeezed approximation (91). Individual multipoles and the spatial average on a realised sky can change.
+
+The pinned build checked 554 exports. All 543 earlier printed types and transitive axiom sets match v1.6.7. T00–T19 are certified, covering 20 of 21 groups. C1–C4, C6 and C7 are certified under their stated hypotheses. C5 is open and C8 remains partial. [Verification](evidence/sky-ensemble/verification.json)
 
 ## Future situation
 
-Continue with [T19 — ensemble variance](CONTRACTS.md#t19--ensemble-variance) for C7. On the product probability space, evaluate a jointly measurable temperature field at an independent measurable random position. Require square integrability at every position and common first and second moments. In Lean, a real value of the integral alone does not establish integrability. Justify integrability and the order of integration. Prove preservation of the mean, second moment and variance without requiring the position map to preserve area or be invertible. Keep the integrated spectral consequence separate from this ensemble statement. T20 remains independent.
+Continue with [T20 — conditional enhanced-term classification](CONTRACTS.md#t20--conditional-enhanced-term-classification) for C5 and C8. Use Tables II and IV, §V H and Apps. E and G. Enumerate the nine observation-map components and expand the retained bilinear terms. Under the background symmetries, radial derivative bound and low-rank emission assumption in the baryon frame, show that only transverse displacement and receiver aberration differentiate the high-rank sky. State the tight-coupling assumptions and treat collisions separately. Use the [general angular operator](CMBLean/AngularReductions.lean) and [fixed-endpoint result](CMBLean/FixedEndpoint.lean) for C8. Explain why general STF shear admits a tensor contribution while the scalar conformal calculation cannot determine a tensor lensing amplitude.
 
 ## Eight primary claims
 
@@ -77,14 +81,14 @@ Continue with [T19 — ensemble variance](CONTRACTS.md#t19--ensemble-variance) f
 | C4 | Source-distance efficiency | T14 T15 | T14 establishes the source weight and endpoint terms under its stated hypotheses. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Specified; proof open |
 | C6 | Quartic power and squeezed cancellation | T17 T18 | Certified under the independence and moment hypotheses of T17 and the spectral, smoothness and concentration hypotheses of T18. The limit holds at fixed ℓ. |
-| C7 | Independent homogeneous-remapping ensemble variance | T19 | Specified; proof open |
+| C7 | Independent homogeneous-remapping ensemble variance | T19 | Certified for a product law with common first and second moments and square-integrable source sections. Zero integrated change follows with the stated spectral assumptions. |
 | C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | T03 certifies the angular algebra for general STF shear and rotation. T10 establishes fixed-endpoint covariance. T20 remains open. |
 
 ## From the physics to the formal proofs
 
 Each claim below connects a physical question in Paper 1 to a manuscript equation, a Lean declaration or an open contract. Equation numbers follow the [frozen manuscript inventory](numbered-equations.json).
 
-The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T18) or a claim covered by all of its mapped groups within their hypotheses (C1–C4 and C6). **Partial** marks a claim with a relevant compiled result (C8). **Open** marks a claim whose specific proof is outstanding (C5 and C7). [Verification](evidence/sky-polar/verification.json) · [Certificate groups](#full-certificate-group-map)
+The [current proof status](#current-situation) gives the checked export count. **Certified** marks a completed group (T00–T19) or a claim covered by all of its mapped groups within their hypotheses (C1–C4, C6 and C7). **Partial** marks a claim with a relevant compiled result (C8). **Open** marks a claim whose specific proof is outstanding (C5). [Verification](evidence/sky-ensemble/verification.json) · [Certificate groups](#full-certificate-group-map)
 
 ```mermaid
 flowchart TD
@@ -108,12 +112,12 @@ flowchart TD
     classDef partial stroke:#2563eb,stroke-width:2px
     classDef openClaim stroke:#888,stroke-dasharray:4 3
     classDef certified stroke:#18713c,stroke-width:4px
-    class C1,C2,C3,C4,C6 certified
+    class C1,C2,C3,C4,C6,C7 certified
     class C8 partial
-    class C5,C7 openClaim
+    class C5 openClaim
 ```
 
-*Arrows connect physical questions. Heavy solid outlines mark C1–C4 and C6 as certified. Thin solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
+*Arrows connect physical questions. Heavy solid outlines mark C1–C4, C6 and C7 as certified. Thin solid outlines mark partial evidence and dashed outlines mark open targets. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
 
 ### C1 — One angular operator, multiple rank couplings · CERTIFIED
 
@@ -301,18 +305,24 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 **Paper** (88)–(91), §VII, (C1)–(C4) of Appendix C (not claim IDs). **Lean** [`quartic_coefficient`](CMBLean/Quartic.lean#L15), [`quartic_moment_substitution`](CMBLean/Quartic.lean#L28), [circle_retained and circle_quartic_power_law](CMBLean/CircleMoments.lean). [T17](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) · [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder).
 
-### C7 — Remapping redistributes power without adding ensemble variance · OPEN
+### C7 — Remapping redistributes power without adding ensemble variance · CERTIFIED
 
-**Physics.** Sampling an independent statistically homogeneous source at remapped positions preserves its one-point ensemble variance. The conservation statement concerns the one-point ensemble moment.
+**Physics.** A remapped direction samples the source at a random position. If the position is independent of the source and the first two source moments are spatially constant, averaging over positions leaves both moments unchanged.
 
-```math
-\mathrm{Var}[T(B)]=\mathrm{Var}[T(x)]=m_2-m_1^2
-\quad\text{(contract statement; fixed }x\text{).}
-```
+$$
+\begin{aligned}
+\mathbb E[T(B)]&=m_1,\qquad \mathbb E[T(B)^2]=m_2,\\
+\operatorname{Var}[T(B)]&=\operatorname{Var}[T(x)]=m_2-m_1^2 .
+\end{aligned}
+$$
 
-**Proof target.** Use the independent product probability law and spatially constant first and second source moments. Apply Tonelli/Fubini to the remapped field. With an integrable spectral representation, deduce zero integrated power change. No area-preserving or invertible remapping assumption is needed for the one-point result.
+**Proof.** For each fixed position, the source has integrable square. The common second moment bounds the integral of the squared sample on the product space. Fubini then gives both moments by integrating over the source first. The position law may have atoms. The proof uses neither invertibility nor preservation of area. [One-point theorem](CMBLean/SkyEnsemble.lean)
 
-**Paper** §VII, unnumbered *Power is conserved* passage. **Lean target** [T19](CONTRACTS.md#t19--ensemble-variance).
+**Integrated power.** If integrable source and remapped spectra represent the two variances at zero separation, the common Fourier weight gives $\int d^2 k\,\Delta C(k)=0$. For the fourth-order expression in (90), the [direct calculation](CMBLean/SkyIntegratedPower.lean) uses the radial deflection covariance in (89) and integrable second spectral moments. The gradient and Hessian contributions cancel at zero separation. The calculation does not use the approximation (91).
+
+**Scope.** Individual multipoles can change. The ensemble theorem gives no conservation law for the spatial integral of a particular realisation.
+
+**Paper** §VII, unnumbered *Power is conserved* passage and (89)–(90). **Lean** [T19](CONTRACTS.md#t19--ensemble-variance) · [Verification](evidence/sky-ensemble/verification.json).
 
 ### C8 — Reuse of the general angular operator for tensor shear · PARTIAL
 
@@ -332,11 +342,11 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 ---
 
-**Verification.** The [printed types](evidence/sky-polar/exported-types.json) and [transitive axioms](evidence/sky-polar/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
+**Verification.** The [printed types](evidence/sky-ensemble/exported-types.json) and [transitive axioms](evidence/sky-ensemble/axioms.json) cover every exported theorem. The [fidelity audit](AUDIT.md) relates the formal hypotheses to the [frozen source](SOURCE-RECOVERY.md).
 
 ## Full certificate-group map
 
-T00–T18 are certified. T19 and T20 remain open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
+T00–T19 are certified. T20 remains open. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
 |---|---|---|---|
@@ -359,16 +369,16 @@ T00–T18 are certified. T19 and T20 remain open. This table gives principal anc
 | T16 | C1 C2 | 78–85 | Certified for (78)–(85) in their stated rank ranges. [Verification](evidence/aligned-residual/verification.json) |
 | T17 | C6 | 88; VII | Certified for the retained amplitude and the independent, centred deflection model. [Verification](evidence/remap-power/verification.json) |
 | T18 | C6 | 90; 91; C1; C2; C3; C4 | Certified for the explicit correction with the stated covariance, integrability and regularity assumptions and a concentrating family at fixed ℓ. Other densities agree almost everywhere. [Verification](evidence/sky-polar/verification.json) |
-| T19 | C7 | VII | Contract specified; proof open |
+| T19 | C7 | VII; 89; 90 | Certified for the one-point ensemble variance and, under separate spectral assumptions, zero integrated change. [Verification](evidence/sky-ensemble/verification.json) |
 | T20 | C5 C8 | Tables II, IV; §V H; Apps. E, G | Contract specified; proof open |
 
-The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/sky-polar/exported-types.json) and [transitive axioms](evidence/sky-polar/axioms.json) for the accepted build.
+The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](theorem-map.csv) give the complete export list. Each row records the scope and outstanding work at the build linked in that row. A theorem row identifies its primary claim. The [claim index](claim-coverage.csv) and group table also record shared results, including T03 for C1 and C8. See the [printed types](evidence/sky-ensemble/exported-types.json) and [transitive axioms](evidence/sky-ensemble/axioms.json) for the accepted build.
 
 ## Scientific boundary
 
 The immutable v1.1.6 manuscript archive has SHA-256 `bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f`. The proofs retain its strict 1+3 formulation. [Historical forecasts](history/PROJECT-FORECAST.md) are planning estimates, not evidence of proof completion.
 
-A kernel-checked theorem certifies its formal statement under its recorded hypotheses. It does not by itself establish that the definitions represent the manuscript's intended physics. The theorem map and historical six-part audits record that separate fidelity obligation. C1–C4 and C6 are certified within their respective physical and analytic hypotheses. The numerical cosmology implementation is outside scope.
+A kernel-checked theorem certifies its formal statement under its recorded hypotheses. It does not by itself establish that the definitions represent the manuscript's intended physics. The theorem map and historical six-part audits record that separate fidelity obligation. C1–C4, C6 and C7 are certified within their respective physical and analytic hypotheses. The numerical cosmology implementation is outside scope.
 
 ## Repository structure
 

@@ -5,5 +5,5 @@ C3,Scalar acceleration plus spatial connection bending,T11 T12 T13 T15,certified
 C4,Source-distance efficiency,T14 T15,certified under the T14 and T15 hypotheses (individual source distances and integrable source field)
 C5,Conditional exhaustion of angularly enhanced terms,T20,not certified
 C6,Quartic power and squeezed cancellation,T17 T18,certified under the independence and moment hypotheses of T17 and the spectral regularity and fixed-ℓ concentration hypotheses of T18
-C7,Independent homogeneous-remapping ensemble variance,T19,not certified
-C8,General operator reuse for tensor shear; scalar connection excluded,T03 T10 T20,open (T03 and T10 certified with T20 outstanding)
+C7,Independent homogeneous-remapping ensemble variance,T19,certified for independent sampling with common first and second moments and square integrability (integrated power under separate spectral assumptions)
+C8,General operator reuse for tensor shear; scalar connection excluded,T03 T10 T20,partial (T03 and T10 certified with T20 outstanding)

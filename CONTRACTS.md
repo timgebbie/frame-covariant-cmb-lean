@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.6.7
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.7.0
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T17 are certified. The other 3 groups are open. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T19 are certified. T20 remains open. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -195,6 +195,10 @@ Parts (i) and (ii) are covered by the retained coefficient and circle proofs. Fo
 ## T19 — ensemble variance
 
 Anchor: §VII, Power is conserved (unnumbered). On probability spaces (Ω_T,P_T),(Ω_B,P_B), let T:Ω_T×X→ℝ jointly measurable and B:Ω_B→X measurable. Assume ∫T(ω,x)dP_T=m₁ and ∫T(ω,x)²dP_T=m₂<∞ for every x, with measurability sufficient for Tonelli/Fubini. On the product law (independence), prove E[T(ω_T,B(ω_B))]=m₁, second moment=m₂, variance=m₂−m₁². No invertibility or area preservation of B is needed. Deriving ∫ΔCℓ d²ℓ=0 additionally requires an integrable spectral representation. This is not a statement about each realised sky's area integral or each multipole separately.
+
+**Certified at v1.7.0.** The [ensemble theorem](CMBLean/SkyEnsemble.lean) proves that sampling a real field at an independent measurable position preserves its mean $m_1$, second moment $m_2$ and variance $m_2-m_1^2$. The field is jointly measurable and square integrable at each position, with the same two moments everywhere. Independence is expressed by the product probability law. The position map may be many-to-one or constant. The product integrability criterion applied to the squared sample gives square integrability before Fubini is used. A finite real value returned by an integral alone would not establish this premise.
+
+The [integrated power theorem](CMBLean/SkyIntegratedPower.lean) gives zero integrated change when integrable spectra represent the two variances at zero separation. For the fourth-order correction in (90), the proof uses (89) to establish cancellation directly under the second spectral moment and radial potential hypotheses. Neither argument requires the squeezed approximation (91). Individual multipoles and the spatial average on a realised sky can change. For any other density representing the same fourth-order mean, the T18 almost-everywhere equality suffices to transfer the integral. [Verification](evidence/sky-ensemble/verification.json)
 
 ## T20 — conditional enhanced-term classification
 
