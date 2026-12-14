@@ -1527,3 +1527,36 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_representative_polar_ae
 #print axioms CMBLean.sky_representative_polar_ae
+
+#print CMBLean.sky_sample_measurable
+#print axioms CMBLean.sky_sample_measurable
+
+#print CMBLean.sky_sample_memLp
+#print axioms CMBLean.sky_sample_memLp
+
+#print CMBLean.sky_sample_second
+#print axioms CMBLean.sky_sample_second
+
+#print CMBLean.sky_sample_mean
+#print axioms CMBLean.sky_sample_mean
+
+#print CMBLean.sky_sample_variance
+#print axioms CMBLean.sky_sample_variance
+
+#print CMBLean.sky_variance_preserved
+#print axioms CMBLean.sky_variance_preserved
+
+#print CMBLean.sky_integrated_change_iff
+#print axioms CMBLean.sky_integrated_change_iff
+
+#print CMBLean.sky_sample_integrated_change
+#print axioms CMBLean.sky_sample_integrated_change
+
+#print CMBLean.sky_correction_zero_lag
+#print axioms CMBLean.sky_correction_zero_lag
+
+#print CMBLean.sky_correction_integral_zero
+#print axioms CMBLean.sky_correction_integral_zero
+
+#print CMBLean.sky_represented_integral_zero
+#print axioms CMBLean.sky_represented_integral_zero
