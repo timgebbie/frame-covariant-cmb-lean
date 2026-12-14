@@ -1,6 +1,6 @@
 # Frame-covariant CMB Lean certification bundle
 
-Accepted checkpoint: v1.7.1 — Conditional enhanced terms and tensor shear
+**Programme I release candidate v1.8.0** · [Closing audit](AUDIT.md) · [Reproduction and recovery](#reproduce)
 
 `NEXT.md` is the sole live handoff for all versions; earlier design and progress are preserved in [history/HANDOFF.md](history/HANDOFF.md).
 
@@ -13,6 +13,8 @@ Formal verification code and evidence for:
 [Resume on main](NEXT.md) · [Physics and proofs](#from-the-physics-to-the-formal-proofs) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](SOURCE-RECOVERY.md) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
 
 ## Current situation
+
+All eight claims and all 21 certificate groups are certified within their [stated hypotheses](CONTRACTS.md). The candidate retains all 563 theorem statements and their transitive axioms from [v1.7.1](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f269a2a3727dbcf90670141ca06bc1d0455fcccb). It adds checks of the manuscript references, proof maps and historical evidence, and tests a clean build from the restored source archive. No Lean proof, physical assumption or dependency pin has changed.
 
 For a fixed event and corresponding photon directions, the Doppler factor $\mathcal D=\gamma(1-v_a e^a)$ is positive and independent of energy. The scalar distribution gives $\widetilde\Pi(\widetilde e)=\mathcal D^4\Pi(e)$ and hence $\widetilde T(\widetilde e)=\mathcal D T(e)$ for nonnegative bolometric temperatures. The ratio in (14) also carries the factor $T_R/\widetilde T_R$. [Lean proof](CMBLean/BrightnessBoost.lean)
 
@@ -32,10 +34,10 @@ For the retained amplitude in (88), the cubic power coefficient is $2\mathrm{Re}
 
 With $\mu=\cos\theta$ and measure $d\theta/(2\pi)$ over a full turn, all odd moments vanish and the second and fourth moments are $1/2$ and $3/8$. For $\ell>0$ the angular mean of the terms through degree four in $L$ is
 
-$$
+```math
 \frac{\ell^2L^2}{2} C_\ell +
 L^4\left(C_\ell+\frac{17}{16}\ell C'_\ell+\frac{3}{16}\ell^2 C''_\ell\right).
-$$
+```
 
 For $C_\ell=A\ell^{-n}$ the quartic coefficient reduces to $(n-2)(3n-8)C_\ell/16$. [Angular proof](CMBLean/CircleMoments.lean)
 
@@ -51,7 +53,7 @@ The scalar fields have homogeneous second moments and integrable spectral moment
 
 The [spectral identification theorem](CMBLean/SkyUniqueness.lean) proves that the density in (90) represents the fourth-order remapping mean at every separation. An integrable real density represents that same mean if and only if it agrees almost everywhere with (90). The change of variables gives (C1) with the same qualification. The correction may have either sign.
 
-The [retained radial integral](CMBLean/SkyRetained.lean) cancels the quadratic contribution in (C4) against $-\ell^2 R C_\ell$ using (89). For $\ell>0$ the remaining weight is $L^5 C^\psi_L/(2\pi)$ multiplying $C_\ell+17\ell C'_\ell/16+3\ell^2 C''_\ell/16$. This is an exact identity for the retained terms.
+The [retained radial integral](CMBLean/SkyRetained.lean) cancels the quadratic contribution in (C4) against $-\ell^2 R C_\ell$ using (89). For $\ell>0$ the remaining weight is $`L^5 C^\psi_L/(2\pi)`$ multiplying $`C_\ell+17\ell C'_\ell/16+3\ell^2 C''_\ell/16`$. This is an exact identity for the retained terms.
 
 The [radial error bound](CMBLean/SkyRadialError.lean) separates $0<L\le d<\ell$ from the tail. For fixed $\ell$ let $J_n(d)=\int_d^\infty |L^5 P_n(L)|\,dL$, with $P_n$ the lens spectrum and $J_n(0)>0$. If $d_n\to0$ and $J_n(d_n)=o(d_n^2 J_n(0))$, the [radial error in (91)](CMBLean/SkySqueezed.lean) is $o(J_n(0))$. This also covers a vanishing quartic bracket.
 
@@ -69,18 +71,18 @@ The [observation-map proof](CMBLean/SkyObservation.lean) separates transverse di
 
 The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general STF shear, including tensor shear. A change of intermediate frames preserves the arrival variation along a common family of rays. The scalar conformal connection cannot supply a tensor polarisation contrast.
 
-The pinned build checked 563 exports. All 554 earlier printed types and transitive axiom sets match v1.7.0. All 21 groups (T00–T20) and eight claims (C1–C8) are certified within their stated domains. [Verification](evidence/sky-observation/verification.json) [Tested commit](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/9889d9b58f0962a631007c0b2dd1080ca86fef00)
+[Programme I verification](evidence/programme-i/verification.json) · [Printed types](evidence/sky-observation/exported-types.json) · [Transitive axioms](evidence/sky-observation/axioms.json)
 
 ## Future situation
 
-Proceed to the [Programme I closing audit](VERSION_POLICY.md#8-programme-i--completion-and-first-stable-release) against the frozen v1.1.6 manuscript. Reconcile the equations, claims and theorem maps with the printed statements and assumptions. Verify clean reproduction and recovery of the proof evidence before proposing a stable release. Tagging, publication and Programme II remain separate decisions.
+The [release policy](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging) requires maintainer acceptance of the exact source revision and separate authorisation to tag and publish. The v1.2.5 manuscript extension belongs to Programme II.
 
 ## Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalization, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 completes (78)–(85), including the finite-rank comparison. Together these groups certify C1 in their stated domains. |
-| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T08 certifies the first-order rate (9) by both routes. T09 certifies the finite-sky relabelling (73)–(75) at retained order. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalization (81), the stencil split and width limits (82), and the finite residuals (83)–(84). T10 establishes the fixed-endpoint sky for a common ray selection and prescribed scalar source. |
+| C1 | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | T00 certifies local brightness transport, T01 the PSTF basis and normalisation, T02 its angular derivative and T03 the four angular reductions. T05 certifies the top-rank shear sign. T04 certifies the six simultaneous Table I projections, uniform redshift bounds and signed large-rank limits. T16 completes (78)–(85), including the finite-rank comparison. Together these groups certify C1 in their stated domains. |
+| C2 | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | T06 certifies the finite photon map and both zero-tilt derivatives. T07 certifies the fourth-power brightness law and the directional temperature factor. T08 certifies the first-order rate (9) by both routes. T09 certifies the finite-sky relabelling (73)–(75) at retained order. T16 certifies the aligned recursion (78) and the Newtonian (79) and CDM (80), (85) coefficients, their β normalisation (81), the stencil split and width limits (82), and the finite residuals (83)–(84). T10 establishes the fixed-endpoint sky for a common ray selection and prescribed scalar source. |
 | C3 | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | T11 certifies the ambient derivative in (61). T12 proves longitudinal cancellation in (70) and the first-order screen result. T13 establishes (67) on an injective domain. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C4 | Source-distance efficiency | T14 T15 | T14 establishes the source weight and endpoint terms under its stated hypotheses. T15 checks the point-mass normalisation. Certified in the stated domain. |
 | C5 | Conditional exhaustion of angularly enhanced terms | T20 | Certified for the nine-coordinate map under tight coupling and uniform scale bounds |
@@ -279,7 +281,7 @@ The fourth-order contraction contains both the gradient product and the temperat
 
 **Proved — T18 certified under the stated hypotheses.** With $\mu=\cos\theta$, the full-circle integral gives zero for all odd moments and $1/2$ and $3/8$ for the second and fourth moments. Applied to the retained product in (C4), the quadratic term averages to $\ell^2L^2 C_\ell/2$, the cubic term vanishes and the quartic coefficient is the bracket above. For $C_\ell=A\ell^{-n}$ this coefficient vanishes at $n=2$ and $n=8/3$.
 
-At v1.6.3 the mean fourth-order term at separation $r$ in the product of two copies of (88) equals the Fourier synthesis of the correction in (90) under the covariance hypotheses below. The gradient product gives the squared kernel. The two temperature–Hessian terms each supply half of $-\ell^2 R C_\ell$. The substitution $\boldsymbol{L}=\boldsymbol{\ell}-\boldsymbol{\ell}'$ gives (C1). [Two-position proof](CMBLean/SkyPairPower.lean) · [Fourier proof](CMBLean/SkySpectrum.lean)
+The mean fourth-order term at separation $r$ in the product of two copies of (88) equals the Fourier synthesis of the correction in (90) under the covariance hypotheses below. The gradient product gives the squared kernel. The two temperature–Hessian terms each supply half of $-\ell^2 R C_\ell$. The substitution $\boldsymbol{L}=\boldsymbol{\ell}-\boldsymbol{\ell}'$ gives (C1). [Two-position proof](CMBLean/SkyPairPower.lean) · [Fourier proof](CMBLean/SkySpectrum.lean)
 
 The deflection pair is independent of the joint source data at both positions. The proof assumes the indicated products are integrable, the same-position deflection covariance is $R\delta_{ij}$, and the differentiated two-point functions have the stated spectral representations. Integrable second spectral moments justify the convolution and its synthesis with $d^2 k/(2\pi)^2$. The component identity holds almost everywhere.
 
@@ -295,7 +297,7 @@ The scalar fields have homogeneous second moments and integrable spectral moment
 
 The [spectral identification theorem](CMBLean/SkyUniqueness.lean) proves that the density in (90) represents the fourth-order remapping mean at every separation. An integrable real density represents that same mean if and only if it agrees almost everywhere with (90). The change of variables gives (C1) with the same qualification. The correction may have either sign. For this identification the independence hypothesis holds at every pair of positions.
 
-The [retained radial integral](CMBLean/SkyRetained.lean) cancels the quadratic contribution in (C4) against $-\ell^2 R C_\ell$ using (89). For $\ell>0$ the remaining weight is $L^5 C^\psi_L/(2\pi)$ multiplying $C_\ell+17\ell C'_\ell/16+3\ell^2 C''_\ell/16$. This is an exact identity for the retained terms.
+The [retained radial integral](CMBLean/SkyRetained.lean) cancels the quadratic contribution in (C4) against $-\ell^2 R C_\ell$ using (89). For $\ell>0$ the remaining weight is $`L^5 C^\psi_L/(2\pi)`$ multiplying $`C_\ell+17\ell C'_\ell/16+3\ell^2 C''_\ell/16`$. This is an exact identity for the retained terms.
 
 The [radial error bound](CMBLean/SkyRadialError.lean) separates $0<L\le d<\ell$ from the tail. For fixed $\ell$ let $J_n(d)=\int_d^\infty |L^5 P_n(L)|\,dL$, with $P_n$ the lens spectrum and $J_n(0)>0$. If $d_n\to0$ and $J_n(d_n)=o(d_n^2 J_n(0))$, the [radial error in (91)](CMBLean/SkySqueezed.lean) is $o(J_n(0))$. This also covers a vanishing quartic bracket. The radial theorem assumes integrable third and fifth moments and an integrable weighted angular mean. The temperature spectrum has a continuous extension to $\mathbb R$, is bounded on nonnegative radii, differentiable at positive arguments and twice differentiable at $\ell$. The [shifted spectrum](CMBLean/SkyLocal.lean) is $C^3$ on each $[0,d_n]$ with a common third derivative bound over all directions and cuts. [Detailed hypotheses](CONTRACTS.md#t18--quartic-kernel-and-remainder)
 
@@ -391,10 +393,18 @@ A kernel-checked theorem certifies its formal statement under its recorded hypot
 | `AUDIT.md` | Historical six-part fidelity and scope reviews |
 | `evidence/` | Retained build, type and axiom evidence |
 | `scripts/ci-build.sh` | Pinned cloud build and axiom inspection |
+| `scripts/check-release.py` | Programme I evidence checks, source packaging and restoration |
 
 ## Reproduce
 
-Use the pinned toolchain on Linux and run `bash scripts/ci-build.sh`. GitHub Actions runs the clean cloud build. The script rejects dependency-lock changes and unexpected axioms, and Audit.lean inspects every exported theorem. Source editing and recovery remain in the cloud; no Windows execution is needed.
+Use Linux, Python 3.10 or newer, Git and Lean 4.19.0 via Elan. The first build needs network access for the pinned dependencies and Mathlib cache. From the repository root, check the records and rebuild the library.
+
+```bash
+python3 scripts/check-release.py
+bash scripts/ci-build.sh
+```
+
+From a clean Git checkout, `python3 scripts/check-release.py --rebuild` also packages the tracked files, restores them in an empty directory, compares every byte and runs the same build there. GitHub Actions uses this route for v1.8.x. The build checks the dependency lock, printed theorem types and transitive axioms. [Recovery instructions](SOURCE-RECOVERY.md#programme-i-release-candidate) include the source ZIP checksum and the separate manuscript check. The cloud workflow requires no Windows installation.
 
 ## Contributors
 

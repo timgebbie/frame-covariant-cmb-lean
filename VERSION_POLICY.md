@@ -81,53 +81,52 @@ For each baseline preserve the exact source commit or immutable archive identity
 
 Use the template's distinction between verified release, source-evidenced milestone, commit-message-evidenced milestone, candidate, historical placeholder, proposed milestone and unverified assertion. In addition, record proof acceptance separately from publication. A milestone described as certified in an existing map is a source-evidenced certification record until its build, source identity and contract have been reconciled.
 
-The following initial ledger reflects the repository inspection of 13 December 2026. It is a documentary backfill, not a retrospective release register. Later work may have advanced the live branch. No historic tags are implied by the version identifiers.
+The ledger began with the repository inspection of 13 December 2026. The 14 December closing review reconciled the recorded group milestones with the package at each tested source revision. Version identifiers in this ledger document development and do not imply historical publication.
 
 ### 5.2 Programme I — stage-level ledger
 
 | Version / stage | Scientific scope or milestone | Evidence and recorded status |
 |---|---|---|
-| v1.1.x | Specifications and frozen manuscript intake | Historical forecast records v1.1 complete; original intake and contracts retained. Exact checkpoint ledger to reconcile. |
-| v1.2.x | Lean environment and pilot proofs | Historical forecast records v1.2 complete; `evidence/pilots/`. Exact checkpoint ledger to reconcile. |
+| v1.1.x | Specifications and frozen manuscript intake | Frozen intake and contracts retained. The v1.1.2 pilot preparation is recorded at `3bebf90a0c582ac4c94e729d452bdc4c795b9897` (26 October 2026). |
+| v1.2.x | Lean environment and pilot proofs | The [pilot evidence](evidence/pilots/) and consolidation commit `6ab4936a7778cb0b55cb4239c1febb08b99c3c3b` (26 October 2026) document v1.2.0. |
 | v1.3.x | General tensor–polynomial equivalence, PSTF, trace, sphere calculus, angular and hierarchy reductions; aligned coefficients | Historical handoff and certificate map record substantial certified development. Individual checkpoints below. |
 | v1.4.x | Photon maps, bolometric boost, moving screen and multipole relabelling | T06–T09 recorded certified at v1.4.0–v1.4.3. |
 | v1.5.x | Fixed-endpoint sky, conformal connection, normalisation, curvature potential and line-of-sight efficiency | T10–T14 recorded certified at v1.5.0–v1.5.4. |
 | v1.6.0 | Point-mass normalisation | T15 recorded certified. |
 | v1.6.1 | Cubic cancellation and quartic remapping coefficients | T17 recorded certified within independence hypotheses. |
 | v1.6.2 | Circle moments and retained angular average | Accepted checkpoint in handoff: 496 audited exports; T18 partial, T19–T20 open. |
-| v1.6.3 | Flat-sky spectral synthesis and lens-variable identity; further two-position remapping and Haar invariance work | Pending development; package version 1.6.3. No promotion inferred. |
-| v1.6.x onward | Completion of spectral derivation and remaining T18 obligations | Planned continuation; use the live handoff for actual next proof. |
-| v1.7.x | Remaining statistical, variance and enhanced-term obligations, including T19 and T20 | Proposed stage family; ordering follows scientific dependencies. |
-| v1.8.x | Consolidated fidelity audit, proof-map reconciliation, clean reproduction and recovery | Proposed closing stage family. |
+| v1.6.3–v1.6.7 | Flat-sky synthesis, independent remapping, spectral identification and the qualified remainder | The pending v1.6.3 work at the planning snapshot was followed by the five checkpoints in §5.4. T18 certified at v1.6.7. |
+| v1.7.0–v1.7.1 | Ensemble variance, conditional enhanced terms and STF shear reuse | T19 and T20 certified. Programme I now covers C1–C8 under the recorded hypotheses. |
+| v1.8.0 | Consolidated fidelity and recovery review | First stable release candidate. The maintainer decides on the exact final commit, tag and publication. |
 | Actual accepted v1.x.y | First stable release against manuscript v1.1.6 | Proposed; final version not assigned. |
 
 ### 5.3 Recorded certificate milestones
 
-This table transcribes the recorded version assignments from `certificate-groups.csv`. It does not assert an independent rebuild of every historical checkpoint. T16 is deliberately retained at its actual recorded early version, not reassigned to a later stage.
+The [group index](certificate-groups.csv) gives the scientific anchors. The table records the source commit date (UTC), package version, tested SHA and evidence for each completed group. The v1.8.0 review checked each recorded version at its Git revision and compared the retained types and axiom sets with the 563-export baseline. Earlier builds were not individually rerun. T16 retains its original position in the development sequence. At the initial inspection T18 had reached the circle moments at v1.6.2 and T19 and T20 were open.
 
-| Group | Recorded version | Mathematical milestone | Evidence directory under `evidence/` |
-|---|---|---|---|
-| T00 | v1.3.47 | Photon rates and brightness Liouville | `brightness-liouville` |
-| T01 | v1.3.42 | PSTF–polynomial equivalence and normalisation | `harmonic-fixed-points` |
-| T02 | v1.3.43 | Angular derivative and rank | `infinite-angular-sky` |
-| T03 | v1.3.33 | Acceleration, shear and rotation reductions | `angular-reductions` |
-| T04 | v1.3.52 | Hierarchy coefficient table | `hierarchy-table` |
-| T05 | v1.3.48 | Top-rank shear sign | `shear-top-hierarchy` |
-| T06 | v1.4.0 | Exact photon frame map | `photon-boost` |
-| T07 | v1.4.1 | Fourth-power brightness boost | `brightness-boost` |
-| T08 | v1.4.2 | Moving-screen rate shift | `moving-screen` |
-| T09 | v1.4.3 | Multipole relabelling | `multipole-relabelling` |
-| T10 | v1.5.0 | Fixed-endpoint frame covariance | `fixed-endpoint` |
-| T11 | v1.5.1 | Conformal spatial connection | `conformal-connection` |
-| T12 | v1.5.2 | Conformal normalisation cancellation | `conformal-normalisation` |
-| T13 | v1.5.3 | Scalar curvature potential | `curvature-potential` |
-| T14 | v1.5.4 | Line-of-sight efficiency | `line-of-sight` |
-| T15 | v1.6.0 | Point-mass normalisation | `point-mass` |
-| T16 | v1.3.58 | Aligned coefficients and residual, in stated rank domains | `aligned-residual` |
-| T17 | v1.6.1 | Cubic cancellation and quartic scaling | `remap-power` |
-| T18 | v1.6.2; v1.6.3 pending | Retained angular average proved; full spectrum and remainder open at accepted checkpoint | `circle-moments` |
-| T19 | — | Ensemble variance; open at accepted checkpoint | — |
-| T20 | — | Conditional enhanced-term classification; open at accepted checkpoint | — |
+| Group | Version | Mathematical milestone | Date (UTC) | Tested revision and evidence |
+|---|---|---|---|---|
+| T00 | v1.3.47 | Photon rates and brightness Liouville | 2026-11-27 | [`6f925a6616a7b6de9c1919c14eb1a437c0d6ec18`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/6f925a6616a7b6de9c1919c14eb1a437c0d6ec18) · [339 exports](evidence/brightness-liouville/verification.json) |
+| T01 | v1.3.42 | PSTF–polynomial equivalence and normalisation | 2026-11-21 | [`105b3ece8b91864c2d509573cea91400e82c4080`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/105b3ece8b91864c2d509573cea91400e82c4080) · [323 exports](evidence/harmonic-fixed-points/verification.json) |
+| T02 | v1.3.43 | Angular derivative and rank | 2026-11-21 | [`420f887b801b46287f61631172edab642910b1b8`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/420f887b801b46287f61631172edab642910b1b8) · [326 exports](evidence/infinite-angular-sky/verification.json) |
+| T03 | v1.3.33 | Acceleration, shear and rotation reductions | 2026-11-15 | [`2808f06cad976316ba6c84df197f4c8a12388e2d`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/2808f06cad976316ba6c84df197f4c8a12388e2d) · [276 exports](evidence/angular-reductions/verification.json) |
+| T04 | v1.3.52 | Hierarchy coefficient table | 2026-12-03 | [`925832e2b09b4b9f3eea7d728374d026393b5bf6`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/925832e2b09b4b9f3eea7d728374d026393b5bf6) · [363 exports](evidence/hierarchy-table/verification.json) |
+| T05 | v1.3.48 | Top-rank shear sign | 2026-11-27 | [`fdb4ad39e35b8c71e58b094029f40e94c8882682`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/fdb4ad39e35b8c71e58b094029f40e94c8882682) · [343 exports](evidence/shear-top-hierarchy/verification.json) |
+| T06 | v1.4.0 | Exact photon frame map | 2026-12-10 | [`383324b1a1400f7fc18ee5ccc99aa73ea1c45a41`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/383324b1a1400f7fc18ee5ccc99aa73ea1c45a41) · [388 exports](evidence/photon-boost/verification.json) |
+| T07 | v1.4.1 | Fourth-power brightness boost | 2026-12-12 | [`ec8c8ef4d60d55039df30950846918a32016498e`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/ec8c8ef4d60d55039df30950846918a32016498e) · [393 exports](evidence/brightness-boost/verification.json) |
+| T08 | v1.4.2 | Moving-screen rate shift | 2026-12-12 | [`bc1d65ff506159c4b5c650931ba73086be7b779b`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/bc1d65ff506159c4b5c650931ba73086be7b779b) · [401 exports](evidence/moving-screen/verification.json) |
+| T09 | v1.4.3 | Multipole relabelling | 2026-12-12 | [`992000b21e2adbc71153c6a4dfeabe76598945a1`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/992000b21e2adbc71153c6a4dfeabe76598945a1) · [408 exports](evidence/multipole-relabelling/verification.json) |
+| T10 | v1.5.0 | Fixed-endpoint frame covariance | 2026-12-13 | [`33034121606d649dfbf6d9300dd0f6c7528abeea`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/33034121606d649dfbf6d9300dd0f6c7528abeea) · [425 exports](evidence/fixed-endpoint/verification.json) |
+| T11 | v1.5.1 | Conformal spatial connection | 2026-12-13 | [`bf019683af97a1e7bc028495a5387675714a6131`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/bf019683af97a1e7bc028495a5387675714a6131) · [437 exports](evidence/conformal-connection/verification.json) |
+| T12 | v1.5.2 | Conformal normalisation cancellation | 2026-12-13 | [`4ed6d6a99f64ad1256079dadeea4c6b4b00b1051`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/4ed6d6a99f64ad1256079dadeea4c6b4b00b1051) · [452 exports](evidence/conformal-normalisation/verification.json) |
+| T13 | v1.5.3 | Scalar curvature potential | 2026-12-13 | [`a545b3f1a0cbfb505afb683ea06267ff366cb94a`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/a545b3f1a0cbfb505afb683ea06267ff366cb94a) · [463 exports](evidence/curvature-potential/verification.json) |
+| T14 | v1.5.4 | Line-of-sight efficiency | 2026-12-13 | [`feb047e0e307e7d152951bbe38c94b32e381e938`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/feb047e0e307e7d152951bbe38c94b32e381e938) · [475 exports](evidence/line-of-sight/verification.json) |
+| T15 | v1.6.0 | Point-mass normalisation | 2026-12-13 | [`e13a44e882cccf41e708763c32485e53a32bf23e`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/e13a44e882cccf41e708763c32485e53a32bf23e) · [479 exports](evidence/point-mass/verification.json) |
+| T16 | v1.3.58 | Aligned coefficients and residual, in stated rank domains | 2026-12-10 | [`8cbbe4c44581619bd2a35b29e699faf9cceb58f7`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/8cbbe4c44581619bd2a35b29e699faf9cceb58f7) · [384 exports](evidence/aligned-residual/verification.json) |
+| T17 | v1.6.1 | Cubic cancellation and quartic scaling | 2026-12-13 | [`52b34c1a3209d1b9e61e5040819a8769bbe9cb9a`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/52b34c1a3209d1b9e61e5040819a8769bbe9cb9a) · [485 exports](evidence/remap-power/verification.json) |
+| T18 | v1.6.7 | Quartic spectrum and squeezed remainder at fixed rank | 2026-12-14 | [`44528eb324042406aa7110a504e664de9382e7be`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/44528eb324042406aa7110a504e664de9382e7be) · [543 exports](evidence/sky-polar/verification.json) |
+| T19 | v1.7.0 | Ensemble variance and integrated change | 2026-12-14 | [`c6aa6377be11d8323db2988ff294914d7b5d87cc`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/c6aa6377be11d8323db2988ff294914d7b5d87cc) · [554 exports](evidence/sky-ensemble/verification.json) |
+| T20 | v1.7.1 | Conditional enhanced terms and tensor shear | 2026-12-14 | [`9889d9b58f0962a631007c0b2dd1080ca86fef00`](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/9889d9b58f0962a631007c0b2dd1080ca86fef00) · [563 exports](evidence/sky-observation/verification.json) |
 
 ### 5.4 Selected checkpoint anchors
 
@@ -145,10 +144,13 @@ This table transcribes the recorded version assignments from `certificate-groups
 | v1.6.7 checkpoint | Tested SHA `44528eb324042406aa7110a504e664de9382e7be` · [run 49216004380](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380) · [verification](evidence/sky-polar/verification.json) | Accepted after the planning snapshot. 543 exports with 534 earlier types and axiom sets preserved. T18 and C6 certified under the stated hypotheses, including concentration at fixed ℓ for (91). |
 | v1.7.0 checkpoint | Tested SHA `c6aa6377be11d8323db2988ff294914d7b5d87cc` · [run 49218804554](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554) · [verification](evidence/sky-ensemble/verification.json) | Accepted after the planning snapshot. 554 exports with 543 earlier types and axiom sets preserved. T19 and C7 certified for ensemble variance and the conditional spectral consequences. |
 | v1.7.1 checkpoint | Tested SHA `9889d9b58f0962a631007c0b2dd1080ca86fef00` · [run 49226090982](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982) · [verification](evidence/sky-observation/verification.json) | 563 exports with all 554 earlier types and axiom sets preserved. T20 closes C5 and C8 within the observation-map and operator hypotheses. Programme I release checks remain. |
+| v1.8.0 candidate | Proof build `753d6314594f017ec75bfff19c7727f04915f25b` · [run 49236151172](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49236151172) · [verification](evidence/programme-i/verification.json) | Restored source build, all 563 types and transitive axiom sets preserved. Publication requires a separate decision on the exact final revision. |
 
 ### 5.5 Completion of the backfill
 
-Before the first stable release, reconcile the historical stage ledger against Git history, the historical handoff, the historical [`PROJECT-FORECAST.md`](history/PROJECT-FORECAST.md), `AUDIT.md`, the proof maps and the retained verification artifacts. Where recoverable, record individual checkpoint identifiers, dates, full source SHAs, mathematical contributions, acceptance evidence and tag/release status. Preserve the original history, including the long v1.3.x development, rather than inventing an idealised sequence. Recoverable supporting checkpoints can be grouped compactly where useful; there is no requirement to reproduce the entire Git log in prose.
+The 14 December 2026 review compared the [historical handoff](history/HANDOFF.md), [forecast](history/PROJECT-FORECAST.md), [audit](AUDIT.md), retained evidence and available Git history. The v1.3.0–v1.3.25 work developed the representation, trace, projection and sphere restriction. The subsequent v1.3.26–v1.3.58 work supplied the finite and infinite sky reductions, rotation and shear, energy integration, hierarchy table and aligned comparison. Section 5.3 identifies the closing commits. Earlier supporting results remain indexed by the theorem maps and their original evidence. The log limitation at v1.3.30 is recorded in the audit. No previous stable publication is inferred. A complete historical tag inventory was unavailable during this review.
+
+The original instructions for completing the record follow. Before the first stable release, reconcile the historical stage ledger against Git history, the historical handoff, the historical [`PROJECT-FORECAST.md`](history/PROJECT-FORECAST.md), `AUDIT.md`, the proof maps and the retained verification artifacts. Where recoverable, record individual checkpoint identifiers, dates, full source SHAs, mathematical contributions, acceptance evidence and tag/release status. Preserve the original history, including the long v1.3.x development, rather than inventing an idealised sequence. Recoverable supporting checkpoints can be grouped compactly where useful; there is no requirement to reproduce the entire Git log in prose.
 
 Read-only inspection can use `git log --all`, `git show <sha>:lakefile.toml`, `git tag --list`, `git rev-parse` and existing evidence files. A reconstructed checkpoint is not a historical release. Where evidence is missing, mark it explicitly; do not invent a date, commit, proof result or tag. No history rewrite, backdated tag or retroactive publication is permitted. Public release enumeration returned no releases during planning; full tag enumeration was unavailable, so the exact historic tag ledger remains unverified.
 
@@ -209,7 +211,7 @@ Retain the existing practice of broader consistency audits only on explicit requ
 
 Complete the current v1.x.y programme against manuscript v1.1.6 before opening the v2.x.y scientific extension. The proposed stage families v1.7.x and v1.8.x are planning aids, not mandatory exact release numbers or a prohibition on solving a dependency earlier.
 
-At the inspected accepted checkpoint the remaining work is T18 (spectral correction, change of variables and qualified remainder), T19 (ensemble variance under the stated hypotheses) and T20 (conditional enhanced-term classification). The live handoff governs the exact next proof. Close the eight primary claims through their mapped certificate groups within the scientifically justified domains; do not silently weaken a contract to obtain a release. If any target proves false, ambiguous or beyond the agreed scope, record the obstruction and obtain an explicit scientific decision before changing the release specification.
+At the initial inspection T18–T20 were outstanding. All three were subsequently certified by v1.7.1, subject to the qualifications in the group contracts. Close the eight primary claims through their mapped certificate groups within the scientifically justified domains; do not silently weaken a contract to obtain a release. If any target proves false, ambiguous or beyond the agreed scope, record the obstruction and obtain an explicit scientific decision before changing the release specification.
 
 The first stable release requires:
 
@@ -327,7 +329,7 @@ At each handoff retain the existing concise reporting convention in the single l
 
 **Future situation:** next mathematical objective, relevant source contract and dependency, and its acceptance condition. State any decision or unresolved issue that materially affects progression. No separate routine milestone report is required.
 
-At the planning reference date, v1.6.2 is recorded as the accepted checkpoint (496 exports; T00–T17 certified; C1–C4 fully certified within their stated hypotheses), while the package at the inspected tip is v1.6.3 with pending T18 extensions. C5 and C7 are open, and C6 and C8 partial at the accepted checkpoint. The immediate scientific task remains T18, followed by T19 and T20 according to the established handoff. These are historical observations, not a substitute for consulting the live handoff at a later cold start.
+The v1.6.2 and pending v1.6.3 observations in §6.2 describe the planning snapshot. See §5 for subsequent milestones and [NEXT.md](NEXT.md) for current status.
 
 The first programme is to be completed and released at its actual accepted v1.x.y version. Only then does the v1.2.5 extension programme open, culminating in an actual accepted v2.x.y release. The final exact tags are deliberately unspecified.
 
