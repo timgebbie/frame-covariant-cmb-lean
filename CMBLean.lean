@@ -94,3 +94,5 @@ import CMBLean.SkyPolar
 import CMBLean.SkyPlaneLimit
 import CMBLean.SkyEnsemble
 import CMBLean.SkyIntegratedPower
+import CMBLean.SkyObservation
+import CMBLean.SkyShear

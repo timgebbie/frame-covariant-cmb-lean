@@ -1560,3 +1560,30 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_represented_integral_zero
 #print axioms CMBLean.sky_represented_integral_zero
+
+#print CMBLean.sky_nine_slots
+#print axioms CMBLean.sky_nine_slots
+
+#print CMBLean.sky_retained_map
+#print axioms CMBLean.sky_retained_map
+
+#print CMBLean.sky_background_energy
+#print axioms CMBLean.sky_background_energy
+
+#print CMBLean.sky_low_emission_bound
+#print axioms CMBLean.sky_low_emission_bound
+
+#print CMBLean.sky_enhanced_classification
+#print axioms CMBLean.sky_enhanced_classification
+
+#print CMBLean.sky_screen_asymptotic
+#print axioms CMBLean.sky_screen_asymptotic
+
+#print CMBLean.sky_shear_operator
+#print axioms CMBLean.sky_shear_operator
+
+#print CMBLean.sky_conformal_exclusion
+#print axioms CMBLean.sky_conformal_exclusion
+
+#print CMBLean.sky_frame_variation
+#print axioms CMBLean.sky_frame_variation
