@@ -90,3 +90,5 @@ import CMBLean.SkyLocal
 import CMBLean.SkyAngularError
 import CMBLean.SkyRadialError
 import CMBLean.SkySqueezed
+import CMBLean.SkyPolar
+import CMBLean.SkyPlaneLimit

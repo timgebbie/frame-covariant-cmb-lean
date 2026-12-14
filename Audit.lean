@@ -1500,3 +1500,30 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_squeezed_limit
 #print axioms CMBLean.sky_squeezed_limit
+
+#print CMBLean.sky_circle_shift
+#print axioms CMBLean.sky_circle_shift
+
+#print CMBLean.sky_polar_angle
+#print axioms CMBLean.sky_polar_angle
+
+#print CMBLean.sky_polar_integrable
+#print axioms CMBLean.sky_polar_integrable
+
+#print CMBLean.sky_exact_mean_integrable
+#print axioms CMBLean.sky_exact_mean_integrable
+
+#print CMBLean.sky_lens_polar
+#print axioms CMBLean.sky_lens_polar
+
+#print CMBLean.sky_correction_polar
+#print axioms CMBLean.sky_correction_polar
+
+#print CMBLean.sky_plane_error_bound
+#print axioms CMBLean.sky_plane_error_bound
+
+#print CMBLean.sky_plane_squeezed_limit
+#print axioms CMBLean.sky_plane_squeezed_limit
+
+#print CMBLean.sky_representative_polar_ae
+#print axioms CMBLean.sky_representative_polar_ae
