@@ -1,5 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Programme I release candidates must reproduce from the source distribution.
+# The restored archive has no .git directory and takes the normal build path.
+if grep -Eq '^version = "1\.8\.[0-9]+"' lakefile.toml; then
+  if [[ -d .git && "${GITHUB_ACTIONS:-}" == true ]]; then
+    exec python3 scripts/check-release.py --rebuild
+  fi
+  python3 scripts/check-release.py
+fi
 mkdir -p evidence
 run_logged() {
   local label="$1"

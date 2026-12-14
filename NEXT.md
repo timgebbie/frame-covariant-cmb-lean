@@ -8,6 +8,8 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 The pinned build checked 563 exports. All 554 earlier printed types and transitive axiom sets match v1.7.0. All 21 groups (T00–T20) and eight claims (C1–C8) are certified within their stated domains. [Verification](evidence/sky-observation/verification.json) [Physics-to-proofs map](README.md#from-the-physics-to-the-formal-proofs)
 
+**Pending candidate.** The v1.8.0 package is under review. Compare against all 563 v1.7.1 exports and check the build from the restored source ZIP. Keep the accepted evidence above until verification completes.
+
 **Future situation.** Proceed to the [Programme I closing audit](VERSION_POLICY.md#8-programme-i--completion-and-first-stable-release) against the frozen v1.1.6 manuscript. Reconcile the equations, claims and theorem maps with the printed statements and assumptions. Verify clean reproduction and recovery of the proof evidence before proposing a stable release. Tagging, publication and Programme II remain separate decisions.
 
 No Programme I group is pending. Start with the [intake check](scripts/check-intake.py) and [source identities](SOURCE-RECOVERY.md). Check both directions of the claim and group maps and both theorem-map formats. For the next proof build, set the regression baseline in [the axiom check](scripts/check-axioms.py) to `evidence/sky-observation` and require all 563 printed types and axiom sets to agree. Record any discrepancy against its contract before changing a statement or its status.
