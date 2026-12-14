@@ -31,14 +31,15 @@ theorem sky_nine_slots (F : SkyArguments → ℝ) (x v : SkyArguments) :
     simp [Finset.sum_apply, skyAxis, Pi.single_apply]
   calc
     _ = fderiv ℝ F x (∑ i : Fin 9, v i • skyAxis i) := congrArg (fderiv ℝ F x) hv.symm
+    _ = ∑ i : Fin 9, v i * skyPartial F x i := by
+      rw [map_sum]
+      simp only [map_smul, smul_eq_mul, skyPartial]
     _ = _ := by
-      simp only [map_sum, map_smul, smul_eq_mul, Fin.sum_univ_succ, Finset.univ_eq_empty,
-        Finset.sum_empty, add_zero, skyScreen, skyPartial]
+      simp only [Fin.sum_univ_succ, Finset.univ_eq_empty, Finset.sum_empty, add_zero, skyScreen]
       change v 0 * skyPartial F x 0 + (v 1 * skyPartial F x 1 +
         (v 2 * skyPartial F x 2 + (v 3 * skyPartial F x 3 +
         (v 4 * skyPartial F x 4 + (v 5 * skyPartial F x 5 +
         (v 6 * skyPartial F x 6 + (v 7 * skyPartial F x 7 + v 8 * skyPartial F x 8))))))) = _
-      unfold skyPartial
       ring
 
 /-- The mixed coefficient of the first-order field times the first-order
