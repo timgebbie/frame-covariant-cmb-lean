@@ -9089,9 +9089,9 @@
     "explicit_hypotheses": "Real function of the direction cosine and arbitrary real shift.",
     "definition_restrictions": "Identity of Bochner integrals. Integrability is handled separately.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   },
   {
@@ -9106,9 +9106,9 @@
     "explicit_hypotheses": "Real radial functions and real parameters.",
     "definition_restrictions": "One angular slice with the Jacobian. Integrability is handled separately.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   },
   {
@@ -9123,9 +9123,9 @@
     "explicit_hypotheses": "Positive ℓ, continuous C bounded by B on nonnegative radii, measurable P with integrable third and fifth radial moments.",
     "definition_restrictions": "Radial spectra on the orthonormal screen. The explicit integral uses Euclidean length.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   },
   {
@@ -9140,9 +9140,9 @@
     "explicit_hypotheses": "Positive ℓ, continuous C bounded by B on nonnegative radii, measurable P with integrable third and fifth radial moments.",
     "definition_restrictions": "Radial spectra on the orthonormal screen. The explicit integral uses Euclidean length.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   },
   {
@@ -9157,9 +9157,9 @@
     "explicit_hypotheses": "Positive ℓ, continuous C bounded by B on nonnegative radii, measurable P with integrable third and fifth radial moments. Squared length of k equals ℓ².",
     "definition_restrictions": "Radial spectra on the orthonormal screen. The explicit integral uses Euclidean length.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   },
   {
@@ -9174,9 +9174,9 @@
     "explicit_hypotheses": "Positive ℓ, continuous C bounded by B on nonnegative radii, measurable P with integrable third and fifth radial moments. Squared length of k equals ℓ².",
     "definition_restrictions": "Radial spectra on the orthonormal screen. The explicit integral uses Euclidean length.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   },
   {
@@ -9191,9 +9191,9 @@
     "explicit_hypotheses": "Positive ℓ, continuous C bounded by B on nonnegative radii, measurable P with integrable third and fifth radial moments. Squared length of k equals ℓ². SkyLocalBound on [0,d] with 0 < d < ℓ and third derivative bound M.",
     "definition_restrictions": "Radial spectra on the orthonormal screen. The explicit integral uses Euclidean length.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   },
   {
@@ -9208,9 +9208,9 @@
     "explicit_hypotheses": "Positive ℓ, continuous C bounded by B on nonnegative radii, measurable P with integrable third and fifth radial moments. At fixed k of length ℓ, common SkyLocalBound for dₙ → 0, positive absolute fifth moments Jₙ and absolute fifth tail o(dₙ² Jₙ).",
     "definition_restrictions": "Explicit convolution representative and a concentrating sequence of measurable lens spectra at fixed ℓ.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   },
   {
@@ -9225,9 +9225,9 @@
     "explicit_hypotheses": "Positive ℓ, continuous C bounded by B on nonnegative radii, measurable P with integrable third and fifth radial moments. Scalar covariance, Hessian and pair independence hypotheses of sky_spectrum_iff. D represents the remapping mean.",
     "definition_restrictions": "Equality for plane volume almost everywhere at positive radius. No restriction to a fixed circle.",
     "normalisation_bridge": "Polar measure L dL dθ/(2π)². The circle mean includes 1/(2π), and R is the third radial moment divided by 4π.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+    "axiom_report": "evidence/sky-polar/axioms.json",
     "coverage_limits": "Pointwise for the explicit density. Other representatives are identified almost everywhere. The limit in (91) requires concentration at fixed ℓ."
   }
 ]

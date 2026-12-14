@@ -1,0 +1,41 @@
+{
+  "tested_commit": "44528eb324042406aa7110a504e664de9382e7be",
+  "actions_run": 49216004380,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380",
+  "artifact_id": 16718833898,
+  "artifact_digest": "sha256:043d06f6da3156bb557272e782f441c6bbd30237dae18c043435cea46651ef88",
+  "exports": 543,
+  "previous_types_preserved": 534,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.sky_circle_shift",
+    "CMBLean.sky_polar_angle",
+    "CMBLean.sky_polar_integrable",
+    "CMBLean.sky_exact_mean_integrable",
+    "CMBLean.sky_lens_polar",
+    "CMBLean.sky_correction_polar",
+    "CMBLean.sky_plane_error_bound",
+    "CMBLean.sky_plane_squeezed_limit",
+    "CMBLean.sky_representative_polar_ae"
+  ],
+  "contract": "T18",
+  "decision": "Certify T18 and, together with T17, C6 under the stated hypotheses at v1.6.7.",
+  "anchors": [
+    "(89)",
+    "(90)",
+    "(91)",
+    "(C1)",
+    "(C2)",
+    "(C3)",
+    "(C4)"
+  ],
+  "scope": "For every nonzero wavevector the explicit convolution for radial spectra equals the radial correction. Continuous C bounded at nonnegative radii and measurable P with integrable third and fifth radial moments suffice for the polar reduction. The plane error bound additionally uses SkyLocalBound. At fixed ℓ with common smoothness bounds, positive absolute fifth moments Jₙ and cuts dₙ tending to zero, the error is o(Jₙ) when the absolute fifth tail is o(dₙ² Jₙ). Identification of any other density under the covariance and independence hypotheses is almost everywhere for plane volume.",
+  "independent_check": "For five Gaussian parameter triples at seven directions each, the Cartesian and refined polar integrals agreed to within 1.33 × 10⁻¹⁵ in absolute value. Both agreed with the closed Gaussian expression to within 1.37 × 10⁻¹⁵.",
+  "outstanding": "T19 and T20 remain open. A general large-ℓ limit and pointwise uniqueness for arbitrary representatives are outside this result.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}
