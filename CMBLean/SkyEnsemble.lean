@@ -40,7 +40,9 @@ theorem sky_sample_memLp : MemLp (skySample T B) 2 (μ.prod ν) := by
   apply (integrable_prod_iff' hq.aestronglyMeasurable).mpr
   refine ⟨Filter.Eventually.of_forall (fun b => hs (B b)), ?_⟩
   have he (b : Ξ) : (∫ ω, ‖skySample T B (ω, b) ^ 2‖ ∂μ) = m₂ := by
-    simp only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+    have hsq (z : ℝ) : ‖z^2‖ = z^2 := by
+      rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg z)]
+    simp only [hsq]
     exact h₂ (B b)
   simp_rw [he]
   exact integrable_const _
