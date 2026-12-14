@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Programme I release candidates must reproduce from the source distribution.
+# The Programme I close and Programme II intake reproduce the 563-export baseline.
 # The restored archive has no .git directory and takes the normal build path.
-if grep -Eq '^version = "1\.8\.[0-9]+"' lakefile.toml; then
+if grep -Eq '^version = "(1\.8\.[0-9]+|2\.0\.0)"' lakefile.toml; then
   if [[ -d .git && "${GITHUB_ACTIONS:-}" == true ]]; then
     exec python3 scripts/check-release.py --rebuild
   fi

@@ -1,0 +1,170 @@
+Label,v4 ref,v4 label line,v5 ref,v5 label line
+sec:intro,I,96,I,80
+sec:conventions,II,204,II,157
+sec:conv-kin,II A,223,II A,165
+eq:kinematics,1,246,1,178
+sec:orders,II B,256,II B,188
+sec:conv-harmonics,II C,286,II C,206
+eq:harmonic,2,293,2,213
+eq:raise,3,308,3,220
+eq:lower,4,313,4,225
+eq:scalarmode,5,327,5,237
+sec:conv-pstf,II D,371,II D,247
+eq:betaratios,6,380,6,256
+eq:identities,7,390,7,266
+sec:threading,II E,399,II E,272
+eq:frame-transf,8,412,8,285
+eq:dK,9,418,9,291
+eq:twoframes,10,441,10,308
+sec:weyl,II F,449,II F,316
+eq:weyl,11,458,11,325
+sec:hierarchy,III,529,III,393
+sec:multipoles,III A,560,III A,409
+eq:multipole,12,570,12,418
+eq:moments,13,588,13,436
+eq:bolometric,14,605,14,453
+eq:taupi,15,613,15,461
+sec:divergence,III B,627,III B,474
+eq:hierarchy-exact,16,647,16,494
+sec:liouville,III C,671,III C,514
+eq:dE,17,679,17,522
+eq:de,18,681,18,524
+eq:K,19,688,19,531
+eq:liouville,20,701,20,545
+eq:aberration,21,713,21,553
+eq:nl-source,22,727,22,567
+sec:reduction,III C 1,741,III C 1,581
+eq:plain,23,748,23,586
+eq:eO,24,757,24,593
+eq:dPide,25,769,25,604
+eq:abersplit,26,783,26,617
+tab:coefficients,I,915,I,637
+sec:four-reductions,III C 2,794,III C 2,641
+eq:red-A,27,804,27,651
+eq:red-s,28,813,28,660
+eq:red-sT,29,821,29,668
+eq:red-w,30,826,30,673
+eq:eO-Pi,31,842,31,688
+eq:detrace,32,854,32,700
+eq:vO,33,865,33,711
+sec:collecting,III C 3,883,III C 3,729
+tab:physics,II,1317,II,788
+sec:weaklynl,IV,1012,IV,792
+sec:linearisation-removes,IV A,1022,IV A,799
+sec:arbitrary-threading,IV B,1088,IV B,813
+eq:master,36,1097,36,829
+eq:B,37,1103,37,835
+eq:linear-thomson,,,38,838
+eq:source-cdm,39,1120,39,856
+eq:thomson-high,,,40,868
+sec:content,V,1292,V,880
+sec:first-order,V A,1366,V A,890
+sec:lensing,V B,1393,V B,912
+fig:halves,1,1408,1,929
+eq:bendK,52,1431,41,953
+sec:newtonian-pair,V D,1509,V C,959
+eq:newt-pair,53,1522,42,972
+sec:efficiency,V E,1540,V D,984
+eq:dtau,54,1551,43,998
+eq:Kint,55,1562,44,1017
+eq:deltax,56,1569,45,1024
+fig:efficiency,2,1603,2,1051
+sec:curvhalf,V F,1582,V E,1054
+eq:conndiff,57,1615,46,1063
+eq:conformalC,58,1631,47,1072
+eq:eC,59,1636,48,1077
+eq:conn-two,60,1652,49,1093
+eq:curvop,61,1662,50,1103
+eq:bendH,62,1680,51,1115
+sec:conformal-factor,V F 1,1690,V E 1,1125
+eq:3ricci,63,1699,52,1133
+eq:potentials,64,1712,53,1146
+eq:gauss-54,65,1729,54,1162
+eq:gauss-tf,66,1739,55,1172
+eq:PhiCPhiH,67,1748,56,1180
+sec:bulkendpoint,V G,1776,V F,1209
+eq:byparts,68,1792,57,1225
+eq:swap,69,1806,58,1239
+sec:longitudinal,,,V F 1,1252
+eq:basisfactor,70,1837,59,1261
+sec:residue,V H,1877,V G,1283
+sec:frame,VI,1922,VI,1299
+fig:threadings,3,1943,3,1313
+sec:cdm-triple,VI A,1957,VI A,1335
+eq:Kcdm,71,1969,60,1347
+eq:cdm-triple,72,1986,61,1364
+sec:relabel,VI B,2016,VI B,1390
+eq:slot,73,2033,62,1402
+eq:slotmult,74,2052,63,1420
+eq:relabel,75,2075,64,1439
+eq:dvperp,76,2127,65,1477
+sec:aligned,VI C,2146,VI C,1486
+eq:legendre,77,2162,66,1502
+eq:lamrec,78,2183,67,1517
+eq:alignN,79,2193,68,1527
+eq:alignC,80,2202,69,1536
+eq:aligndiff,81,2225,70,1552
+eq:stencil,82,2235,71,1561
+eq:resN,83,2254,72,1568
+eq:resC,84,2262,73,1576
+eq:rankpres,85,2272,74,1583
+sec:quartic,VII,2324,VII,1605
+eq:psi,87,2341,75,1622
+eq:remap,88,2350,76,1634
+eq:dCl,90,2386,78,1668
+eq:remainder,91,2405,79,1682
+sec:discussion,VIII,2461,VIII,1726
+app:conventions,A,2607,A,1830
+tab:conventions,III,2620,III,1847
+app:longer,B,2692,B,1853
+app:quartic-remainder,C,2707,C,1868
+eq:dCl-L,C1,2724,C1,1879
+eq:kern,C2,2731,C2,1886
+eq:argexp,C3,2737,C3,1892
+eq:angavg,C4,2748,C4,1903
+app:shift,D,2767,D,1949
+eq:doppler,D1,2779,D1,1960
+eq:aber,D2,2784,D2,1965
+eq:tworates,D3,2797,D3,1978
+eq:redshiftcoef,D4,2823,D4,2005
+eq:dK-again,D5,2832,D5,2014
+app:tensor,E,2847,E,2025
+eq:gauss-tensor,E1,2907,E1,2070
+app:endpoints,F,2933,F,2090
+app:enumeration,G,2949,G,2114
+tab:enumeration,IV,2975,IV,2132
+app:source-distance,,,H,2166
+eq:sd-potential,,,H1,2177
+eq:sd-efficiency,,,H2,2188
+eq:sd-ratio,,,H3,2195
+eq:sd-difference,,,H4,2218
+eq:sd-order,,,H5,2235
+app:threading-equivalence,,,I,2249
+eq:thread-affine,,,I1,2260
+eq:thread-normalised,,,I2,2275
+eq:thread-doppler-rate,,,I3,2285
+eq:thread-bolometric,,,I4,2292
+eq:thread-commutator,,,I5,2306
+eq:thread-horizontal-screen,,,I6,2326
+eq:thread-horizontal,,,I7,2335
+eq:thread-direction-transport,,,I8,2344
+eq:thread-redshift,,,I9,2350
+eq:thread-pstf,,,I10,2366
+app:aligned-estimates,,,J,2379
+sec:pstfreduction,IV C,1137,J 1,2388
+eq:kcontr,41,1151,J1,2398
+eq:c1,42,1178,J2,2408
+eq:c4,45,1194,J5,2424
+eq:factorise,46,1212,J6,2439
+eq:modeform,47,1228,J7,2452
+sec:scalefactor,IV D,1232,J 2,2456
+eq:nlrs,48,1245,J8,2468
+eq:shear-source,50,1277,J10,2488
+eq:aweight,51,1284,J11,2495
+app:weak-coupling,,,J 3,2505
+eq:weak-weights,,,J12,2526
+sec:formulation,III,557,,
+sec:shearsign,III D,972,,
+sec:transposition,III D 1,992,,
+sec:physics,V,1293,,
+sec:frameinv,V C,1437,,

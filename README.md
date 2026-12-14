@@ -1,20 +1,32 @@
 # Frame-covariant CMB Lean certification bundle
 
-**Programme I release candidate v1.8.0** · [Closing audit](AUDIT.md) · [Reproduction and recovery](#reproduce)
-
-`NEXT.md` is the sole live handoff for all versions; earlier design and progress are preserved in [history/HANDOFF.md](history/HANDOFF.md).
-
-Formal verification code and evidence for:
+## Formal verification code and evidence for Programme I
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
-> [arXiv:astro-ph/9912072v4](https://arxiv.org/abs/astro-ph/9912072v4).
-> Frozen manuscript baseline: `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`.
+>
+> [arXiv:astro-ph/9912072v4](https://arxiv.org/abs/astro-ph/9912072v4) · **Lean v1.8.0 · Released** · [Zenodo DOI](https://doi.org/10.5281/zenodo.25182502)
+>
+> Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f/SOURCE-RECOVERY.md).
 
-[Resume on main](NEXT.md) · [Physics and proofs](#from-the-physics-to-the-formal-proofs) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](SOURCE-RECOVERY.md) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
+[Resume on main](NEXT.md) · [Physics and proofs](#from-the-physics-to-the-formal-proofs) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.1.6) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
+
+## Formal verification code and evidence for Programme II
+
+> Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
+>
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.0 · Development** · v5 manuscript
+>
+> Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
+
+[Resume on main](NEXT.md) · [Physics and proofs](#from-the-physics-to-the-formal-proofs) · [Proposed extensions](#programme-ii-extensions-to-the-primary-claims) · [Contracts](CONTRACTS.md#programme-ii-requirements) · [Fidelity audit](AUDIT.md#programme-ii-source-review) · [Frozen intake](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5) · [Version policy](VERSION_POLICY.md#9-programme-ii--extension-to-manuscript-v125) · [Reproduce](#reproduce)
 
 ## Current situation
 
-All eight claims and all 21 certificate groups are certified within their [stated hypotheses](CONTRACTS.md). The candidate retains all 563 theorem statements and their transitive axioms from [v1.7.1](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f269a2a3727dbcf90670141ca06bc1d0455fcccb). It adds checks of the manuscript references, proof maps and historical evidence, and tests a clean build from the restored source archive. No Lean proof, physical assumption or dependency pin has changed.
+**Programme II** is open at v2.0.0. Both frozen sources have been recovered and indexed. The [equation correspondence](evidence/programme-ii/equations.csv) and [label index](evidence/programme-ii/labels.csv) locate the statements. Their physical scope and the applicability of existing Lean proofs remain under review. [NEXT.md](NEXT.md) is the sole live handoff. The [historical handoff](history/HANDOFF.md) preserves earlier design and progress.
+
+**Programme I** is complete for the [released v1.8.0 source](https://github.com/timgebbie/frame-covariant-cmb-lean/releases/tag/v1.8.0). [Closing audit](AUDIT.md#scientific-scope) · [Reproduction and recovery](#reproduce) · [Eight primary claims](#programme-i--eight-primary-claims). The results and equation numbers below refer to manuscript v1.1.6 unless marked otherwise.
+
+All eight claims and all 21 certificate groups are certified within their [stated hypotheses](CONTRACTS.md). The release retains all 563 theorem statements and their transitive axioms from [v1.7.1](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f269a2a3727dbcf90670141ca06bc1d0455fcccb). It adds checks of the manuscript references, proof maps and historical evidence, and tests a clean build from the restored source archive. No Lean proof, physical assumption or dependency pin has changed.
 
 For a fixed event and corresponding photon directions, the Doppler factor $\mathcal D=\gamma(1-v_a e^a)$ is positive and independent of energy. The scalar distribution gives $\widetilde\Pi(\widetilde e)=\mathcal D^4\Pi(e)$ and hence $\widetilde T(\widetilde e)=\mathcal D T(e)$ for nonnegative bolometric temperatures. The ratio in (14) also carries the factor $T_R/\widetilde T_R$. [Lean proof](CMBLean/BrightnessBoost.lean)
 
@@ -71,13 +83,9 @@ The [observation-map proof](CMBLean/SkyObservation.lean) separates transverse di
 
 The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general STF shear, including tensor shear. A change of intermediate frames preserves the arrival variation along a common family of rays. The scalar conformal connection cannot supply a tensor polarisation contrast.
 
-[Programme I verification](evidence/programme-i/verification.json) · [Printed types](evidence/sky-observation/exported-types.json) · [Transitive axioms](evidence/sky-observation/axioms.json)
+[Final v1.8.0 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49239314136) · [Programme I pre-release verification](evidence/programme-i/verification.json) · [Printed types](evidence/sky-observation/exported-types.json) · [Transitive axioms](evidence/sky-observation/axioms.json)
 
-## Future situation
-
-The [release policy](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging) requires maintainer acceptance of the exact source revision and separate authorisation to tag and publish. The v1.2.5 manuscript extension belongs to Programme II.
-
-## Eight primary claims
+### Programme I — Eight primary claims
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
@@ -89,6 +97,23 @@ The [release policy](VERSION_POLICY.md#12-reproducibility-release-integrity-and-
 | C6 | Quartic power and squeezed cancellation | T17 T18 | Certified under the independence and moment hypotheses of T17 and the spectral, smoothness and concentration hypotheses of T18. The limit holds at fixed ℓ. |
 | C7 | Independent homogeneous-remapping ensemble variance | T19 | Certified for a product law with common first and second moments and square-integrable source sections. Zero integrated change follows with the stated spectral assumptions. |
 | C8 | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | Certified for general STF shear and fixed-endpoint variations. The scalar calculation does not determine a tensor amplitude. |
+
+## Future situation
+
+Programme II will compare independent reviews of v1.1.6 and v1.2.5 before extending the proofs. The first review traces the angular operator from the transport equation to the rank couplings in Table I. The second examines the revised manuscript on its own terms. The comparison will identify which proofs apply unchanged, which need new hypotheses or conclusions and which claims require new proofs. [Review sequence and acceptance tests](CONTRACTS.md#programme-ii-requirements)
+
+### Programme II extensions to the primary claims
+
+**Under review · manuscript v1.2.5.** These candidate questions guide the comparison with Programme I. The two independent claim reviews will determine the final list and the supporting certificate groups.
+
+| Candidate | Physical question | Prior results to examine | Revised source |
+|---|---|---|---|
+| C9 · Covariance of collisionless transport | How do the streaming, angular and redshift terms transform under a change of threading for the same photons? | C1, C2 | App. I, Eqs. (I1)–(I10) |
+| C10 · Source-distance dependence of lensing | When does applying a common deflection after source integration change the observed sky? | C3, C4 and the primary remapping in C6 | App. H, Eqs. (H1)–(H5) |
+
+The review also covers the revised Thomson terms, emission and observer maps, tensor qualifications, aligned estimates and the statistical hypotheses of the power and variance calculations. [Proof requirements](CONTRACTS.md#programme-ii-requirements) · [Source evidence](AUDIT.md#programme-ii-source-review)
+
+The [release policy](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging) requires maintainer acceptance of the exact source revision and separate authorisation to tag and publish.
 
 ## From the physics to the formal proofs
 
@@ -348,6 +373,8 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 ## Full certificate-group map
 
+**Programme I · manuscript v1.1.6.**
+
 T00–T20 are certified within their stated domains. This table gives principal anchors. The [group index](certificate-groups.csv) includes supporting equations and sections, source lines, contract links and available evidence.
 
 | Group | Claims | Equations / tables | Current status |
@@ -389,13 +416,16 @@ A kernel-checked theorem certifies its formal statement under its recorded hypot
 | `CMBLean/` | Rest-space angular calculus, arbitrary-rank PSTF tensors and equation reductions |
 | `Audit.lean` | Printed types and transitive axioms for every exported theorem |
 | `theorem-map.csv` / `.json` | Theorem-to-equation map, hypotheses and limitations |
-| `CONTRACTS.md` | Specifications for the 21 full certificate groups |
-| `AUDIT.md` | Historical six-part fidelity and scope reviews |
+| `CONTRACTS.md` | Specifications for the 21 full certificate groups and Programme II review and proof requirements |
+| `AUDIT.md` | Historical six-part fidelity and scope reviews and Programme II source review |
 | `evidence/` | Retained build, type and axiom evidence |
 | `scripts/ci-build.sh` | Pinned cloud build and axiom inspection |
+| `scripts/check-editions.py` | Verify both public manuscript intakes and recover the TeX sources |
 | `scripts/check-release.py` | Programme I evidence checks, source packaging and restoration |
 
 ## Reproduce
+
+To recover both manuscripts from the pinned public repository, use Git and Python 3.10 or newer. Run `python3 scripts/check-editions.py --extract ../paper1-intakes` with a new destination. [Source recovery](SOURCE-RECOVERY.md#public-manuscript-intakes) explains the different v1.1.6 archive names.
 
 Use Linux, Python 3.10 or newer, Git and Lean 4.19.0 via Elan. The first build needs network access for the pinned dependencies and Mathlib cache. From the repository root, check the records and rebuild the library.
 
@@ -404,7 +434,7 @@ python3 scripts/check-release.py
 bash scripts/ci-build.sh
 ```
 
-From a clean Git checkout, `python3 scripts/check-release.py --rebuild` also packages the tracked files, restores them in an empty directory, compares every byte and runs the same build there. GitHub Actions uses this route for v1.8.x. The build checks the dependency lock, printed theorem types and transitive axioms. [Recovery instructions](SOURCE-RECOVERY.md#programme-i-release-candidate) include the source ZIP checksum and the separate manuscript check. The cloud workflow requires no Windows installation.
+From a clean Git checkout, `python3 scripts/check-release.py --rebuild` also packages the tracked files, restores them in an empty directory, compares every byte and runs the same build there. GitHub Actions uses this route for v1.8.x and the v2.0.0 intake checkpoint. The build checks the dependency lock, printed theorem types and transitive axioms. [Recovery instructions](SOURCE-RECOVERY.md#programme-i-release-candidate) include the source ZIP checksum and the separate manuscript check. The cloud workflow requires no Windows installation.
 
 ## Contributors
 

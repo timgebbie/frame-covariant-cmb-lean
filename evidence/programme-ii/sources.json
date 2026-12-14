@@ -1,0 +1,40 @@
+{
+  "repository": "https://github.com/timgebbie/frame-covariant-cmb-reproducibility.git",
+  "commit": "0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9",
+  "manifests": {
+    "FILE-MANIFEST-SHA256.txt": "1aa9050c4acd84572664d659d6709a89ed17b3cac63a58993ba68220b91b7ece",
+    "IMMUTABLE-MANIFEST-SHA256.txt": "4d4a7e2109821c245c4b3e92ce168d04f690ec340a973e4d3e41e040d35b192f",
+    "PORTABLE-MANIFEST-SHA256.txt": "fd92cc486db80db9d3d7319b60f8fa54ce3c694b8af150df8ca41fb9297e7c93"
+  },
+  "editions": {
+    "1.1.6": {
+      "archive": "source/source-v1.1.6/TG-FrameCovariantCMBR-v1.1.6-arxiv.zip",
+      "sha256": "a8b026b37ff3ada242a88b0a7e5bf00a97abd2a0da8c1d9b654b0e801aa2c4c3",
+      "members": {
+        "FrameCovariantCMBR-v1.bbl": "cfbffb4642e069acbd5783d31f9a188f12b1475a9a590c814b91881733709e59",
+        "FrameCovariantCMBR-v1.bib": "945912852f631197d36faf35e7afeb65d74277f6c2805e80c0bfe0ca009a1788",
+        "FrameCovariantCMBR-v1.tex": "53950e2631523fffcfeb1db0e21da101a402b97e01bd2166d9ce6c8e4a67f2b1",
+        "figures/efficiency.pdf": "b4a3ab2f7c194bfd3aa5490b29f9de129cad2ac9358291c418b2f2f8cdd89d6b",
+        "figures/threadings_residual.pdf": "d9941d6ec4c40f2858e7a255ef86c1443dbf8de7e6e5c39f7445026957606b70",
+        "figures/two_halves.pdf": "5d5cd7d66d2305ff5c38aa982cf08d8b499643c92dcb87715c74ddb1a12c7748"
+      }
+    },
+    "1.2.5": {
+      "archive": "source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip",
+      "sha256": "d0f90d4536136f1212be47cd332ea5b556514c8a3ff3b091a1062e659e50e851",
+      "members": {
+        "FrameCovariantCMBR-v1.bbl": "41b722fec16f3fab4a3327a19b871158c9b0425bcd925aa02da7a9121ac45efb",
+        "FrameCovariantCMBR-v1.bib": "a643154bfe6b34ac5c91857d60c241a206d0fee33a28e7059c48bba9212fb9d5",
+        "FrameCovariantCMBR-v1.tex": "c79dc7e4ef3f7d5889735dbc35eaf633babe8102cae130c33e032c7509812c90",
+        "figures/efficiency.tex": "1c3da1e05a26ca899029e29b16ac5c15614cf521cf3937a2327242d52556f5df",
+        "figures/styles.tex": "d59a5131e8b48a756a99505251753af1b8926d13893f99450660af77a7b9069e",
+        "figures/threadings_residual.tex": "c3339e6ed2de56476924534c0c03a5de6f940ad0442f79c6d2de6d6f7019046b",
+        "figures/two_halves.tex": "f85e0e4f5917143b9c52b55eedf52f84042a0436c29cd1ac66ab59a3f3cf7326",
+        "tables/coefficients.tex": "774f4257179b353f97be4afbfc1d623a5bee7af8830a1be87c2ab65cd5cfd54c",
+        "tables/conventions.tex": "4df660bbc552dd3a7826609ae2469e067b2229771024715c5e80662b6e0e5142",
+        "tables/enumeration.tex": "a0bf88be5e6f646f2291c103c34f42c1b697f3982c7daaf58b90505b022f5286",
+        "tables/physics.tex": "858ea619b4664df0b42f17b1788c87732f6acaafa0363e8d3102638c98b40a51"
+      }
+    }
+  }
+}

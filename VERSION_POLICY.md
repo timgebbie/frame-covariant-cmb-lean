@@ -1,6 +1,8 @@
 # Version and Release Policy — Frame-covariant CMB Lean certification
 
 **Status:** Adopted by the maintainer on 13 December 2026. Includes the approved handoff migration and targeted repository hygiene review.  
+**Programme II:** The maintainer authorised opening v2.0.0 on main on 14 December 2026. This is a development checkpoint.
+
 **Repository:** `timgebbie/frame-covariant-cmb-lean`  
 **Planning reference:** 13 December 2026 repository inspection.  
 **Version convention:** `MAJOR.MINOR.PATCH`; stable release tags `vMAJOR.MINOR.PATCH`.  
@@ -60,18 +62,18 @@ A package version, commit message, successful workflow, acceptance decision, tag
 
 ## 4. Immutable manuscript baselines
 
-The manuscript sources are maintained independently in the [reproducibility repository, `source/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/main/source). Neither the Lean project nor a later manuscript edition may overwrite an earlier frozen source or its original evidence.
+The manuscript sources are maintained independently in the [reproducibility repository, `source/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source). Neither the Lean project nor a later manuscript edition may overwrite an earlier frozen source or its original evidence.
 
 | Programme | Manuscript | Reference source |
 |---|---|---|
-| I | v1.1.6 / [arXiv v4](https://arxiv.org/abs/astro-ph/9912072v4) | [`source/source-v1.1.6/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/main/source/source-v1.1.6) |
-| II | v1.2.5 / [arXiv v5](https://arxiv.org/abs/astro-ph/9912072v5) | [`source/source-v1.2.5/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/main/source/source-v1.2.5) |
+| I | v1.1.6 / [arXiv v4](https://arxiv.org/abs/astro-ph/9912072v4) | [`source/source-v1.1.6/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.1.6) |
+| II | v1.2.5 / [arXiv](https://arxiv.org/abs/astro-ph/9912072) · v5 manuscript | [`source/source-v1.2.5/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5) |
 
 Programme I remains governed by the original Lean intake in [`SOURCE-RECOVERY.md`](SOURCE-RECOVERY.md). It records the archive `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`, SHA-256 `bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f`, and the manuscript member digest `84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3`.
 
-The reproducibility repository records a differently packaged v1.1.6 ZIP, `TG-FrameCovariantCMBR-v1.1.6-arxiv.zip`, SHA-256 `a8b026b37ff3ada242a88b0a7e5bf00a97abd2a0da8c1d9b654b0e801aa2c4c3`. Different ZIP hashes do not establish a difference in scientific content, nor do matching filenames establish equivalence. Reconcile manuscript members, labels, equation inventories and relevant tables before asserting interchangeability. If substantive differences are found, preserve the original Lean baseline and record the differences for maintainer review. Do not silently substitute the archive.
+The public v1.1.6 ZIP, `TG-FrameCovariantCMBR-v1.1.6-arxiv.zip`, has SHA-256 `a8b026b37ff3ada242a88b0a7e5bf00a97abd2a0da8c1d9b654b0e801aa2c4c3`. [Recovery](SOURCE-RECOVERY.md#public-manuscript-intakes) reproduces the original TeX digest by restoring the bibliography filename in memory. Keep the original Overleaf archive identity and historical maps intact.
 
-The v1.2.5 directory contains `TG-FrameCovariantCMBR-v1.2.5-arxiv.zip` and independent algebra-check scripts and results. The source README records its freeze as 13 December 2026. The immutable SHA-256 manifest retrieved during planning did not yet list this directory; verify the archive and member digests and the corresponding source manifest at Programme II intake. This proposal does not assign an unverified SHA-256 to it or authorise a change in the source repository.
+The v1.2.5 source frozen on 13 December 2026 is `TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`, SHA-256 `d0f90d4536136f1212be47cd332ea5b556514c8a3ff3b091a1062e659e50e851`. The [manifest repair](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/commit/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9) covers the archive, independent script and both results. The [intake record](evidence/programme-ii/sources.json) pins both archives, their members and the three manifests.
 
 For each baseline preserve the exact source commit or immutable archive identity, manuscript member digests, equation and label inventories, assumptions, figure/table references and relevant independent checks. Algebra and numerical checks supplement formal proofs; they do not replace them. Preserve the original edition-specific equation numbering in historical maps.
 
@@ -97,8 +99,7 @@ The ledger began with the repository inspection of 13 December 2026. The 14 Dece
 | v1.6.2 | Circle moments and retained angular average | Accepted checkpoint in handoff: 496 audited exports; T18 partial, T19–T20 open. |
 | v1.6.3–v1.6.7 | Flat-sky synthesis, independent remapping, spectral identification and the qualified remainder | The pending v1.6.3 work at the planning snapshot was followed by the five checkpoints in §5.4. T18 certified at v1.6.7. |
 | v1.7.0–v1.7.1 | Ensemble variance, conditional enhanced terms and STF shear reuse | T19 and T20 certified. Programme I now covers C1–C8 under the recorded hypotheses. |
-| v1.8.0 | Consolidated fidelity and recovery review | First stable release candidate. The maintainer decides on the exact final commit, tag and publication. |
-| Actual accepted v1.x.y | First stable release against manuscript v1.1.6 | Proposed; final version not assigned. |
+| v1.8.0 | Consolidated fidelity and recovery review | [First stable release](https://github.com/timgebbie/frame-covariant-cmb-lean/releases/tag/v1.8.0) against v1.1.6, 14 December 2026. [Zenodo](https://doi.org/10.5281/zenodo.25182502) |
 
 ### 5.3 Recorded certificate milestones
 
@@ -144,7 +145,8 @@ The [group index](certificate-groups.csv) gives the scientific anchors. The tabl
 | v1.6.7 checkpoint | Tested SHA `44528eb324042406aa7110a504e664de9382e7be` · [run 49216004380](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49216004380) · [verification](evidence/sky-polar/verification.json) | Accepted after the planning snapshot. 543 exports with 534 earlier types and axiom sets preserved. T18 and C6 certified under the stated hypotheses, including concentration at fixed ℓ for (91). |
 | v1.7.0 checkpoint | Tested SHA `c6aa6377be11d8323db2988ff294914d7b5d87cc` · [run 49218804554](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49218804554) · [verification](evidence/sky-ensemble/verification.json) | Accepted after the planning snapshot. 554 exports with 543 earlier types and axiom sets preserved. T19 and C7 certified for ensemble variance and the conditional spectral consequences. |
 | v1.7.1 checkpoint | Tested SHA `9889d9b58f0962a631007c0b2dd1080ca86fef00` · [run 49226090982](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982) · [verification](evidence/sky-observation/verification.json) | 563 exports with all 554 earlier types and axiom sets preserved. T20 closes C5 and C8 within the observation-map and operator hypotheses. Programme I release checks remain. |
-| v1.8.0 candidate | Proof build `753d6314594f017ec75bfff19c7727f04915f25b` · [run 49236151172](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49236151172) · [verification](evidence/programme-i/verification.json) | Restored source build, all 563 types and transitive axiom sets preserved. Publication requires a separate decision on the exact final revision. |
+| v1.8.0 candidate | Proof build `753d6314594f017ec75bfff19c7727f04915f25b` · [run 49236151172](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49236151172) · [verification](evidence/programme-i/verification.json) | Restored source build, all 563 types and transitive axiom sets preserved. This pre-release build has its own archive identity. |
+| v1.8.0 release | `f3e2595924d2f6bcb24427d739ea39a8bb7cc04f` · [run 49239314136](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49239314136) · [source and checksum](SOURCE-RECOVERY.md#programme-i-release-candidate) | Immutable Programme I release. |
 
 ### 5.5 Completion of the backfill
 
@@ -209,7 +211,7 @@ Retain the existing practice of broader consistency audits only on explicit requ
 
 ## 8. Programme I — completion and first stable release
 
-Complete the current v1.x.y programme against manuscript v1.1.6 before opening the v2.x.y scientific extension. The proposed stage families v1.7.x and v1.8.x are planning aids, not mandatory exact release numbers or a prohibition on solving a dependency earlier.
+Programme I closed at v1.8.0. The scientific and release criteria below record the basis of that closure.
 
 At the initial inspection T18–T20 were outstanding. All three were subsequently certified by v1.7.1, subject to the qualifications in the group contracts. Close the eight primary claims through their mapped certificate groups within the scientifically justified domains; do not silently weaken a contract to obtain a release. If any target proves false, ambiguous or beyond the agreed scope, record the obstruction and obtain an explicit scientific decision before changing the release specification.
 
@@ -221,13 +223,13 @@ The first stable release requires:
 - Coherent package version, README status, evidence, historical ledger and recovery instructions.
 - Explicit maintainer acceptance of the final source commit and separate authorisation to tag and publish.
 
-The proposed closing family is `v1.8.x`, consistent with the historical forecast. The first stable tag is the actual accepted `v1.x.y` package version, whether that occurs in v1.8.x or another justified stage. Do not pre-create `v1.8.0` or any other release tag. Once published, this release is an independently citable and recoverable certification of arXiv v4.
+On 14 December 2026, `git ls-remote --tags origin` returned the sole tag `v1.8.0` at `f3e2595924d2f6bcb24427d739ea39a8bb7cc04f`. Its release remains independently citable and recoverable.
 
 ## 9. Programme II — extension to manuscript v1.2.5
 
 ### 9.1 Intake and gap analysis
 
-After the first stable release, establish its exact tag and commit as the inheritance baseline. Open the new major-version development programme only with maintainer approval. Confirm the v1.2.5 immutable source and generate an edition-specific equation and label inventory. Compare both frozen manuscripts, including assumptions, mathematical statements, appendix material and tables, against the existing contracts and Lean theorem types.
+The approved v2.0.0 development line inherits the v1.8.0 tag in §8. The [source check](AUDIT.md#programme-ii-source-review) identifies both manuscripts. Follow the [requirements](CONTRACTS.md#programme-ii-requirements) to review each source independently, compare the claims and their evidence, and specify the Lean dependencies. No v2 tag is reserved.
 
 Classify every relevant source statement:
 
@@ -272,38 +274,12 @@ Keep C1–C8 and T00–T20 stable as Programme I identifiers. Additional claims 
 
 The historical version ledger belongs in `VERSION_POLICY.md`, not in the README. The live continuation belongs in `NEXT.md` following the approved migration in §6.1. The README remains primarily a scientific guide from physical questions, equations and assumptions to formal proofs, together with the current proof status and reproducibility instructions. Preserve its current information and visual grammar.
 
-After Programme I closure and explicit approval to extend the README, organise the scientific material cumulatively:
+The two programme citations precede Current situation. Keep the released eight-claim table there. Use Future situation for proposed work. The section From the physics to the formal proofs stands separately and grows cumulatively.
 
 - **Part I — Formal certification of the original framework (v1.x.y).** Preserve the C1–C8 physics-to-proofs diagram, certificate mapping and access to the first released source.
 - **Part II — Extensions to the revised framework (v2.x.y).** Add the new or revised scientific questions, mathematical obligations, proof links and coverage status. Distinguish inherited, remapped, strengthened and new results.
 
-The visual design should enclose the existing claim diagram in a labelled block for the first immutable scientific baseline. Additional blocks outside it represent extensions; a surrounding second-programme boundary may show cumulative coverage. Keep arrows within the first diagram unchanged unless a scientific correction is separately approved. New arrows express justified dependencies or relationships and should be explained in the caption. A block boundary denotes manuscript/release scope, not a proof of the enclosed statements.
-
-Conceptual layout (planning illustration; not a replacement README diagram):
-
-```text
-+------------------------------------------------------------------+
-| Programme II: Lean v2.x.y / Paper 1 v1.2.5 (arXiv v5)             |
-|                                                                  |
-|  +------------------------------------------------------------+  |
-|  | Programme I: Lean v1.x.y / Paper 1 v1.1.6 (arXiv v4)        |  |
-|  | Existing C1–C8 claim diagram and T00–T20 certificate map    |  |
-|  | Preserved mathematical foundations and first release       |  |
-|  +-----------------------------+------------------------------+  |
-|                                | inherited formal results       |
-|               +----------------+----------------+               |
-|               v                v                v               |
-|       Hierarchy/collision  Endpoint/source   Threading           |
-|       extensions           distance maps     equivalence         |
-|               \                |                /               |
-|                +---------------+---------------+                |
-|                                v                                |
-|                 Aligned estimates and cross-edition              |
-|                 reconciliation (dependencies to confirm)         |
-+------------------------------------------------------------------+
-```
-
-The final Mermaid implementation should reuse the existing nodes and styling inside a labelled `subgraph`; preserve the heavy solid/partial/dashed status distinctions and explicit textual status. The extension layout and dependency arrows above are provisional and must follow the actual source reconciliation. This planning illustration does not authorise a README edit.
+Preserve the released Programme I Mermaid block, orientation, node shapes, line weights, colours, caption and C1–C8 entries. Add reviewed Programme II material below those entries. A future diagram requires separate review of the dependencies and visual grammar. The [earlier conceptual layout](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f/VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) remains a planning record only.
 
 ## 12. Reproducibility, release integrity and tagging
 
@@ -331,7 +307,7 @@ At each handoff retain the existing concise reporting convention in the single l
 
 The v1.6.2 and pending v1.6.3 observations in §6.2 describe the planning snapshot. See §5 for subsequent milestones and [NEXT.md](NEXT.md) for current status.
 
-The first programme is to be completed and released at its actual accepted v1.x.y version. Only then does the v1.2.5 extension programme open, culminating in an actual accepted v2.x.y release. The final exact tags are deliberately unspecified.
+The first stable release is v1.8.0. Programme II is in development at v2.0.0. The eventual stable v2.x.y tag follows the accepted package version.
 
 ## 14. Adoption and maintenance
 
@@ -339,7 +315,7 @@ The maintainer retains authority over this policy, scientific scope, accepted st
 
 This policy preserves the general template's requirements for separate version identities, historical evidence classification, fixed-commit validation, provenance, reproducibility, immutable releases and explicit authorisation. Project-specific adaptations are the existing direct-on-main workflow, manuscript-defined major-version families, actual-version release tags, lightweight handoffs and proof-driven scientific stages. The proposal is intentionally not a duplicated administrative gate framework.
 
-Outstanding verification for the relevant release stage: complete the historical ledger from recoverable evidence; independently enumerate actual tags; reconcile the original v1.1.6 manuscript member with the reproducibility archive; verify v1.2.5 immutable source digests and manifest at intake; confirm the detailed Programme II gap classification and dependencies. None is asserted complete by this document. The v1.1.6 equivalence and v1.2.5 intake matters must be resolved for their respective release/source-conformity claims, without interrupting unrelated current proof development.
+The tag check in §8 and the intake reconciliation in §4 complete the source identification for the two programmes. Preserve the qualifications on historical evidence in §5. The independent claim reviews, detailed gap classification and dependencies remain open under §9.
 
 **Governing rule:** A release is an evidenced and accepted state of the project, not merely a version number. The mathematical work determines the actual release version; the version policy preserves its provenance.
 
@@ -349,4 +325,4 @@ Outstanding verification for the relevant release stage: complete the historical
 
 - General `VERSION_POLICY.md` template, 12 November 2026 (maintainer's library; 14 sections).
 - [Existing Lean version policy](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/b6909be0a4cce96167825c8a14b958cf6b9a2fca/VERSION_POLICY.md), [handoff](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/b6909be0a4cce96167825c8a14b958cf6b9a2fca/V1.3-NEXT.md), [historical forecast](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/b6909be0a4cce96167825c8a14b958cf6b9a2fca/PROJECT-FORECAST.md), [certificate map](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/main/certificate-groups.csv), [source recovery](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/main/SOURCE-RECOVERY.md) and [README](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/main/README.md).
-- [Frozen source register](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/main/source), both frozen manuscript archives and [immutable manifest](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/main/IMMUTABLE-MANIFEST-SHA256.txt), inspected during planning on 13 December 2026.
+- [Frozen source register](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source), both frozen manuscript archives and [immutable manifest](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/main/IMMUTABLE-MANIFEST-SHA256.txt), inspected during planning on 13 December 2026.

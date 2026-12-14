@@ -1,3 +1,22 @@
+# Programme II · v2.0.0 development
+
+## Programme II source review
+
+The inheritance point is [Lean v1.8.0](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f), [final build 49239314136](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49239314136). The original closing review follows unchanged. Its earlier proof run and the published source distribution have distinct identities.
+
+**Scope of this check.** The [pinned sources](SOURCE-RECOVERY.md#public-manuscript-intakes) agree with all three manifests. Restoring just the public v1.1.6 bibliography argument in memory gives the original manuscript digest. Both public ZIPs and their 17 members match the [recorded hashes](evidence/programme-ii/sources.json). The corrected [immutable manifest](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/IMMUTABLE-MANIFEST-SHA256.txt) includes the v1.2.5 archive, independent check script and two result files. This verifies file identity. The calculations and their relation to the claims require a separate review.
+
+| Edition | Numbered rows | Source labels | Figures | Tables | Independent claim review |
+|---|---:|---:|---:|---:|---|
+| v1.1.6 | 101 | 146 | 3 | 4 | Pending. Preserve all Programme I certificates within their stated scope. |
+| v1.2.5 | 116 | 164 | 3 | 4 | Pending. No Programme II certificate assigned. |
+
+The [label index](evidence/programme-ii/labels.csv) contains 141 shared labels, five specific to v1.1.6 and 23 specific to v1.2.5. The [equation correspondence](evidence/programme-ii/equations.csv) pairs all 101 original numbered rows. Nine lacked labels. In source order (34), (35), (38), (40), (43), (44), (49), (86) and (89) correspond provisionally to (34), (35), (38), (40), (J3), (J4), (J9), (J12) and (77). The fifteen additional rows are H1–H5 and I1–I10. Source lines identify display openings and label locations separately. For the revised edition the numbers follow source order. These are locators, not evidence of a mathematical implication.
+
+**Questions for the comparison.** Eqs. (38) and (40) need a fresh collision and temperature-order check. App. G allows a time-dependent background. H5 concerns remapping before or after integration, whereas T14 exchanges two integrals. I1 concerns a differential operator, whereas T10 compares solutions on a selected ray. The move to App. J requires a check of the approximations around each formula. Follow the [independent reviews](CONTRACTS.md#independent-claim-reviews-and-comparison) before deciding which claims require a new proof.
+
+---
+
 # Programme I closing audit · v1.8.0 candidate
 
 ## Scientific scope
