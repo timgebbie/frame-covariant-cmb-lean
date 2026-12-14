@@ -1,3 +1,26 @@
+# Conditional enhanced terms and tensor shear at v1.7.1
+
+1. **Source and scope.** The [intake check](scripts/check-intake.py) verified the archived v1.1.6 ZIP and TeX digests, all 146 source labels and 101 equations. T20 follows Tables II and IV (labels at lines 1317 and 2975), §V H (1877), Appendix E (2847) and Appendix G (2949). The count is local to the nine coordinates of the fixed-endpoint observation map. A secondary source has its own transverse displacement and distance weight. Its presence does not add a coordinate.
+2. **Order and background.** Let $F_n$ be the first-order field, $\gamma(0)=x$ and $\gamma'(0)=v$. Subtract the unshifted first-order term from $t F_n(\gamma(t))+t^2(J+C)$, divide by $t^2$ and subtract $J+C$. The [map proof](CMBLean/SkyObservation.lean) gives the limit $DF_n(x)v$ using one derivative. $J$ and $C$ are separate coefficients for second-order emission and collisions. Their generation, angular content and collision ordering are outside this derivative. The homogeneous isotropic background is $B(x_5)$ in zero-based fractional energy coordinates. Its response to a second-order map shift $w$ is $B'(x_5)w_5$. No universal bound on a collision source is inferred.
+3. **Rank separation.** Write $F_i$ for a coordinate derivative of $F_n$ at $x$. The two pairs give $S_n=v_0F_0+v_1F_1+v_6F_6+v_7F_7$. In each intrinsic great-circle coordinate, tight coupling is assumed in the form $a+b\sin t+c\cos t+d\sin(2t)+e\cos(2t)$ near zero. The derivative $b+2d$ has absolute value at most $3M$ when $|b|,|d|\le M$. This restriction is local to the baryon frame. It puts no cutoff on the observed rank $n$. With fixed signed shifts and uniform bounds $R,E,L$ for the radial, energy and longitudinal responses,
+
+$$
+|DF_n(x)v-S_n|\le |v_2|R+3M(|v_3|+|v_4|)+|v_5|E+|v_8|L .
+$$
+
+Consequently $(DF_n(x)v-S_n)/n\to0$. This identifies the only slots capable of carrying a linear rank enhancement under the hypotheses. It neither forces either screen contribution to grow nor prevents cancellation. The physical radial scale and tight-coupling model are inputs.
+
+4. **Tensor boundary.** The [shear proof](CMBLean/SkyShear.lean) combines the projected derivative with both T03 shear identities at rank $m+2$. The factor $m+2$ multiplies the difference between the transverse contraction row and the longitudinal product row. T03 retains the low-rank boundaries. T10 gives equality of arrival traces for each member of a family of common selected rays, hence equality of their first variations. For a conformal connection the symmetric metric identity gives $\langle y,C(e,y)\rangle=\langle g,e\rangle$ for every unit $y$. This excludes distinct diagonal rates, for example the two screen rates of a plus polarisation. The Newtonian shear-free restriction is scalar. There is no tensor amplitude or gravitational-wave propagation calculation here.
+5. **Independent checks.** At the origin, use the field
+$$
+\sin(n(x_0-2x_1))+2x_2+\sin x_3-\sin(2x_3)+\cos x_3+
+\sin x_4+\sin(2x_4)+3x_5+\sin(n(x_6+3x_7))-x_8 .
+$$
+
+For $x_k(t)=tv_k+(k-4)t^2$, the predicted residual is $2v_2-v_3+3v_4+3v_5-v_8$. Across all 512 sign vectors and $n=1,4,16,64,256$, centred differences extrapolated from $10^{-4}/n$ and half that step agreed with the full derivative to within $8\times10^{-12}$ after division by $n$. Replacing $2x_2$ by $nx_2$ gives a unit normalised residual for a pure unit radial shift, illustrating the need for the radial bound. For $\sigma=\operatorname{diag}(1,-1,0)$ and $\operatorname{Re}(x+iy)^n$ on the equator, the projected derivative divided by $n$ is $\sin(2\phi)\sin(n\phi)$. Centred directional differences with step $10^{-5}/n$ agreed within $2.4\times10^{-10}$ for ranks 2 through 32 and 32 angles $\phi=0.173+0.17k$ per rank.
+
+6. **Decision.** [Run 49226090982](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982) at `9889d9b58f0962a631007c0b2dd1080ca86fef00` checked 563 exports including nine new statements. All 554 earlier types and transitive axiom sets agree with v1.7.0. The [printed types](evidence/sky-observation/exported-types.json) and [axioms](evidence/sky-observation/axioms.json) support T20 and C5, and C8 with T03 and T10. This closes 21 groups and eight claims within their contracts. The acceptance commit records evidence, maps and documentation only. It reuses the tested proof sources, audit commands, build scripts and dependency pins under §7 of the [version policy](VERSION_POLICY.md). The Programme I release review remains outstanding.
+
 # Ensemble variance and integrated power under independent remapping at v1.7.0
 
 1. **Source and meaning.** T19 and C7 concern the unnumbered *Power is conserved* passage in §VII of the [frozen manuscript](SOURCE-RECOVERY.md), indexed at line 2419. The one-point ensemble statement is exact. The Fourier statement requires integrable spectra. The fourth-order application uses (89)–(90) in the [equation inventory](numbered-equations.json).

@@ -1,6 +1,6 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.7.0
+# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.7.1
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T19 are certified. T20 remains open. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T20 are certified under their stated hypotheses. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -203,6 +203,8 @@ The [integrated power theorem](CMBLean/SkyIntegratedPower.lean) gives zero integ
 ## T20 — conditional enhanced-term classification
 
 Anchors: Tables II and IV; §V H, Appendix G. Define the finite observation-map arguments as transverse position (2), radial position (1), intrinsic emission direction (2), energy (1), observer transverse velocity (2), and observer longitudinal velocity (1). For a differentiable observation map and its first variations, expand the bilinear retained terms explicitly. Under an isotropic/homogeneous background, bounded radial derivative at fixed high angular rank, a stipulated low-rank emission pattern in the baryon frame, and collision sources excluded from this map and tracked separately, show that only transverse displacement and receiver angular aberration differentiate the high-rank sky. The count is over these nine components, not a proof of physical completeness for every radiation process. Tight coupling and radial-scale bounds must remain explicit hypotheses. Tensor shear can feed the general angular operator (T03), but the scalar conformal two-potential connection cannot certify its amplitude. Thus C8 is reuse of general results with a stated scalar/tensor boundary, not a twenty-second group.
+
+**Certified at v1.7.1.** [Nine-coordinate expansion](CMBLean/SkyObservation.lean) and [shear and endpoint reuse](CMBLean/SkyShear.lean). With fixed signed shifts, the residual after removing both screen pairs is uniformly bounded and vanishes on division by observed rank. The local baryon-frame restriction contains frequencies zero through two with uniformly bounded odd amplitudes. Radial, energy and longitudinal responses are uniformly bounded. Second-order emission and collision coefficients are separate inputs. The conformal metric identity excludes unequal directional rates. [Verification](evidence/sky-observation/verification.json)
 
 ## Historical situation at v1.3.24
 

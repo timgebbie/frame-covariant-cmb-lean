@@ -1,0 +1,39 @@
+{
+  "tested_commit": "9889d9b58f0962a631007c0b2dd1080ca86fef00",
+  "actions_run": 49226090982,
+  "run_url": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+  "artifact_id": 16723578185,
+  "artifact_digest": "sha256:e880f187684a8aeb933aed2e66cbc6933296578cc341c4c8372abd905dc5edcc",
+  "exports": 563,
+  "previous_types_preserved": 554,
+  "previous_axiom_reports_changed": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_exports": [
+    "CMBLean.sky_nine_slots",
+    "CMBLean.sky_retained_map",
+    "CMBLean.sky_background_energy",
+    "CMBLean.sky_low_emission_bound",
+    "CMBLean.sky_enhanced_classification",
+    "CMBLean.sky_screen_asymptotic",
+    "CMBLean.sky_shear_operator",
+    "CMBLean.sky_conformal_exclusion",
+    "CMBLean.sky_frame_variation"
+  ],
+  "contract": "T20",
+  "decision": "Certify T20 and C5 at v1.7.1 and C8 in conjunction with T03 and T10 under their stated hypotheses.",
+  "anchors": [
+    "Table II (1317)",
+    "Table IV (2975)",
+    "§V H (1877)",
+    "Appendix E (2847)",
+    "Appendix G (2949)"
+  ],
+  "scope": "The mixed map coefficient has nine signed terms. With fixed shifts, uniform radial, energy and longitudinal bounds and the stated baryon-frame low-frequency restrictions, the residual outside the two screen pairs is bounded uniformly in observed rank. A homogeneous isotropic background factors through energy. Second-order emission and collisions enter separately. General STF shear obeys the same projected derivative identities and common-ray variations agree under intermediate frame changes. Conformal metric compatibility excludes unequal diagonal rates.",
+  "independent_check": "Both frozen hashes, 146 labels and 101 equations verified. Rank-normalised derivative discrepancies below 8e-12 in 2560 map tests and 2.4e-10 in 992 tensor tests. An unbounded radial derivative gives a unit normalised residual for a unit radial shift.",
+  "outstanding": "Programme I release audit, clean reproduction, recovery and maintainer decisions remain. The classification does not derive the scale hypotheses, collision sources or a tensor lensing amplitude.",
+  "frozen_tex_sha256": "84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3"
+}

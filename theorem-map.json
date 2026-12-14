@@ -9429,9 +9429,9 @@
     "explicit_hypotheses": "Real observation chart with signed shifts. Interpreted as a derivative at differentiability points.",
     "definition_restrictions": "Local nine-coordinate chart. The observed rank and intrinsic angular frequency are independent.",
     "normalisation_bridge": "Table IV order, zero-based. Fractional energy at 5. Signed transverse shifts at 0,1 and 6,7. Intrinsic angles in radians.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "Retained map coupling only. No derivation of tight coupling, radial scaling, collision physics or universal completeness."
   },
   {
@@ -9446,9 +9446,9 @@
     "explicit_hypotheses": "First-order field differentiable at the origin of the curve. Map has derivative v. Emission and collision coefficients are separate real inputs.",
     "definition_restrictions": "Local nine-coordinate chart. The observed rank and intrinsic angular frequency are independent.",
     "normalisation_bridge": "Table IV order, zero-based. Fractional energy at 5. Signed transverse shifts at 0,1 and 6,7. Intrinsic angles in radians.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "Retained map coupling only. No derivation of tight coupling, radial scaling, collision physics or universal completeness."
   },
   {
@@ -9463,9 +9463,9 @@
     "explicit_hypotheses": "Homogeneous and isotropic background factors through fractional energy and is differentiable there.",
     "definition_restrictions": "Local nine-coordinate chart. The observed rank and intrinsic angular frequency are independent.",
     "normalisation_bridge": "Table IV order, zero-based. Fractional energy at 5. Signed transverse shifts at 0,1 and 6,7. Intrinsic angles in radians.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "Retained map coupling only. No derivation of tight coupling, radial scaling, collision physics or universal completeness."
   },
   {
@@ -9480,9 +9480,9 @@
     "explicit_hypotheses": "Differentiable field. Baryon-frame great-circle restriction has frequencies at most two locally with bounded sine coefficients.",
     "definition_restrictions": "Local nine-coordinate chart. The observed rank and intrinsic angular frequency are independent.",
     "normalisation_bridge": "Table IV order, zero-based. Fractional energy at 5. Signed transverse shifts at 0,1 and 6,7. Intrinsic angles in radians.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "Retained map coupling only. No derivation of tight coupling, radial scaling, collision physics or universal completeness."
   },
   {
@@ -9497,9 +9497,9 @@
     "explicit_hypotheses": "Fixed signed shifts. Differentiability, uniform radial, energy and longitudinal bounds. Tight coupling in both intrinsic great-circle coordinates with a uniform sine-amplitude bound.",
     "definition_restrictions": "Local nine-coordinate chart. The observed rank and intrinsic angular frequency are independent.",
     "normalisation_bridge": "Table IV order, zero-based. Fractional energy at 5. Signed transverse shifts at 0,1 and 6,7. Intrinsic angles in radians.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "Retained map coupling only. No derivation of tight coupling, radial scaling, collision physics or universal completeness."
   },
   {
@@ -9514,9 +9514,9 @@
     "explicit_hypotheses": "A uniform absolute residual bound above a fixed rank as proved by sky_enhanced_classification.",
     "definition_restrictions": "Local nine-coordinate chart. The observed rank and intrinsic angular frequency are independent.",
     "normalisation_bridge": "Table IV order, zero-based. Fractional energy at 5. Signed transverse shifts at 0,1 and 6,7. Intrinsic angles in radians.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "Retained map coupling only. No derivation of tight coupling, radial scaling, collision physics or universal completeness."
   },
   {
@@ -9531,9 +9531,9 @@
     "explicit_hypotheses": "Oriented three-dimensional real rest space with orthonormal basis, STF shear and rank m+2 STF mode, unit direction.",
     "definition_restrictions": "T03 on a single sky mode. Lower ranks retain their own T03 boundaries.",
     "normalisation_bridge": "The signed screen derivative carries the real rank m+2. No propagation sign inserted.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "No derivation of gravitational-wave dynamics, tensor amplitude or tensor connection from scalar potentials."
   },
   {
@@ -9548,9 +9548,9 @@
     "explicit_hypotheses": "Conformal metric-compatibility identity, two unit test directions with distinct shear diagonals.",
     "definition_restrictions": "Test of the symmetric metric variation only.",
     "normalisation_bridge": "The two equal diagonal terms give twice the same conformal rate.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "No derivation of gravitational-wave dynamics, tensor amplitude or tensor connection from scalar potentials."
   },
   {
@@ -9565,9 +9565,9 @@
     "explicit_hypotheses": "Two solutions per parameter on the same selected ray with fixed physical endpoint data in each comparison. One arrival trace has a derivative.",
     "definition_restrictions": "T10 along a family of prescribed characteristics.",
     "normalisation_bridge": "Common real parameter and scalar trace at arrival.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "",
-    "axiom_report": "",
+    "proof_status": "LEAN BUILD PASS; printed type and transitive axioms inspected",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49226090982",
+    "axiom_report": "evidence/sky-observation/axioms.json",
     "coverage_limits": "No derivation of gravitational-wave dynamics, tensor amplitude or tensor connection from scalar potentials."
   }
 ]
