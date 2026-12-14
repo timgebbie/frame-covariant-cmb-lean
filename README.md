@@ -311,12 +311,12 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 **Physics.** A remapped direction samples the source at a random position. If the position is independent of the source and the first two source moments are spatially constant, averaging over positions leaves both moments unchanged.
 
-$$
+```math
 \begin{aligned}
 \mathbb E[T(B)]&=m_1,\qquad \mathbb E[T(B)^2]=m_2,\\
-\operatorname{Var}[T(B)]&=\operatorname{Var}[T(x)]=m_2-m_1^2 .
+\mathrm{Var}[T(B)]&=\mathrm{Var}[T(x)]=m_2-m_1^2 .
 \end{aligned}
-$$
+```
 
 **Proof.** For each fixed position, the source has integrable square. The common second moment bounds the integral of the squared sample on the product space. Fubini then gives both moments by integrating over the source first. The position law may have atoms. The proof uses neither invertibility nor preservation of area. [One-point theorem](CMBLean/SkyEnsemble.lean)
 
