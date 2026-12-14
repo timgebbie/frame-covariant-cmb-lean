@@ -153,6 +153,7 @@ theorem sky_lens_polar {k : SkyPlane} (hk : skyDot k k = l^2) :
         polarCoord.symm.injOn f).mpr
       refine hj.congr_fun ?_ polarCoord.open_target.measurableSet
       intro p h
+      change skyPolarSlice C P l a p = |(fderivPolarCoordSymm p).det| • f (polarCoord.symm p)
       rw [det_fderivPolarCoordSymm, abs_of_pos (show 0 < p.1 from h.1)]
       exact (he h).symm
     rw [polarCoord.symm.image_source_eq_target, PartialHomeomorph.symm_target] at hf
@@ -175,6 +176,7 @@ theorem sky_correction_polar {k : SkyPlane} (hk : skyDot k k = l^2) :
   change skyWeight * (∫ v, skyLensSlice C P k v) - skyDot k k * skyR P * skyRadial C k = _
   rw [(sky_lens_polar hl hc hb hB hp h3 h5 hk).2, skyRadial, hk, Real.sqrt_sq hl.le]
   unfold skyWeight skyRadialChange
-  field_simp [Real.pi_ne_zero] <;> ring
+  field_simp [Real.pi_ne_zero]
+  ring
 
 end CMBLean
