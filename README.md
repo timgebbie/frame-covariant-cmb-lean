@@ -6,7 +6,7 @@
 >
 > [arXiv:astro-ph/9912072v4](https://arxiv.org/abs/astro-ph/9912072v4) · **Lean v1.8.0 · Released** · [Zenodo DOI](https://doi.org/10.5281/zenodo.25182502)
 >
-> Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f/SOURCE-RECOVERY.md).
+> Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.1.6-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.1.6/TG-FrameCovariantCMBR-v1.1.6-arxiv.zip).
 
 [Resume on main](NEXT.md) · [Physics and proofs](#from-the-physics-to-the-formal-proofs) · [Contracts](CONTRACTS.md) · [Fidelity audit](AUDIT.md) · [Frozen intake](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.1.6) · [Version policy](VERSION_POLICY.md) · [Reproduce](#reproduce)
 
@@ -22,9 +22,11 @@
 
 ## Current situation
 
-**Programme II** is open at v2.0.0. Both frozen sources have been recovered and indexed. The [equation correspondence](evidence/programme-ii/equations.csv) and [label index](evidence/programme-ii/labels.csv) locate the statements. Their physical scope and the applicability of existing Lean proofs remain under review. [NEXT.md](NEXT.md) is the sole live handoff. The [historical handoff](history/HANDOFF.md) preserves earlier design and progress.
+**Programme II** is open at v2.0.0. Both frozen sources have been recovered and indexed. The [v1.1.6 source reading](AUDIT.md#programme-i-manuscript-reading) records the statements to compare with the released proofs. The [equation correspondence](evidence/programme-ii/equations.csv) and [label index](evidence/programme-ii/labels.csv) locate the statements. Their physical scope and the applicability of existing Lean proofs remain under review. [NEXT.md](NEXT.md) is the sole live handoff. The [historical handoff](history/HANDOFF.md) preserves earlier design and progress.
 
 **Programme I** is complete for the [released v1.8.0 source](https://github.com/timgebbie/frame-covariant-cmb-lean/releases/tag/v1.8.0). [Closing audit](AUDIT.md#scientific-scope) · [Reproduction and recovery](#reproduce) · [Eight primary claims](#programme-i--eight-primary-claims). The results and equation numbers below refer to manuscript v1.1.6 unless marked otherwise.
+
+Both citations link to the public arXiv packages in the reproducibility repository. Programme I used `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip` for its original Lean intake. [Source recovery](SOURCE-RECOVERY.md#public-manuscript-intakes) documents the single difference in the TeX, the bibliography filename.
 
 All eight claims and all 21 certificate groups are certified within their [stated hypotheses](CONTRACTS.md). The release retains all 563 theorem statements and their transitive axioms from [v1.7.1](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f269a2a3727dbcf90670141ca06bc1d0455fcccb). It adds checks of the manuscript references, proof maps and historical evidence, and tests a clean build from the restored source archive. No Lean proof, physical assumption or dependency pin has changed.
 
@@ -100,16 +102,16 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-Programme II will compare independent reviews of v1.1.6 and v1.2.5 before extending the proofs. The first review traces the angular operator from the transport equation to the rank couplings in Table I. The second examines the revised manuscript on its own terms. The comparison will identify which proofs apply unchanged, which need new hypotheses or conclusions and which claims require new proofs. [Review sequence and acceptance tests](CONTRACTS.md#programme-ii-requirements)
+The next step is to trace the v1.1.6 statements to their Lean hypotheses and conclusions, starting with the angular operator and the rank couplings in Table I. A separate review will examine v1.2.5 on its own terms. The comparison will identify which proofs apply unchanged, which need new hypotheses or conclusions and which claims require new proofs. [Review sequence and acceptance tests](CONTRACTS.md#programme-ii-requirements)
 
 ### Programme II extensions to the primary claims
 
 **Under review · manuscript v1.2.5.** These candidate questions guide the comparison with Programme I. The two independent claim reviews will determine the final list and the supporting certificate groups.
 
-| Candidate | Physical question | Prior results to examine | Revised source |
+| Candidate | Physical question | Prior results to examine | Extension in v1.2.5 |
 |---|---|---|---|
-| C9 · Covariance of collisionless transport | How do the streaming, angular and redshift terms transform under a change of threading for the same photons? | C1, C2 | App. I, Eqs. (I1)–(I10) |
-| C10 · Source-distance dependence of lensing | When does applying a common deflection after source integration change the observed sky? | C3, C4 and the primary remapping in C6 | App. H, Eqs. (H1)–(H5) |
+| C9 · Exact covariance of collisionless transport | How do the streaming, angular and redshift terms transform for the same photons, and what survives at first order in the tilt? | C1, C2 | App. I, Eqs. (I1)–(I10) |
+| C10 · Source-distance bias in lensing | What changes when the last-scattering deflection is applied to sources at different distances? | C3, C4 and the primary remapping in C6 | App. H, Eqs. (H1)–(H5) |
 
 The review also covers the revised Thomson terms, emission and observer maps, tensor qualifications, aligned estimates and the statistical hypotheses of the power and variance calculations. [Proof requirements](CONTRACTS.md#programme-ii-requirements) · [Source evidence](AUDIT.md#programme-ii-source-review)
 

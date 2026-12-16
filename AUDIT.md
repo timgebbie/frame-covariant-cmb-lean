@@ -8,12 +8,32 @@ The inheritance point is [Lean v1.8.0](https://github.com/timgebbie/frame-covari
 
 | Edition | Numbered rows | Source labels | Figures | Tables | Independent claim review |
 |---|---:|---:|---:|---:|---|
-| v1.1.6 | 101 | 146 | 3 | 4 | Pending. Preserve all Programme I certificates within their stated scope. |
+| v1.1.6 | 101 | 146 | 3 | 4 | Source ledger complete. Evidence comparison in progress. |
 | v1.2.5 | 116 | 164 | 3 | 4 | Pending. No Programme II certificate assigned. |
 
 The [label index](evidence/programme-ii/labels.csv) contains 141 shared labels, five specific to v1.1.6 and 23 specific to v1.2.5. The [equation correspondence](evidence/programme-ii/equations.csv) pairs all 101 original numbered rows. Nine lacked labels. In source order (34), (35), (38), (40), (43), (44), (49), (86) and (89) correspond provisionally to (34), (35), (38), (40), (J3), (J4), (J9), (J12) and (77). The fifteen additional rows are H1–H5 and I1–I10. Source lines identify display openings and label locations separately. For the revised edition the numbers follow source order. These are locators, not evidence of a mathematical implication.
 
 **Questions for the comparison.** Eqs. (38) and (40) need a fresh collision and temperature-order check. App. G allows a time-dependent background. H5 concerns remapping before or after integration, whereas T14 exchanges two integrals. I1 concerns a differential operator, whereas T10 compares solutions on a selected ray. The move to App. J requires a check of the approximations around each formula. Follow the [independent reviews](CONTRACTS.md#independent-claim-reviews-and-comparison) before deciding which claims require a new proof.
+
+**Opening build.** [Run 49248611974](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49248611974) passed all five build and inspection stages at `23451e56b874300e8474c6267891e23fe4956ea7`. The evidence archive (artifact 16731979643) has SHA-256 `96784c2bd67fcb171ff7e03a64eedb44cbe60749579e442ae849d0e1b28ac1f5`. The restored ZIP for that exact commit contains 541 files and has SHA-256 `abb93c2182b5dcc5faf566e662dd7b87f304c03bc9bab20023a517457887c983`. Replaying the type and axiom check on the fresh print log reproduced all 563 accepted statements and axiom sets. A later commit has its own source ZIP checksum.
+
+### Programme I manuscript reading
+
+The [v1.1.6 source ledger](evidence/programme-ii/v1.1.6-claims.csv) records 164 local observations from the abstract through App. G. These keys identify individual assertions, definitions, qualifications and contextual passages. They do not expand C1–C8. Each entry separates the manuscript statement from the review qualification. The line numbers refer to the public TeX. Replacing its bibliography argument changes no line number.
+
+The ledger covers all 101 numbered rows and 146 source labels, including the captions of three figures and four tables. A display may contain several numbered rows. Multiple observations may refer to the same source. The equations column identifies local displays, and the labels column gives source labels within the span. A blank field denotes a prose passage, an unlabelled row or a part of a display whose label is elsewhere. Use the line range and named anchor together. App. A entries C0.1–C6.7 are the paper’s convention keys, distinct from the Lean claim identifiers.
+
+**Initial evidence comparisons.** The following checks use the Programme I [printed types](evidence/sky-observation/exported-types.json) and [transitive axioms](evidence/sky-observation/axioms.json). They identify the boundary of the existing proofs. The complete declaration and dependency review remains open.
+
+| Source observations | Existing result | Boundary to test in the comparison |
+|---|---|---|
+| V4-032–037 · (16)–(20) | [brightness_liouville](CMBLean/BrightnessLiouville.lean) derives the integrated redshift factor −4 and positive screened derivative under a microscopic transport law, regularity, domination and vanishing energy boundary terms. | The theorem integrates a supplied collision contribution. It does not derive the Thomson kernel. The statement that linearisation removes one operator in V4-061 needs the restriction to enhanced gravitational terms. |
+| V4-051–060 · Tab. I and transposition | [hierarchy_coefficient_table](CMBLean/HierarchyTable.lean) tests the six projections at target rank m+4. The redshift entries lie between zero and four. The signed limits are for the left-hand side. | At ℓ=4 the raised shear coefficient is +6 on the left. Its leading source coefficient divided by rank tends to −1. V4-058 at rank two needs independent evidence. |
+| V4-068 and V4-076 · (40), (51) | Subtracting the upper coefficient in (16) from 1/2 gives 1/(4ℓ+6). In Einstein–de Sitter, integrating a uniform growth weight over a from 1/2 to 1 and dividing by the integral from a_* to 1 gives 1/[2(1−a_*)] for 0<a_*<1/2. | These are arithmetic checks of the printed approximations. The finite-rank collision law and the growth model retain their own assumptions. |
+| V4-089–090, V4-101, V4-105, V4-159 · source-distance bias | [source_angular_efficiency and distributed_source_swap](CMBLean/LineOfSight.lean) give the efficiency for positive source distance with a continuous force and an exchange of integrals under integrability on the triangle. Fig. 2 already gives both the pointwise ratio and the integrated foreground ratio 2−s/b. | The exchange retains the source-specific kernel. It gives no licence to remap the entire integrated sky at b. Check the potential difference, the contribution from behind the nearer source and an explicit example of noncommutation separately. |
+| V4-022, V4-085, V4-109–114, V4-149–153 · exact covariance | [photon_brightness_boost](CMBLean/BrightnessBoost.lean) gives the fourth power at corresponding directions. [fixed_endpoint_arrival](CMBLean/FixedEndpoint.lean) compares two solutions on the same selected ray with common incoming data and scalar source. | The two solution laws are premises. Equivalence of the differential operators along a common null flow needs a chain-rule argument. Keep that exact statement separate from the tilt expansion, the choice of dipole in (75) and any rank truncation. |
+
+The next pass tests all source observations against declarations and dependencies, including statements left as external inputs. No status in the released claim or group maps has changed.
 
 ---
 
