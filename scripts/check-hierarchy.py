@@ -43,6 +43,10 @@ def ledger(exports):
             "Missing Newtonian pair or source-distance comparison")
     require({f"V4-{i:03}" for i in range(91, 95)} <= reviews.keys(),
             "Missing conformal connection comparison")
+    require({f"V4-{i:03}" for i in range(95, 100)} <= reviews.keys(),
+            "Missing curvature potential comparison")
+    require(all(reviews[k]["status"] == "input" for k in ("V4-095", "V4-096")),
+            "The scalar curvature and potential relations are supplied inputs")
     # The energy-frame and growth assumptions have no evidence under T00–T05 or T16.
     inputs = {"V4-074", "V4-075", "V4-076"}
     require(reviews.keys() <= sources.keys()

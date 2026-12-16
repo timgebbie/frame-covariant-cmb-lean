@@ -1,4 +1,4 @@
-# Programme II · v2.0.5 development
+# Programme II · v2.0.6 development
 
 ## Programme II source review
 
@@ -229,6 +229,36 @@ Coverage is partial. The first variation of the Born source gives the difference
 **Checks.** The [finite tests](scripts/test-connection.py) differentiate the solid harmonic recurrence with respect to a complex null vector. The real and imaginary parts provide trace-free test modes. The three slot variations are evaluated separately before summation. A centred difference checks the raised coefficient with a varying reference amplitude. The 243 cases cover ranks zero through eight. Nine ray tests integrate an affine gradient, including a purely longitudinal control. The [32 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 351. Of 80 observations, 43 have proofs within scope, 29 have partial evidence and eight are inputs. The 192 named declarations reach 351 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.5 build.** [Run 49912279926](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49912279926) at [ed5edfd97bd1c9d0a8b3791f64f63a2a1e69e695](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/ed5edfd97bd1c9d0a8b3791f64f63a2a1e69e695) restored all 553 files from `CMBLean-v2.0.5.zip` (SHA-256 `311feedb53140ec4c0b8a0480e2194133f9fc9b4f8bf673f2b5ce2cb2e09c620`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the connection, normalisation and ray checks passed. Removing V4-094 and its links from a disposable copy caused the ledger check to fail as intended. The finite tests detected eight deliberate errors in the signs, metric scaling and trace correction. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49912279926/artifacts/17053043567) has SHA-256 `43bcae2a0ed7e2a3d22e53e1e539d4ef4d7277ceaa7ff67a6511600241febfce`.
+
+### Curvature potential and equal bending
+
+**V4-095–096 · Eqs. (63)–(64).** Write $H$ for the scalar PSTF Hessian and $R$ for the PSTF intrinsic Ricci tensor. The first-order conformal relation $R=-H\Phi_C$ is an input to [T13](CMBLean/CurvaturePotential.lean). As a check, differentiating the three terms of Eq. (58) in a flat background gives $-\partial_i\partial_j\Phi_C-\delta_{ij}\Delta\Phi_C$ after the Ricci contraction. The isotropic term drops out on projection.
+
+The two scalar relations in Eq. (64) supply $H\Phi_A=E-\pi/2$ and $H\Phi_H=-E-\pi/2$ at the order retained. T13 uses the second relation. The acceleration-gradient identification used along a ray requires its own justification. Adding the two relations gives $H(\Phi_A+\Phi_H)=-\pi$.
+
+**V4-097 · Eqs. (65)–(66).** Given the irrotational Gauss and shear propagation equations, substitute for the shear rate in Eq. (65). The acceleration gradient and the PSTF acceleration square cancel separately. The two expansion terms give $(-1+2/3)\Theta\sigma$. The shear square enters with a plus sign.
+
+$$
+R=E+\tfrac12\pi-\tfrac13\Theta\sigma+\mathrm{PSTF}(\sigma\sigma^{\mathsf T}).
+$$
+
+This reduction is exact under the two input equations. For example, at zero expansion the shear $\mathrm{diag}(1,-1,0)$ still contributes $\mathrm{diag}(1,1,-2)/3$. At zero shear both corrections vanish and $R=E+\pi/2$ for arbitrary anisotropic stress.
+
+**V4-098 · Eq. (67).** Combining the shear-free result with the scalar inputs gives $H(\Phi_C-\Phi_H)=0$. To conclude $\Phi_C=\Phi_H$, the two potentials must lie in a common domain on which $H$ is injective. For either real quadrature of a flat Fourier mode, the symbol is $-(q_iq_j-\delta_{ij}|q|^2/3)$. Its squared norm is $2|q|^4/3$, positive for $q\ne0$. T13 proves injectivity for these modes.
+
+On a flat patch $a+v\cdot x+k|x|^2$ has ordinary Hessian $2kI$ and trace $6k$, although its PSTF Hessian vanishes. Equation (67) alone cannot fix this freedom. In particular the trace-free relation leaves isotropic convergence undetermined. The flat-profile results exhibit kernel elements without imposing boundary conditions.
+
+**V4-099 · Signed contributions.** In the orientation of Eqs. (52) and (62), identifying $\Phi_C$ with $\Phi_H$ gives the angular deflection
+
+$$
+\Delta e_\perp=-\int_0^{\chi_*}\nabla_\perp(\Phi_A-\Phi_H)\,d\chi.
+$$
+
+The two contributions agree when the screen gradients are opposite along the ray. At vanishing anisotropic stress, Eq. (64) implies $H(\Phi_A+\Phi_H)=0$. For a nonzero flat mode this gives $\Phi_H=-\Phi_A$. On a general patch the kernel still needs attention. For example, an affine addition can change a transverse gradient while leaving the Hessian unchanged.
+
+The general statement has partial coverage. [T14](CMBLean/LineOfSight.lean) gives the Born screen force and the ray convention. Its source displacement integrates the change of direction once more and carries a remaining-distance weight. [T15](CMBLean/PointMass.lean) takes the opposite curvature gradient as a hypothesis on the straight ray. For $b>0$ the single force integral is $2GM/b$, the signed total is $-4GM/b$ and the magnitude is $4GM/b$ when $GM\ge0$. The curvature contribution originates in the perturbed free-streaming term reviewed [above](AUDIT.md#spatial-connection-and-bending).
+
+**Checks.** The [rational tests](scripts/test-curvature.py) cover 72 Gauss reductions, 12 kernel profiles, 124 nonzero wavevectors with two stress cases each, the zero mode and nine point-mass cases. For amplitudes $(\Phi_A,\Phi_H)=(3,-3)$ and $(3,1)$, both recover $\Phi_C=\Phi_H$. Only the first doubles the acceleration contribution. The [27 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 378. Of 85 observations, 45 have proofs within scope, 30 have partial evidence and ten are inputs. The 201 named declarations reach 360 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 
