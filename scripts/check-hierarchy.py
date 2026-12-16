@@ -39,6 +39,8 @@ def ledger(exports):
             "Missing hierarchy observation")
     require({f"V4-{i:03}" for i in range(77, 86)} <= reviews.keys(),
             "Missing Table II or frame comparison")
+    require({f"V4-{i:03}" for i in range(86, 91)} <= reviews.keys(),
+            "Missing Newtonian pair or source-distance comparison")
     # The energy-frame and growth assumptions have no evidence under T00–T05 or T16.
     inputs = {"V4-074", "V4-075", "V4-076"}
     require(reviews.keys() <= sources.keys()

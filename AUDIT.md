@@ -1,4 +1,4 @@
-# Programme II · v2.0.3 development
+# Programme II · v2.0.4 development
 
 ## Programme II source review
 
@@ -151,6 +151,49 @@ In [T08](CMBLean/MovingScreen.lean) the original screen projection annihilates $
 **Checks.** The [observation tests](scripts/test-observation.py) examine 2,048 signed variations, violation of the radial and emission bounds, neighbouring Legendre modes, the point-mass profile, the sign of Eq. (52), photon reconstruction and the moving projector. The [links](evidence/programme-ii/v1.1.6-links.csv) add 81 relations to the 214 in the hierarchy review. Across 71 observations, 36 have proofs within their stated scope, 27 have partial evidence and eight record inputs. The 159 named exports reach 322 of 563 through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv). These counts measure evidence coverage. Programme I retains its released scope.
 
 **Verified v2.0.3 build.** [Run 49865618316](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49865618316) at [5638486885a46049dd42b4f38ca0adf8e3cf28cf](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5638486885a46049dd42b4f38ca0adf8e3cf28cf) restored 551 files from `CMBLean-v2.0.3.zip` (SHA-256 `73bae75c8970e534156c7ec5fd03a63adfd52deda76d6b2fcff5451a891b8da3`). The independently assembled archive from the same Git tree gave the same digest. All 563 theorem types and transitive axiom sets agree with the released baseline. The compiled reference digest matches v2.0.2. The ledger, projection and observation checks passed in the restored tree. Removing V4-082 and its links in a disposable copy caused the ledger check to fail as intended. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49865618316/artifacts/17033316418) has SHA-256 `5cf49d81ecf97936c98f8b4595f691273a05f15b04e8d1019e9425308b981497`.
+
+### Newtonian pair and source distance
+
+The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) for V4-086–090 concerns manuscript v1.1.6, lines 1508–1604. Eqs. (53)–(56) have proofs for the scopes below. The two comparisons in Fig. 2 have partial formal coverage.
+
+**V4-086 · Eq. (53).** The Newtonian scalar assumptions give a direction-independent vector $A$. In the [single-mode tests](CMBLean/AccelerationHierarchy.lean) take the multiplication and screened derivative weights $(a,d)=(0,1)$ for the angular source. T03 reduces the longitudinal product. Its subtraction supplies the full lower coefficient $-(\ell-1)$. The upper coefficient combines the direct term and the subtraction,
+
+$$
+(\ell+1)-\frac{(\ell+1)^2}{2\ell+3}
+=\frac{(\ell+1)(\ell+2)}{2\ell+3}.
+$$
+
+[T09](CMBLean/MultipoleRelabelling.lean) sums these tests over the available modes of a finite PSTF sky against an arbitrary target of rank $\ell\ge2$. At rank four the tensor weights are $-3$ and $30/11$. Ordinary Legendre projection gives $-12/7$ and $30/11$ before conversion to the PSTF basis and removal of the aligned upper contraction. The dipole has a separate test. These coefficients describe the angular part alone.
+
+**V4-087–088 · Eqs. (54)–(55).** Write $s$ for the primary source distance and $r$ for the lens distance. At fixed $x$, differentiation of the arguments $(x-(s-r)e,e)$ along a sky curve with tangent $v$ gives $(-(s-r)v,v)$. The [emission chain rule](CMBLean/LineOfSight.lean) therefore gives $-(s-r)X(v)+B(v)$ for the position and intrinsic direction differentials $X,B$. At $r=s$ the intrinsic derivative survives.
+
+With $F=aK_\perp$ continuous, define the signed rotation $\Delta e(x)=-\int_0^x F(r)\,dr$. The primary integral is
+
+$$
+X\left(-\int_0^s(s-r)F(r)\,dr\right)-B(\Delta e(s)).
+$$
+
+The minus sign before $B$ compensates for the sign in the rotation. For $s=1$ and $F(r)=1+r$ the rotation is $-3/2$ and the displacement is $-2/3$. The primary identity assumes fixed differentials. A bound on the intrinsic response requires the emission hypothesis discussed under T20. Linear secondary sources have their own paths.
+
+**V4-089 · Eq. (56).** The compiled proof of `scalar_born_displacement` uses `curvature_potential_on_domain` and `source_displacement`. The former identifies $\Phi_C=\Phi_H$ under the supplied curvature relations and injectivity restriction. With $aK_\perp=\nabla_\perp\Phi_A$ and the combined force continuous on $[0,s]$, the displacement is the negative integral of $(s-r)\nabla_\perp(\Phi_A-\Phi_H)$. Division by $s>0$ gives $W(r;s)=1-r/s$ on the foreground. The potential kernel has an additional factor $1/r$ for $r>0$. Exchanging two integrals under the T14 integrability hypothesis retains the individual source distance in the integrand.
+
+**V4-090 · Fig. 2.** Let $0<s<b=\chi_*$. Compare the kernels on the same foreground interval. For $0\le r<s$ the pointwise ratio is
+
+$$
+\frac{W(r;b)}{W(r;s)}=\frac{s(b-r)}{b(s-r)}.
+$$
+
+At $r=s$ the denominator vanishes. The near source receives no contribution from $s<r<b$. For the inset the two areas on $[0,s]$ are $s/2$ and $s(1-s/(2b))$. Their ratio, inserted over own, is $2-s/b$. It equals the pointwise ratio at $r=s/2$ because each kernel is affine on this interval. The inset compares the areas, without integrating their quotient.
+
+| Source fraction $s/b$ | Area ratio | Ratio with both integrands weighted by $r$ |
+|---|---|---|
+| $1/5$ | $9/5$ | $13/5$ |
+| $1/2$ | $3/2$ | $2$ |
+| $4/5$ | $6/5$ | $7/5$ |
+
+The last column follows from integrating $rW$ on the same interval, giving $3-2s/b$. Even this simple change of radial weighting changes the excess. Fig. 2 alone determines neither a fractional change in angular power nor the sign of an observable correction. T14 supplies the individual kernel. The ratio identities still require separate formal evidence.
+
+**Checks.** The [finite checks](scripts/test-efficiency.py) use exact rational arithmetic for 121 angular projections, 36 emission integrals and 60 pointwise comparisons, including the equal-distance control. The [24 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 319. Of 76 observations, 40 have proofs within scope, 28 have partial evidence and eight are inputs. The 166 named declarations reach 327 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 
