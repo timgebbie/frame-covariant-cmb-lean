@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# The Programme I close and Programme II intake reproduce the 563-export baseline.
+# The Programme I close and Programme II source reviews reproduce the 563-export baseline.
 # The restored archive has no .git directory and takes the normal build path.
-if grep -Eq '^version = "(1\.8\.[0-9]+|2\.0\.0)"' lakefile.toml; then
+if grep -Eq '^version = "(1\.8\.[0-9]+|2\.0\.[01])"' lakefile.toml; then
   if [[ -d .git && "${GITHUB_ACTIONS:-}" == true ]]; then
     exec python3 scripts/check-release.py --rebuild
   fi
@@ -56,3 +56,4 @@ with open("theorem-map.csv") as f:
 run_logged build build_proofs
 run_logged types-and-axioms lake env lean Audit.lean
 run_logged axiom-policy python3 scripts/check-axioms.py
+run_logged dependencies lake env lean scripts/Dependencies.lean
