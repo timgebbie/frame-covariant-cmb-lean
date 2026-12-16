@@ -12,7 +12,8 @@ def read_graph(path):
     # Preserve the order of the Lean output. A dependency in a statement
     # need not be used to construct its proof, and conversely.
     graph = {}
-    for module, name, in_type, in_value in json.loads(path.read_bytes()):
+    # Lean encodes M × Name × Types × Values as [M, [Name, [Types, Values]]].
+    for module, (name, (in_type, in_value)) in json.loads(path.read_bytes()):
         if name in graph:
             raise ValueError(f"Duplicate compiled constant: {name}")
         graph[name] = (module, in_type, in_value)
@@ -34,18 +35,18 @@ def main():
     parser.add_argument("--show", action="store_true", help="print one JSON row per constant")
     args = parser.parse_args()
     path = ROOT / "evidence/compiled-references.json"
+    data = path.read_bytes()
+    print(f"SHA256 {hashlib.sha256(data).hexdigest()}  {path.name}")
+    if args.show:
+        print("::group::Compiled references [module, [constant, [type, value]]]")
+        for row in json.loads(data):
+            print(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
+        print("::endgroup::")
     graph = read_graph(path)
     with (ROOT / "theorem-map.csv").open(encoding="utf-8", newline="") as f:
         exports = {r["theorem_name"]: r["module"] for r in csv.DictReader(f)}
     check_exports(graph, exports)
     print(f"PASS: {len(exports)} exports in {len(graph)} compiled project constants.")
-    print(f"SHA256 {hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}")
-    if args.show:
-        print("::group::Compiled references [module, constant, type, value]")
-        for name, (module, types, values) in graph.items():
-            print(json.dumps([module, name, types, values], ensure_ascii=False,
-                             separators=(",", ":")))
-        print("::endgroup::")
 
 
 if __name__ == "__main__":
