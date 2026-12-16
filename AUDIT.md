@@ -1,4 +1,4 @@
-# Programme II · v2.0.0 development
+# Programme II · v2.0.2 development
 
 ## Programme II source review
 
@@ -33,7 +33,75 @@ The ledger covers all 101 numbered rows and 146 source labels, including the cap
 | V4-089–090, V4-101, V4-105, V4-159 · source-distance bias | [source_angular_efficiency and distributed_source_swap](CMBLean/LineOfSight.lean) give the efficiency for positive source distance with a continuous force and an exchange of integrals under integrability on the triangle. Fig. 2 already gives both the pointwise ratio and the integrated foreground ratio 2−s/b. | The exchange retains the source-specific kernel. It gives no licence to remap the entire integrated sky at b. Check the potential difference, the contribution from behind the nearer source and an explicit example of noncommutation separately. |
 | V4-022, V4-085, V4-109–114, V4-149–153 · exact covariance | [photon_brightness_boost](CMBLean/BrightnessBoost.lean) gives the fourth power at corresponding directions. [fixed_endpoint_arrival](CMBLean/FixedEndpoint.lean) compares two solutions on the same selected ray with common incoming data and scalar source. | The two solution laws are premises. Equivalence of the differential operators along a common null flow needs a chain-rule argument. Keep that exact statement separate from the tilt expansion, the choice of dipole in (75) and any rank truncation. |
 
-The next pass tests all source observations against declarations and dependencies, including statements left as external inputs. No status in the released claim or group maps has changed.
+### Hierarchy evidence for v1.1.6
+
+The [evidence ledger](evidence/programme-ii/v1.1.6-evidence.csv) covers V4-013, V4-019–020, V4-027–076 and V4-115–123. Read each key beside the [source reading](evidence/programme-ii/v1.1.6-claims.csv). The 62 judgements concern the narrow statements in the scope column. Of these, 33 have a proved result within that scope, 21 have partial evidence and eight record inputs. A historical attribution, an extra implication in the prose or a physical interpretation may remain open even where the mathematical result is proved. No Programme I status has changed.
+
+The [214 links](evidence/programme-ii/v1.1.6-links.csv) identify 109 distinct exports. Each link assigns a role in this comparison. A result proves the indicated part, support supplies an ingredient, an input identifies a premise or convention, a boundary treats exceptional ranks or limits and a pilot checks restricted algebra. A link to a group records its use here. It need not coincide with the original export’s equation label. In particular, the original theorem map has no direct `eq:eO-Pi` or `eq:vO` entry. These two labels require the comparisons below. Join on the qualified declaration for the [printed type](evidence/sky-observation/exported-types.json), [transitive axioms](evidence/sky-observation/axioms.json) and [original mapping](theorem-map.csv). V4-074–076 have no declaration link because the matter assumptions and growth substitution are outside the groups reviewed. No v1.2.5 key has been assigned at this stage.
+
+#### From the ray to the sky
+
+**T00, Eqs. (1) and (17)–(20).** The [threading split](CMBLean/PhotonEnergyRate.lean) is a premise on arbitrary slots. The skew part drops out of the null diagonal. The [rest map](CMBLean/PhotonDirectionRate.lean) identifies the lower-index shear and oriented volume form and kills the observer. For an affine ray the energy rate is $-E^2 Z$ and the projected direction rate is $-E P K$, where $Z=\Theta/3+A\cdot e+\sigma(e,e)$. The expansion drops out of the latter. The local statement requires no endpoint selection.
+
+[Brightness transport](CMBLean/BrightnessLiouville.lean) uses a ray at each positive energy through the same event and direction. Write $B$ for the differential of the third moment, $h,v$ for the supplied chart lifts and $C(E)$ for the affine collision derivative. After applying the chain rule and multiplying by $E^2$, the integrated identity is
+
+$$
+B(hu+he-vPK)
+=Z\int_0^\infty E^4\partial_E f\,dE
+ +\int_0^\infty E^2 C(E)\,dE .
+$$
+
+The [finite interval identity](CMBLean/BolometricEnergy.lean) retains $[E^4f]_a^b$. The two endpoint limits, integrable moments, differentiability, measurability and local Lipschitz domination in `BrightnessDomination` give $-4Z\Pi$ and allow differentiation of the brightness. Transposing the angular term gives $+B(vPK)$. The affine source has already been weighted by $E^2$ here. The theorem supplies neither the Thomson model nor its truncation.
+
+**T01–T03, Eqs. (23)–(35).** On the unit sphere a PSTF test annihilates the trace corrections. The symmetric diagonal derivative supplies the input rank $n$. The [finite sum](CMBLean/FiniteAngularSky.lean) permits a constant and a differentiable extension agreeing on the sphere. The [infinite sum](CMBLean/InfiniteAngularSky.lean) requires summability at the centre of the chart ball, locally uniform convergence of the derivative partial sums there and a chart velocity mapping to $PK$. Summability of the radial correction at the evaluation point permits the two sums in (26) to be separated. To project an infinite series one must still justify exchange with the sphere integral, for example by convergence in $L^2$ of the tested sky.
+
+For (31), [the first split](CMBLean/ShearLongitudinal.lean) retains the direction-dependent raised term and gives the two contraction factors. Subtracting its mixed weight from the final one gives $2n/(2n+3)-n/(2n+1)=n(2n-1)/[(2n+3)(2n+1)]$. This recovers the numerical content of (34)–(35) without verifying the stated pairing count. For (32), [one trace subtraction](CMBLean/SingleTrace.lean) requires a PSTF trace. At ranks two and three this holds automatically. For (33), [the product projector](CMBLean/AngularTensor.lean) gives the correction for a symmetric representative of a linear polynomial times a harmonic polynomial. A literal proof of the intermediate trace formula would identify that representative for $O_n$ and evaluate its trace before subtraction.
+
+**T04–T05, Tab. I and Eqs. (16), (21)–(22).** In the oriented three-dimensional rest space take PSTF shear, PSTF inputs and one PSTF test $U$ at the target rank. The [normalised test](CMBLean/SkyModeTest.lean) integrates against the diagonal of $U$ and divides by $\Delta_\ell$. For multiplication weight $a$ and screened derivative weight $d$, the three left columns use $(4,0)$, $(0,-1)$ and $(4,-1)$. Each multiplier below multiplies the specified tensor pairing. The minimum rank refers to the individual test. The [joint table](CMBLean/HierarchyTable.lean) uses $\ell=m+4$.
+
+| Channel | Input $n$ | Minimum $\ell$ | Multiplier | Left slope |
+|---|---:|---:|---|---:|
+| [Acceleration, raised](CMBLean/AccelerationHierarchy.lean) | $\ell-1$ | 2 | $a-d(\ell-1)$ | $1$ |
+| Acceleration, contracted | $\ell+1$ | 0 | $(a+d(\ell+2))(\ell+1)/(2\ell+3)$ | $-1/2$ |
+| [Shear, raised](CMBLean/ShearHierarchy.lean) | $\ell-2$ | 4 | $a-d(\ell-2)$ | $1$ |
+| Shear, double contraction | $\ell+2$ | 0 | $(a+d(\ell+3))(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$ | $-1/4$ |
+| Shear, mixed | $\ell$ | 2 | $(2a+3d)\ell/(2\ell+3)$ | $0$ |
+| [Rotation](CMBLean/RotationHierarchy.lean) | $\ell$ | 2 | $d\ell$ | $-1$ |
+
+**The quadrupole.** In `shear_mixed_hierarchy_row`, $m=0$ means $\ell=2$. The redshift, angular and total multipliers are $16/7$, $-6/7$ and $10/7$. This uses the separate mixed projection. It establishes neither the full quadrupole equation nor the historical claim about $2/7$. At input rank zero the angular derivative vanishes, and the two longitudinal products have only their raised branches. At input rank one longitudinal shear gives ranks three and one with weights $1$ and $2/5$. Transverse shear and rotation retain only the dipole. The [low-rank reductions](evidence/angular-reductions/verification.json) should be used before any rank shift.
+
+**Sign and order.** The raised shear test gives $+(\ell+2)$ on the left and $-(\ell+2)$ on the right. The source slope is $-1$. In table order the six source slopes are $-1,1/2,-1,1/4,0,1$. The redshift bounds are uniform in rank. Passing to temperature uses the positive first-order factor $\pi/\rho_R$ in (15). These are coefficient statements. A bound on the temperature remainder, projection of the spatial streaming terms and the collision calculation in (16) remain separate obligations. The aligned calculation below imposes further restrictions.
+
+**Retained order, Eqs. (36)–(40).** At $\ell=4$ the raised shear factor $6$ contains $4$ from redshift and $2$ from aberration. Both products are lost on linearising about FLRW. Only the rank-enhanced gravitational part can be identified with a single angular derivative. For the velocity terms in (16) the two acceleration tests at $(a,d)=(1,0)$ give $1$ and $(\ell+1)/(2\ell+3)$. The deficit from the $1/2$ used in (40) is $1/(4\ell+6)$, or $1/22$ at rank four. This tests the angular multiplication alone.
+
+The two barred gains in (38) are supplied. If $n_e=\bar n_e(1+\delta_E)$, the density correction multiplies the entire first-order scattering bracket. Its velocity part is the displayed Ostriker–Vishniac term. Using the full density in (38) and adding that part again would count it twice. A comparison must specify the density used, retain or explicitly discard the other modulation terms and separate the order of the brightness conversion from the scattering approximation.
+
+#### Aligned calculation and its limits
+
+**T16, Eqs. (41)–(47) and (77)–(85).** All tensors here are built on one unit axis. The [recurrence](CMBLean/AlignedRecurrence.lean) for $m\ge1$ uses $m^2/(4m^2-1)$ and gives $\Lambda_2=\mu^2-1/3$ at $m=1$. The [Newtonian](CMBLean/AlignedNewtonian.lean) and [CDM](CMBLean/AlignedCDM.lean) projections use target ranks at least two and four respectively. Their upper weights in (46) combine the transposed angular column alone with one or two direction contractions from (7). After division by rank the two weights tend to $1/4$ and $1/16$. The [change of normalisation](CMBLean/AlignedBeta.lean) to $f_\ell=\beta_\ell\tau_\ell$ gives $1/2$ and $1/4$. This calculation supplies no radial convolution or error bound for inserting a leading term into (47).
+
+The [stencil identity](CMBLean/AlignedStencil.lean) retains the term hidden by the ellipsis in (82),
+
+$$
+\frac{c_+-c_-}{2}\big(f_{\ell+n}-2f_\ell+f_{\ell-n}\big).
+$$
+
+The [residual](CMBLean/AlignedResidual.lean) compares the responses to a constant sequence. If $R_N$ and $R_C$ are the shifted coefficient differences and $P_\ell$ is the preserving coefficient, then $\ell^2(R_N-R_C-P_\ell)\to-1/2$. For $f_j=(-1)^j$ the two offsets instead give $(-1)^\ell(-R_N-R_C-P_\ell)$, with magnitude tending to two. At rank four the constant and alternating differences are $-148/5005$ and $-10288/5005$. An estimate on the multipoles therefore has to quantify their variation across both stencils. Equality of observed skies is a separate endpoint question.
+
+**Physical inputs, Eqs. (48)–(51) and (86).** The energy-frame identification needs a matter limit. Given $\sigma=-D'\Delta_0/a$, the measure becomes $-\Delta_0\,dD$. For Einstein–de Sitter with $0<a_*<1/2$ and nonzero total weight, the fraction from $z<1$ is $1/[2(1-a_*)]$. At $a_*=1/10$ it is $5/9$. One half is the limit as $a_*\to0$. This is a statement about the weight alone. In (86) the two positive weights divided by $\sqrt{\ell}$ approach one. Setting the damped source samples to 1 and 2 leaves a leading term of order $\sqrt{\ell}$. A cancellation claim requires a bound on their difference and on the weak-coupling approximation.
+
+#### Compiled proof paths
+
+[Run 49846425102](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49846425102) at [f0a14fc52951133e600b48b2e397a5cb293ec34f](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f0a14fc52951133e600b48b2e397a5cb293ec34f) passed the restored Lean build, comparison of all 563 types and axiom sets, and extraction. The subsequent Python uniqueness check failed. The [Lean output](scripts/Dependencies.lean) was recovered from the grouped log and verified against its SHA-256 `c5d9933e28e26e743b13e0279bc42b738649ae1d130fb782a9ca6ae9134f5926`. Its 1,837 rows name 1,836 constants. The generated helper `CMBLean.accelerationSkyTerm.eq_1` occurs in both AlignedNewtonian and MultipoleRelabelling with identical type and value reference sets. The [reader](scripts/check-references.py) retains both origins. A conflicting set, a repeated entry within one module or a second origin for an export fails the check.
+
+The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) has one row for each of the 563 exports. Each column starts at the indicated field of the compiled declaration. Follow both fields through project definitions and private or generated helpers, stopping each path at its first exported theorem. A blank means no export was reached along that route. The same export can occur in both columns. These are syntactic references, not a minimal list of logical premises. The 109 explicitly linked declarations reach 257 exports including themselves. Reachability does not establish physical applicability.
+
+- The proof of `brightness_liouville` directly uses `brightness_ray_velocities`, `ray_brightness_derivative` and `bolometric_energy_Ioi`. The velocity proof uses the null split and both photon rates. The full chain reaches 16 exports including the starting theorem.
+- The proof of `hierarchy_coefficient_table` uses both acceleration rows, `shear_top_mode_test`, the double and mixed shear rows and the rotation row. Its full chain reaches 157 exports including the starting theorem. The private expansions use `pstf_sky_screen_derivative`, the individual reductions and angular pairing. Rotation uses tangency and the vanishing double contraction. The normalised tests distinguish equal and unequal ranks.
+- The table takes the weights $4$ and $-1$ in its definition. Its compiled chain does not include `brightness_liouville`, the three brightness source splits, the joint T03 statement or either infinite-sky theorem. To apply the results together, identify the chart differential $B\circ v$ with the sky derivative on tangent directions, supply the PSTF shear condition and use the same orientation and angular expansion. The split identities hold for a general linear differential. The single-mode tests alone do not make these identifications. The separate sign proof and the table share `shear_top_mode_test`. The redshift bounds and signed limits are additional results.
+- Both aligned normalisation proofs use `angular_norm_sq_succ` and their respective projected coefficients. Their chains pass through the common-axis recurrence. The aligned shear calculation also uses the screened shear identity. The residual estimate is a statement about the resulting scalar functions.
+
+Run `python3 scripts/check-hierarchy.py` to check the ledgers and graph offline. With fresh [compiled output](scripts/Dependencies.lean), add `--compiled evidence/compiled-references.json` to regenerate the comparison in memory. The [sphere checks](scripts/test-hierarchy.py) integrate real and imaginary parts of powers of $x+iy$ by exact spherical moments. The [aligned checks](scripts/test-aligned.py) integrate Rodrigues polynomials directly. Their 37 and 90 tests respectively are independent finite checks. They confer no new Lean certification.
 
 ---
 

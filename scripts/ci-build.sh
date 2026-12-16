@@ -57,8 +57,7 @@ run_logged build build_proofs
 run_logged types-and-axioms lake env lean Audit.lean
 run_logged axiom-policy python3 scripts/check-axioms.py
 run_logged dependencies lake env lean scripts/Dependencies.lean
-python3 scripts/check-references.py --show
+python3 scripts/check-references.py
+python3 scripts/check-hierarchy.py --compiled evidence/compiled-references.json
 python3 scripts/test-hierarchy.py
-if [[ -f evidence/programme-ii/v1.1.6-dependencies.csv ]]; then
-  python3 scripts/check-hierarchy.py --compiled evidence/compiled-references.json
-fi
+python3 scripts/test-aligned.py

@@ -307,7 +307,7 @@ At each handoff retain the existing concise reporting convention in the single l
 
 The v1.6.2 and pending v1.6.3 observations in §6.2 describe the planning snapshot. See §5 for subsequent milestones and [NEXT.md](NEXT.md) for current status.
 
-The first stable release is v1.8.0. Programme II is in development at v2.0.0. The eventual stable v2.x.y tag follows the accepted package version.
+The first stable release is v1.8.0. Programme II opened at v2.0.0. The current development checkpoint is recorded in [NEXT.md](NEXT.md). The eventual stable v2.x.y tag follows the accepted package version.
 
 ## 14. Adoption and maintenance
 

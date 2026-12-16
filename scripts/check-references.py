@@ -14,9 +14,15 @@ def read_graph(path):
     graph = {}
     # Lean encodes M × Name × Types × Values as [M, [Name, [Types, Values]]].
     for module, (name, (in_type, in_value)) in json.loads(path.read_bytes()):
+        # Two imports can generate the same equation helper. Preserve its
+        # origins and only share the node if both reference sets agree.
         if name in graph:
-            raise ValueError(f"Duplicate compiled constant: {name}")
-        graph[name] = (module, in_type, in_value)
+            modules, types, values = graph[name]
+            if module in modules or set(types) != set(in_type) or set(values) != set(in_value):
+                raise ValueError(f"Repeated or conflicting compiled references: {name}")
+            modules.add(module)
+        else:
+            graph[name] = ({module}, in_type, in_value)
     for name, (_, types, values) in graph.items():
         for ref in types + values:
             if ref not in graph:
@@ -26,8 +32,8 @@ def read_graph(path):
 
 def check_exports(graph, exports):
     for name, module in exports.items():
-        if name not in graph or graph[name][0] != module:
-            raise ValueError(f"Missing or misplaced compiled export: {name}")
+        if name not in graph or graph[name][0] != {module}:
+            raise ValueError(f"Missing, repeated or misplaced compiled export: {name}")
 
 
 def main():

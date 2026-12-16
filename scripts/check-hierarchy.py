@@ -35,9 +35,13 @@ def ledger(exports):
     groups = unique(rows(ROOT / "certificate-groups.csv"), "group")
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
-    require({f"V4-{i:03}" for i in (13, 19, 20, *range(27, 69))} <= reviews.keys(),
+    require({f"V4-{i:03}" for i in (13, 19, 20, *range(27, 77), *range(115, 124))} <= reviews.keys(),
             "Missing hierarchy observation")
-    require(reviews.keys() <= sources.keys() and {r["key"] for r in links} == reviews.keys(),
+    # The energy-frame and growth assumptions have no evidence under T00–T05 or T16.
+    inputs = {"V4-074", "V4-075", "V4-076"}
+    require(reviews.keys() <= sources.keys()
+            and {r["key"] for r in links} == reviews.keys() - inputs
+            and all(reviews[k]["status"] == "input" for k in inputs),
             "Source, evidence and link keys disagree")
     seen, linked, results = set(), set(), set()
     for r in links:
@@ -84,8 +88,8 @@ def table(graph, exports):
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(["declaration", "module", "from_type", "from_value"])
     for name in sorted(exports):
-        module, types, values = graph[name]
-        writer.writerow([name, module] + [
+        _, types, values = graph[name]
+        writer.writerow([name, exports[name]["module"]] + [
             " ".join(sorted(first_exports(graph, exports, refs))) for refs in (types, values)])
     return out.getvalue()
 
