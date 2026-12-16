@@ -102,11 +102,11 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The next step is to trace the v1.1.6 statements to their Lean hypotheses and conclusions, starting with the angular operator and the rank couplings in Table I. A separate review will examine v1.2.5 on its own terms. The comparison will identify which proofs apply unchanged, which need new hypotheses or conclusions and which claims require new proofs. [Review sequence and acceptance tests](CONTRACTS.md#programme-ii-requirements)
+The [next comparison](NEXT.md#future-situation) examines Tab. II of v1.1.6. It separates linear redshift, transverse displacement and the observer boost from terms suppressed by baryon-frame tight coupling or the assumed radial scale. The remaining v1.1.6 evidence will be checked before the [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison).
 
 ### Programme II extensions to the primary claims
 
-**Under review · manuscript v1.2.5.** These candidate questions guide the comparison with Programme I. The two independent claim reviews will determine the final list and the supporting certificate groups.
+**Under review · manuscript v1.2.5.** C9 and C10 are provisional. Once the reconciled claims and their proof contracts are accepted, [Current situation](#current-situation) will list the Programme II claims, including open ones. Each claim will carry its own [proof status](VERSION_POLICY.md#evidence-and-presentation).
 
 | Candidate | Physical question | Prior results to examine | Extension in v1.2.5 |
 |---|---|---|---|

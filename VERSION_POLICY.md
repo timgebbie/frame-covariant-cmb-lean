@@ -250,7 +250,7 @@ The preliminary inspection of the two extracted main LaTeX manuscripts identifie
 
 | Development family | Candidate scope | Acceptance evidence |
 |---|---|---|
-| v2.0.x | Frozen v1.2.5 intake, source reconciliation and gap analysis | Edition-specific inventory, crosswalk, classification and agreed proof contracts. Optional release-candidate suffix only for an actual candidate. |
+| v2.0.x | Frozen v1.2.5 intake, source reconciliation and gap analysis | Edition-specific inventories, crosswalk, classification and agreed proof contracts. On acceptance of the reconciled claims and contracts, apply the [README transition](#11-scientific-documentation-and-visual-structure). Optional release-candidate suffix only for an actual candidate. |
 | v2.1.x | Revised weakly nonlinear hierarchy and Thomson collision/rank ordering (`eq:linear-thomson`, `eq:thomson-high`) | Fidelity to the retained-order hierarchy, explicit collision assumptions and compatibility with C1/C5. No unsolicited polarisation programme. |
 | v2.2.x | Emission and observer maps (App. G); source-distance lensing (App. H, `eq:sd-*`) | Endpoint specifications, lensing efficiency, source-distance ratios/differences and ordering within stated domains; reuse C2–C4. |
 | v2.3.x | Covariant threading equivalence (App. I, `eq:thread-*`) | Affine/normalised transport, Doppler and bolometric factors, commutator and screen/PSTF identities, fixed physical endpoints; reuse C1/C2 and their dependencies. |
@@ -272,14 +272,38 @@ Keep C1–C8 and T00–T20 stable as Programme I identifiers. Additional claims 
 
 ## 11. Scientific documentation and visual structure
 
-The historical version ledger belongs in `VERSION_POLICY.md`, not in the README. The live continuation belongs in `NEXT.md` following the approved migration in §6.1. The README remains primarily a scientific guide from physical questions, equations and assumptions to formal proofs, together with the current proof status and reproducibility instructions. Preserve its current information and visual grammar.
+The README connects physical questions and mathematical statements to their formal proofs. Keep the two programme citations above **Current situation**. The historical ledger remains here and [NEXT.md](NEXT.md) records the live handoff.
 
-The two programme citations precede Current situation. Keep the released eight-claim table there. Use Future situation for proposed work. The section From the physics to the formal proofs stands separately and grows cumulatively.
+### Programme II in the README
 
-- **Part I — Formal certification of the original framework (v1.x.y).** Preserve the C1–C8 physics-to-proofs diagram, certificate mapping and access to the first released source.
-- **Part II — Extensions to the revised framework (v2.x.y).** Add the new or revised scientific questions, mathematical obligations, proof links and coverage status. Distinguish inherited, remapped, strengthened and new results.
+The maintainer approved this sequence on 16 December 2026. During the independent readings, report progress under **Current situation** and keep candidate questions under **Future situation**. C9 and C10 are provisional. Read v1.2.5 independently of those suggestions.
 
-Preserve the released Programme I Mermaid block, orientation, node shapes, line weights, colours, caption and C1–C8 entries. Add reviewed Programme II material below those entries. A future diagram requires separate review of the dependencies and visual grammar. The [earlier conceptual layout](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f/VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) remains a planning record only.
+Acceptance of the reconciled claim inventory and proof contracts in [step 5](CONTRACTS.md#independent-claim-reviews-and-comparison) determines when the claims enter the README. At that point, expected towards the close of v2.0.x, update the four sections together. Include open obligations from the outset.
+
+- **Current situation.** Add **Programme II — Primary claims** immediately below the unchanged Programme I table. Use the same columns and give each claim's status in **Current evidence**.
+- **Future situation.** Retain prospective extensions, unresolved questions and the next objectives. Move accepted claims to the current table and update the navigation links.
+- **From the physics to the formal proofs.** After C8 and before **Verification**, give each accepted new or revised question, mathematical statement, hypotheses, v1.2.5 anchors and contract. Link available Lean declarations and evidence and identify any missing implication. Refer extensions back to the original claim without changing its entry.
+- **Full certificate-group map.** After the complete Programme I table and evidence paragraph, before **Scientific boundary**, add **Programme II · manuscript v1.2.5.** Retain the columns **Group**, **Claims**, **Equations / tables** and **Current status**. Use the revised manuscript anchors and link the edition-specific coverage records. Preserve both editions' mappings under §10.
+
+Identify inherited and remapped results by their existing groups. State any change of hypothesis or conclusion and the proof needed to justify it. Allocate identifiers from C9 or T21 only for distinct primary claims or groups warranted by the reconciliation. A new proof may extend an existing claim.
+
+### Evidence and presentation
+
+Apply the [Programme I conventions](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/d68c4f8ef85cdc075daa518b35484b858efdbd04/README.md#L36-L69) to each accepted claim. Assess each group against its own contract. Repeat the status in words in each claim heading.
+
+| Status | Evidence for the stated edition and domain | Mermaid outline |
+|---|---|---|
+| OPEN | The obligation is agreed. No reviewed result yet establishes a specific part of it. | Dashed grey · `classDef openClaim stroke:#888,stroke-dasharray:4 3` |
+| PARTIAL | A reviewed, compiled result proves part of the statement. Identify the remaining gap. | Thin solid blue · `classDef partial stroke:#2563eb,stroke-width:2px` |
+| CERTIFIED | The group contract holds under its recorded hypotheses. For a claim, all mapped groups together establish the stated conclusion. | Heavy solid green · `classDef certified stroke:#18713c,stroke-width:4px` |
+
+Verified reuse can justify PARTIAL or CERTIFIED at first appearance. At each accepted change of evidence under §7, update the affected tables, entries and any approved diagram together. Neither a shared equation label nor a successful build alone establishes coverage.
+
+### Diagram review
+
+Preserve the [released Programme I diagram and caption](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/v1.8.0/README.md#L99-L122) and C1–C8 entries. The preferred [cumulative layout](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f/VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) retains Programme I intact within a wider diagram. Review the extension separately after reconciliation, towards the close of v2.0.x or the opening of v2.1.x. Arrows connect physical questions. Justify each new connection scientifically and keep formal dependencies in the contracts.
+
+Before integration, compare the GitHub rendering with the release. Preserve the orientation, relative node positions, shapes, internal arrows, colours, line weights and caption. Keep any new legend separate from the original caption. A Mermaid subgraph alone cannot guarantee the arrangement. If the comparison fails, retain the released block and consider a separate representation. The extension requires explicit maintainer approval. Its review does not delay the tables or claim descriptions.
 
 ## 12. Reproducibility, release integrity and tagging
 
