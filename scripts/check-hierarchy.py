@@ -37,6 +37,8 @@ def ledger(exports):
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     require({f"V4-{i:03}" for i in (13, 19, 20, *range(27, 77), *range(115, 124))} <= reviews.keys(),
             "Missing hierarchy observation")
+    require({f"V4-{i:03}" for i in range(77, 86)} <= reviews.keys(),
+            "Missing Table II or frame comparison")
     # The energy-frame and growth assumptions have no evidence under T00–T05 or T16.
     inputs = {"V4-074", "V4-075", "V4-076"}
     require(reviews.keys() <= sources.keys()

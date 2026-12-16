@@ -61,3 +61,4 @@ python3 scripts/check-references.py
 python3 scripts/check-hierarchy.py --compiled evidence/compiled-references.json
 python3 scripts/test-hierarchy.py
 python3 scripts/test-aligned.py
+python3 scripts/test-observation.py

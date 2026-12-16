@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.2 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.3 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,9 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.2 hierarchy review](AUDIT.md#hierarchy-evidence-for-v116) traces the local brightness equation and the six angular projections through T00–T05. The separate mixed-shear theorem gives the rank-two multiplier 10/7. The [T16 comparison](AUDIT.md#aligned-calculation-and-its-limits) distinguishes the coefficient residual from the action of the two stencils. The [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv) cover all 563 exports. Both frozen sources have been recovered and indexed. The [v1.1.6 source reading](AUDIT.md#programme-i-manuscript-reading) records the statements to compare with the released proofs. The [equation correspondence](evidence/programme-ii/equations.csv) and [label index](evidence/programme-ii/labels.csv) locate the statements. Their physical scope and the applicability of existing Lean proofs remain under review. [NEXT.md](NEXT.md) is the sole live handoff. The [historical handoff](history/HANDOFF.md) preserves earlier design and progress.
+**Programme II** opened at v2.0.0. The [v2.0.3 review of Tab. II](AUDIT.md#tab-ii-and-changes-of-frame) identifies the hypotheses under which only transverse displacement and receiver aberration can carry a linear rank enhancement. For the angular part of the boost, the first-order change of ensemble power vanishes when adjacent ranks have zero cross moments. Individual skies can have a nonzero change.
+
+The [v2.0.2 hierarchy review](AUDIT.md#hierarchy-evidence-for-v116) traces the local brightness equation and the six angular projections through T00–T05. The separate mixed-shear theorem gives the rank-two multiplier 10/7. The [T16 comparison](AUDIT.md#aligned-calculation-and-its-limits) distinguishes the coefficient residual from the action of the two stencils. The [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv) cover all 563 exports. Both frozen sources have been recovered and indexed. The [v1.1.6 source reading](AUDIT.md#programme-i-manuscript-reading) records the statements to compare with the released proofs. The [equation correspondence](evidence/programme-ii/equations.csv) and [label index](evidence/programme-ii/labels.csv) locate the statements. Their physical scope and the applicability of existing Lean proofs remain under review. [NEXT.md](NEXT.md) is the sole live handoff. The [historical handoff](history/HANDOFF.md) preserves earlier design and progress.
 
 **Programme I** is complete for the [released v1.8.0 source](https://github.com/timgebbie/frame-covariant-cmb-lean/releases/tag/v1.8.0). [Closing audit](AUDIT.md#scientific-scope) · [Reproduction and recovery](#reproduce) · [Eight primary claims](#programme-i--eight-primary-claims). The results and equation numbers below refer to manuscript v1.1.6 unless marked otherwise.
 
@@ -102,7 +104,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [next comparison](NEXT.md#future-situation) examines Tab. II of v1.1.6. It separates linear redshift, transverse displacement and the observer boost from terms suppressed by baryon-frame tight coupling or the assumed radial scale. The remaining v1.1.6 evidence will be checked before the [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison).
+The [next comparison](NEXT.md#future-situation) follows the Newtonian angular coefficients in Eq. (53) through to the source-distance weight in Eqs. (54)–(56) and Fig. 2 of v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
 
 ### Programme II extensions to the primary claims
 

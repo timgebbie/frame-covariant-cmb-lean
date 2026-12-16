@@ -1,4 +1,4 @@
-# Programme II · v2.0.2 development
+# Programme II · v2.0.3 development
 
 ## Programme II source review
 
@@ -35,9 +35,9 @@ The ledger covers all 101 numbered rows and 146 source labels, including the cap
 
 ### Hierarchy evidence for v1.1.6
 
-The [evidence ledger](evidence/programme-ii/v1.1.6-evidence.csv) covers V4-013, V4-019–020, V4-027–076 and V4-115–123. Read each key beside the [source reading](evidence/programme-ii/v1.1.6-claims.csv). The 62 judgements concern the narrow statements in the scope column. Of these, 33 have a proved result within that scope, 21 have partial evidence and eight record inputs. A historical attribution, an extra implication in the prose or a physical interpretation may remain open even where the mathematical result is proved. No Programme I status has changed.
+The v2.0.2 [evidence ledger](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/c5866c65be7b059d976810dd1d432bb8cf8e9f07/evidence/programme-ii/v1.1.6-evidence.csv) covers V4-013, V4-019–020, V4-027–076 and V4-115–123. Read each key beside the [source reading](evidence/programme-ii/v1.1.6-claims.csv). The 62 judgements concern the narrow statements in the scope column. Of these, 33 have a proved result within that scope, 21 have partial evidence and eight record inputs. A historical attribution, an extra implication in the prose or a physical interpretation may remain open even where the mathematical result is proved. No Programme I status has changed.
 
-The [214 links](evidence/programme-ii/v1.1.6-links.csv) identify 109 distinct exports. Each link assigns a role in this comparison. A result proves the indicated part, support supplies an ingredient, an input identifies a premise or convention, a boundary treats exceptional ranks or limits and a pilot checks restricted algebra. A link to a group records its use here. It need not coincide with the original export’s equation label. In particular, the original theorem map has no direct `eq:eO-Pi` or `eq:vO` entry. These two labels require the comparisons below. Join on the qualified declaration for the [printed type](evidence/sky-observation/exported-types.json), [transitive axioms](evidence/sky-observation/axioms.json) and [original mapping](theorem-map.csv). V4-074–076 have no declaration link because the matter assumptions and growth substitution are outside the groups reviewed. No v1.2.5 key has been assigned at this stage.
+The [214 links](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/c5866c65be7b059d976810dd1d432bb8cf8e9f07/evidence/programme-ii/v1.1.6-links.csv) identify 109 distinct exports. Each link assigns a role in this comparison. A result proves the indicated part, support supplies an ingredient, an input identifies a premise or convention, a boundary treats exceptional ranks or limits and a pilot checks restricted algebra. A link to a group records its use here. It need not coincide with the original export’s equation label. In particular, the original theorem map has no direct `eq:eO-Pi` or `eq:vO` entry. These two labels require the comparisons below. Join on the qualified declaration for the [printed type](evidence/sky-observation/exported-types.json), [transitive axioms](evidence/sky-observation/axioms.json) and [original mapping](theorem-map.csv). V4-074–076 have no declaration link because the matter assumptions and growth substitution are outside the groups reviewed. No v1.2.5 key has been assigned at this stage.
 
 #### From the ray to the sky
 
@@ -104,6 +104,51 @@ The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) has one ro
 - Both aligned normalisation proofs use `angular_norm_sq_succ` and their respective projected coefficients. Their chains pass through the common-axis recurrence. The aligned shear calculation also uses the screened shear identity. The residual estimate is a statement about the resulting scalar functions.
 
 Run `python3 scripts/check-hierarchy.py` to check the ledgers and graph offline. With fresh [compiled output](scripts/Dependencies.lean), add `--compiled evidence/compiled-references.json` to regenerate the comparison in memory. The [sphere checks](scripts/test-hierarchy.py) integrate real and imaginary parts of powers of $x+iy$ by exact spherical moments. The [aligned checks](scripts/test-aligned.py) integrate Rodrigues polynomials directly. Their 37 and 90 tests respectively are independent finite checks. They confer no new Lean certification.
+
+### Tab. II and changes of frame
+
+The [nine observations](evidence/programme-ii/v1.1.6-evidence.csv) V4-077–085 cover manuscript v1.1.6, lines 1291–1507. Read Tab. II alongside Sec. V H and Tab. IV in App. G. The latter counts the arguments of the map. Several effects can act on the same argument. A further source has its own displacement and distance weight.
+
+**V4-077–080 · Which derivatives can carry the rank?** In T00, $E'=-E^2 Z$ with $Z=\Theta/3+A\cdot e+\sigma(e,e)$. The energy integral gives $-4Z\Pi$. T04 bounds the redshift coefficients. Neither calculation fixes the amplitude of a moving lens. There the transverse derivative acts on the potential, whereas a displacement samples the gradient of the anisotropy. The local collision term is supplied. Its density modulation needs a scattering model.
+
+For fixed signed shifts $v$ and first-order field $F_n$, [T20](CMBLean/SkyObservation.lean) isolates $DF_n(x)v$ after subtracting intrinsic second-order emission and the collision source. The nine coordinates in Lean start at zero.
+
+| Coordinates | Physical argument | Rank dependence at fixed shift |
+|---|---|---|
+| 0, 1 | Transverse emission position | Can sample a high-rank gradient |
+| 2 | Radial position | Uniform derivative bound $R$ assumed |
+| 3, 4 | Intrinsic baryon-frame direction | With local frequencies 0, 1, 2 and odd amplitudes bounded by $M$, each derivative is at most $3M$ in magnitude |
+| 5 | Fractional energy | Bound $E_b$ assumed for the first-order response. The background $B(x_5)$ contributes $B'(x_5)w_5$ for shift $w$ |
+| 6, 7 | Transverse receiver velocity | Can differentiate the observed sky |
+| 8 | Longitudinal receiver velocity | Uniform modulation bound $L$ assumed |
+
+Let $S_n$ be the sum over 0, 1, 6 and 7. The other five terms obey
+
+$$
+|DF_n(x)v-S_n|\le |v_2|R+3M(|v_3|+|v_4|)+|v_5|E_b+|v_8|L .
+$$
+
+The residual divided by $n$ tends to zero. The two screen pairs can cancel. For example, a radial field $\sin(n x_2)$ or an intrinsic field $\sin(n x_3)$ has derivative $n$ at zero if the corresponding hypothesis is dropped. Tight coupling restricts the local emission pattern even when the observed rank is large. A homogeneous background with explicit time dependence requires a separate variation. The [general shear result](CMBLean/SkyShear.lean) uses the T03 identities without a scalar alignment. It supplies neither a tensor amplitude nor a curl calculation. The scalar curl argument additionally uses the symmetry of a smooth potential's Hessian.
+
+**V4-081 and V4-083 · Fig. 1 and Eq. (52).** For the Newtonian scalar specialisation take $aK_\perp=\nabla_\perp\Phi_A$. Propagation from emission to reception has $\chi:s\to0$ and $dt=-a\,d\chi$. Integrating $-K_\perp\,dt$ thus gives $-\int_0^s\nabla_\perp\Phi_A\,d\chi$. T00 supplies the projected local rate. [T14](CMBLean/LineOfSight.lean) fixes the zero and derivative of the signed integral for a continuous force. Identifying the screen along the ray and supplying the time and distance convention are required. A constant force $F$ gives rotation $-sF$ and displacement $-s^2 F/2$.
+
+For $b>0$ and $\Phi_H=-\Phi_A$, [T15](CMBLean/PointMass.lean) gives the signed sum $-4GM/b$. For $GM>0$ the normalised cumulative profile of either half is $(1+z/\sqrt{b^2+z^2})/2$. Thus half accrues before closest approach and $1/\sqrt{2}$ within $|z|<b$. These fractions follow from the primitive used in the proof. The public integral theorems give the whole-line totals.
+
+**V4-082 · A full sky and an ensemble.** [T09](CMBLean/MultipoleRelabelling.lean) projects the angular variation of a finite PSTF sky onto the adjacent ranks. Consider just this angular term, with generator $(1-\mu^2)\partial_\mu$ along the boost axis. In ordinary Legendre normalisation,
+
+$$
+(1-\mu^2)P_3'(\mu)=\frac{12}{7}(P_2(\mu)-P_4(\mu)).
+$$
+
+For $P_2\pm P_3$ the fractional first variations of the sample quadrupole power are $\pm24/7$ per unit tilt. Averaging the two skies with equal weight gives zero. For a fixed boost, vanishing adjacent-rank cross moments suffice for the first-order ensemble cancellation wherever the moment expansion is valid. The selection rule alone gives no such cancellation for each realisation. Doppler modulation and the reference temperature enter separately.
+
+**V4-084–085 · Physical receivers and intermediate threadings.** T06 reconstructs the same null momentum in either frame. T07 gives the fourth power of the Doppler factor for brightness. With $d=v\cdot e$ and $\rho$ the derivative of the reference-temperature ratio, T09 gives the corresponding-label variation $-d-d\tau+\rho(1+\tau)$. At the order of Eqs. (73)–(74) the retained shift $-d$ contributes only to the dipole. Undoing the direction change adds $v_\perp\cdot\partial_e\tau$. A change of physical receiver can therefore affect a measured sky even when the intermediate threading has no effect.
+
+In [T08](CMBLean/MovingScreen.lean) the original screen projection annihilates $u$ and $e$. Differentiating the observer projector on the FLRW ray contributes $-EH Pv$ before division by $-E$. This gives the positive expansion term in $P(\nabla_u v+\nabla_e v+Hv)$. The independent kinematic route assumes the acceleration, shear and rotation variations. The compiled path for the moving screen uses the differentiated projector. Differentiating only the direction label omits the projector term.
+
+[T10](CMBLean/FixedEndpoint.lean) takes two solutions on a common selected ray with the same physical endpoints, emission and scalar source. The arrival equality follows by integrating each supplied law. The [receiver hierarchy](CMBLean/ReceiverHierarchy.lean) uses the local brightness equation in a receiver chart and a finite sky expansion. To infer equivalence of the transport operators one must still transform the streaming and energy derivatives, the screen and the parameter along the flow. Two traces $2+3t$ and $2+3t+t(t-4)$ coincide at both ends of $[0,4]$ but have different derivatives. They illustrate why the common law matters and do not satisfy T10 with the same source.
+
+**Checks.** The [observation tests](scripts/test-observation.py) examine 2,048 signed variations, violation of the radial and emission bounds, neighbouring Legendre modes, the point-mass profile, the sign of Eq. (52), photon reconstruction and the moving projector. The [links](evidence/programme-ii/v1.1.6-links.csv) add 81 relations to the 214 in the hierarchy review. Across 71 observations, 36 have proofs within their stated scope, 27 have partial evidence and eight record inputs. The 159 named exports reach 322 of 563 through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv). These counts measure evidence coverage. Programme I retains its released scope.
 
 ---
 
