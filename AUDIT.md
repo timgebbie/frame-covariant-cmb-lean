@@ -195,6 +195,8 @@ The last column follows from integrating $rW$ on the same interval, giving $3-2s
 
 **Checks.** The [finite checks](scripts/test-efficiency.py) use exact rational arithmetic for 121 angular projections, 36 emission integrals and 60 pointwise comparisons, including the equal-distance control. The [24 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 319. Of 76 observations, 40 have proofs within scope, 28 have partial evidence and eight are inputs. The 166 named declarations reach 327 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
+**Verified v2.0.4 build.** [Run 49908123334](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49908123334) at [25457109a6e1b6fc6b422c17f3f6a347171232d4](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/25457109a6e1b6fc6b422c17f3f6a347171232d4) restored all 552 files from `CMBLean-v2.0.4.zip` (SHA-256 `98b9cff62a03e126cae7f785e829ff0dc1f836d90a0c5db4c42730cb6a46690a`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled dependency table, the previous tests and all three sets of source-distance checks passed. In a disposable copy, removing V4-090 and its links caused the ledger check to fail as intended. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49908123334/artifacts/17051461955) has SHA-256 `5c1cb62f881874e2329308f11d0bbbeca8665217fff32b9d4c9dc009e2b29b98`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
