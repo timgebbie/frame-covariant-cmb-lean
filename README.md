@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.4 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.5 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,9 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.4 review](AUDIT.md#newtonian-pair-and-source-distance) follows the Newtonian angular coefficients in Eq. (53) to the distance weight in Eqs. (54)–(56). For a source halfway to last scattering, the recombination kernel increases the foreground area in Fig. 2 by 50%. The effect on angular power depends on the source and lens distributions.
+**Programme II** opened at v2.0.0. The [v2.0.5 review](AUDIT.md#spatial-connection-and-bending) traces Eqs. (57)–(62) through the spatial connection. The ambient angular derivative has unit coefficient. Its longitudinal part cancels against the change of normalisation in Eq. (70). The screen gradient contributes positively to the curvature deflection in the orientation of Eq. (52). The link between the local force and the integrated ray has partial formal coverage.
+
+The [v2.0.4 review](AUDIT.md#newtonian-pair-and-source-distance) follows the Newtonian angular coefficients in Eq. (53) to the distance weight in Eqs. (54)–(56). For a source halfway to last scattering, the recombination kernel increases the foreground area in Fig. 2 by 50%. The effect on angular power depends on the source and lens distributions.
 
 The [v2.0.3 review of Tab. II](AUDIT.md#tab-ii-and-changes-of-frame) identifies the hypotheses under which only transverse displacement and receiver aberration can carry a linear rank enhancement. For the angular part of the boost, the first-order change of ensemble power vanishes when adjacent ranks have zero cross moments. Individual skies can have a nonzero change.
 
@@ -106,7 +108,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [next comparison](NEXT.md#future-situation) examines the spatial connection, the cancellation of the longitudinal term and the curvature contribution to bending in Eqs. (57)–(62) of v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
+The [next comparison](NEXT.md#future-situation) examines the curvature potential, the kernel of the trace-free Hessian and the conditions for equal bending contributions in Eqs. (63)–(67) of v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
 
 ### Programme II extensions to the primary claims
 

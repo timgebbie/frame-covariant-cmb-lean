@@ -1,4 +1,4 @@
-# Programme II · v2.0.4 development
+# Programme II · v2.0.5 development
 
 ## Programme II source review
 
@@ -196,6 +196,37 @@ The last column follows from integrating $rW$ on the same interval, giving $3-2s
 **Checks.** The [finite checks](scripts/test-efficiency.py) use exact rational arithmetic for 121 angular projections, 36 emission integrals and 60 pointwise comparisons, including the equal-distance control. The [24 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 319. Of 76 observations, 40 have proofs within scope, 28 have partial evidence and eight are inputs. The 166 named declarations reach 327 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.4 build.** [Run 49908123334](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49908123334) at [25457109a6e1b6fc6b422c17f3f6a347171232d4](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/25457109a6e1b6fc6b422c17f3f6a347171232d4) restored all 552 files from `CMBLean-v2.0.4.zip` (SHA-256 `98b9cff62a03e126cae7f785e829ff0dc1f836d90a0c5db4c42730cb6a46690a`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled dependency table, the previous tests and all three sets of source-distance checks passed. In a disposable copy, removing V4-090 and its links caused the ledger check to fail as intended. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49908123334/artifacts/17051461955) has SHA-256 `5c1cb62f881874e2329308f11d0bbbeca8665217fff32b9d4c9dc009e2b29b98`.
+
+### Spatial connection and bending
+
+**V4-091–092 · Eqs. (57)–(59).** In [T11](CMBLean/ConformalConnection.lean) the two spatial derivatives use a common component derivative in a local triad. Subtraction therefore leaves one positive connection difference on each upper index. The metric transpose acts on the corresponding test slot. For $g=D\Phi_C$, torsion symmetry and first-order conformal metric compatibility give
+
+$$
+C(e,y)=e(g\cdot y)+(g\cdot e)y-g(e\cdot y).
+$$
+
+For unit $e$ this gives $C(e)^*e=g$. Symmetry makes the contracted slot contributions equal. The estimate of order $\ell\epsilon^2$ also uses first-order geometry and first-order anisotropy. The connection term enters through free streaming.
+
+**V4-093 · Eqs. (60)–(61).** The middle term in $C(e,y)$ cancels the part of the last term proportional to the original angular polynomial. The trace correction from the last term remains. For $\ell\ge 2$ the two remaining contractions carry weights $\ell^2/(2\ell-1)$ and $\ell(\ell-1)/(2\ell-1)$. Applying Euler's identity to the derivative of degree $\ell-1$ gives fractions $\ell/(2\ell-1)$ and $(\ell-1)/(2\ell-1)$ of the same ambient derivative. At rank two these fractions are $2/3$ and $1/3$. The dipole has only the first contribution. The scalar derivative vanishes.
+
+The sum has unit coefficient. Writing $P_\ell$ for the homogeneous rank mode and $g_\perp=g-e(e\cdot g)$, its decomposition is
+
+$$
+g\cdot\partial_e P_\ell
+=g_\perp\cdot\partial_e P_\ell+\ell(g\cdot e)P_\ell.
+$$
+
+**Cross-check with Eq. (70).** The second term survives the cancellation in Eq. (60). In [T12](CMBLean/ConformalNormalisation.lean) the upper angular basis scales by $\exp(-\ell\Phi_C)$ and the lower coefficient by $\exp(+\ell\Phi_C)$. Raising all indices introduces $\exp(-2\ell\Phi_C)$. Differentiating the resulting raised coefficient and returning to the reference triad contributes $-\ell(\tau+e\cdot g)P_\ell$, where $\tau$ is the temporal rate of the potential. The symmetric metric-compatible temporal action supplies $+\ell\tau P_\ell$. The longitudinal spatial term supplies the balance. The derivative of the reference mode and the screen derivative remain. The screen result at first order scales the potential and gradient together with the reference mode held fixed.
+
+**V4-094 · Eq. (62).** Moving the curvature term from free streaming to the source gives $-g_{C\perp}$ in the force. With the orientation of Eq. (52), [T14](CMBLean/LineOfSight.lean) defines the angular deflection by the negative integral of the force from zero. The curvature contribution is therefore
+
+$$
+\Delta e_{\perp,\mathrm{sections}}=+\int_0^{\chi_*}g_{C\perp}\,d\chi.
+$$
+
+Coverage is partial. The first variation of the Born source gives the difference of the two screen gradients. The ray theorems give the zero initial value and the negative rate for continuous force. Applying them together requires identifying that force along the same oriented Born ray. This argument leaves $\Phi_C$ independent of $\Phi_H$ and imposes no equality of the two contributions.
+
+**Checks.** The [finite tests](scripts/test-connection.py) differentiate the solid harmonic recurrence with respect to a complex null vector. The real and imaginary parts provide trace-free test modes. The three slot variations are evaluated separately before summation. A centred difference checks the raised coefficient with a varying reference amplitude. The 243 cases cover ranks zero through eight. Nine ray tests integrate an affine gradient, including a purely longitudinal control. The [32 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 351. Of 80 observations, 43 have proofs within scope, 29 have partial evidence and eight are inputs. The 192 named declarations reach 351 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 

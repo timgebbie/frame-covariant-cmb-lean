@@ -63,3 +63,4 @@ python3 scripts/test-hierarchy.py
 python3 scripts/test-aligned.py
 python3 scripts/test-observation.py
 python3 scripts/test-efficiency.py
+python3 scripts/test-connection.py
