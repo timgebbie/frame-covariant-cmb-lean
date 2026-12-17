@@ -53,6 +53,8 @@ def ledger(exports):
             "Missing nine-component or distributed emission comparison")
     require({f"V4-{i:03}" for i in range(106, 109)} <= reviews.keys(),
             "Missing Fig. 3 or CDM shear comparison")
+    require({f"V4-{i:03}" for i in range(109, 115)} <= reviews.keys(),
+            "Missing relabelling or moving-screen comparison")
     # The energy-frame and growth assumptions have no evidence under T00–T05 or T16.
     inputs = {"V4-074", "V4-075", "V4-076"}
     require(reviews.keys() <= sources.keys()

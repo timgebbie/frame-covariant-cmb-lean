@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.9 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [Fig. 3 and CDM shear review](AUDIT.md#fig-3-and-the-cdm-shear-triple) extends the comparison to 94. The inset gives the magnitude of the signed T16 residual. The first plotted rank has a separate dipole check. Eq. (71) has partial coverage. The angular weights in Eq. (72) agree with the mode tests on their common domain. The Lean proofs, manuscripts and primary claim statuses are unchanged.
+**Programme II · Lean v2.0.10 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [angular label and endpoint review](AUDIT.md#angular-labels-and-physical-endpoints) extends the comparison to 100. T06–T10 distinguish the exact boost, the retained multipole shift and physical endpoint agreement. The statistical qualification on receiver power remains explicit. The Lean proofs, manuscripts and primary claim statuses are unchanged.
 
 **Verified v2.0.9 checkpoint.** [Run 49989240972](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49989240972) at [b4956f54e20dc3f3b70e78241fbeba6672af4862](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/b4956f54e20dc3f3b70e78241fbeba6672af4862) restored 557 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all nine test scripts passed, including the [CDM shear and residual checks](scripts/test-cdm.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49989240972/artifacts/17086774312) includes `evidence/CMBLean-v2.0.9.zip` with SHA-256 `4c767195138e1e7eb8d53181eec4db5cd69b6578bcf179695b753f4b4c140c1c`. This handoff records the result without changing any proof, script, pin or evidence table.
 
@@ -27,14 +27,28 @@ python3 scripts/test-curvature.py
 python3 scripts/test-endpoints.py
 python3 scripts/test-distributed.py
 python3 scripts/test-cdm.py
+python3 scripts/test-relabelling.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 ```
 
-Expect 563 exports, 21 groups and 26 claim links, 94 observations with 461 evidence links, 37 exact sphere tests, 90 Legendre projections and 2,048 signed map variations plus the boost, bending and frame checks, 121 angular projections, 36 emission integrals and 60 pointwise kernel comparisons, 243 connection and normalisation checks and nine signed curvature integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes with two stress cases each and nine point-mass checks, 84 endpoint and bulk pairings, 54 scale pairs and 36 fixed receiver comparisons, 216 mixed coefficients, 20 controls without a uniform bound, 75 triangular integrals and four two-plane comparisons, 108 scalar gradients, a rotation control, 30 shear channels and 1,998 signed residuals, eight source files in three manifests, then 101 numbered rows and 146 labels for v1.1.6 and 116 rows and 164 labels for v1.2.5. Choose a fresh extraction path on a second run. [Offline recovery and exact digests](SOURCE-RECOVERY.md#public-manuscript-intakes). Check [Lean pilots](https://github.com/timgebbie/frame-covariant-cmb-lean/actions?query=branch%3Amain) against the printed SHA before citing a build. [Full reproduction](README.md#reproduce) uses the pinned cloud toolchain. Source review can start without Lean or an earlier chat.
+Expected results for the restored source
+
+| Check | Expected result |
+|---|---|
+| Release and evidence | 563 exports, 21 groups, 26 claim links, 100 observations and 509 evidence links |
+| Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
+| Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
+| Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
+| Endpoints and distributed sources | 84 pairings, 54 scale pairs, 36 receiver comparisons, 216 mixed coefficients, 20 controls without a uniform bound, 75 triangular integrals and four two-plane comparisons |
+| CDM shear | 108 scalar gradients, a rotation control, 30 shear channels and 1,998 signed residuals |
+| Relabelling | 40 boost cases, 130 angular projections and 36 moving screens |
+| Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
+
+Choose a fresh extraction path on a second run. [Offline recovery and exact digests](SOURCE-RECOVERY.md#public-manuscript-intakes). Check [Lean pilots](https://github.com/timgebbie/frame-covariant-cmb-lean/actions?query=branch%3Amain) against the printed SHA before citing a build. [Full reproduction](README.md#reproduce) uses the pinned cloud toolchain. Source review can start without Lean or an earlier chat.
 
 ## Future situation
 
-**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-109–114 (lines 2015–2143). Trace Eqs. (73)–(76) through the [multipole relabelling](CONTRACTS.md#t09--multipole-relabelling), [fixed endpoints](CONTRACTS.md#t10--fixed-endpoint-frame-covariance) and [moving screen](CONTRACTS.md#t08--moving-screen-rate-shift). Distinguish the exact pointwise boost from the retained angular variation and compare both with transport on a common selected ray. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
+**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-124–128 (lines 2323–2393). V4-115–123 already have an aligned comparison. Trace Eqs. (87)–(90) through [T14](CONTRACTS.md#t14--line-of-sight-efficiency), [T17](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) and [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder). Check the observer limit, the primary–cubic cross term, the statistical assumptions and the variance normalisation. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
 
 Read v1.2.5 independently, then reconcile both editions with the Lean declarations. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 

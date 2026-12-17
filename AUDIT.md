@@ -1,4 +1,4 @@
-# Programme II · v2.0.9 development
+# Programme II · v2.0.10 development
 
 ## Programme II source review
 
@@ -371,6 +371,35 @@ The central angular multiplier tends to $3/2$. For aligned modes the mixed tenso
 **Checks.** The [exact tests](scripts/test-cdm.py) cover 108 scalar gradient cases, a rotation control, 30 sphere projections and all 1,998 signed residuals from rank 3 through 2,000. The [30 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 461. Of 94 observations, 52 have proofs within scope, 32 have partial evidence and ten are inputs. The 207 named declarations reach 363 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.9 build.** [Run 49989240972](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49989240972) at [b4956f54e20dc3f3b70e78241fbeba6672af4862](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/b4956f54e20dc3f3b70e78241fbeba6672af4862) restored all 557 files from `CMBLean-v2.0.9.zip` (SHA-256 `4c767195138e1e7eb8d53181eec4db5cd69b6578bcf179695b753f4b4c140c1c`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the CDM shear checks passed. In a disposable copy the checker rejected removal of V4-108 and its links. The finite tests detected ten deliberate errors in the projection, coefficients and signs. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49989240972/artifacts/17086774312) has SHA-256 `e3a233ddf12635817a77e4869d17dd2deee6a4eaf0ff50b767e1c96aa25d8882`.
+
+### Angular labels and physical endpoints
+
+**V4-109–110 · Eqs. (73)–(74).** At one event write the tilt as $tw$, let $d=w\cdot e$ and let $\rho$ be the derivative at zero of the ratio of the original reference temperature to the tilted reference temperature. The [T09 variation](CMBLean/MultipoleRelabelling.lean) follows the same photon through the change of direction label. Its common-label derivative is
+
+$$
+\left.\frac{d}{dt}\widehat\tau_t(e)\right|_{t=0}
+=-d-d\tau+\rho(1+\tau).
+$$
+
+Composition absorbs the change of argument. The modulation and reference terms remain in the full derivative. Eq. (73) retains the negative Doppler dipole at the stated order. For the resulting additive law, projection of $-v\cdot e$ shifts the rank-one coefficient by $-v$ and leaves every continuous-sky PSTF test of rank at least two unchanged. This is the scope of Eq. (74).
+
+**V4-111 · Eq. (75).** The direction label has derivative $-P_e w$. Holding the argument fixed therefore adds $+(P_e w)\cdot\partial_e\tau$ to the common-label derivative. For a finite PSTF sky the two input ranks $\ell-1$ and $\ell+1$ carry the respective angular multipliers
+
+$$
+-(\ell-1),\qquad \frac{(\ell+1)(\ell+2)}{2\ell+3},\qquad \ell\ge2.
+$$
+
+At the dipole the quadrupole contraction has multiplier $6/5$ and the additive shift is $-v$. An infinite series requires convergence control. The choice of input dipole matters if unenhanced quadratic terms are kept. In an axial test with direction cosine $\mu$, applying $v(1-\mu^2)\partial_\mu$ to $-v\mu$ gives $-v^2(1-\mu^2)$. Its ordinary Legendre quadrupole is $+2v^2/3$. This isolates the effect of changing the input in the angular term. It is only one part of the full second-order transformation.
+
+**V4-112 · Exact brightness.** The [photon boost](CMBLean/PhotonBoost.lean) gives a positive $D=\gamma(1-v\cdot e)$ independent of the photon energy at a fixed direction. In the [bolometric moment](CMBLean/BrightnessBoost.lean), changing variables to $E'=DE$ supplies three powers of $D$ from the integrand and one from the measure. For the same scalar distribution with integrable moment, $\Pi_C(e_C)=D^4\Pi_N(e)$. With nonnegative temperatures and a common positive bolometric constant this gives $T_C(e_C)=DT_N(e)$. For contrasts the factor is $D$ times the ratio of reference temperatures. The additive Eq. (73) is a truncation of this law.
+
+**V4-113 · Physical endpoints.** The [T10 comparison](CMBLean/FixedEndpoint.lean) assumes a common selected characteristic, including any branch choice, and two solutions with common emission data and scalar source. Each intermediate observer reconstructs the same momentum. Integration along the ray gives equal scalar arrival values. The two predictions then agree in brightness, temperature and all well-defined multipoles in the fixed physical receiver frame. The endpoint velocities need not vanish. The [local hierarchy reduction](CMBLean/ReceiverHierarchy.lean) also uses finite support and its transport hypotheses.
+
+Coverage is partial for the accompanying power claim. The [emission bound](CMBLean/SkyObservation.lean) requires the local baryon-frame restriction and uniform amplitude bounds. Aberration at reception can mix neighbouring high ranks. For a fixed reference and an axial sky with contrast proportional to $P_2\pm P_3$, the angular contribution to the quadrupole slope per unit amplitude is $\pm12/7$. Modulation contributes $\mp3/7$, giving $\pm9/7$. The corresponding fractional quadrupole power slopes are $\pm18/7$. They cancel for equiprobable signs. A general ensemble cancellation requires control of the relevant cross moments. Fixed-endpoint covariance alone does not imply that every realised sky has zero power slope under a change of physical receiver.
+
+**V4-114 · Eq. (76).** On the original FLRW screen, $P$ annihilates both $u$ and $e$. Differentiating the projected tilt and projecting back gives $P\,dv/dt$. The [moving projector](CMBLean/MovingScreen.lean) also varies the observer used to read the direction rate. The background pairing supplies $-EH\,Pv$ in the affine equation. Division by $-E$ gives $+H\,Pv$ in the screen rate. For $E=5$, $H=2/3$ and unit transverse tilt, these contributions are $-10/3$ and $+2/3$ respectively. The projector term enters once in the rate shift. It carries no independent factor of the multipole rank.
+
+**Checks.** The [boost and relabelling tests](scripts/test-relabelling.py) use rational axial boosts, an independent energy integral, 130 Legendre projections and centred differences for the label and projector derivatives. They cover 40 boost cases and 36 moving screens. The [48 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 509. Of 100 observations, 57 have proofs within scope, 33 have partial evidence and ten are inputs. The 212 named declarations reach 363 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 
