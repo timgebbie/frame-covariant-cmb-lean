@@ -1,4 +1,4 @@
-# Programme II · v2.0.7 development
+# Programme II · v2.0.8 development
 
 ## Programme II source review
 
@@ -292,6 +292,44 @@ The redshift integral cited in the manuscript concerns energy. In signature $(-,
 **Checks.** The [rational tests](scripts/test-endpoints.py) cover 84 endpoint and bulk pairings, 54 rank and scale combinations, 36 fixed receiver comparisons and the equal-energy controls. The [41 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 419. Of 89 observations, 49 have proofs within scope, 30 have partial evidence and ten are inputs. The 205 named declarations reach 361 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.7 build.** [Run 49982574020](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49982574020) at [9a797f20a5dc07559d793e5f1c2a0dcb65d79fb9](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/9a797f20a5dc07559d793e5f1c2a0dcb65d79fb9) restored all 555 files from `CMBLean-v2.0.7.zip` (SHA-256 `5f4016651e612a7c352f59b7d422ec71d67ec2c4dfeb623a543274a9b36b13f1`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the bulk and endpoint checks passed. In a disposable copy the checker rejected removal of V4-103 and its links. The finite tests detected ten deliberate errors in the signs, weights, conformal factors and photon labels. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49982574020/artifacts/17083428368) has SHA-256 `510806765500e26981a41783f97b99bb35d760fe7e94e52c512886f2d1547a65`.
+
+### Nine components and distributed emission
+
+**V4-104 · Sec. V H and Tab. IV.** For a differentiable first-order field $F_\ell$ and a path with initial velocity $v$, the mixed term in the map is $DF_\ell(x)[v]$. [T20](CMBLean/SkyObservation.lean) separates the intrinsic second-order emission and collision coefficients before taking this derivative. In the assumed homogeneous and isotropic background model a shift probes only the energy argument. The six emission coordinates and three receiver coordinates have the following roles.
+
+| Lean indices | Variation | Dependence on observed rank |
+|---|---|---|
+| 0, 1 | Transverse emission position | Can probe a fine spatial pattern |
+| 2 | Radial emission position | Derivative bounded by $R$ by hypothesis |
+| 3, 4 | Intrinsic emission direction | Derivative bounded by $3M$ in each local baryon-frame chart |
+| 5 | Fractional photon energy | Derivative bounded by $E$ by hypothesis |
+| 6, 7 | Transverse receiver velocity | Can probe a fine angular pattern through aberration |
+| 8 | Longitudinal receiver velocity | Derivative bounded by $L$ by hypothesis |
+
+Write $S_\ell$ for the sum over indices 0, 1, 6 and 7. With fixed signed shifts, T20 gives
+
+$$
+\left|DF_\ell(x)[v]-S_\ell\right|
+\le R|v_2|+3M(|v_3|+|v_4|)+E|v_5|+L|v_8|.
+$$
+
+For intrinsic emission, the local frequencies are zero, one and two. The derivative at the chart origin is $b+2d$ for the two sine amplitudes. The bound uses $|b|,|d|\le M$ uniformly in observed rank. Even a dipole of the form $\ell\sin t$ has slope $\ell$ at zero if that amplitude bound is removed. A radial field $\sin(\ell\chi)$ gives the same failure without radial control. Under the stated bounds the residual divided by $\ell$ tends to zero. The four screen contributions may cancel. The theorem classifies where linear growth can occur without predicting its amplitude.
+
+**V4-105 · Source distances.** Each linear secondary reuses the two transverse position coordinates with its own source distance $s$. For $0<r\le s\le S$, [T14](CMBLean/LineOfSight.lean) gives the efficiency $W(r;s)=(s-r)/s$ and permits the order of integration to be exchanged when the weighted density is integrable on this triangle. The exchange preserves the source label. It does not replace $s$ by the recombination distance $S$.
+
+To separate the weight from the range of integration, take a unit response and the normalised source density $w(s)=2s/S^2$ on $(0,S]$. The following integrals use the positive geometric weight before the common deflection sign.
+
+| Prescription | Weight integrated over lens distance | Average over sources |
+|---|---|---|
+| Each source at its own distance | $\int_0^s W(r;s)\,dr=s/2$ | $S/3$ |
+| Recombination weight on the same foreground | $\int_0^s W(r;S)\,dr=s-s^2/(2S)$ | $5S/12$ |
+| Recombination weight and full path | $\int_0^S W(r;S)\,dr=S/2$ | $S/2$ |
+
+The second choice increases the average by 25% in this example. The third also admits lenses behind nearer sources and increases the average by 50% relative to the first. Signed responses need not follow that ordering. For one lens at $r=1$ and two sources at 2 and 4 with responses $1$ and $-3/4$, the separate weights give $-1/16$ and the common weight gives $3/16$. These are weighted amplitudes. Inferring a change in angular power would require source and lens statistics, including their correlations.
+
+Coverage of V4-105 is partial. The Lean exports establish the individual efficiency and the integral exchange. The comparison of the three prescriptions above is independent arithmetic. The separate treatment of emission and collisions leaves their physical amplitudes open. This review does not establish the combined covariance of the integrated redshift terms.
+
+**Checks.** The [rational controls](scripts/test-distributed.py) cover 216 mixed coefficients, 20 cases in which a uniform bound is removed, 75 triangular integrals evaluated in both orders and four two-plane comparisons. The [12 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 431. Of 91 observations, 50 have proofs within scope, 31 have partial evidence and ten are inputs. These observations reuse existing declarations. The 205 named declarations reach 361 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 

@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.7 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.8 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,9 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.7 review](AUDIT.md#bulk-and-endpoint-terms) follows Eqs. (68)–(70) from the intrinsic emission term to the distance weight in the bulk. A ray can have zero final rotation and a nonzero displacement at emission. The conformal factors cancel locally, while the direction measured at reception depends on the photon momentum and the physical receiver.
+**Programme II** opened at v2.0.0. The [v2.0.8 review](AUDIT.md#nine-components-and-distributed-emission) traces the nine variations in Sec. V H. Under uniform bounds on the other five responses, only transverse emission position and transverse receiver velocity can carry linear growth with angular rank. Each secondary uses its own source distance. Replacing all distances by the recombination distance changes both the lensing weight and, if the full path is used, the range of foreground lenses.
+
+The [v2.0.7 review](AUDIT.md#bulk-and-endpoint-terms) follows Eqs. (68)–(70) from the intrinsic emission term to the distance weight in the bulk. A ray can have zero final rotation and a nonzero displacement at emission. The conformal factors cancel locally, while the direction measured at reception depends on the photon momentum and the physical receiver.
 
 The [v2.0.6 review](AUDIT.md#curvature-potential-and-equal-bending) separates two consequences of Eqs. (63)–(67). For a nonzero flat mode the shear-free Gauss reduction and the supplied curvature relations identify $\Phi_C=\Phi_H$ even with anisotropic stress. Vanishing stress then gives $\Phi_H=-\Phi_A$ from the two scalar potential relations. The two bending contributions are equal under these conditions.
 
@@ -112,7 +114,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [next comparison](NEXT.md#future-situation) examines which of the nine endpoint variations can grow with angular rank and how distributed emission changes the efficiency in Sec. V H of v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
+The [next comparison](NEXT.md#future-situation) examines Fig. 3 and the CDM shear contributions in Eqs. (71)–(72) of v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
 
 ### Programme II extensions to the primary claims
 
