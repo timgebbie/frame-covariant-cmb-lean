@@ -1,4 +1,4 @@
-# Programme II · v2.0.6 development
+# Programme II · v2.0.7 development
 
 ## Programme II source review
 
@@ -261,6 +261,35 @@ The general statement has partial coverage. [T14](CMBLean/LineOfSight.lean) give
 **Checks.** The [rational tests](scripts/test-curvature.py) cover 72 Gauss reductions, 12 kernel profiles, 124 nonzero wavevectors with two stress cases each, the zero mode and nine point-mass cases. For amplitudes $(\Phi_A,\Phi_H)=(3,-3)$ and $(3,1)$, both recover $\Phi_C=\Phi_H$. Only the first doubles the acceleration contribution. The [27 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 378. Of 85 observations, 45 have proofs within scope, 30 have partial evidence and ten are inputs. The 201 named declarations reach 360 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.6 build.** [Run 49917457352](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49917457352) at [0eb49ce7961fcf7cd0c22aa8da7428b70693eb6b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/0eb49ce7961fcf7cd0c22aa8da7428b70693eb6b) restored all 554 files from `CMBLean-v2.0.6.zip` (SHA-256 `d9ec7c8e875bdf5fea3711b95e41c3ed4ce94674f3587edd84cb755d4ff87e21`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the curvature checks passed. In disposable copies the checker rejected removal of V4-099 and its links and rejected reclassifying either supplied scalar relation as proved. The finite tests detected eight deliberate calculation errors. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49917457352/artifacts/17053379282) has SHA-256 `b8d7f3b0e894587b9e23e2a048a1f7035f470553b4bd6a3494ef49002e2feeaa`.
+
+### Bulk and endpoint terms
+
+**V4-100 · Eq. (68).** Let $s=\chi_*>0$, with the receiver at $r=0$. In [T14](CMBLean/LineOfSight.lean) the accumulated deflection is $\Delta e(r)=-\int_0^r F(t)\,dt$, where $F=aK_\perp$. The angular derivative $G(r)$ is a covector on the common screen. For continuous $F$ and continuously differentiable $G$, differentiating their pairing $G(r)[\Delta e(r)]$ gives
+
+$$
+\int_0^s G(r)[F(r)]\,dr
+=-G(s)[\Delta e(s)]+\int_0^s G'(r)[\Delta e(r)]\,dr .
+$$
+
+The receiver term vanishes because $\Delta e(0)=0$. For the primary emitter write $G(r)=B-(s-r)X$, where $B$ acts on the direction at fixed position and $X$ is the transverse spatial derivative at emission. Then $G(s)=B$ and $G'=X$. For one component with $F=2$, $s=3$ and $B=X=1$, the endpoint is $+6$ and the bulk is $-9$. Their sum agrees with the direct integral of $2(r-2)$. The sign of the endpoint in the identity is negative even though the endpoint value in this example is positive.
+
+The bound on the endpoint requires further information. With the local baryon-frame restriction to frequencies zero through two and odd amplitudes bounded by $M$, [T20](CMBLean/SkyObservation.lean) bounds the directional derivative by $3M$. Uniform control as the observed rank varies requires a common bound.
+
+**V4-101 · Eq. (69).** Each force contribution at $r$ enters the accumulated deflection over the remaining interval $[r,s]$. For a force continuous on the segment, T14 proves
+
+$$
+\int_0^s\Delta e(x)\,dx=-\int_0^s(s-r)F(r)\,dr .
+$$
+
+Lean obtains the identity by differentiating $(s-r)\Delta e(r)$ and using the endpoint values. The triangular integral gives the same weight. Taking $F=\nabla_\perp\Phi_A$ gives Eq. (69). Division by the distance of this source introduces the angular efficiency $(s-r)/s$. For $F(r)=2r-s$ one finds $\Delta e(r)=r(s-r)$. The ray has zero final rotation and displacement $s^3/6$. This identity alone supplies neither a spectral cancellation nor a common efficiency for several source planes.
+
+**V4-102 · Eq. (70).** At either endpoint let $c=\exp(\Phi_C)$. The upper basis and lower coefficients have reciprocal factors $c^{-\ell}$ and $c^\ell$. Raising all coefficient indices contributes $c^{-2\ell}$. The derivative of the raised coefficient cancels the temporal and longitudinal connection actions under the [T12 hypotheses](CMBLean/ConformalNormalisation.lean) described in the [connection review](AUDIT.md#spatial-connection-and-bending). The finite weight of the screen derivative is $c^{-1}$. When the gradient and potential vary together, $\epsilon\exp(-\epsilon\Phi_C)$ has derivative one at zero. The first-order screen action therefore survives. The two local endpoint scales can differ.
+
+**V4-103 · Physical receiver.** For a future null momentum and a prescribed receiver with $E_R=-g(p_R,u_R)>0$, the unit spatial direction is $e_R=p_R/E_R-u_R$. [T10](CMBLean/FixedEndpoint.lean) proves that each intermediate observer reconstructs the same momentum. Given two solutions on the same selected characteristic with common emission data and scalar source, the terminal photon label and scalar arrival value agree. The receiver brightness, temperature and well-defined multipole integrals then agree in the common frame. Existence of the solutions and a common branch at a caustic are inputs.
+
+The redshift integral cited in the manuscript concerns energy. In signature $(-,+,+,+)$, the two momenta $(5,3,\pm4,0)$ both have energy 5 at rest and energy 4 for $u=(5/4,3/4,0,0)$. Each observer distinguishes their directions. Changing the physical receiver invokes the [boost](CMBLean/PhotonBoost.lean). The [moving-screen rate](CMBLean/MovingScreen.lean) is a local first variation and does not establish an all-orders statement about multipole mixing.
+
+**Checks.** The [rational tests](scripts/test-endpoints.py) cover 84 endpoint and bulk pairings, 54 rank and scale combinations, 36 fixed receiver comparisons and the equal-energy controls. The [41 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 419. Of 89 observations, 49 have proofs within scope, 30 have partial evidence and ten are inputs. The 205 named declarations reach 361 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 

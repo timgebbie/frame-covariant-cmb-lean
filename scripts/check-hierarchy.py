@@ -47,6 +47,8 @@ def ledger(exports):
             "Missing curvature potential comparison")
     require(all(reviews[k]["status"] == "input" for k in ("V4-095", "V4-096")),
             "The scalar curvature and potential relations are supplied inputs")
+    require({f"V4-{i:03}" for i in range(100, 104)} <= reviews.keys(),
+            "Missing bulk or endpoint comparison")
     # The energy-frame and growth assumptions have no evidence under T00–T05 or T16.
     inputs = {"V4-074", "V4-075", "V4-076"}
     require(reviews.keys() <= sources.keys()
