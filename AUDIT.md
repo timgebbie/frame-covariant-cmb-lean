@@ -401,6 +401,8 @@ Coverage is partial for the accompanying power claim. The [emission bound](CMBLe
 
 **Checks.** The [boost and relabelling tests](scripts/test-relabelling.py) use rational axial boosts, an independent energy integral, 130 Legendre projections and centred differences for the label and projector derivatives. They cover 40 boost cases and 36 moving screens. The [48 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 509. Of 100 observations, 57 have proofs within scope, 33 have partial evidence and ten are inputs. The 212 named declarations reach 363 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
+**Verified v2.0.10 build.** [Run 49993620878](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49993620878) at [62880c3857706b466f5d974376ca4831453452e3](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/62880c3857706b466f5d974376ca4831453452e3) restored all 558 files from `CMBLean-v2.0.10.zip` (SHA-256 `b1674b50104c5ff777d260893d5d032c944c34f559676285d02d5413fa420a34`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the boost and relabelling checks passed. In a disposable copy the checker rejected removal of V4-114 and its links. The finite tests detected ten deliberate errors in the boost, angular coefficients and projector terms. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49993620878/artifacts/17089137307) has SHA-256 `ab18e9a2853e2a0d1bccd9ff6ff4098cece1bc075188c1ff2a8ff8796a93c269`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
