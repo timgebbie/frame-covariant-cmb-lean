@@ -61,6 +61,10 @@ def ledger(exports):
             "Missing squeezed or ensemble comparison")
     require({f"V4-{i:03}" for i in range(133, 138)} <= reviews.keys(),
             "Missing discussion or provenance comparison")
+    require({f"V4-{i:03}" for i in range(138, 145)} <= reviews.keys(),
+            "Missing convention or trace comparison")
+    require(all(reviews[k]["status"] == "input" for k in ("V4-138", "V4-140")),
+            "The order, metric and scalar conventions are supplied inputs")
     # The energy-frame and growth assumptions, literature comparison and
     # companion provenance have no corresponding Lean declaration.
     inputs = {"V4-074", "V4-075", "V4-076", "V4-134", "V4-137"}

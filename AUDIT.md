@@ -1,4 +1,4 @@
-# Programme II · v2.0.13 development
+# Programme II · v2.0.14 development
 
 ## Programme II source review
 
@@ -513,6 +513,56 @@ The tagged figure scripts produce an [Appendix F comparison](https://github.com/
 **Checks.** The [finite tests](scripts/test-interpretation.py) give five changed modes, 72 comparisons of frame transformations and 17 polynomial projections. The optional companion check compares the pinned manifest and ten selected files without executing external code. The [56 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 665. Of 114 observations, 65 have proofs within scope, 37 have partial evidence and twelve are inputs. The 284 named declarations still reach 441 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.13 build.** [Run 50033037962](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50033037962) at [cbb40261b8d1764253a99025deb61a0235418a05](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/cbb40261b8d1764253a99025deb61a0235418a05) restored all 561 files from `CMBLean-v2.0.13.zip` (SHA-256 `4f6c3c810dc7ace72de57ff299b270c36136c49f3af7d21b28a6d4389758d5e0`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all thirteen test scripts passed. In a disposable copy the checker rejected removal of V4-136 and its links. The finite tests detected all twelve deliberate errors in the spectral, frame and truncation calculations. The separate local companion check rejected individual alterations to the manifest and each of the ten selected files. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50033037962/artifacts/17106670463) has SHA-256 `1132ed6675fc8f02a4c9797480f0de240ca60c3e94110c1a65e592be569dfb99`.
+
+### Conventions and the single trace
+
+**v2.0.14 · V4-138–144.** [App. A and App. B](evidence/programme-ii/v1.1.6-claims.csv) of v1.1.6 occupy lines 2606–2705. App. C starts at line 2706. The C0–C6 labels below refer to rows of Tab. III. The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) records three results proved within scope, two partial results and two inputs.
+
+**V4-138 · C0 and C1.** The distinction between exact equality, almost-FLRW order and a further smallness assumption is part of the manuscript convention. With $g(u,u)=-1$, null $p$ and $E=-g(p,u)>0$, the [direction split](CMBLean/PhotonEnergyRate.lean) gives $e=p/E-u$, $g(e,u)=0$ and $g(e,e)=1$. The projected metric annihilates $u$ and restricts to the positive spatial metric on the rest space. The [tensor pairing](CMBLean/IntrinsicPSTF.lean) uses the corresponding Euclidean inner product in orthonormal components. There is no extra sign from contracting two spatial slots.
+
+**V4-139 · C2.** T00 takes the decomposition of the velocity gradient as a hypothesis. The [spatial projection](CMBLean/PhotonDirectionRate.lean) needs the rest-space identification of the rotation term. The definitions of the Weyl components and the Riemann sign remain supplied conventions. T13 starts from the irrotational Gauss and shear equations. Eliminating the shear rate and acceleration gradient cancels the acceleration square. At zero shear the [PSTF Ricci identity](CMBLean/CurvaturePotential.lean) is exact under these hypotheses,
+
+$$
+{}^{(3)}R_{\langle ab\rangle}=E_{ab}+\tfrac12\pi_{ab}.
+$$
+
+The scalar Hessian relations in C2.5 have a different order. In C2.6 equality of projected gradients leaves a kernel. Even a constant vector on a flat patch has vanishing PSTF gradient. Recovering $A_a=D_a\Phi_A$ requires a choice of domain or boundary data. The [Born calculation](CMBLean/LineOfSight.lean) uses the acceleration relation as an input.
+
+**V4-140–141 · C3 and C4.** For a nonzero flat scalar mode take $k>0$ physical and $Q_{A_\ell}=(-k)^{-\ell}D_{\langle A_\ell\rangle}Q$. Then $X=-A Q$ with spatially constant amplitude $A$ gives $D_aX=+kA Q_a$ and $D_{\langle a}D_{b\rangle}X=-k^2 A Q_{ab}$. The minus sign of the scalar expansion fixes the convention for reporting $A$.
+
+For a real plane mode with unit axis $s$, write $Q_{A_\ell}=(-k)^{-\ell}Q^{(\ell)} O_{A_\ell}(s)$, taking derivatives along $s$. The projected gradient supplies $-k$ on raising. In the divergence the second spatial derivative supplies $-k^2$ and the extra normalisation contributes $(-k)^{-1}$. Contracting the remaining axis gives
+
+$$
+D^aQ_{aA_\ell}=+k\,\frac{\ell+1}{2\ell+1}Q_{A_\ell}.
+$$
+
+The [angular contraction](CMBLean/AngularContractions.lean) proves the rational factor. The flat cosine Hessian provides a spatial check at second derivative order. The 563 exports contain no general all-rank spatial harmonic divergence theorem establishing C4.3–C4.5. Extending the mode calculation to an infinite superposition would also require justification for termwise differentiation.
+
+**V4-142 · C5.** In three dimensions, for a unit direction, the [squared norm](CMBLean/AngularNorm.lean), [sphere integral](CMBLean/AngularNormalization.lean) and [projector trace](CMBLean/ProjectorTrace.lean) give
+
+$$
+\beta_\ell=\frac{\ell!}{(2\ell-1)!!},\qquad
+\Delta_\ell=\frac{4\pi\beta_\ell}{2\ell+1},\qquad
+\operatorname{tr}P_\ell=2\ell+1.
+$$
+
+At rank two, the axial polynomial is $\mu^2-1/3$. Its mean square is $4/45$, equal to $\Delta_2\beta_2/(4\pi)$. The additional $\beta_2$ comes from pairing the test tensor with itself. For any PSTF coefficient the [diagonal pairing](CMBLean/FiniteAngularSky.lean) allows the projection on the direction product to be dropped. These statements concern fixed ranks. Convergence of a sky expansion requires separate hypotheses.
+
+**V4-143 · C6.** At target rank $\ell$ the one- and two-axis contractions have factors $(\ell+1)/(2\ell+1)$ and $(\ell+1)(\ell+2)/[(2\ell+1)(2\ell+3)]$. At $\ell=2$ these are $3/5$ and $12/35$. The [raising identity](CMBLean/AngularRaising.lean) has unit coefficient on the highest tensor. The metric term has coefficient $\ell/(2\ell+1)$ with the projection on the trailing slots. The scalar case has no lower term. The equal fractions in C4.4 and C6.1 enter different operations.
+
+**V4-144 · App. B and C5.9.** Eq. (32) explicitly assumes that the trace $t$ of the symmetric rank-$m$ tensor $T$ is itself trace-free. Read C5.9 with that condition. In the symmetrised insertion of the metric into $t$, the pair traced against itself contributes three. Each of the $2(m-2)$ pairs sharing one traced slot contributes one. Each disjoint pair leaves a trace of $t$ and vanishes. Thus $2m-1$ is a weighted count. There are $1+2(m-2)$ contributing pair positions before weighting.
+
+$$
+\operatorname{tr}\bigl(h\odot t\bigr)
+=\frac{3+2(m-2)}{\binom m2}t,\qquad
+P_m T=T-\frac{m(m-1)}{2(2m-1)}\,h\odot t ,
+$$
+
+where $\odot$ denotes the symmetrised product with unit weight. The [Lean proof](CMBLean/SingleTrace.lean) obtains the same factor by applying the polynomial Laplacian to the squared radius times a harmonic polynomial of degree $m-2$. Its multiplier $4(m-2)+6$ is divided by $m(m-1)$ to convert the Laplacian into a trace.
+
+At ranks two and three the trace condition is automatic. At rank four take $T=h\odot h$. Its trace is $5h/3$ and its double trace is five. A single subtraction gives $T-(6/7)h\odot(5h/3)=-3T/7$, whose trace is $-5h/7$. This rules out an unrestricted reading of C5.9 and leaves Eq. (32) intact.
+
+**Checks.** The [exact rational tests](scripts/test-conventions.py) use 18 photon splits, 27 Gauss components, 60 real mode checks and 121 angular integrals. Direct symmetrisation over metric pairs checks 286 independent component positions of symmetric tensors for insertion ranks two through twelve, plus the rank-four counterexample. The [98 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 763. Of 121 observations, 68 have proofs within scope, 39 have partial evidence and fourteen are inputs. The 335 named declarations reach 452 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 

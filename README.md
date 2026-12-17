@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.13 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.14 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,9 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.13 review](AUDIT.md#interpretation-and-reproducibility) traces the discussion back to the scalar displacement, redistribution of power and fixed physical endpoints. Numerical convergence and a comparison of two independent threading evolutions remain open. The audit also records which companion files could be matched to the cited release.
+**Programme II** opened at v2.0.0. The [v2.0.14 review](AUDIT.md#conventions-and-the-single-trace) compares Tab. III with the Lean definitions and checks the trace count in App. B. The single subtraction in C5.9 requires the trace-free trace specified in Eq. (32). The angular contraction in C6.1 supplies one factor in the spatial divergence of C4.4. The spatial identity at general rank remains open in Lean.
+
+The [v2.0.13 review](AUDIT.md#interpretation-and-reproducibility) traces the discussion back to the scalar displacement, redistribution of power and fixed physical endpoints. Numerical convergence and a comparison of two independent threading evolutions remain open. The audit also records which companion files could be matched to the cited release.
 
 The [v2.0.12 review](AUDIT.md#squeezed-residual-and-ensemble-variance) separates the fixed-radius limit in Eq. (91) from exact conservation of the ensemble variance. The retained power-law bracket vanishes at both $n=2$ and $n=8/3$. Independent sampling may select the same source position for several observed directions. The ray and branch selection remain inputs.
 
@@ -124,7 +126,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [next comparison](NEXT.md#future-situation) covers the conventions in App. A and the trace count in App. B of v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
+The [next comparison](NEXT.md#future-situation) covers the Fourier substitution, kernel and angular average in App. C of v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
 
 ### Programme II extensions to the primary claims
 
