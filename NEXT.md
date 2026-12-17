@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.11 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [remapping review](AUDIT.md#remapping-and-fourth-order-power) brings the comparison to 105. T14 gives the pointwise potential derivative. T17 and T18 distinguish cubic cancellation from the two fourth-order terms in the spectrum. The observer limit and field remainder remain separate. The Lean proofs, manuscripts and primary claim statuses are unchanged.
+**Programme II · Lean v2.0.12 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [squeezed residual and variance review](AUDIT.md#squeezed-residual-and-ensemble-variance) brings the comparison to 109. T18 gives the retained coefficient and the fixed-radius limit under tail control. T19 preserves one-point variance under independent sampling. T10 assumes a selected ray. The Lean proofs, manuscripts and primary claim statuses are unchanged.
 
 **Verified v2.0.11 checkpoint.** [Run 49996949231](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49996949231) at [2bc2f883f6e22329ef40ee75dad8b749aab8df2f](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/2bc2f883f6e22329ef40ee75dad8b749aab8df2f) restored 559 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all eleven test scripts passed, including the [remapping checks](scripts/test-remapping.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49996949231/artifacts/17090640408) includes `evidence/CMBLean-v2.0.11.zip` with SHA-256 `167c45f7f2cd21a46421e6241243a8f4832938fbc9a6872e64f3dade6a9374d3`. This handoff records the result without changing any proof, script, pin or evidence table.
 
@@ -29,6 +29,7 @@ python3 scripts/test-distributed.py
 python3 scripts/test-cdm.py
 python3 scripts/test-relabelling.py
 python3 scripts/test-remapping.py
+python3 scripts/test-squeezed.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 ```
 
@@ -36,7 +37,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 exports, 21 groups, 26 claim links, 105 observations and 549 evidence links |
+| Release and evidence | 563 exports, 21 groups, 26 claim links, 109 observations and 609 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -44,13 +45,14 @@ Expected results for the restored source
 | CDM shear | 108 scalar gradients, a rotation control, 30 shear channels and 1,998 signed residuals |
 | Relabelling | 40 boost cases, 130 angular projections and 36 moving screens |
 | Remapping | 72 potential derivatives, 21 annuli, 2,304 phase tuples, 372 mode comparisons and cubic moment controls |
+| Squeezed spectrum and sampling | 37 slopes, 36 radial cases, 27 maps including 21 non-injective maps and eight geometry controls |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 Choose a fresh extraction path on a second run. [Offline recovery and exact digests](SOURCE-RECOVERY.md#public-manuscript-intakes). Check [Lean pilots](https://github.com/timgebbie/frame-covariant-cmb-lean/actions?query=branch%3Amain) against the printed SHA before citing a build. [Full reproduction](README.md#reproduce) uses the pinned cloud toolchain. Source review can start without Lean or an earlier chat.
 
 ## Future situation
 
-**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-129–132 (lines 2394–2444). Compare Eq. (91) and the power-law check with [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder). Separate the retained coefficients from the limit and its tail hypotheses. Check [T19](CONTRACTS.md#t19--ensemble-variance) for the distinction between one-point variance, integrated spectral change and sampling with multiple images. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
+**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-133–137 (lines 2445–2600). Check the interpretation of the lensing contribution, the discussion of covariance and the open numerical questions. Distinguish internal proof evidence from literature comparisons and the provenance of the companion material. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
 
 Read v1.2.5 independently, then reconcile both editions with the Lean declarations. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 

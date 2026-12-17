@@ -1,4 +1,4 @@
-# Programme II · v2.0.11 development
+# Programme II · v2.0.12 development
 
 ## Programme II source review
 
@@ -442,6 +442,39 @@ The proof assumes homogeneous scalar second moments, integrable spectral moments
 **Checks.** The [independent tests](scripts/test-remapping.py) cover 72 potential derivatives, cubic moment controls and 21 annuli. On a torus, direct multiplication of the three retained field terms for 2,304 phase tuples gives 372 mode comparisons, keeping the square and cross contributions separate. Multiplying both fields by $-2$ or $3$ multiplies each contribution by $16$ or $81$. The annulus test checks the continuum normalisation separately. The [40 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 549. Of 105 observations, 60 have proofs within scope, 35 have partial evidence and ten are inputs. The 239 named declarations reach 396 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.11 build.** [Run 49996949231](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49996949231) at [2bc2f883f6e22329ef40ee75dad8b749aab8df2f](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/2bc2f883f6e22329ef40ee75dad8b749aab8df2f) restored all 559 files from `CMBLean-v2.0.11.zip` (SHA-256 `167c45f7f2cd21a46421e6241243a8f4832938fbc9a6872e64f3dade6a9374d3`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the remapping checks passed. In a disposable copy the checker rejected removal of V4-128 and its links. The finite tests detected all 13 deliberate errors in the potential, moments, radial measure and power calculation. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49996949231/artifacts/17090640408) has SHA-256 `8c45a9a0d55cb4decff65277fc90fb9038114c95412a9647f4c34359f377831e`.
+
+### Squeezed residual and ensemble variance
+
+**v2.0.12 · V4-129–132.** In [Sec. VII](evidence/programme-ii/v1.1.6-claims.csv) of v1.1.6, lines 2394–2444, Eq. (91) describes a local spectral approximation. The one-point variance statement applies to the exact sampled field. The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) records three results proved within scope and partial evidence for the discussion of multiple images.
+
+**V4-129 · Eq. (91).** The [circle mean](CMBLean/CircleMoments.lean) of the retained product has quadratic term $\ell^2 L^2 C_\ell/2$ and zero cubic term. The radial measure supplies another power of $L$. After [cancellation](CMBLean/SkyRetained.lean) against $\ell^2R C_\ell$ the retained expression is
+
+$$
+\frac{1}{2\pi}\int_0^\infty L^5 P(L)\,dL
+\left(C_\ell+\frac{17}{16}\ell C'_\ell+\frac{3}{16}\ell^2 C''_\ell\right),
+\qquad P(L)=C^\psi_L .
+$$
+
+This identity for retained terms is exact. The [plane limit](CMBLean/SkyPlaneLimit.lean) compares it with Eq. (90) for fixed $\ell>0$. Write $J_j(d)=\int_d^\infty |L^5 P_j(L)|\,dL$. For measurable spectra with integrable third and fifth radial moments and $J_j(0)>0$, take $0<d_j<\ell$ tending to zero with $J_j(d_j)=o(d_j^2J_j(0))$. The error is $o(J_j(0))$, including when the bracket vanishes. The temperature spectrum has a continuous extension, is bounded on nonnegative radii, differentiable at positive radii and twice differentiable at $\ell$. The [shifted spectra](CMBLean/SkyLocal.lean) are three times continuously differentiable up to each cut with one third-derivative bound over directions and cuts. The [polar reduction](CMBLean/SkyPolar.lean) applies pointwise to the explicit convolution. Another representing density agrees almost everywhere on the plane, which alone gives no equality on a specified circle.
+
+For a check at $\ell=1$, let $C(r)=r^2$ up to radius three with a smooth bounded continuation. For $0\le L\le2$ the exact angular mean is $L^2/2+7L^4/2+L^6$. With a unit lens spectrum on $[0,d]$, the error multiplied by $2\pi/J(0)$ is $3d^2/4$. Adding a band of height $d^6$ on $[1,2]$ leaves the normalised error above two even as $d$ tends to zero. The outer band carries $63/64$ of the fifth moment. Reducing its height to $d^{10}$ restores the tail condition. A general large-$\ell$ limit or a uniform estimate across sharp features would require further hypotheses.
+
+**V4-130 · Power laws.** For $C_\ell=A\ell^{-n}$ the [retained coefficient](CMBLean/CircleMoments.lean) divided by a nonzero $C_\ell$ is
+
+$$
+1-\frac{17n}{16}+\frac{3n(n+1)}{16}
+=\frac{(n-2)(3n-8)}{16}.
+$$
+
+Both $2$ and $8/3$ annul this coefficient. An independent check sets $t=L/\ell$ and $z=\exp(i\phi)$ and extracts the constant Laurent term of the angular kernel times $(1-tz)^{-n/2}(1-t/z)^{-n/2}$. With $\ell=C_\ell=1$ and $n=8/3$, the coefficient of $t^6$ is $-2/243$. The second zero thus illustrates the order restriction. Substitution at positive radius makes no assertion about integrability of a global power law.
+
+**V4-131 · Ensemble and integrated power.** On the product probability space the [sampling theorem](CMBLean/SkyEnsemble.lean) preserves common mean $m_1$, second moment $m_2$ and variance $m_2-m_1^2$ for an independent measurable position. The field is jointly measurable with integrable square at every position. If integrable spectra represent the two variances at zero separation, their integrals coincide. Separately, the [fourth-order integral](CMBLean/SkyIntegratedPower.lean) vanishes by the radial lens covariance and integrable component second moments in Eq. (90). Neither proof uses Eq. (91).
+
+Take all permutations of $(-1,0,3)$ with equal probabilities. Every site has mean $2/3$, second moment $10/3$ and variance $26/9$. Sending every ray to a single fixed site preserves these ensemble moments but puts all realised power in the zero mode. Selecting the brightest site instead gives the constant value three and zero ensemble variance. This last selection depends on the field.
+
+**V4-132 · Multiple images.** Several directions may sample the same source value. The sampling theorem requires only a forward map, with one value per observed direction. [Fixed-endpoint transport](CMBLean/FixedEndpoint.lean) compares solutions along an already selected characteristic, including a common branch at a caustic. Ray selection and the transport data remain inputs. A singular Jacobian alone does not imply several preimages. The maps $(x,y)\mapsto(x^2,y)$ and $(x,y)\mapsto(x^3,y)$ are both singular at $x=0$, but only the first gives a pair of images for a positive first source coordinate. A translation has unit Jacobian for every displacement, yet the quadratic Taylor approximation to $T(x)=x^3$ at zero misses the entire cubic increment. These examples distinguish invertibility, sampling and truncation error.
+
+**Checks.** The [rational tests](scripts/test-squeezed.py) cover 37 power-law slopes, 36 radial cases, all 27 three-site maps (21 non-injective) and eight geometry controls. The [60 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 609. Of 109 observations, 63 have proofs within scope, 36 have partial evidence and ten are inputs. The 284 named declarations reach 441 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 

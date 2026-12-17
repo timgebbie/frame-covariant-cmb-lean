@@ -70,3 +70,4 @@ python3 scripts/test-distributed.py
 python3 scripts/test-cdm.py
 python3 scripts/test-relabelling.py
 python3 scripts/test-remapping.py
+python3 scripts/test-squeezed.py

@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.11 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.12 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,9 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.11 review](AUDIT.md#remapping-and-fourth-order-power) follows Eqs. (87)–(90) from the angular potential to the fourth-order spectrum. For a rigid translation the primary–cubic cross term cancels the square of the quadratic field. In the general spectrum the two terms redistribute power. The proof distinguishes the independence required for cubic cancellation from the joint assumptions needed at fourth order.
+**Programme II** opened at v2.0.0. The [v2.0.12 review](AUDIT.md#squeezed-residual-and-ensemble-variance) separates the fixed-radius limit in Eq. (91) from exact conservation of the ensemble variance. The retained power-law bracket vanishes at both $n=2$ and $n=8/3$. Independent sampling may select the same source position for several observed directions. The ray and branch selection remain inputs.
+
+The [v2.0.11 review](AUDIT.md#remapping-and-fourth-order-power) follows Eqs. (87)–(90) from the angular potential to the fourth-order spectrum. For a rigid translation the primary–cubic cross term cancels the square of the quadratic field. In the general spectrum the two terms redistribute power. The proof distinguishes the independence required for cubic cancellation from the joint assumptions needed at fourth order.
 
 The [v2.0.10 review](AUDIT.md#angular-labels-and-physical-endpoints) follows Eqs. (73)–(76) from the common direction label to the physical receiver. The exact brightness boost carries four powers of the Doppler factor. The retained common-label law shifts only the dipole. Agreement of the two skies requires common physical endpoints and transport along the same selected ray.
 
@@ -120,7 +122,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [next comparison](NEXT.md#future-situation) examines the squeezed residual in Eq. (91) of v1.1.6, the power-law check, ensemble variance and multiple images. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
+The [next comparison](NEXT.md#future-situation) covers the interpretation at the end of Sec. VII, the discussion and the reproducibility note in v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
 
 ### Programme II extensions to the primary claims
 
