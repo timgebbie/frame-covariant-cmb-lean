@@ -1,4 +1,4 @@
-# Programme II · v2.0.15 development
+# Programme II · v2.0.16 development
 
 ## Programme II source review
 
@@ -616,6 +616,53 @@ The Taylor product gives the same fourth-order term but only $2\ell^2 L^6$ at si
 **Checks.** The [rational tests](scripts/test-appendix-c.py) cover 25 plane substitutions, 625 Cartesian kernels, 900 radius bounds and 96 angular averages. Eight equally spaced directions integrate the angular polynomials of degree at most four exactly. Opposite angles cancel odd terms. The [44 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 807. Of 125 observations, 71 have proofs within scope, 40 have partial evidence and fourteen are inputs. The 335 named declarations reach 452 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.15 build.** [Run 50100296671](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50100296671) at [b43d91ae84bba068e847225f34f8fa35b3ffaf2c](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/b43d91ae84bba068e847225f34f8fa35b3ffaf2c) restored all 563 files from `CMBLean-v2.0.15.zip` (SHA-256 `2350a95bdf87c929e199f98e00da8bcee3698561b03393be8f213d3a657dbb2b`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all fifteen test scripts passed. In a disposable copy the checker rejected removal of V4-148 and its links. The finite tests detected all 13 deliberate errors in the plane substitution, kernel, radius estimate and angular average. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50100296671/artifacts/17138613766) has SHA-256 `de7ee690cc3e1e1a3f34ebc5136ffea2669054a2ae1a61771f20c1750434b637`.
+
+### Threading shift along a ray
+
+**v2.0.16 · V4-149–153.** [App. D of v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), lines 2766–2845, recovers Eq. (76) from the photon split. The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) records four proofs within scope and one partial result. The sign of the Hubble term follows from varying the observer used to project the direction rate.
+
+**V4-149 and V4-150 · Eqs. (D1) and (D2).** For a fixed null momentum $p=E(u+e)$, the [exact boost](CMBLean/PhotonBoost.lean) gives $\tilde E=\gamma E(1-v\cdot e)$. The derivative of $\gamma$ at rest vanishes. Differentiating $\tilde e=p/\tilde E-\tilde u$ therefore gives
+
+$$
+\delta E=-E(v\cdot e),\qquad
+\delta e=-v+(v\cdot e)(u+e).
+$$
+
+The time component gives $g(u,\delta e)=-v\cdot e$, as required by the variation of $g(u,e)=0$. Also $g(e,\delta e)=0$. Projecting into the original rest space then gives $-Pv$, where $P=h-e\otimes e$ is the original screen. The [energy rescaling](CMBLean/BrightnessBoost.lean) in T07 uses the same Doppler factor. The rate comparison requires no bolometric integration.
+
+**V4-151 · Eq. (D3).** T00 proves the [rest components of the direction law](CMBLean/PhotonDirectionRate.lean) for a metric-compatible connection along an affine null geodesic with the specified threading gradient. For a family of observers $U$, write $B(X)=\nabla_X U$, $q=d(1/E)/d\lambda$ and $R=\nabla_p e=q p-B(p)$. The [T08 calculation](CMBLean/MovingScreen.lean) takes $h_U R=-E K$ near the background as a hypothesis for each family. The prime below denotes an affine derivative. The variation $\delta$ differentiates the family parameter.
+
+Since $h_U R=R+g(U,R)U$ and $Pu=0$, the first variation on the original screen is
+
+$$
+P\delta(h_U R)=P\delta R+g(u,R_0)P\delta U.
+$$
+
+The variation of the scalar pairing multiplies $Pu$. The term $\delta q\,Pp$ vanishes because $P$ annihilates both $u$ and $e$. The variation of the energy on the right multiplies $K_0=0$.
+
+**V4-152 · Eq. (D4).** Differentiating $g(u,e)=0$ and using $g(u,\nabla_p u)=0$ gives
+
+$$
+g(u,\nabla_p e)=-g(e,\nabla_p u)
+=-\frac{g(p,\nabla_p u)}{E}
+=\frac{E'}{E}
+=-E\left(\frac{\Theta}{3}+A\cdot e+\sigma_{ab}e^ae^b\right).
+$$
+
+The penultimate equality uses $\nabla_p p=0$. T00 proves the [affine energy rate](CMBLean/PhotonEnergyRate.lean). T08 evaluates the background pairing directly from $q_0=H$ and $B_0(p)=EH e$, whence $R_0=EH u$ and $g(u,R_0)=-EH$. This establishes the coefficient required in Eq. (D5). The [linked declarations](evidence/programme-ii/v1.1.6-links.csv) leave the general identification of the direction contraction with $E'/E$ to the calculation above. Its first variation would multiply an already first-order tilt.
+
+**V4-153 · Eq. (D5).** Compare two families with the same momentum at each parameter value and the same full background gradient. Denote the differences of their first variations of $U$ and $B$ by $v$ and $L$. Both $H\delta p$ and $B_0(\delta p)$ cancel between the families. Thus for $E>0$
+
+$$
+-E P\Delta K=-E P\bigl(L(u)+L(e)\bigr)-EH Pv,\qquad
+P\Delta K=P\left(\frac{dv}{dt}+Hv\right).
+$$
+
+Here $\Delta K$ denotes the difference of the first variations and $dv/dt=L(u)+L(e)$ along the background ray. The independent kinematic reduction uses the acceleration shift $L(u)+Hv$, the symmetric trace-free spatial gradient and the curl. The curl cancels the transposed gradient contribution and the trace is radial. Both routes give the same first-order screen rate.
+
+**Independent checks.** The [rational tests](scripts/test-appendix-d.py) reconstruct one photon in 60 finite boosts and compare 360 pairs of first variations in a parallel frame. They include changes of the common momentum, longitudinal and transverse tilts, gradients with curl, pure expansion and both signs of $H$. For constant transverse tilt the projected change of $R$ alone vanishes. Changing the projector supplies the entire rate shift. Holding it fixed misses the term in all 72 cases with $H Pv\ne 0$.
+
+The comparison now covers 130 of 164 observations. Of these, 75 are proved within scope, 41 are partial and 14 are inputs. The 835 links name 335 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 452 of the 563 exports including those roots.
 
 ---
 
