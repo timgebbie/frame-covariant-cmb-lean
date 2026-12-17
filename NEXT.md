@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.14 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [conventions and trace review](AUDIT.md#conventions-and-the-single-trace) brings the comparison to 121. C5.9 in Tab. III inherits the trace condition from Eq. (32). The spatial divergence in C4.4 needs a separate all-rank proof. The Lean proofs, manuscripts and primary claim statuses are unchanged.
+**Programme II · Lean v2.0.15 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [App. C review](AUDIT.md#fourier-substitution-and-angular-average) brings the comparison to 125. T18 gives the Fourier substitution, exact kernel and retained angular average. The geometric bound in Eq. (C3) is checked separately from the Taylor estimate for the composed spectrum. The Lean proofs, manuscripts and primary claim statuses are unchanged.
 
 **Verified v2.0.14 checkpoint.** [Run 50036051814](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50036051814) at [74023dcd7711a9d6cf582b6f8f5db27155b6fcdf](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/74023dcd7711a9d6cf582b6f8f5db27155b6fcdf) restored 562 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all fourteen test scripts passed, including the [convention and trace checks](scripts/test-conventions.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50036051814/artifacts/17106982709) includes `evidence/CMBLean-v2.0.14.zip` with SHA-256 `46b8ab8f0b6c437ffb6ba4062b79c90bcf9337d78e602432b27585ab48ac8a0d`. This handoff records the result without changing any proof, script, pin or evidence table.
 
@@ -32,6 +32,7 @@ python3 scripts/test-remapping.py
 python3 scripts/test-squeezed.py
 python3 scripts/test-interpretation.py
 python3 scripts/test-conventions.py
+python3 scripts/test-appendix-c.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 ```
 
@@ -39,7 +40,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 exports, 21 groups, 26 claim links, 121 observations and 763 evidence links |
+| Release and evidence | 563 exports, 21 groups, 26 claim links, 125 observations and 807 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -50,6 +51,7 @@ Expected results for the restored source
 | Squeezed spectrum and sampling | 37 slopes, 36 radial cases, 27 maps including 21 non-injective maps and eight geometry controls |
 | Interpretation | Five changed modes, 72 frame comparisons and 17 truncation checks |
 | Conventions | 18 photon splits, 27 Gauss components, 60 real mode checks, 121 angular integrals, 286 trace components and a nonzero double-trace control |
+| App. C | 25 plane substitutions, 625 vector kernels, 900 radius bounds and 96 circle averages |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -58,7 +60,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-145–148 (lines 2706–2765). Check Eqs. (C1)–(C4) in App. C against [T18](CONTRACTS.md#t18--quartic-kernel-and-remainder). Separate the plane measure, kernel, shift of the spectral argument and retained angular average. Reconcile the local coefficients with the hypotheses of the integrated limit in V4-129. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
+**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-149–153 (lines 2766–2845). Check Eqs. (D1)–(D5) in App. D against T06–T08. Follow the energy and direction of the same photon through both projections. Separate the exact change of observer from the linear rate comparison and account for the sign of the Hubble term. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
 
 Read v1.2.5 independently, then reconcile both editions with the Lean declarations. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 

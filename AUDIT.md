@@ -1,4 +1,4 @@
-# Programme II · v2.0.14 development
+# Programme II · v2.0.15 development
 
 ## Programme II source review
 
@@ -565,6 +565,55 @@ At ranks two and three the trace condition is automatic. At rank four take $T=h\
 **Checks.** The [exact rational tests](scripts/test-conventions.py) use 18 photon splits, 27 Gauss components, 60 real mode checks and 121 angular integrals. Direct symmetrisation over metric pairs checks 286 independent component positions of symmetric tensors for insertion ranks two through twelve, plus the rank-four counterexample. The [98 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 763. Of 121 observations, 68 have proofs within scope, 39 have partial evidence and fourteen are inputs. The 335 named declarations reach 452 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.14 build.** [Run 50036051814](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50036051814) at [74023dcd7711a9d6cf582b6f8f5db27155b6fcdf](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/74023dcd7711a9d6cf582b6f8f5db27155b6fcdf) restored all 562 files from `CMBLean-v2.0.14.zip` (SHA-256 `46b8ab8f0b6c437ffb6ba4062b79c90bcf9337d78e602432b27585ab48ac8a0d`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all fourteen test scripts passed. In a disposable copy the checker rejected removal of V4-144 and its links. The finite tests detected all 17 deliberate errors in the signature, Gauss reduction, harmonic signs, angular normalisation and trace calculation. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50036051814/artifacts/17106982709) has SHA-256 `7d4148eb10158e117c58493348494df5271aeebef9eca78e67325ba6c046ca6e`.
+
+### Fourier substitution and angular average
+
+**v2.0.15 · V4-145–148.** [App. C of v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), lines 2706–2765, derives the coefficients of Eq. (91). The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) records three proofs within scope and one partial result. The distinction in Eq. (C3) concerns the bound for the radius itself and the bound for a spectrum evaluated at that radius.
+
+**V4-145 · Eq. (C1).** At fixed $\boldsymbol\ell$ the substitution $\boldsymbol L=\boldsymbol\ell-\boldsymbol\ell'$ is a translation composed with negation. Its absolute Jacobian is one. The [change of variable](CMBLean/SkySpectrum.lean) gives the kernel $[(\boldsymbol\ell-\boldsymbol L)\cdot\boldsymbol L]^2$ with $C^\psi_L C_{|\boldsymbol\ell-\boldsymbol L|}$ and leaves $-\ell^2 R C_\ell$ unchanged. The measure remains $d^2L/(2\pi)^2$. For radial spectra, [polar integration](CMBLean/SkyPolar.lean) gives $L\,dL/(2\pi)$ times a normalised circle mean. The separate three-dimensional volume convention at the start of App. C supplies no additional factor here.
+
+The substitution is exact for the explicit integral. Under the T18 covariance hypotheses the [identification of another representing density](CMBLean/SkyUniqueness.lean) holds almost everywhere. The plane null set cannot simply be discarded on an arbitrarily chosen circle. As a check on the substitution, two distinct quadrature rules integrate the same polynomial on a displaced lens rectangle and its reflected source rectangle. An affine source weight makes a shift of the support detectable.
+
+**V4-146 · Eq. (C2).** Write $\mu$ for the cosine of the angle between the two nonzero vectors. The [kernel](CMBLean/CircleMoments.lean) is exactly
+
+$$
+(\ell L\mu-L^2)^2=\ell^2L^2\mu^2-2\ell L^3\mu+L^4 .
+$$
+
+At either zero vector the Cartesian expression remains defined. The mixed term has a negative sign before multiplication by the first variation of the spectrum. Dropping it as odd before this multiplication would lose a full unit of the slope coefficient.
+
+**V4-147 · Eq. (C3).** An elementary bound makes the angular uniformity explicit. Put $r=|\boldsymbol\ell-\boldsymbol L|$, $a=\ell-L\mu$ and $q=L^2(1-\mu^2)$. For $\ell>0$ and $0\le L\le\ell/2$, both $r$ and $a$ lie in $[\ell-L,\ell+L]$. Since $r^2-a^2=q$, rationalisation gives
+
+$$
+\left|r-\ell+L\mu-\frac{q}{2\ell}\right|
+=\frac{q\,|2\ell-r-a|}{2\ell(r+a)}
+\le \frac{L^3}{\ell^2}.
+$$
+
+Here $r+a\ge\ell$ and $|2\ell-r-a|\le 2L$. The error vanishes in either collinear direction. Scaling out $\ell$ makes the bound independent of the choice of units.
+
+The [exported local theorems](CMBLean/SkyLocal.lean) differentiate $C(r)$ at $L=0$. They give $-\mu C'_\ell$ and $(1-\mu^2)C'_\ell/\ell+\mu^2 C''_\ell$ for the first and second derivatives. With a common bound $M$ on the third derivative of the composition, the error after its quadratic Taylor polynomial is bounded by $ML^3/2$ on $[0,d]$ for $0<d<\ell$. The direct bound for $r$ above is independent evidence. The exported theorem assumes the smoothness and derivative bound on the composition.
+
+**V4-148 · Eq. (C4).** The [polynomial calculation](CMBLean/Quartic.lean) separates coefficient extraction from the [circle moments](CMBLean/CircleMoments.lean). The odd moments vanish. The second and fourth moments are $1/2$ and $3/8$. At order $L^4$ the four contributions are
+
+| Factor | Angular weight | Mean |
+|---|---|---:|
+| $C_\ell$ | $1$ | $1$ |
+| $\ell C'_\ell$ from the mixed kernel term | $2\mu^2$ | $1$ |
+| $\ell C'_\ell$ from the radius curvature | $\mu^2(1-\mu^2)/2$ | $1/16$ |
+| $\ell^2 C''_\ell$ | $\mu^4/2$ | $3/16$ |
+
+The quadratic term $\ell^2 L^2 C_\ell/2$ integrates to $\ell^2 R C_\ell$. With integrable third and fifth radial moments the [retained cancellation](CMBLean/SkyRetained.lean) therefore leaves precisely the bracket $C_\ell+17\ell C'_\ell/16+3\ell^2 C''_\ell/16$ weighted by $L^5 C^\psi_L/(2\pi)$.
+
+**Order check.** The [mean of the quadratic Taylor product](CMBLean/SkyAngularError.lean) also contains $L^6(C'_\ell/\ell+C''_\ell)/4$. This coefficient belongs to that product. For a local profile $C(r)=(r^2-\ell^2)^2$ the exact mean of the kernel times the profile is
+
+$$
+\tfrac32\ell^4L^4+\tfrac{13}{2}\ell^2L^6+L^8.
+$$
+
+The Taylor product gives the same fourth-order term but only $2\ell^2 L^6$ at sixth order. Thus Eq. (C4) is correct through its stated order. For the full convolution the [fixed-radius limit](CMBLean/SkyPlaneLimit.lean) additionally needs the smoothness, boundedness and tail hypotheses of [V4-129](AUDIT.md#squeezed-residual-and-ensemble-variance). The limit controls the error relative to the absolute fifth moment even if the bracket vanishes.
+
+**Checks.** The [rational tests](scripts/test-appendix-c.py) cover 25 plane substitutions, 625 Cartesian kernels, 900 radius bounds and 96 angular averages. Eight equally spaced directions integrate the angular polynomials of degree at most four exactly. Opposite angles cancel odd terms. The [44 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 807. Of 125 observations, 71 have proofs within scope, 40 have partial evidence and fourteen are inputs. The 335 named declarations reach 452 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 

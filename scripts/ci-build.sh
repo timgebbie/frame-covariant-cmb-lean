@@ -73,3 +73,4 @@ python3 scripts/test-remapping.py
 python3 scripts/test-squeezed.py
 python3 scripts/test-interpretation.py
 python3 scripts/test-conventions.py
+python3 scripts/test-appendix-c.py
