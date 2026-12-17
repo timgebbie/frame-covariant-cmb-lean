@@ -67,3 +67,4 @@ python3 scripts/test-connection.py
 python3 scripts/test-curvature.py
 python3 scripts/test-endpoints.py
 python3 scripts/test-distributed.py
+python3 scripts/test-cdm.py

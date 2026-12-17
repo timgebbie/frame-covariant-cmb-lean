@@ -1,4 +1,4 @@
-# Programme II · v2.0.8 development
+# Programme II · v2.0.9 development
 
 ## Programme II source review
 
@@ -332,6 +332,43 @@ Coverage of V4-105 is partial. The Lean exports establish the individual efficie
 **Checks.** The [rational controls](scripts/test-distributed.py) cover 216 mixed coefficients, 20 cases in which a uniform bound is removed, 75 triangular integrals evaluated in both orders and four two-plane comparisons. The [12 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 431. Of 91 observations, 50 have proofs within scope, 31 have partial evidence and ten are inputs. These observations reuse existing declarations. The 205 named declarations reach 361 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.8 build.** [Run 49985452384](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49985452384) at [fa571c3cb6abdaa749e40bf0067a9a096932f2bf](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/fa571c3cb6abdaa749e40bf0067a9a096932f2bf) restored all 556 files from `CMBLean-v2.0.8.zip` (SHA-256 `8a90ebd11bb073599a2b1fc9390f5473a920cc749f6e47fc305fa7bd4296d252`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the distributed emission checks passed. In a disposable copy the checker rejected removal of V4-105 and its links. The finite tests detected ten deliberate errors in the map coefficients, source weights and powers in the integrals. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49985452384/artifacts/17083624812) has SHA-256 `ad45d6808bfe9cc961e33effa704f86afd9236ea3b2b7b2c56beec648c252695`.
+
+### Fig. 3 and the CDM shear triple
+
+**V4-106 · Fig. 3.** The Newtonian angular term couples the target rank to its neighbours at offsets $\pm1$. The CDM shear term couples offsets $\pm2$ and preserves rank. For a common unit axis and the normalised amplitudes of Eq. (81), let $R_N$ and $R_C$ denote the upper weight minus the positive lower weight in each shifted pair. The central CDM term $P_\ell=\ell(\ell+1)/[(2\ell-1)(2\ell+3)]$ is separate. The solid curve in Fig. 3(b) is $R_N-R_C$ and the dashed curve is $P_\ell$. Both tend to $1/4$.
+
+For $\ell\ge4$ [T16](CMBLean/AlignedResidual.lean) gives the signed discrepancy
+
+$$
+D_\ell=R_N-R_C-P_\ell
+=\frac{-4(2\ell^2+2\ell-3)}{(2\ell-3)(2\ell-1)(2\ell+3)(2\ell+5)},
+\qquad \ell^2D_\ell\longrightarrow-\frac12 .
+$$
+
+The logarithmic inset shows the positive separation $P_\ell-(R_N-R_C)=|D_\ell|$. At rank four the solid curve is $1152/5005$, the dashed curve is $20/77$ and the inset gives $148/5005$. Counting the preserving term twice would spoil this comparison. The residual compares coefficients on a constant normalised sequence. A general sequence also samples different offsets, as the [stencil decomposition](CMBLean/AlignedStencil.lean) shows.
+
+The first plotted point is at rank three. The [combined CDM projection](CMBLean/AlignedCDM.lean) starts at four because its lower input has rank at least two. Direct Legendre integration at target rank three gives the dipole input weight $-2/5$ and signed residual $-28/495$. This separate check leaves the theorem domain unchanged. In the frozen figure PDF, calibrating the axes against their labelled ticks gives agreement within 0.002 PDF points vertically at 19 dashed, 21 solid and six inset vertices inside the plot limits, excluding repeated final points.
+
+**V4-107 · Eq. (71).** Let $L^a{}_b=D_bv_C^a$. The scalar velocity gradient is symmetric. With zero reference shear the first-order shear is the trace-free part of $L$. For unit $e$ and screen projection $P_e$,
+
+$$
+\sigma_C e=Le-\tfrac13\mathrm{tr}(L)e,\qquad
+P_e(\sigma_C e)=P_e(Le).
+$$
+
+The trace term is longitudinal. The geodesic CDM assumption removes acceleration and negligible vorticity removes the rotation term at this order. A pure rotation in the first two coordinates sends the first unit vector into the second while its shear vanishes. This provides a control for the symmetry hypothesis. Coverage is partial. [T08](CMBLean/MovingScreen.lean) proves the general projected rate shift given the kinematic variations. The scalar CDM identification in Eq. (71) uses those physical inputs and the screen projection.
+
+**V4-108 · Eq. (72).** The [shear mode tests](CMBLean/ShearHierarchy.lean) assign weights $a$ to multiplication by $\sigma_{ab}e^ae^b$ and $d$ to angular differentiation. Eq. (72) uses $(a,d)=(0,1)$. The complete brightness hierarchy on the left uses $(4,-1)$. With $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$ and common target rank $\ell\ge4$, the signed multipliers are
+
+| Input rank | Angular term on right | Redshift on left | Total on left |
+|---|---:|---:|---:|
+| $\ell-2$ | $-(\ell-2)$ | $4$ | $\ell+2$ |
+| $\ell$ | $3\ell/(2\ell+3)$ | $8\ell/(2\ell+3)$ | $5\ell/(2\ell+3)$ |
+| $\ell+2$ | $(\ell+3)c_2$ | $4c_2$ | $-(\ell-1)c_2$ |
+
+The central angular multiplier tends to $3/2$. For aligned modes the mixed tensor contraction contributes $(\ell+1)/[3(2\ell-1)]$, giving $P_\ell$ with limit $1/4$. At rank four the angular multiplier is $12/11$, the full left coefficient is $20/11$ and the aligned angular coefficient is $20/77$. Equality of the physical skies uses the [fixed-endpoint result](CMBLean/FixedEndpoint.lean) on a common selected ray.
+
+**Checks.** The [exact tests](scripts/test-cdm.py) cover 108 scalar gradient cases, a rotation control, 30 sphere projections and all 1,998 signed residuals from rank 3 through 2,000. The [30 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 461. Of 94 observations, 52 have proofs within scope, 32 have partial evidence and ten are inputs. The 207 named declarations reach 363 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 
