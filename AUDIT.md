@@ -664,6 +664,8 @@ Here $\Delta K$ denotes the difference of the first variations and $dv/dt=L(u)+L
 
 The comparison now covers 130 of 164 observations. Of these, 75 are proved within scope, 41 are partial and 14 are inputs. The 835 links name 335 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 452 of the 563 exports including those roots.
 
+**Verified v2.0.16 build.** [Run 50104804163](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50104804163) at [5bedfa66c06481eb5f797411bd30795014ea5f8c](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5bedfa66c06481eb5f797411bd30795014ea5f8c) restored all 564 files from `CMBLean-v2.0.16.zip` (SHA-256 `ba37cb7f98fe9086774a3f5ac39b3222d5e611a37098544fd54bd011bc654df9`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all sixteen test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-149–153 with its links and detected all 14 deliberate errors in the boost, redshift, projector and kinematic calculations. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50104804163/artifacts/17141602715) has SHA-256 `f6a415570902ab0493c0e02f41d92169dd19572631745ba4599989a32f5b73fe`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
