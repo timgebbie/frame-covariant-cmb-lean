@@ -476,6 +476,8 @@ Take all permutations of $(-1,0,3)$ with equal probabilities. Every site has mea
 
 **Checks.** The [rational tests](scripts/test-squeezed.py) cover 37 power-law slopes, 36 radial cases, all 27 three-site maps (21 non-injective) and eight geometry controls. The [60 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 609. Of 109 observations, 63 have proofs within scope, 36 have partial evidence and ten are inputs. The 284 named declarations reach 441 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
+**Verified v2.0.12 build.** [Run 50029834107](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50029834107) at [d0520ea609ea3a4fcc510899c3ce16c9be40da89](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/d0520ea609ea3a4fcc510899c3ce16c9be40da89) restored all 560 files from `CMBLean-v2.0.12.zip` (SHA-256 `e6e4df893c5161d7a01e82292fce08a3308f4baaa67e916c3b3d3d4914219d83`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twelve test scripts passed. In a disposable copy the checker rejected removal of V4-132 and its links. The finite tests detected all 14 deliberate errors in the angular coefficients, radial measure, spectral tail and sampling calculation. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50029834107/artifacts/17104292905) has SHA-256 `5cac365389e090a944a51b6bf73a353061bc0d91f188df3d54162b0105419cea`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
