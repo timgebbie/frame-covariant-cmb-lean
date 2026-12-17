@@ -370,6 +370,8 @@ The central angular multiplier tends to $3/2$. For aligned modes the mixed tenso
 
 **Checks.** The [exact tests](scripts/test-cdm.py) cover 108 scalar gradient cases, a rotation control, 30 sphere projections and all 1,998 signed residuals from rank 3 through 2,000. The [30 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 461. Of 94 observations, 52 have proofs within scope, 32 have partial evidence and ten are inputs. The 207 named declarations reach 363 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
+**Verified v2.0.9 build.** [Run 49989240972](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49989240972) at [b4956f54e20dc3f3b70e78241fbeba6672af4862](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/b4956f54e20dc3f3b70e78241fbeba6672af4862) restored all 557 files from `CMBLean-v2.0.9.zip` (SHA-256 `4c767195138e1e7eb8d53181eec4db5cd69b6578bcf179695b753f4b4c140c1c`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the CDM shear checks passed. In a disposable copy the checker rejected removal of V4-108 and its links. The finite tests detected ten deliberate errors in the projection, coefficients and signs. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49989240972/artifacts/17086774312) has SHA-256 `e3a233ddf12635817a77e4869d17dd2deee6a4eaf0ff50b767e1c96aa25d8882`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
