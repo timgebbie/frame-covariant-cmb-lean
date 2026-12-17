@@ -1,4 +1,4 @@
-# Programme II · v2.0.10 development
+# Programme II · v2.0.11 development
 
 ## Programme II source review
 
@@ -402,6 +402,44 @@ Coverage is partial for the accompanying power claim. The [emission bound](CMBLe
 **Checks.** The [boost and relabelling tests](scripts/test-relabelling.py) use rational axial boosts, an independent energy integral, 130 Legendre projections and centred differences for the label and projector derivatives. They cover 40 boost cases and 36 moving screens. The [48 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 509. Of 100 observations, 57 have proofs within scope, 33 have partial evidence and ten are inputs. The 212 named declarations reach 363 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.10 build.** [Run 49993620878](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49993620878) at [62880c3857706b466f5d974376ca4831453452e3](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/62880c3857706b466f5d974376ca4831453452e3) restored all 558 files from `CMBLean-v2.0.10.zip` (SHA-256 `b1674b50104c5ff777d260893d5d032c944c34f559676285d02d5413fa420a34`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the boost and relabelling checks passed. In a disposable copy the checker rejected removal of V4-114 and its links. The finite tests detected ten deliberate errors in the boost, angular coefficients and projector terms. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49993620878/artifacts/17089137307) has SHA-256 `ab18e9a2853e2a0d1bccd9ff6ff4098cece1bc075188c1ff2a8ff8796a93c269`.
+
+### Remapping and fourth-order power
+
+**v2.0.11 · V4-124–128.** In [Sec. VII](evidence/programme-ii/v1.1.6-claims.csv) of v1.1.6, lines 2323–2393, the cubic field first enters the fourth-order power. The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) separates the angular derivative, the retained field expansion and the ensemble average. The first two observations have partial evidence. The last three have proofs under the stated hypotheses.
+
+**V4-124 · Eq. (87).** Write $s=\chi_*>0$, $r=\chi$ and $U=\Phi_A-\Phi_H$, suppressing the time argument. At $r>0$ the [directional derivative](CMBLean/LineOfSight.lean) in direction $v$ is
+
+$$
+D_\theta\left[-\frac{s-r}{sr}U(r\theta)\right]v
+=-\frac{s-r}{s}DU(r\theta)v.
+$$
+
+The angular derivative supplies precisely the factor of $r$ required by the displacement weight. In one transverse dimension, $U(x)=x^p$ for a positive integer $p$ gives $\psi=-s^p\theta^p/[p(p+1)]$. Its derivative agrees with the integrated transverse force divided by the source distance, including the negative sign. A constant offset has zero angular derivative but gives a logarithmic divergence at the observer. Subtracting the value on a reference direction at each distance removes that offset. To pass to the integrated identity one still needs convergence and a bound permitting differentiation under the integral. For example, a uniform bound on the transverse gradient along the intervening angular segments suffices on a finite screen interval.
+
+**V4-125 · Eq. (88).** The [power polynomial](CMBLean/RemapPower.lean) uses the three retained field amplitudes $u,v,w$ of orders one, two and three. In the squared modulus of $\lambda u+\lambda^2 v+\lambda^3 w$ the cubic and quartic coefficients are
+
+$$
+2\,\mathrm{Re}(u\overline v), \qquad |v|^2+2\,\mathrm{Re}(u\overline w).
+$$
+
+The factor two in the second expression cancels the Taylor factor one half on the Hessian. A translation of a unit Fourier mode through phase $\lambda q$ gives $v=iq$ and $w=-q^2/2$. Keeping only the square of the quadratic field would assign a power increase of $q^2$ to a pure phase change. T17 proves the coefficient identities for the supplied expansion. The remainder estimate for the displaced field remains separate.
+
+**V4-126 · Cubic mean.** For each component, independence of the centred deflection from the joint temperature and gradient factors the mean of $\alpha_i T\,\partial_iT$. T17 requires joint measurability and integrability of $\alpha_i$ and $T\,\partial_iT$. For independent fair signs $X,Y$, the variables $X,Y,XY$ are centred and pairwise uncorrelated, yet their product is identically one. The alternative odd-moment argument requires a jointly centred Gaussian vector and lies outside this proof. The [two-position factorisation](CMBLean/SkyPairPower.lean) at fourth order requires independence from the source Hessians as well.
+
+**V4-127 · Eq. (89).** With Fourier measure $d^2L/(2\pi)^2$, the gradient pair contributes $L^2$ to the trace and the polar measure supplies $L$. The [radial calculation](CMBLean/SkyRadial.lean) gives equal diagonal entries and vanishing off-diagonal entries. Hence the [deflection second moment](CMBLean/SkyScalarPower.lean) gives
+
+$$
+R=\frac12\,\mathbb E|\boldsymbol\alpha|^2
+=\frac{1}{4\pi}\int_0^\infty L^3 C^\psi_L\,dL.
+$$
+
+For a unit spectrum on an annulus $a\le L\le b$, either Cartesian component gives $\pi R=(b^4-a^4)/16$.
+
+**V4-128 · Eq. (90).** The gradient product gives the squared kernel in the [convolution](CMBLean/SkySpectrum.lean). Each temperature–Hessian pairing contributes $-\ell^2 R C_\ell/2$. The sign follows from [differentiating the scalar covariance](CMBLean/SkyDerivatives.lean) twice on the same argument. Both terms scale as $\lambda^4$ when the two fields scale together, since each spectrum and $R$ scale as $\lambda^2$.
+
+The proof assumes homogeneous scalar second moments, integrable spectral moments through order two, a radial lens spectrum and local integrable bounds for the differentiated products. The joint deflections at both positions must be independent of the source values, gradients and Hessians there. Synthesis at every separation identifies the [integrable density almost everywhere](CMBLean/SkyUniqueness.lean). The cubic cancellation alone cannot supply this factorisation. Correlated fields require a separate fourth-moment calculation.
+
+**Checks.** The [independent tests](scripts/test-remapping.py) cover 72 potential derivatives, cubic moment controls and 21 annuli. On a torus, direct multiplication of the three retained field terms for 2,304 phase tuples gives 372 mode comparisons, keeping the square and cross contributions separate. Multiplying both fields by $-2$ or $3$ multiplies each contribution by $16$ or $81$. The annulus test checks the continuum normalisation separately. The [40 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 549. Of 105 observations, 60 have proofs within scope, 35 have partial evidence and ten are inputs. The 239 named declarations reach 396 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 

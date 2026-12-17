@@ -55,6 +55,8 @@ def ledger(exports):
             "Missing Fig. 3 or CDM shear comparison")
     require({f"V4-{i:03}" for i in range(109, 115)} <= reviews.keys(),
             "Missing relabelling or moving-screen comparison")
+    require({f"V4-{i:03}" for i in range(124, 129)} <= reviews.keys(),
+            "Missing remapping or power comparison")
     # The energy-frame and growth assumptions have no evidence under T00–T05 or T16.
     inputs = {"V4-074", "V4-075", "V4-076"}
     require(reviews.keys() <= sources.keys()
