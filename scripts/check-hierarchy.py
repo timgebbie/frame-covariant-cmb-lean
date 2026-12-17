@@ -59,8 +59,11 @@ def ledger(exports):
             "Missing remapping or power comparison")
     require({f"V4-{i:03}" for i in range(129, 133)} <= reviews.keys(),
             "Missing squeezed or ensemble comparison")
-    # The energy-frame and growth assumptions have no evidence under T00–T05 or T16.
-    inputs = {"V4-074", "V4-075", "V4-076"}
+    require({f"V4-{i:03}" for i in range(133, 138)} <= reviews.keys(),
+            "Missing discussion or provenance comparison")
+    # The energy-frame and growth assumptions, literature comparison and
+    # companion provenance have no corresponding Lean declaration.
+    inputs = {"V4-074", "V4-075", "V4-076", "V4-134", "V4-137"}
     require(reviews.keys() <= sources.keys()
             and {r["key"] for r in links} == reviews.keys() - inputs
             and all(reviews[k]["status"] == "input" for k in inputs),

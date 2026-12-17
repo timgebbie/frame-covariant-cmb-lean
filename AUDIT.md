@@ -1,4 +1,4 @@
-# Programme II · v2.0.12 development
+# Programme II · v2.0.13 development
 
 ## Programme II source review
 
@@ -477,6 +477,40 @@ Take all permutations of $(-1,0,3)$ with equal probabilities. Every site has mea
 **Checks.** The [rational tests](scripts/test-squeezed.py) cover 37 power-law slopes, 36 radial cases, all 27 three-site maps (21 non-injective) and eight geometry controls. The [60 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 609. Of 109 observations, 63 have proofs within scope, 36 have partial evidence and ten are inputs. The 284 named declarations reach 441 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 **Verified v2.0.12 build.** [Run 50029834107](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50029834107) at [d0520ea609ea3a4fcc510899c3ce16c9be40da89](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/d0520ea609ea3a4fcc510899c3ce16c9be40da89) restored all 560 files from `CMBLean-v2.0.12.zip` (SHA-256 `e6e4df893c5161d7a01e82292fce08a3308f4baaa67e916c3b3d3d4914219d83`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twelve test scripts passed. In a disposable copy the checker rejected removal of V4-132 and its links. The finite tests detected all 14 deliberate errors in the angular coefficients, radial measure, spectral tail and sampling calculation. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50029834107/artifacts/17104292905) has SHA-256 `5cac365389e090a944a51b6bf73a353061bc0d91f188df3d54162b0105419cea`.
+
+### Interpretation and reproducibility
+
+**v2.0.13 · V4-133–137.** The end of Sec. VII, Sec. VIII and the end matter of [v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), lines 2445–2600, revisit results derived earlier. The [evidence ledger](evidence/programme-ii/v1.1.6-evidence.csv) records two conclusions proved within scope, one partial result and two contextual inputs. Literature and release records carry no Lean theorem links.
+
+**V4-133 · Count the displacement once.** In the scalar Born calculation the [primary emission integral](CMBLean/LineOfSight.lean) separates the change of source position from the intrinsic directional response. Under the scalar field identities and injectivity hypothesis of T13, the former uses the combined gradient of $\Phi_A-\Phi_H$. Dividing by the source distance gives the displacement used in the angular remapping. Applying the same displacement again would count it twice. This identification is at the retained order, with the source and endpoint terms kept distinct.
+
+The [fourth-order spectrum](CMBLean/SkyScalarPower.lean) requires the joint independence and covariance hypotheses of T18. The [integral](CMBLean/SkyIntegratedPower.lean) vanishes even when individual modes change. As a finite check, take unit primary powers at $(\pm1,0)$ and unit potential powers at the four nearest axial neighbours of the origin. With unit Fourier sum weights, $R=2$. In order from horizontal mode $-2$ to $2$, Eq. (90) gives
+
+$$
+(1,-2,2,-2,1).
+$$
+
+The sum is zero. The original modes lose power, while three others gain it. This example uses the full convolution. It has no separation of lens and source scales. The [squeezed limit](CMBLean/SkyPlaneLimit.lean) requires the additional conditions recorded for V4-129.
+
+**V4-134 · External comparisons.** Three statements can be checked directly in the cited papers. [Beneke and Fidler, Sec. VI](https://arxiv.org/pdf/1003.1834#page=27) distinguish the linear growth of the same-component lensing coupling from the different scaling of polarisation conversion. [Pettinari et al., Eq. (2.5) and Sec. 4.1](https://arxiv.org/pdf/1302.0832#page=8) retain the quadratic terms in the differential system through recombination and omit lensing and time delay from the line-of-sight integral in that calculation. [Pitrou, Secs. 1.7 and 4.3 in the preprint](https://arxiv.org/pdf/0809.3036) treats local frame transformations and writes the second-order Liouville calculation in Newtonian gauge. The preprint numbering differs from the journal references quoted in v1.1.6. These checks concern the stated calculations. They leave historical priority, the scope of other formulations and the capabilities of later code versions open.
+
+**V4-135 · Physical endpoints.** The [rate shift](CMBLean/MovingScreen.lean) and [multipole relabelling](CMBLean/MultipoleRelabelling.lean) describe changes in the local representation at their stated orders. The [receiver theorem](CMBLean/FixedEndpoint.lean) fixes the physical emitter and receiver, the selected characteristic, the emitted distribution and the transported source. The terminal scalar agrees for either intermediate threading. Integrating in the same receiver basis gives equal brightness multipoles and, with a common positive bolometric constant and nonnegative temperatures, equal temperature multipoles at every rank. The [hierarchy calculation](CMBLean/ReceiverHierarchy.lean) uses its own regularity, energy endpoint and angular hypotheses. Exact receiver agreement does not require equality of the local acceleration and shear stencils.
+
+In the finite test, two non-collinear boosts are undone in reverse order before the same physical receiver boost is applied. Reversing the order of the inverse operations changes the resulting momentum. This is a check of the local frame transformation. A comparison of numerical transport solutions would require independent evolutions.
+
+**V4-136 · Open tests.** The [shear operator](CMBLean/SkyShear.lean) acts on general PSTF intensity data. The [large-rank classification](CMBLean/SkyObservation.lean) uses uniform bounds on the other responses. Neither result supplies tensor evolution, polarisation or a numerical convergence rate. For example, cutting a Legendre expansion at $N=n-1$ removes $P_n$. Its angular derivative would have supplied
+
+$$
+(1-x^2)P'_n(x)=\frac{n(n+1)}{2n+1}\left(P_{n-1}(x)-P_{n+1}(x)\right).
+$$
+
+The factor grows with rank. Its contribution also depends on the discarded amplitude and subsequent evolution. Estimating a closure error requires both. A two-threading solver comparison remains open.
+
+**V4-137 · Companion provenance.** The v1.1.6 bibliography cites bundle v1.0.0 and [DOI 10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509). The [tagged GitHub manifest](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/12796a19f7a920608a0538f90bf7fdb7ef72e727/FILE-MANIFEST-SHA256.txt) at commit 12796a19f7a920608a0538f90bf7fdb7ef72e727 has 122 entries. The digests of ten selected files agree with it, including the [conventions](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/12796a19f7a920608a0538f90bf7fdb7ef72e727/provenance/conventions.md), [frame tests](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/12796a19f7a920608a0538f90bf7fdb7ef72e727/tests/test_frames.py), [AI provenance](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/12796a19f7a920608a0538f90bf7fdb7ef72e727/provenance/AI-PROVENANCE-v1.md) and [supplement source](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/12796a19f7a920608a0538f90bf7fdb7ef72e727/SUPPLEMENTARY-MATERIAL-v1.0.0.tex).
+
+The tagged figure scripts produce an [Appendix F comparison](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/12796a19f7a920608a0538f90bf7fdb7ef72e727/scripts/figure_f1_appendix_f.py), an [angular spectrum](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/12796a19f7a920608a0538f90bf7fdb7ef72e727/scripts/figure_f3_angular_spectrum.py) and a [correlation function](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/12796a19f7a920608a0538f90bf7fdb7ef72e727/scripts/figure_f4_correlation.py). The [frozen v1.1.6 archive](evidence/programme-ii/sources.json) contains the three figure PDFs named two_halves, efficiency and threadings_residual. These are different sets. The tag alone does not substantiate regeneration of every manuscript figure or symbolic verification of every contraction and coupling. The DOI deposit could not be independently matched to the tag. Keep the cited version separate from the later source-recovery commit.
+
+**Checks.** The [finite tests](scripts/test-interpretation.py) give five changed modes, 72 comparisons of frame transformations and 17 polynomial projections. The optional companion check compares the pinned manifest and ten selected files without executing external code. The [56 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 665. Of 114 observations, 65 have proofs within scope, 37 have partial evidence and twelve are inputs. The 284 named declarations still reach 441 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
 ---
 

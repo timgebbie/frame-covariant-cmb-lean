@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.12 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [squeezed residual and variance review](AUDIT.md#squeezed-residual-and-ensemble-variance) brings the comparison to 109. T18 gives the retained coefficient and the fixed-radius limit under tail control. T19 preserves one-point variance under independent sampling. T10 assumes a selected ray. The Lean proofs, manuscripts and primary claim statuses are unchanged.
+**Programme II · Lean v2.0.13 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [discussion and provenance review](AUDIT.md#interpretation-and-reproducibility) brings the comparison to 114. The scalar displacement is counted once. The physical receiver is fixed. The numerical and provenance limits are recorded separately. The Lean proofs, manuscripts and primary claim statuses are unchanged.
 
 **Verified v2.0.12 checkpoint.** [Run 50029834107](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50029834107) at [d0520ea609ea3a4fcc510899c3ce16c9be40da89](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/d0520ea609ea3a4fcc510899c3ce16c9be40da89) restored 560 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twelve test scripts passed, including the [squeezed spectrum and sampling checks](scripts/test-squeezed.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50029834107/artifacts/17104292905) includes `evidence/CMBLean-v2.0.12.zip` with SHA-256 `e6e4df893c5161d7a01e82292fce08a3308f4baaa67e916c3b3d3d4914219d83`. This handoff records the result without changing any proof, script, pin or evidence table.
 
@@ -30,6 +30,7 @@ python3 scripts/test-cdm.py
 python3 scripts/test-relabelling.py
 python3 scripts/test-remapping.py
 python3 scripts/test-squeezed.py
+python3 scripts/test-interpretation.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 ```
 
@@ -37,7 +38,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 exports, 21 groups, 26 claim links, 109 observations and 609 evidence links |
+| Release and evidence | 563 exports, 21 groups, 26 claim links, 114 observations and 665 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -46,13 +47,16 @@ Expected results for the restored source
 | Relabelling | 40 boost cases, 130 angular projections and 36 moving screens |
 | Remapping | 72 potential derivatives, 21 annuli, 2,304 phase tuples, 372 mode comparisons and cubic moment controls |
 | Squeezed spectrum and sampling | 37 slopes, 36 radial cases, 27 maps including 21 non-injective maps and eight geometry controls |
+| Interpretation | Five changed modes, 72 frame comparisons and 17 truncation checks |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
+
+For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
 
 Choose a fresh extraction path on a second run. [Offline recovery and exact digests](SOURCE-RECOVERY.md#public-manuscript-intakes). Check [Lean pilots](https://github.com/timgebbie/frame-covariant-cmb-lean/actions?query=branch%3Amain) against the printed SHA before citing a build. [Full reproduction](README.md#reproduce) uses the pinned cloud toolchain. Source review can start without Lean or an earlier chat.
 
 ## Future situation
 
-**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-133–137 (lines 2445–2600). Check the interpretation of the lensing contribution, the discussion of covariance and the open numerical questions. Distinguish internal proof evidence from literature comparisons and the provenance of the companion material. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
+**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-138–144 (lines 2606–2727). Compare the conventions in App. A with the Lean definitions and hypotheses. Check the trace count in App. B independently, including the trace-free assumption. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
 
 Read v1.2.5 independently, then reconcile both editions with the Lean declarations. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 
