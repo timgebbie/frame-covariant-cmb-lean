@@ -291,6 +291,8 @@ The redshift integral cited in the manuscript concerns energy. In signature $(-,
 
 **Checks.** The [rational tests](scripts/test-endpoints.py) cover 84 endpoint and bulk pairings, 54 rank and scale combinations, 36 fixed receiver comparisons and the equal-energy controls. The [41 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 419. Of 89 observations, 49 have proofs within scope, 30 have partial evidence and ten are inputs. The 205 named declarations reach 361 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
+**Verified v2.0.7 build.** [Run 49982574020](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49982574020) at [9a797f20a5dc07559d793e5f1c2a0dcb65d79fb9](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/9a797f20a5dc07559d793e5f1c2a0dcb65d79fb9) restored all 555 files from `CMBLean-v2.0.7.zip` (SHA-256 `5f4016651e612a7c352f59b7d422ec71d67ec2c4dfeb623a543274a9b36b13f1`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the bulk and endpoint checks passed. In a disposable copy the checker rejected removal of V4-103 and its links. The finite tests detected ten deliberate errors in the signs, weights, conformal factors and photon labels. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49982574020/artifacts/17083428368) has SHA-256 `510806765500e26981a41783f97b99bb35d760fe7e94e52c512886f2d1547a65`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
