@@ -615,6 +615,8 @@ The Taylor product gives the same fourth-order term but only $2\ell^2 L^6$ at si
 
 **Checks.** The [rational tests](scripts/test-appendix-c.py) cover 25 plane substitutions, 625 Cartesian kernels, 900 radius bounds and 96 angular averages. Eight equally spaced directions integrate the angular polynomials of degree at most four exactly. Opposite angles cancel odd terms. The [44 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 807. Of 125 observations, 71 have proofs within scope, 40 have partial evidence and fourteen are inputs. The 335 named declarations reach 452 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
+**Verified v2.0.15 build.** [Run 50100296671](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50100296671) at [b43d91ae84bba068e847225f34f8fa35b3ffaf2c](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/b43d91ae84bba068e847225f34f8fa35b3ffaf2c) restored all 563 files from `CMBLean-v2.0.15.zip` (SHA-256 `2350a95bdf87c929e199f98e00da8bcee3698561b03393be8f213d3a657dbb2b`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all fifteen test scripts passed. In a disposable copy the checker rejected removal of V4-148 and its links. The finite tests detected all 13 deliberate errors in the plane substitution, kernel, radius estimate and angular average. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50100296671/artifacts/17138613766) has SHA-256 `de7ee690cc3e1e1a3f34ebc5136ffea2669054a2ae1a61771f20c1750434b637`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
