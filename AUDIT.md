@@ -331,6 +331,8 @@ Coverage of V4-105 is partial. The Lean exports establish the individual efficie
 
 **Checks.** The [rational controls](scripts/test-distributed.py) cover 216 mixed coefficients, 20 cases in which a uniform bound is removed, 75 triangular integrals evaluated in both orders and four two-plane comparisons. The [12 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 431. Of 91 observations, 50 have proofs within scope, 31 have partial evidence and ten are inputs. These observations reuse existing declarations. The 205 named declarations reach 361 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
+**Verified v2.0.8 build.** [Run 49985452384](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49985452384) at [fa571c3cb6abdaa749e40bf0067a9a096932f2bf](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/fa571c3cb6abdaa749e40bf0067a9a096932f2bf) restored all 556 files from `CMBLean-v2.0.8.zip` (SHA-256 `8a90ebd11bb073599a2b1fc9390f5473a920cc749f6e47fc305fa7bd4296d252`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references, the earlier tests and the distributed emission checks passed. In a disposable copy the checker rejected removal of V4-105 and its links. The finite tests detected ten deliberate errors in the map coefficients, source weights and powers in the integrals. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/49985452384/artifacts/17083624812) has SHA-256 `ad45d6808bfe9cc961e33effa704f86afd9236ea3b2b7b2c56beec648c252695`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
