@@ -1,4 +1,4 @@
-# Programme II · v2.0.25 development
+# Programme II · v2.0.26 development
 
 ## Programme II source review
 
@@ -1021,6 +1021,27 @@ The [v1.1.6 source reading](#programme-i-manuscript-reading) numbers the observa
 In App. C, taking the reference multipole as one, the check evaluated the unexpanded convolution with Gauss–Legendre radial quadrature and equally spaced angles. For indices zero through four and $r$ equal to 0.025, 0.05, 0.1, 0.2 and 0.4, doubling the grid from 80 × 512 to 160 × 1024 changed the normalised residuals by less than $6\times10^{-15}$. The five values at 0.025 reproduce the printed values. At $r=0.4$ the index-four residual is 0.558941. The quoted Gaussian feature errors of 0.92% and 29.1% use the magnitude of the Taylor prediction as denominator. With 160 outer radial nodes, 80 lens nodes and 256 angles, the integrated residual relative to the gain is $-1.42\times10^{-3}$ and $-1.38\times10^{-12}$ at cutoffs four and eight. These checks use the prescribed test spectra. They assign no Lean status.
 
 **Reproduction at v2.0.25.** [Run 50653824762](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50653824762) at [22365ab49393bf919e9035265cee3a5bcf5c0673](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/22365ab49393bf919e9035265cee3a5bcf5c0673) restored 576 files from the source ZIP with SHA-256 `32d255d16555c48ed55a02f4953b03497d46e55c3e0ae77ff773b1116b392c10`. The independent reconstruction matched that digest. The compiled references and 25 test scripts passed. All 563 printed types and transitive axiom sets agree with Programme I. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50653824762/artifacts/17377518211) has SHA-256 `6c12f028247e0ad705cd389b77fd203360327e3d4b60e50e47c6f909f06bb7a1`. Local omission tests rejected each of 229 missing rows, 229 blank evidence requirements, 116 missing equation numbers, 164 missing labels and seven missing display links.
+
+### Opening claims across editions
+
+**Step 4 · v2.0.26.** The [comparison](evidence/programme-ii/coverage.csv) covers the abstracts and introductions, V4-001–011 and V5-001–011. The later passages below explain what each opening statement requires. Their own section reviews remain ahead.
+
+| v1.1.6 | v1.2.5 | Physical comparison |
+|---|---|---|
+| V4-001–002 | V5-001, 007 | The angular derivative annihilates the monopole. At fixed rank its product with first-order kinematics starts at second order. The six high-rank coefficients agree. Non-recovery from a linear solution is a separate claim about evolution. |
+| V4-003, 011 | V5-003, 009 | The receiver measures the same distribution along matched rays. Eq. (75), now (64), gives the retained angular relabelling. App. I also transforms the differential operator. A velocity at one event cannot determine the shear there. |
+| V4-004, 010 | V5-002, 011, 152 | The displacement in Eq. (56), now (45), uses the difference of the two scalar potentials. The angular efficiency is $(s-r)/s$ at a positive source distance $s$ for $0\le r\le s$. App. H distinguishes changing that weight from changing the order of integration. |
+| V4-005 | V5-004, 006 | The revised abstract makes centring explicit. Independence from the source and its derivative permits factorisation. The squeezed cancellation has additional smoothness and lens-tail hypotheses. |
+| V4-006, 010 | V5-005, 148, 153 | Independent sampling preserves common finite first and second moments even for a many-to-one map. The spectral integral requires its own integrability assumptions. Individual powers can change. |
+| V4-007–009 | V5-008, 010, 112 | Gauge invariance is qualified at first order. Bounded local redshift weights do not determine the Rees–Sciama amplitude. A radial wavenumber can grow even as its ratio to the transverse wavenumber falls. |
+
+**Where the proofs stop.** [T10](CMBLean/FixedEndpoint.lean) compares supplied solutions on the same selected characteristics. App. I, Eqs. (I1)–(I4), requires a pullback acting on arbitrary test functions. With $D=E_C/E_N$, normalising by photon energy introduces $D^{-1}$. This is why $D^4$ in the brightness transformation gives $D^3$ on the transformed transport equation. Checking solutions alone would hide this factor because the collisionless residual vanishes.
+
+[T14](CMBLean/LineOfSight.lean) exchanges two integrals over the same foreground triangle. In Eq. (H5) the integrand changes. For example, take sources at distances 2 and 4 with unit transverse slopes and a unit lens kick at distance 1. The sum of the two efficiencies is $1/2+3/4=5/4$. Using the farther source for both gives $3/2$. A kick at distance 3 reaches only the farther source. These comparisons give no sign for a spectral bias.
+
+**Reading the ledger.** The 27 comparisons occupy 111 rows. There are 97 original opening links and five further links from V4-105, 108 and 111. These 102 links reach 71 distinct declarations in 17 groups. The other nine rows record changes, inputs or missing arguments with no direct declaration. A dash marks an absent counterpart, unavailable evidence or an inapplicable field. Follow each local key to the [earlier](evidence/programme-ii/v1.1.6-claims.csv) or [revised](evidence/programme-ii/v1.2.5-claims.csv) text coordinates. The derivation columns give supporting keys. Use the qualified declaration to look up the [printed type](evidence/sky-observation/exported-types.json), [transitive axioms](evidence/sky-observation/axioms.json) and [dependencies](evidence/programme-ii/v1.1.6-dependencies.csv). The original role distinguishes a result, support or a limit of applicability. “Within scope” refers only to the listed implication under the recorded hypotheses. [Classification](VERSION_POLICY.md#91-intake-and-gap-analysis) assigns no new certificate.
+
+The [comparison tests](scripts/test-coverage.py) check both directions and distinguish the Doppler powers, a velocity from its gradient, and source-dependent remapping from common remapping. The reference checks for [angular weights, sampling and cancellation](scripts/test-opening.py) and [the introduction](scripts/test-introduction.py) remain in the build. Provenance is a textual comparison of the two versions. Historical and numerical claims from the cited literature remain external inputs.
 
 ---
 

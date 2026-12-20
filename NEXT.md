@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.25 · development.** [Step 3 is complete](AUDIT.md#independent-reading-of-v125). The [independent reading of v1.2.5](evidence/programme-ii/v1.2.5-claims.csv) records 229 observations and the evidence each requires. [Step 2](AUDIT.md#reconciliation-of-exports-and-claim-links) retains 92 results proved within scope, 48 partial results and 24 inputs for v1.1.6. No status has been transferred between editions.
+**Programme II · Lean v2.0.26 · development.** [Step 4](CONTRACTS.md#independent-claim-reviews-and-comparison) is in progress. The [opening comparison](AUDIT.md#opening-claims-across-editions) covers V4-001–011 and V5-001–011 with selected supporting passages. The [ledger](evidence/programme-ii/coverage.csv) separates the original theorem domains from implications still to be established. The two independent readings remain intact. No Programme II certificate has been assigned.
 
 **Verified v2.0.25 reading.** [Run 50653824762](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50653824762) at [22365ab49393bf919e9035265cee3a5bcf5c0673](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/22365ab49393bf919e9035265cee3a5bcf5c0673) restored 576 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 25 test scripts passed, including the [reading checks](scripts/test-reading.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50653824762/artifacts/17377518211) contains the source ZIP for that commit with SHA-256 `32d255d16555c48ed55a02f4953b03497d46e55c3e0ae77ff773b1116b392c10`. The subsequent audit and handoff notes change only AUDIT.md and NEXT.md.
 
@@ -43,6 +43,7 @@ python3 scripts/test-scalar-modes.py
 python3 scripts/test-threading.py
 python3 scripts/test-reconciliation.py
 python3 scripts/test-reading.py
+python3 scripts/test-coverage.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 python3 scripts/test-reading.py --source ../paper1-intakes/v1.2.5
 ```
@@ -73,6 +74,7 @@ Expected results for the restored source
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
+| Opening comparison | 27 comparisons, 102 declaration links and 71 distinct exports. The controls include 12 tilt cases, 12 transport cases and 160 source-plane cases. |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -81,7 +83,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · compare the two readings.** Begin [step 4](CONTRACTS.md#independent-claim-reviews-and-comparison) with the [v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [v1.2.5](evidence/programme-ii/v1.2.5-claims.csv) observations. Start with the opening claims and follow each to the supporting derivations. Use the [equations](evidence/programme-ii/equations.csv) and [labels](evidence/programme-ii/labels.csv) as locators. Compare definitions, premises, signs, domains, approximation orders and conclusions against the printed Lean types. Track splits, mergers and omissions in both directions.
+**Next task · Sec. II.** Continue step 4 with [V4-012–026](evidence/programme-ii/v1.1.6-claims.csv) and [V5-012–031](evidence/programme-ii/v1.2.5-claims.csv). Compare the signature and screen conventions, amplitude and rank ordering, scalar harmonics, PSTF normalisation, threading and Weyl projections. Follow the phase and metric qualifications into Tab. III and check the tensor restriction in App. E. Use the [equations](evidence/programme-ii/equations.csv) and [labels](evidence/programme-ii/labels.csv) as locators. Check definitions, premises, signs, domains, orders and conclusions against the printed types, including splits, mergers and omissions in both directions.
 
 Record each relation to groups and declarations in `evidence/programme-ii/coverage.csv` under [§9.1](VERSION_POLICY.md#91-intake-and-gap-analysis). For each unresolved relation specify the missing argument, affected conclusion and next test. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 
