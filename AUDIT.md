@@ -1,4 +1,4 @@
-# Programme II · v2.0.18 development
+# Programme II · v2.0.19 development
 
 ## Programme II source review
 
@@ -766,6 +766,46 @@ For equal neighbouring amplitudes the terms linear in rank cancel. The [residual
 The comparison covers 134 of 164 observations. Of these, 78 are proved within scope, 42 are partial and 14 are inputs. The 881 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots.
 
 **Verified v2.0.18 build.** [Run 50590579779](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50590579779) at [7a0ca27847f64190854e40cde21fecae4dd72a33](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7a0ca27847f64190854e40cde21fecae4dd72a33) restored all 566 files from `CMBLean-v2.0.18.zip` (SHA-256 `739a6b3b657c7b7ae60f66ec07845d55c1d1c56f05c32907249d71f78a32781d`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all eighteen test scripts passed. Separate local checks on disposable copies rejected removal of V4-157 with its links and detected all 16 deliberate errors in the integrand, direction signs, distance weighting and angular coefficients. For 300 additional weak-field rays, direct numerical integration agreed with the finite endpoint formulae to within a relative error of $2.1\times10^{-12}$. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50590579779/artifacts/17352230343) has SHA-256 `f18b139b37b3e86a12634d5d4721b9f49216263c38d83bbd68681b555edf9c7d`.
+
+### Table IV and the nine components
+
+**v2.0.19 · V4-158–164.** [App. G of v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), lines 2948–3054, completes the appendix review. The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) records five proofs within scope, one physical input and one partial result. The rank estimate is conditional on the bounds below.
+
+**V4-158 · Domain of the count.** Fix the emitted field, the [selected ray and physical receiver](CMBLean/FixedEndpoint.lean). In the chosen chart write $x=\gamma(0)$ and $v=\gamma'(0)$. For a differentiable first-order field $F_\ell$, [T20](CMBLean/SkyObservation.lean) extracts the coefficient of $t^2$ in $tF_\ell(\gamma(t))$ as $DF_\ell(x)[v]$. Intrinsic second-order emission and the separate collision source are removed before classifying that coefficient. The nine coordinates describe the arguments of this map. They need not be statistically independent.
+
+| Table IV entry | Lean indices | Components | Condition or role |
+|---|---|---:|---|
+| Transverse emission position | 0, 1 | 2 | May differentiate a fine spatial pattern at each source |
+| Radial emission position | 2 | 1 | Uniform radial derivative bound $R$ |
+| Intrinsic emission direction | 3, 4 | 2 | Local derivative bounded by $3M$ per axis |
+| Fractional energy | 5 | 1 | Uniform energy response bound $E$ |
+| Transverse receiver velocity | 6, 7 | 2 | May differentiate a fine angular pattern at reception |
+| Longitudinal receiver velocity | 8 | 1 | Uniform modulation bound $L$ |
+
+Let $S_\ell$ be the sum over indices $0,1,6,7$. For fixed shifts and sufficiently large observed rank, the [classification theorem](CMBLean/SkyObservation.lean) gives
+
+$$
+\left|DF_\ell(x)[v]-S_\ell\right|
+\leq |v_2|R+3M(|v_3|+|v_4|)+|v_5|E+|v_8|L.
+$$
+
+Thus the remainder divided by $\ell$ tends to zero. The two transverse pairs can cancel. This result supplies neither a lower bound on their sum nor a prediction of its amplitude.
+
+**V4-159 · Primary and secondary emission.** [T14](CMBLean/LineOfSight.lean) gives each source at $s>0$ the efficiency $(s-r)/s$ for a foreground lens at $r$. Changing the source reuses indices 0 and 1. For example, a lens at $r=3$ contributes nothing to a source at $s=2$ and has efficiency $4/7$ for a source at $s=7$. The exchange of the two integrals requires integrability of the weighted density on $0<r\le s\le S$. It retains the source distance inside the kernel.
+
+**V4-160 · Radial position.** A uniform radial bound is a physical input. In fixed spatial units the profiles $\sin(m^2 x_\perp + m\chi)$ have radial to transverse wave number ratio $1/m$, but their radial slope at the origin is $m$. Identifying the transverse scale with $\ell=m^2$ gives sublinear growth and violates the stronger order-one bound. The numerical time-delay estimate quoted in Table IV lies outside this proof.
+
+**V4-161 · Intrinsic emission direction.** On either local baryon-frame great circle the assumed field has frequencies zero through two. Its odd part is $b\sin t+d\sin(2t)$, so the derivative at zero is $b+2d$. The bound $3M$ is attained at $b=d=M$. The observed rank and this local frequency cut play distinct roles. Without uniform control of the odd amplitudes, even $\ell\sin t$ has slope $\ell$.
+
+**V4-162 · Energy and reception.** The [fixed-label variation](CMBLean/MultipoleRelabelling.lean) separates the directional derivative from the common photon variation. A transverse receiver tilt acts on the observed angular pattern. The energy and longitudinal derivatives enter the bounded remainder under the hypotheses above. A growing longitudinal shift would invalidate the fixed-shift estimate even for a bounded derivative. The amplitude of the moving-lens contribution requires additional physics.
+
+**V4-163 · Background.** At fixed time the background is assumed to factor through the energy coordinate. Its derivative in direction $w$ is $B'(x_5)w_5$. The zero entries for spatial and angular variations leave this energy response intact. For example, $B(E)=E^2$ at $E=3+ta+t^2b$ has quadratic coefficient $a^2+6b$. The derivative along the second-order shift accounts for $6b$ alone. The square term is an independent Taylor check. A change of emission time requires an explicit time dependence.
+
+**V4-164 · Source of the direction rate.** The [direction law](CMBLean/PhotonDirectionRate.lean) combines acceleration, shear and rotation before projection. [General PSTF shear](CMBLean/SkyShear.lean) enters the same angular operator. A second-order change of the ray acts on the first-order field only beyond the mixed coefficient. In a two-plane example with symmetric lens matrices $A,B$, the composed map is $I-t(A+B)+t^2BA$. Noncommuting matrices give an antisymmetric part $(BA-AB)/2$ in the quadratic coefficient. Acting on a linear field of amplitude $t$, this contribution is cubic. The example does not establish a general scalar post-Born curl theorem or calculate a tensor curl at Born order. These qualifications keep V4-164 partial.
+
+**Independent checks.** The [App. G tests](scripts/test-appendix-g.py) extract the mixed coefficient in 144 coupled quadratic examples and check 60 distance configurations, 200 intrinsic slopes, 25 cases with a missing bound, 81 background pairs and 12 ordered lens examples. The [38 links](evidence/programme-ii/v1.1.6-links.csv) refer to 26 declarations.
+
+The comparison covers 141 of 164 observations. Of these, 83 are proved within scope, 43 are partial and 15 are inputs. The 919 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots. The remaining observations are V4-001–012, V4-014–018 and V4-021–026.
 
 ---
 

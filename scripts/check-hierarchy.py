@@ -72,6 +72,10 @@ def ledger(exports):
     require({f"V4-{i:03}" for i in range(154, 157)} <= reviews.keys(),
             "Missing Appendix E comparison")
     require("V4-157" in reviews, "Missing Appendix F comparison")
+    require({f"V4-{i:03}" for i in range(158, 165)} <= reviews.keys(),
+            "Missing Appendix G comparison")
+    require(reviews["V4-160"]["status"] == "input",
+            "The uniform radial bound is a supplied input")
     # The energy-frame and growth assumptions, literature comparison and
     # companion provenance have no corresponding Lean declaration.
     inputs = {"V4-074", "V4-075", "V4-076", "V4-134", "V4-137"}

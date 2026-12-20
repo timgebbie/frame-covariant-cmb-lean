@@ -77,3 +77,4 @@ python3 scripts/test-appendix-c.py
 python3 scripts/test-appendix-d.py
 python3 scripts/test-appendix-e.py
 python3 scripts/test-appendix-f.py
+python3 scripts/test-appendix-g.py
