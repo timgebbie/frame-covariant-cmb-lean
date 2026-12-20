@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.22 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.23 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,9 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.22 review](AUDIT.md#order-counting-and-scalar-harmonics) checks Eqs. (2)–(5). The scalar harmonic normalisation gives a negative raising coefficient. The flat Helmholtz equation supplies the further minus sign that makes the divergence coefficient positive. The general spatial result remains open in Lean.
+**Programme II** opened at v2.0.0. The [v2.0.23 review](AUDIT.md#threading-and-weyl-projections) completes the 164 observations for v1.1.6. The local direction rate changes under a tilt. Agreement at a fixed receiver also requires common ray and source data. The angular operator admits tensor shear without fixing its amplitude. The remaining work in this comparison concerns the supporting proofs and their links to the claims.
+
+The [v2.0.22 review](AUDIT.md#order-counting-and-scalar-harmonics) checks Eqs. (2)–(5). The scalar harmonic normalisation gives a negative raising coefficient. The flat Helmholtz equation supplies the further minus sign that makes the divergence coefficient positive. The general spatial result remains open in Lean.
 
 The [v2.0.21 review](AUDIT.md#introduction-and-metric-conventions) covers the introduction and metric conventions. Under the stated bounds only transverse displacement and receiver aberration can carry linear growth in observed rank. The scalar Born displacement gives the same primary remapping and counts once. The numerical Rees–Sciama estimate remains an external input.
 
@@ -142,7 +144,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [next comparison](NEXT.md#future-situation) covers changes of threading, the Weyl projections and the scope of the tensor shear result in v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
+The [next comparison](NEXT.md#future-situation) reconciles the remaining exports and claim-to-group links for v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
 
 ### Programme II extensions to the primary claims
 

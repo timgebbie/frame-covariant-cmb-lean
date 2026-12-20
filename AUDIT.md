@@ -1,4 +1,4 @@
-# Programme II · v2.0.22 development
+# Programme II · v2.0.23 development
 
 ## Programme II source review
 
@@ -909,6 +909,38 @@ The [independent checks](scripts/test-scalar-modes.py) prescribe derivatives wit
 The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) now covers 158 of 164 observations, with 90 proved within scope, 47 partial and 21 inputs. The 1,058 [links](evidence/programme-ii/v1.1.6-links.csv) name 347 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 485 of 563 including the roots. Six observations remain, V4-021–026.
 
 **Verified v2.0.22 build.** [Run 50622354729](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50622354729) at [7fde6b8bdee96fcbfa73230e7f98d19cad695fcc](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7fde6b8bdee96fcbfa73230e7f98d19cad695fcc) restored all 570 files from `CMBLean-v2.0.22.zip` (SHA-256 `d3269a7d4dbd7b4792d906fbe1c9255832f85d86a63d86dafc043768ce0510c1`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty-two test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-014–018 with its links and detected all 18 deliberate test errors. A further local test set each of the 121 freely specified derivatives through order ten to one in turn, with the other free data zero. At $k=1$ and $k=7/4$ all 2,178 pairs of rank changes agreed for ranks zero to eight. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50622354729/artifacts/17364529867) has SHA-256 `2165bb637b7f05f206516f4b386f18da7e1a1f2c82e63bf0ac4c8171e60801a0`.
+
+### Threading and Weyl projections
+
+**v2.0.23 · V4-021–026.** Secs. II E–F, lines 398–523 of [v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), complete the observation list. Three comparisons require different data. A tilt at one event changes the observed photon labels. Its gradient affects the local rate. To compare observed skies one must also specify the ray, source and physical endpoints.
+
+**V4-021 · Kinematics · input.** Write $L_{ij}=D_j v_i$ in an oriented orthonormal triad. Eq. (8) supplies $\delta A=\dot v+Hv$, $\delta\sigma=\operatorname{PSTF} L$ and $\delta\omega=-\operatorname{curl}v/2$. See [Maartens, Gebbie and Ellis](https://arxiv.org/pdf/astro-ph/9808163#page=6) after Eq. (18) and App. A. The [kinematic calculation](CMBLean/MovingScreen.lean) takes the acceleration, symmetric trace-free part and oriented curl pairing as hypotheses. The [rotation sign](CMBLean/Rotation.lean) matters. For $L(x,y,z)=(-y,x,0)$ the shear vanishes, yet for $e=(1,0,0)$ the rotation term gives $(0,1,0)$.
+
+**V4-022 · Direction rate and endpoint data · proved within scope.** Before screening, the shear and rotation increments sum to $Le-(\operatorname{tr}L)e/3$. The radial term drops out under $P=I-e\otimes e$. At the common FLRW member the [two T08 calculations](CMBLean/MovingScreen.lean) give
+
+$$
+P\,\delta K=P(\dot v+Le+Hv).
+$$
+
+Varying the screen contributes $+H Pv$ to the rate after division by $-E$. This term is already present in the acceleration increment and enters once. Separately, [T10](CMBLean/FixedEndpoint.lean) reconstructs the same momentum and integrates the common scalar source on the selected characteristic. With matching emission data and the same physical receiver, the arrival distribution and the corresponding multipole tests agree under their hypotheses. Eq. (9) alone cannot establish the full phase-space operator identity. The [earlier comparison](#tab-ii-and-changes-of-frame) retains that qualification. In a collinear control the intermediate Doppler ratios telescope, while changing the receiver or integrated source changes the result.
+
+**V4-023 · Newtonian and CDM choices · partial.** Take the tilt from the Newtonian congruence to CDM. With $\sigma_N=0$ in the scalar sector and $A_C=0$ for geodesic CDM, Eq. (8) gives $\sigma_C=D_{\langle a}v^C_{b\rangle}$ and $A_N=-(\dot v_C+Hv_C)$ at first order. For a unit mode axis $s$ the [aligned projection](CMBLean/AlignedCDM.lean) gives $P[(s\otimes s-I/3)e]=(s\cdot e)Ps$. A velocity amplitude $1/m$ with wavenumber $m$ can have unit gradient amplitude. The projection supplies neither the growth law for the velocity nor a general dynamical estimate.
+
+**V4-024 · Electric and magnetic parts · input.** Eq. (11) defines both projections using a specified observer. Rotating the spatial basis at fixed observer and changing the observer are distinct operations. The [local direction law](CMBLean/PhotonDirectionRate.lean) contains acceleration, shear and rotation. In the [irrotational Gauss reduction](CMBLean/CurvaturePotential.lean), eliminating the shear rate using the supplied propagation equation gives the trace-free spatial Ricci tensor $E+\pi/2$ at zero shear. This identifies where electric curvature enters that calculation. The general Weyl decomposition and Bianchi evolution are outside these exports.
+
+**V4-025 · Magnetic order · input.** For a direct check of the order statement, take purely electric diagonal data with eigenvalues $E_1+E_2+E_3=0$. Use the oriented bivectors $(10,20,30,23,31,12)$ with diagonal Weyl components $(E_1,E_2,E_3,-E_1,-E_2,-E_3)$. Boost the tetrad along its first spatial axis with $u'=\gamma(u+v e_1)$. Contracting Eq. (11) in that tetrad gives
+
+$$
+H'_{23}=H'_{32}=\gamma^2 v(E_3-E_2).
+$$
+
+With $E_i=O(\epsilon)$ and $v=O(\epsilon)$ the induced term is at most quadratic in this counting. It vanishes for a boost along the symmetry axis when $E_2=E_3$. The [exact boost laws in App. A, Eqs. (A12)–(A13)](https://arxiv.org/pdf/astro-ph/9808163#page=21) provide the physical context. The independent test checks both traces, symmetry and the invariants $E:E-H:H$ and $E:H$. This is a pointwise example. No released theorem proves the Weyl boost law and no averaging or backreaction claim is required.
+
+**V4-026 · Tensor shear · proved within scope.** The [angular derivative](CMBLean/SkyShear.lean) accepts arbitrary PSTF shear. The [upper product](CMBLean/ShearLongitudinal.lean) and [mixed and double contractions](CMBLean/ShearContraction.lean) are independent of the orthonormal basis. At input rank $n\geq 2$ the same derivative supplies the factor $n$ for a transverse tensor shear. The [three hierarchy rows](CMBLean/ShearHierarchy.lean) include redshift when forming the full left-hand coefficients. The [App. E comparison](#tensor-shear-and-spatial-curvature) gives the separate weights. The result establishes the operator for a specified shear. It supplies no tensor evolution, bending amplitude or polarisation, and the scalar shear-free assumption does not carry over.
+
+The [exact tests](scripts/test-threading.py) cover 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives. All 164 [observations](evidence/programme-ii/v1.1.6-evidence.csv) now have assessments. Of these, 92 are proved within scope, 48 are partial and 24 are inputs.
+
+**Step 2 remains open.** The 1,127 [links](evidence/programme-ii/v1.1.6-links.csv) name 357 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches a further 139, leaving 67 to account for. All 21 groups appear. The links use the individual declaration's [recorded claim](theorem-map.csv), so only 22 of the 26 [claim-to-group relations](claim-coverage.csv) appear directly. C2–T16, C4–T15, C8–T03 and C8–T10 need separate reconciliation against the [group contracts](CONTRACTS.md). These counts measure traceability. They do not change Programme I certification.
 
 ---
 

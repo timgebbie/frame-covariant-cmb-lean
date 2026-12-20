@@ -81,3 +81,4 @@ python3 scripts/test-appendix-g.py
 python3 scripts/test-opening.py
 python3 scripts/test-introduction.py
 python3 scripts/test-scalar-modes.py
+python3 scripts/test-threading.py

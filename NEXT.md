@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.22 · development.** The [scalar harmonic review](AUDIT.md#order-counting-and-scalar-harmonics) brings the [v1.1.6 comparison](AUDIT.md#programme-i-manuscript-reading) to 158 of 164 observations. The spatial rank changes and scalar mode consequences are partial. Order counting, the real basis and phase conventions are inputs. The Lean proofs, manuscripts and primary claim statuses are unchanged.
+**Programme II · Lean v2.0.23 · development.** The [threading and Weyl review](AUDIT.md#threading-and-weyl-projections) completes all 164 observations in the [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading). There are 92 results proved within scope, 48 partial results and 24 inputs. Step 2 remains open for export and claim reconciliation. The Lean proofs, manuscripts and primary claim statuses are unchanged.
 
 **Verified v2.0.22 checkpoint.** [Run 50622354729](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50622354729) at [7fde6b8bdee96fcbfa73230e7f98d19cad695fcc](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7fde6b8bdee96fcbfa73230e7f98d19cad695fcc) restored 570 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty-two test scripts passed, including the [scalar mode checks](scripts/test-scalar-modes.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50622354729/artifacts/17364529867) includes `evidence/CMBLean-v2.0.22.zip` with SHA-256 `d3269a7d4dbd7b4792d906fbe1c9255832f85d86a63d86dafc043768ce0510c1`. This handoff records the result without changing any proof, script, pin or evidence table.
 
@@ -40,6 +40,7 @@ python3 scripts/test-appendix-g.py
 python3 scripts/test-opening.py
 python3 scripts/test-introduction.py
 python3 scripts/test-scalar-modes.py
+python3 scripts/test-threading.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 ```
 
@@ -47,7 +48,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 exports, 21 groups, 26 claim links, 158 observations and 1,058 evidence links |
+| Release and evidence | 563 exports, 21 groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -66,6 +67,7 @@ Expected results for the restored source
 | Opening claims | 96 angular variations, 48 receiver comparisons, 75 scalar rays, 36 quartic coefficients, 36 kernel checks and 256 maps with 248 changed spectra |
 | Introduction and metric | 20 pullbacks, 32 rank tests, 24 remappings, 48 shear projections and 35 boosted screens |
 | Scalar harmonics | 16 order checks, 54 gradient and divergence pairs, 12 scalar sign pairs, 162 scale checks, 144 phase conversions and zero-mode rejection |
+| Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -74,7 +76,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-021–026 (lines 398–523). Check the kinematic tilt, projected rate and endpoint inference, Newtonian and CDM choices, Weyl projections, magnetic order and tensor qualification. Distinguish the supplied propagation laws from the angular shear result. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
+**Next task · v1.1.6 reconciliation.** Complete [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison). Check the 67 [exports](theorem-map.csv) outside the current [dependency closure](evidence/programme-ii/v1.1.6-dependencies.csv) and record the role and limits of each. Reconcile all 26 [claim links](claim-coverage.csv) against the 21 [groups](certificate-groups.csv), including C2–T16, C4–T15, C8–T03 and C8–T10. Keep the original claim assignment of each declaration intact. Verify the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) against the [source ledger](evidence/programme-ii/v1.1.6-claims.csv) and compiled dependencies before step 3.
 
 Read v1.2.5 independently, then reconcile both editions with the Lean declarations. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 
