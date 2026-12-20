@@ -852,6 +852,8 @@ For the four equally likely cyclic shifts of $(-3,-1,1,3)$, every site has mean 
 
 The comparison covers 147 of 164 observations. Of these, 88 are proved within scope, 44 are partial and 15 are inputs. The 984 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots. The remaining observations are V4-007–012, V4-014–018 and V4-021–026.
 
+**Verified v2.0.20 build.** [Run 50618704946](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50618704946) at [33c677090b8e09f785594aceac35aecc7a73c296](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/33c677090b8e09f785594aceac35aecc7a73c296) restored all 568 files from `CMBLean-v2.0.20.zip` (SHA-256 `afc87946706d4a93d6ecf36704b02968be43cadb7842e761088c06ea3e08996c`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-001–006 with its links and detected all 18 deliberate test errors. A direct complex Fourier calculation confirmed 248 changed spectra. In 300 additional angular averages the maximum relative discrepancy from the exact polynomial was below $7\times10^{-16}$. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50618704946/artifacts/17363685721) has SHA-256 `f1705a975953118a54232cb4346ad23c5eabdef0fb9cd19f94282ea47e336414`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
