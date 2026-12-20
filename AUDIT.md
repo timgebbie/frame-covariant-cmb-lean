@@ -807,6 +807,8 @@ Thus the remainder divided by $\ell$ tends to zero. The two transverse pairs can
 
 The comparison covers 141 of 164 observations. Of these, 83 are proved within scope, 43 are partial and 15 are inputs. The 919 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots. The remaining observations are V4-001–012, V4-014–018 and V4-021–026.
 
+**Verified v2.0.19 build.** [Run 50616963997](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50616963997) at [03e863a6444926f6ab9dc7ce162494cdeb1894f8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/03e863a6444926f6ab9dc7ce162494cdeb1894f8) restored all 567 files from `CMBLean-v2.0.19.zip` (SHA-256 `5b478275a2232097f70f7124460fa65c05490d06e05f43506fb5cfda6454429b`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all nineteen test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-158–164 with its links, rejected promotion of the radial input to a proved result and detected all 16 deliberate test errors. Centred differences on 500 additional emission profiles agreed with the great-circle slope to within $1.6\times10^{-10}$ in absolute value. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50616963997/artifacts/17363260071) has SHA-256 `a4ed0bef975eba94ac33c6d3bc269da7f06b9e2670ac5c737266590d40c47920`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
