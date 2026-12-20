@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.24 · development.** [Step 2 is complete](AUDIT.md#reconciliation-of-exports-and-claim-links). The 164 observations for v1.1.6 retain 92 results proved within scope, 48 partial results and 24 inputs. The [export register](evidence/programme-ii/v1.1.6-exports.csv) accounts for all 563 declarations. The [group register](evidence/programme-ii/v1.1.6-groups.csv) reconciles all 26 relations. Programme I and both manuscripts are unchanged.
+**Programme II · Lean v2.0.25 · development.** [Step 3 is complete](AUDIT.md#independent-reading-of-v125). The [independent reading of v1.2.5](evidence/programme-ii/v1.2.5-claims.csv) records 229 observations and the evidence each requires. [Step 2](AUDIT.md#reconciliation-of-exports-and-claim-links) retains 92 results proved within scope, 48 partial results and 24 inputs for v1.1.6. No status has been transferred between editions.
 
 **Verified v2.0.24 reconciliation.** [Run 50650960971](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50650960971) at [3a999cd1f278e7cb6c30ed3af68b5a55465a950d](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/3a999cd1f278e7cb6c30ed3af68b5a55465a950d) restored 574 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty-four test scripts passed, including the [reconciliation checks](scripts/test-reconciliation.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50650960971/artifacts/17377015483) contains the source ZIP for that commit with SHA-256 `e0de2f4bb6bbd430e85628f4031feb69d40222de1696f000198af610eac5ee14`. This checksum predates the README table and verification notes. The documentation update changes no proof, script, pin or evidence register.
 
@@ -42,7 +42,9 @@ python3 scripts/test-introduction.py
 python3 scripts/test-scalar-modes.py
 python3 scripts/test-threading.py
 python3 scripts/test-reconciliation.py
+python3 scripts/test-reading.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
+python3 scripts/test-reading.py --source ../paper1-intakes/v1.2.5
 ```
 
 Expected results for the restored source
@@ -70,6 +72,7 @@ Expected results for the restored source
 | Scalar harmonics | 16 order checks, 54 gradient and divergence pairs, 12 scalar sign pairs, 162 scale checks, 144 phase conversions and zero-mode rejection |
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
+| Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -78,9 +81,9 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · independent reading of v1.2.5.** Begin [step 3](CONTRACTS.md#independent-claim-reviews-and-comparison) with a blank claim list. Recover the [pinned source](SOURCE-RECOVERY.md#public-manuscript-intakes) using the command above. Read the revised text in full before consulting the v1.1.6 claim list, correspondence tables or provisional proposals. Record the reasoning either side of each display, including assumptions, limits, exclusions, footnotes, captions and unnumbered statements. Specify the evidence each conclusion requires. Account for all 116 numbered rows, 164 labels, three figures and four tables in `evidence/programme-ii/v1.2.5-claims.csv`.
+**Next task · compare the two readings.** Begin [step 4](CONTRACTS.md#independent-claim-reviews-and-comparison) with the [v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [v1.2.5](evidence/programme-ii/v1.2.5-claims.csv) observations. Start with the opening claims and follow each to the supporting derivations. Use the [equations](evidence/programme-ii/equations.csv) and [labels](evidence/programme-ii/labels.csv) as locators. Compare definitions, premises, signs, domains, approximation orders and conclusions against the printed Lean types. Track splits, mergers and omissions in both directions.
 
-Compare the independent readings and the Lean declarations in step 4. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
+Record each relation to groups and declarations in `evidence/programme-ii/coverage.csv` under [§9.1](VERSION_POLICY.md#91-intake-and-gap-analysis). For each unresolved relation specify the missing argument, affected conclusion and next test. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 
 **README presentation.** The [V4 review table](README.md#current-situation) now summarises all 164 observations in manuscript order. Keep the opening Programme II paragraph separate, the six rows and links to the [full audit](AUDIT.md#programme-ii-source-review) intact and the accompanying summary to at most two paragraphs. Preserve Programme I. The agreed claim, certificate and diagram sequence in §11 is unchanged.
 

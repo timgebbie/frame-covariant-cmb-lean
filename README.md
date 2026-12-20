@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.24 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.25 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.24 review](AUDIT.md#reconciliation-of-exports-and-claim-links) completes the evidence comparison for v1.1.6. All 563 exports and 26 claim-to-group relations are accounted for. The 164 observations comprise 92 results proved within scope, 48 partial results and 24 inputs. The next step is an independent reading of v1.2.5.
+**Programme II** opened at v2.0.0. The [v2.0.25 reading](AUDIT.md#independent-reading-of-v125) of manuscript v1.2.5 distinguishes two effects of using the last-scattering distance for a nearer source. It gives too much weight to foreground lenses and includes lenses behind the source. The effect on angular power depends on the source and lens statistics. The table below summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [next task](NEXT.md#future-situation) is the [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison). The two editions will be compared after this reading.
+The [next task](NEXT.md#future-situation) is to [compare the two independent readings](CONTRACTS.md#independent-claim-reviews-and-comparison) and test which results apply to v1.2.5 under its stated assumptions.
 
 ### Programme II extensions to the primary claims
 

@@ -1,4 +1,4 @@
-# Programme II · v2.0.24 development
+# Programme II · v2.0.25 development
 
 ## Programme II source review
 
@@ -995,6 +995,26 @@ The [v1.1.6 source reading](#programme-i-manuscript-reading) numbers the observa
 | V4-124–137 | [Remapping](#remapping-and-fourth-order-power), [ensemble variance](#squeezed-residual-and-ensemble-variance) and [interpretation](#interpretation-and-reproducibility) | v2.0.11–13 | 8 | 4 | 2 |
 | V4-138–164 | Apps. [A–B](#conventions-and-the-single-trace), [C](#fourier-substitution-and-angular-average), [D](#threading-shift-along-a-ray), [E](#tensor-shear-and-spatial-curvature), [F](#total-bending-and-the-point-mass-limit) and [G](#table-iv-and-the-nine-components) | v2.0.14–19 | 18 | 6 | 3 |
 | **164** | **[All observations](evidence/programme-ii/v1.1.6-evidence.csv)** | **[v2.0.24](#reconciliation-of-exports-and-claim-links)** | **92** | **48** | **24** |
+
+### Independent reading of v1.2.5
+
+**Step 3 · v2.0.25.** The [reading](evidence/programme-ii/v1.2.5-claims.csv) starts from the [frozen manuscript](SOURCE-RECOVERY.md#public-manuscript-intakes). The statements and their individual evidence requirements were written from this edition before using the equation and label indexes to check coverage. V5 numbers identify observations in source order. They assign no proof status. A repeated conclusion can require different evidence in the abstract, derivation and limiting example.
+
+| Observations | Physics | Evidence needed |
+|---|---|---|
+| V5-001–031 | Angular transport, ordering and choice of congruence | Separate the first-order tilt from the magnetic Weyl term it can induce at second order. |
+| V5-032–077 | Radiation moments and scattering | Derive the signed angular weights, the energy boundary term and the range of the collision approximation. |
+| V5-078–112 | Scalar bending | Recover the distance factor from the displaced source. Show how component normalisation removes longitudinal transport and state the kernel excluded when identifying the curvature potential. |
+| V5-113–138 | Frame covariance | Distinguish the Doppler dipole at corresponding directions from neighbouring-rank mixing in each frame’s own angular coordinates. |
+| V5-139–157 | Power and scope of the conclusions | Separate the cubic moment test, the two quartic terms, the smooth-spectrum expansion and variance under independent sampling. Check the reported numerical comparisons separately. |
+| V5-158–192 | Apps. A–G | Check the conventions, spectral tests, screen shift, tensor obstruction, signed point-mass integral and radial bounds in the nine-component map. |
+| V5-193–200 | App. H · distributed emission | Distinguish excess foreground weight from deflectors behind the source. Neither geometric weight ratio determines a power-spectrum bias. |
+| V5-201–213 | App. I · transport between frames | Derive the affine pullback, the inverse Doppler factor after energy normalisation and the compensation by free streaming. Match the physical endpoints before comparing skies. |
+| V5-214–229 | App. J · local amplitudes | Check the common-axis contractions and growth measure before propagation. The radial estimate alone does not specify a general three-dimensional convolution. |
+
+**Two qualifications for comparison.** In App. G a nearly transverse mode can still have a growing radial wavenumber. The bounded radial estimate needs its own justification. In App. J, for Einstein–de Sitter growth $D=a$ and $0<a_*<1/2$, the fraction of the local shear weight accumulated below $z=1$ is $(1-1/2)/(1-a_*)$. It tends to one half as $a_*$ tends to zero. This concerns the local source before the distance weighting of the displacement.
+
+**Coverage.** The [inventory test](scripts/test-reading.py) checks 116 numbered rows and 164 labels, including three figures and four tables. Each coordinate belongs to the first observation spanning it. Lines refer to the main TeX file, with included sources named separately. Eqs. (34), (35), (77), (J3), (J4) and (J9) have no labels. The two middle rows of the common display (J2)–(J5) are located by their individual lines. The numerical claims in App. C and the reproducibility statement specify tests to reproduce. Attribution, acknowledgements, disclosure, declarations and typesetting supply context and make no additional physical claims. The bibliography identifies external results whose verification requires the cited sources.
 
 ---
 
