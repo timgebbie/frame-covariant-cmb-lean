@@ -1,0 +1,564 @@
+declaration,claim,module,anchor,class,roles,path,scope
+CMBLean.acceleration_contracted_hierarchy_row,C1,CMBLean.AccelerationHierarchy,eq:hierarchy-exact,named,result,CMBLean.acceleration_contracted_hierarchy_row,-
+CMBLean.acceleration_contracted_mode_test,C1,CMBLean.AccelerationHierarchy,eq:hierarchy-exact,named,support,CMBLean.acceleration_contracted_mode_test,-
+CMBLean.acceleration_other_mode_test,C2,CMBLean.AccelerationHierarchy,eq:newt-pair,named,support,CMBLean.acceleration_other_mode_test,-
+CMBLean.acceleration_pstf_reduction,C1,CMBLean.AngularNorm,eq:red-A,named,result support,CMBLean.acceleration_pstf_reduction,-
+CMBLean.acceleration_pstf_scalar,C1,CMBLean.AngularNorm,eq:red-A,named,boundary support,CMBLean.acceleration_pstf_scalar,-
+CMBLean.acceleration_raised_hierarchy_row,C1,CMBLean.AccelerationHierarchy,eq:hierarchy-exact,named,result,CMBLean.acceleration_raised_hierarchy_row,-
+CMBLean.acceleration_raised_mode_test,C1,CMBLean.AccelerationHierarchy,eq:hierarchy-exact,named,result support,CMBLean.acceleration_raised_mode_test,-
+CMBLean.acceleration_raised_pairing,C1,CMBLean.AngularNorm,eq:identities,dependency,-,CMBLean.aligned_lambda_recurrence CMBLean.acceleration_raised_pairing,-
+CMBLean.acceleration_sum,C1,CMBLean.Coefficient,eq:hierarchy-exact,named,pilot,CMBLean.acceleration_sum,-
+CMBLean.aligned_cdm_beta_coefficient,C1,CMBLean.AlignedBeta,eq:aligndiff,named,result support,CMBLean.aligned_cdm_beta_coefficient,-
+CMBLean.aligned_cdm_coefficient,C1,CMBLean.AlignedCDM,eq:alignC,named,boundary result support,CMBLean.aligned_cdm_coefficient,-
+CMBLean.aligned_cdm_mode,C1,CMBLean.AlignedCDM,eq:alignC,named,support,CMBLean.aligned_cdm_mode,-
+CMBLean.aligned_cdm_mode_test,C1,CMBLean.AlignedCDM,eq:alignC,named,support,CMBLean.aligned_cdm_mode_test,-
+CMBLean.aligned_cdm_preserving_identity,C1,CMBLean.AlignedCDM,eq:rankpres,named,result,CMBLean.aligned_cdm_preserving_identity,-
+CMBLean.aligned_cdm_preserving_limit,C1,CMBLean.AlignedCDM,eq:rankpres,named,result support,CMBLean.aligned_cdm_preserving_limit,-
+CMBLean.aligned_cdm_residual,C1,CMBLean.AlignedResidual,eq:resC,named,result support,CMBLean.aligned_cdm_residual,-
+CMBLean.aligned_cdm_screen,C1,CMBLean.AlignedCDM,eq:alignC,named,result support,CMBLean.aligned_cdm_screen,-
+CMBLean.aligned_lambda_initial,C1,CMBLean.AlignedRecurrence,eq:lamrec,named,result,CMBLean.aligned_lambda_initial,-
+CMBLean.aligned_lambda_quadrupole,C1,CMBLean.AlignedRecurrence,eq:lamrec,named,result,CMBLean.aligned_lambda_quadrupole,-
+CMBLean.aligned_lambda_recurrence,C1,CMBLean.AlignedRecurrence,eq:lamrec,named,boundary result support,CMBLean.aligned_lambda_recurrence,-
+CMBLean.aligned_newtonian_beta_coefficient,C1,CMBLean.AlignedBeta,eq:aligndiff,named,result support,CMBLean.aligned_newtonian_beta_coefficient,-
+CMBLean.aligned_newtonian_coefficient,C1,CMBLean.AlignedNewtonian,eq:alignN,named,boundary result support,CMBLean.aligned_newtonian_coefficient,-
+CMBLean.aligned_newtonian_mode,C1,CMBLean.AlignedNewtonian,eq:alignN,named,result support,CMBLean.aligned_newtonian_mode,-
+CMBLean.aligned_newtonian_mode_test,C1,CMBLean.AlignedNewtonian,eq:alignN,named,support,CMBLean.aligned_newtonian_mode_test,-
+CMBLean.aligned_newtonian_residual,C1,CMBLean.AlignedResidual,eq:resN,named,result support,CMBLean.aligned_newtonian_residual,-
+CMBLean.aligned_residual_difference,C1,CMBLean.AlignedResidual,eq:resN eq:resC eq:rankpres,named,result,CMBLean.aligned_residual_difference,-
+CMBLean.aligned_residual_limits,C1,CMBLean.AlignedResidual,eq:resN eq:resC,named,result support,CMBLean.aligned_residual_limits,-
+CMBLean.aligned_scaled_residual_limit,C1,CMBLean.AlignedResidual,eq:resN eq:resC eq:rankpres,named,result,CMBLean.aligned_scaled_residual_limit,-
+CMBLean.aligned_stencil_split,C1,CMBLean.AlignedStencil,eq:stencil,named,boundary result support,CMBLean.aligned_stencil_split,-
+CMBLean.aligned_stencil_width_limits,C1,CMBLean.AlignedStencil,eq:stencil,named,boundary result support,CMBLean.aligned_stencil_width_limits,-
+CMBLean.angular_component_as_mode,C1,CMBLean.AngularOrthogonality,tab:conventions,dependency,-,CMBLean.sphere_angular_orthogonality_eq CMBLean.angular_component_as_mode,-
+CMBLean.angular_contraction_coefficient_limits,C1,CMBLean.AngularContractions,eq:identities,named,result support,CMBLean.angular_contraction_coefficient_limits,-
+CMBLean.angular_double_contraction,C1,CMBLean.AngularContractions,eq:identities,named,result support,CMBLean.angular_double_contraction,-
+CMBLean.angular_double_contraction_zero,C1,CMBLean.AngularContractions,eq:identities,named,boundary support,CMBLean.angular_double_contraction_zero,-
+CMBLean.angular_euler,C1,CMBLean.Euler,eq:dPide,named,pilot,CMBLean.angular_euler,-
+CMBLean.angular_metric_term_slot,C1,CMBLean.AngularRaising,eq:eO,named,support,CMBLean.angular_metric_term_slot,-
+CMBLean.angular_norm_sq_diagonal,C1,CMBLean.AngularNorm,eq:betaratios,named,support,CMBLean.angular_norm_sq_diagonal,-
+CMBLean.angular_norm_sq_factorial,C1,CMBLean.AngularNorm,eq:betaratios,named,result support,CMBLean.angular_norm_sq_factorial,-
+CMBLean.angular_norm_sq_one,C1,CMBLean.AngularNorm,eq:betaratios,named,support,CMBLean.angular_norm_sq_one,-
+CMBLean.angular_norm_sq_pos,C1,CMBLean.AngularNorm,eq:betaratios,named,support,CMBLean.angular_norm_sq_pos,-
+CMBLean.angular_norm_sq_ratio_next,C1,CMBLean.AngularNorm,eq:betaratios,named,boundary result support,CMBLean.angular_norm_sq_ratio_next,-
+CMBLean.angular_norm_sq_ratio_prev,C1,CMBLean.AngularNorm,eq:betaratios,named,boundary result support,CMBLean.angular_norm_sq_ratio_prev,-
+CMBLean.angular_norm_sq_succ,C1,CMBLean.AngularNorm,eq:betaratios,named,support,CMBLean.angular_norm_sq_succ,-
+CMBLean.angular_norm_sq_zero,C1,CMBLean.AngularNorm,eq:betaratios,named,result support,CMBLean.angular_norm_sq_zero,-
+CMBLean.angular_pstf_direction_smul,C1,CMBLean.AngularOrthogonality,tab:conventions,dependency,-,CMBLean.conformal_angular_basis CMBLean.angular_pstf_direction_smul,-
+CMBLean.angular_pstf_pairing,C1,CMBLean.FiniteAngularSky,eq:abersplit,named,result support,CMBLean.angular_pstf_pairing,-
+CMBLean.angular_pstf_pullback_isometry,C1,CMBLean.SpatialIsometry,eq:plain,separate,-,CMBLean.angular_pstf_pullback_isometry,A linear isometric equivalence transports the projected direction tensor. This is a spatial statement.
+CMBLean.angular_raising,C1,CMBLean.AngularRaising,eq:eO,named,result support,CMBLean.angular_raising,-
+CMBLean.angular_raising_scalar,C1,CMBLean.AngularRaising,eq:eO,named,boundary support,CMBLean.angular_raising_scalar,-
+CMBLean.angular_raising_slot,C1,CMBLean.AngularRaising,eq:eO,named,support,CMBLean.angular_raising_slot,-
+CMBLean.angular_raising_zero,C1,CMBLean.AngularRaising,eq:eO,named,result support,CMBLean.angular_raising_zero,-
+CMBLean.angular_single_contraction,C1,CMBLean.AngularContractions,eq:identities,named,result support,CMBLean.angular_single_contraction,-
+CMBLean.angular_single_contraction_zero,C1,CMBLean.AngularContractions,eq:identities,named,boundary support,CMBLean.angular_single_contraction_zero,-
+CMBLean.arrival_chart_derivative,C2,CMBLean.ReceiverHierarchy,sec:relabel eq:liouville,named,support,CMBLean.arrival_chart_derivative,-
+CMBLean.basis_change_left,C1,CMBLean.OrthonormalBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_components CMBLean.basis_change_left,-
+CMBLean.basis_change_right,C1,CMBLean.OrthonormalBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_components CMBLean.basis_change_right,-
+CMBLean.basis_polynomial_representatives_agree,C1,CMBLean.BasisTransport,eq:plain,separate,-,CMBLean.basis_polynomial_representatives_agree,Agreement of diagonal polynomials across bases determines symmetric tensors. Without symmetry it need not recover the tensor.
+CMBLean.bilinear_polarization,C1,CMBLean.Polarization,eq:plain,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.homogeneous_quadratic_reconstruction CMBLean.matrix_from_quadratic CMBLean.bilinear_polarization,Polarisation recovers a symmetric bilinear value from three diagonal evaluations.
+CMBLean.bolometric_energy_Ioi,C1,CMBLean.BolometricEnergy,eq:liouville,named,support,CMBLean.bolometric_energy_Ioi,-
+CMBLean.bolometric_energy_interval,C1,CMBLean.BolometricEnergy,eq:liouville,named,boundary,CMBLean.bolometric_energy_interval,-
+CMBLean.bolometric_moment_boost,C2,CMBLean.BrightnessBoost,sec:relabel eq:bolometric,named,support,CMBLean.bolometric_moment_boost,-
+CMBLean.bolometric_temperature_boost,C2,CMBLean.BrightnessBoost,sec:relabel eq:bolometric,named,result support,CMBLean.bolometric_temperature_boost,-
+CMBLean.boosted_observer_unit,C2,CMBLean.PhotonBoost,sec:relabel,named,support,CMBLean.boosted_observer_unit,-
+CMBLean.boosted_photon_energy,C2,CMBLean.PhotonBoost,sec:relabel eq:doppler,named,result support,CMBLean.boosted_photon_energy,-
+CMBLean.born_screen_force,C4,CMBLean.LineOfSight,eq:curvop eq:deltax eq:basisfactor,named,boundary result support,CMBLean.born_screen_force,-
+CMBLean.brightness_acceleration_source_split,C1,CMBLean.AccelerationHierarchy,eq:liouville,named,support,CMBLean.brightness_acceleration_source_split,-
+CMBLean.brightness_liouville,C1,CMBLean.BrightnessLiouville,eq:liouville,named,input result support,CMBLean.brightness_liouville,-
+CMBLean.brightness_ray_velocities,C1,CMBLean.BrightnessLiouville,eq:liouville,named,support,CMBLean.brightness_ray_velocities,-
+CMBLean.brightness_rotation_source_split,C1,CMBLean.RotationHierarchy,eq:liouville,named,support,CMBLean.brightness_rotation_source_split,-
+CMBLean.brightness_shear_source_split,C1,CMBLean.ShearHierarchy,eq:liouville,named,support,CMBLean.brightness_shear_source_split,-
+CMBLean.chart_series_derivative,C1,CMBLean.InfiniteAngularSky,eq:abersplit,dependency,-,CMBLean.infinite_pstf_sky_screen_derivative CMBLean.chart_series_derivative,-
+CMBLean.circle_cubic,C6,CMBLean.CircleMoments,eq:angavg,named,result support,CMBLean.circle_cubic,-
+CMBLean.circle_mean_const,C6,CMBLean.CircleMoments,eq:angavg,named,support,CMBLean.circle_mean_const,-
+CMBLean.circle_moment_four,C6,CMBLean.CircleMoments,eq:angavg,named,support,CMBLean.circle_moment_four,-
+CMBLean.circle_moment_odd,C6,CMBLean.CircleMoments,eq:angavg,named,support,CMBLean.circle_moment_odd,-
+CMBLean.circle_moment_step,C6,CMBLean.CircleMoments,eq:angavg,named,support,CMBLean.circle_moment_step,-
+CMBLean.circle_moment_two,C6,CMBLean.CircleMoments,eq:angavg,named,support,CMBLean.circle_moment_two,-
+CMBLean.circle_quadratic,C6,CMBLean.CircleMoments,eq:angavg,named,result support,CMBLean.circle_quadratic,-
+CMBLean.circle_quartic,C6,CMBLean.CircleMoments,eq:angavg,named,result support,CMBLean.circle_quartic,-
+CMBLean.circle_quartic_power_law,C6,CMBLean.CircleMoments,eq:angavg eq:remainder,named,result,CMBLean.circle_quartic_power_law,-
+CMBLean.circle_retained,C6,CMBLean.CircleMoments,eq:angavg,named,result support,CMBLean.circle_retained,-
+CMBLean.common_label_dipole_test,C2,CMBLean.MultipoleRelabelling,eq:slotmult,named,result,CMBLean.common_label_dipole_test,-
+CMBLean.common_label_higher_test,C2,CMBLean.MultipoleRelabelling,eq:slotmult,named,result,CMBLean.common_label_higher_test,-
+CMBLean.conformal_ambient_derivative,C3,CMBLean.ConformalConnection,eq:conn-two eq:curvop,named,result,CMBLean.conformal_ambient_derivative,-
+CMBLean.conformal_angular_basis,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,result support,CMBLean.conformal_angular_basis,-
+CMBLean.conformal_connection_direction,C3,CMBLean.ConformalConnection,eq:conformalC eq:eC,named,boundary result,CMBLean.conformal_connection_direction,-
+CMBLean.conformal_degree_lower,C3,CMBLean.ConformalConnection,eq:dPide eq:conn-two eq:curvop,named,support,CMBLean.conformal_degree_lower,-
+CMBLean.conformal_dipole,C3,CMBLean.ConformalConnection,eq:conn-two eq:curvop,named,support,CMBLean.conformal_dipole,-
+CMBLean.conformal_dual_apply,C3,CMBLean.ConformalConnection,eq:eC,named,result,CMBLean.conformal_dual_apply,-
+CMBLean.conformal_gradient_pairing,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_gradient_pairing,-
+CMBLean.conformal_lower_coefficient,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,result support,CMBLean.conformal_lower_coefficient,-
+CMBLean.conformal_lower_derivative,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_lower_derivative,-
+CMBLean.conformal_mode_value,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_mode_value,-
+CMBLean.conformal_raise_coefficient,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_raise_coefficient,-
+CMBLean.conformal_raised_rate,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_raised_rate,-
+CMBLean.conformal_screen_first_order,C3,CMBLean.ConformalNormalisation,eq:basisfactor eq:curvop,named,result support,CMBLean.conformal_screen_first_order,-
+CMBLean.conformal_screen_projection,C3,CMBLean.ConformalNormalisation,eq:basisfactor eq:curvop,named,support,CMBLean.conformal_screen_projection,-
+CMBLean.conformal_screen_weight,C3,CMBLean.ConformalNormalisation,eq:basisfactor eq:curvop,named,support,CMBLean.conformal_screen_weight,-
+CMBLean.conformal_slot_pairing,C3,CMBLean.ConformalConnection,eq:eC eq:conn-two,named,support,CMBLean.conformal_slot_pairing,-
+CMBLean.conformal_streaming_split,C3,CMBLean.ConformalConnection,eq:conndiff eq:curvop eq:abersplit,named,result support,CMBLean.conformal_streaming_split,-
+CMBLean.conformal_time_action,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_time_action,-
+CMBLean.conformal_time_slots,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_time_slots,-
+CMBLean.conformal_transport_cancellation,C3,CMBLean.ConformalNormalisation,eq:basisfactor eq:conndiff eq:curvop eq:abersplit,named,result support,CMBLean.conformal_transport_cancellation,-
+CMBLean.conformal_two_terms,C3,CMBLean.ConformalConnection,eq:eO eq:identities eq:conn-two,named,result,CMBLean.conformal_two_terms,-
+CMBLean.conformal_unit_direction,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_unit_direction,-
+CMBLean.conformal_upper_difference,C3,CMBLean.ConformalConnection,eq:conndiff eq:conformalC eq:eC,named,support,CMBLean.conformal_upper_difference,-
+CMBLean.conformal_upper_pstf,C3,CMBLean.ConformalNormalisation,eq:basisfactor,named,support,CMBLean.conformal_upper_pstf,-
+CMBLean.constant_direction_basis_derivative,C1,CMBLean.RaisingRankFactor,eq:eO,dependency,-,CMBLean.tensor_constant_direction_rank_factor CMBLean.constant_direction_basis_derivative,-
+CMBLean.constant_direction_degree_zero,C1,CMBLean.RaisingRankFactor,eq:eO,separate,-,CMBLean.constant_direction_degree_zero,A constant directional derivative annihilates a homogeneous degree-zero polynomial.
+CMBLean.constant_direction_homogeneous,C1,CMBLean.HarmonicRaising,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.harmonic_raise_projector_polynomial CMBLean.constant_direction_homogeneous,-
+CMBLean.coordinate_laplacian_degree_one,C1,CMBLean.PolynomialCalculus,eq:plain,named,support,CMBLean.coordinate_laplacian_degree_one,-
+CMBLean.coordinate_laplacian_degree_zero,C1,CMBLean.PolynomialCalculus,eq:plain,named,support,CMBLean.coordinate_laplacian_degree_zero,-
+CMBLean.coordinate_laplacian_three,C1,CMBLean.PolynomialCalculus,eq:plain,separate,-,CMBLean.coordinate_laplacian_three,The two formal Laplacian definitions agree in dimension three. This is independent of the spatial Helmholtz equation.
+CMBLean.coordinate_pstf_add,C1,CMBLean.CoordinatePSTF,eq:plain,separate,-,CMBLean.coordinate_pstf_add,Coordinate PSTF projection distributes over addition for fixed rank and dimension.
+CMBLean.coordinate_pstf_contraction,C1,CMBLean.CoordinatePSTF,eq:plain,auxiliary,-,CMBLean.coordinate_pstf_plain_product CMBLean.coordinate_pstf_contraction,Pairing with a symmetric trace-free test removes the coordinate projector. The test hypothesis is essential.
+CMBLean.coordinate_pstf_fixed_iff,C1,CMBLean.CoordinatePSTF,eq:plain,dependency,-,CMBLean.tensor_pstf_in_fixed_iff CMBLean.coordinate_pstf_fixed_iff,-
+CMBLean.coordinate_pstf_idempotent,C1,CMBLean.CoordinatePSTF,eq:plain,dependency,-,CMBLean.acceleration_contracted_mode_test CMBLean.tensor_pstf_in_idempotent CMBLean.coordinate_pstf_idempotent,-
+CMBLean.coordinate_pstf_low_rank,C1,CMBLean.CoordinatePSTF,eq:plain,dependency,-,CMBLean.tensor_pstf_in_low_rank CMBLean.coordinate_pstf_low_rank,-
+CMBLean.coordinate_pstf_plain_product,C1,CMBLean.CoordinatePSTF,eq:plain,separate,-,CMBLean.coordinate_pstf_plain_product,Contracting a projected direction product against a symmetric trace-free test gives its plain product contraction.
+CMBLean.coordinate_pstf_residual_orthogonal,C1,CMBLean.CoordinatePSTF,eq:plain,dependency,-,CMBLean.tensor_pstf_in_basis_independent CMBLean.coordinate_pstf_residual_orthogonal,-
+CMBLean.coordinate_pstf_self_adjoint,C1,CMBLean.CoordinatePSTF,eq:plain,separate,-,CMBLean.coordinate_pstf_self_adjoint,The coordinate projector is self-adjoint for the chosen inner product.
+CMBLean.coordinate_pstf_smul,C1,CMBLean.CoordinatePSTF,eq:plain,separate,-,CMBLean.coordinate_pstf_smul,The coordinate projector commutes with real scalar multiplication.
+CMBLean.coordinate_pstf_stf,C1,CMBLean.CoordinatePSTF,eq:plain,dependency,-,CMBLean.tensor_pstf_in_basis_independent CMBLean.coordinate_pstf_stf,-
+CMBLean.coordinate_pstf_unique,C1,CMBLean.CoordinatePSTF,eq:plain,dependency,-,CMBLean.tensor_pstf_in_basis_independent CMBLean.coordinate_pstf_unique,-
+CMBLean.curvature_hessian_kernel,C3,CMBLean.CurvaturePotential,eq:3ricci eq:potentials eq:gauss-tf eq:PhiCPhiH,named,input result,CMBLean.curvature_hessian_kernel,-
+CMBLean.curvature_potential_flat_mode,C3,CMBLean.CurvaturePotential,eq:3ricci eq:potentials eq:gauss-54 eq:gauss-tf eq:PhiCPhiH,named,boundary input result,CMBLean.curvature_potential_flat_mode,-
+CMBLean.curvature_potential_on_domain,C3,CMBLean.CurvaturePotential,eq:3ricci eq:potentials eq:PhiCPhiH,named,boundary input result support,CMBLean.curvature_potential_on_domain,-
+CMBLean.diagonal_deriv_apply,C1,CMBLean.Diagonal,eq:dPide,dependency,-,CMBLean.conformal_slot_pairing CMBLean.diagonal_deriv_apply,-
+CMBLean.diagonal_deriv_radial,C1,CMBLean.Diagonal,eq:dPide,named,support,CMBLean.diagonal_deriv_radial,-
+CMBLean.diagonal_fderiv,C1,CMBLean.Diagonal,eq:dPide,dependency,-,CMBLean.conformal_degree_lower CMBLean.diagonal_fderiv,-
+CMBLean.diagonal_fderiv_screen,C1,CMBLean.Diagonal,eq:abersplit,dependency,-,CMBLean.conformal_streaming_split CMBLean.diagonal_fderiv_screen,-
+CMBLean.diagonal_hasFDerivAt,C1,CMBLean.Diagonal,eq:dPide,named,support,CMBLean.diagonal_hasFDerivAt,-
+CMBLean.diagonal_laplacian_basis_independent,C1,CMBLean.TraceLaplacian,eq:plain,separate,-,CMBLean.diagonal_laplacian_basis_independent,The basis Laplacian of a symmetric tensor diagonal is independent of the orthonormal basis.
+CMBLean.diagonal_laplacian_eq_trace,C1,CMBLean.TraceLaplacian,eq:plain,dependency,-,CMBLean.tensor_metric_trace_zero_iff_laplacian CMBLean.diagonal_laplacian_eq_trace,-
+CMBLean.diagonal_smul,C1,CMBLean.TensorPolynomial,eq:dPide,dependency,-,CMBLean.conformal_lower_coefficient CMBLean.diagonal_smul,-
+CMBLean.diagonal_tensor_smul,C1,CMBLean.FiniteProductSums,eq:plain,dependency,-,CMBLean.aligned_lambda_recurrence CMBLean.diagonal_tensor_smul,-
+CMBLean.diagonal_tensor_sum,C1,CMBLean.FiniteProductSums,eq:plain,dependency,-,CMBLean.shear_longitudinal_dipole CMBLean.diagonal_tensor_sum,-
+CMBLean.distributed_source_swap,C4,CMBLean.LineOfSight,eq:deltax eq:psi,named,boundary result,CMBLean.distributed_source_swap,-
+CMBLean.emission_direction_chain,C4,CMBLean.LineOfSight,eq:dtau,named,result support,CMBLean.emission_direction_chain,-
+CMBLean.finite_pstf_sky_screen_derivative,C1,CMBLean.FiniteAngularSky,eq:abersplit,named,result support,CMBLean.finite_pstf_sky_screen_derivative,-
+CMBLean.finite_relabelling_dipole,C2,CMBLean.MultipoleRelabelling,eq:slotmult eq:relabel,named,boundary result,CMBLean.finite_relabelling_dipole,-
+CMBLean.finite_relabelling_test,C2,CMBLean.MultipoleRelabelling,eq:newt-pair eq:relabel,named,result support,CMBLean.finite_relabelling_test,-
+CMBLean.fixed_endpoint_arrival,C2,CMBLean.FixedEndpoint,sec:relabel,named,boundary result support,CMBLean.fixed_endpoint_arrival,-
+CMBLean.fixed_endpoint_distribution,C2,CMBLean.FixedEndpoint,sec:relabel,named,boundary result support,CMBLean.fixed_endpoint_distribution,-
+CMBLean.fixed_label_variation,C2,CMBLean.MultipoleRelabelling,eq:slot eq:relabel,named,boundary result support,CMBLean.fixed_label_variation,-
+CMBLean.fixed_receiver_brightness,C2,CMBLean.FixedEndpoint,sec:relabel eq:bolometric,named,boundary result support,CMBLean.fixed_receiver_brightness,-
+CMBLean.fixed_receiver_multipoles,C2,CMBLean.FixedEndpoint,sec:relabel eq:eO,named,result support,CMBLean.fixed_receiver_multipoles,-
+CMBLean.fixed_receiver_temperature,C2,CMBLean.FixedEndpoint,sec:relabel eq:bolometric,named,boundary result support,CMBLean.fixed_receiver_temperature,-
+CMBLean.flat_mode_hessian_injective,C3,CMBLean.CurvaturePotential,eq:PhiCPhiH,named,support,CMBLean.flat_mode_hessian_injective,-
+CMBLean.flat_mode_symbol_ne_zero,C3,CMBLean.CurvaturePotential,eq:PhiCPhiH,named,boundary support,CMBLean.flat_mode_symbol_ne_zero,-
+CMBLean.flat_profile_hessian,C3,CMBLean.CurvaturePotential,eq:PhiCPhiH,named,boundary,CMBLean.flat_profile_hessian,-
+CMBLean.flat_profile_kernel,C3,CMBLean.CurvaturePotential,eq:PhiCPhiH,named,boundary,CMBLean.flat_profile_kernel,-
+CMBLean.flat_wave_hessian,C3,CMBLean.CurvaturePotential,eq:PhiCPhiH,named,boundary result support,CMBLean.flat_wave_hessian,-
+CMBLean.flrw_direction_pairing,C2,CMBLean.MovingScreen,eq:redshiftcoef,named,result support,CMBLean.flrw_direction_pairing,-
+CMBLean.formal_direction_radial,C1,CMBLean.Angular,eq:dPide,dependency,-,CMBLean.laplacian_radius_product CMBLean.formal_direction_radial,-
+CMBLean.formal_direction_sub,C1,CMBLean.Angular,eq:abersplit,auxiliary,-,CMBLean.formal_direction_transverse CMBLean.formal_direction_sub,Subtraction in a polynomial direction is linear. No sphere restriction is needed.
+CMBLean.formal_direction_transverse,C1,CMBLean.Angular,eq:abersplit,separate,-,CMBLean.formal_direction_transverse,Subtracting a radial multiple uses Euler homogeneity of degree n. Tangency requires a separate choice of the multiple.
+CMBLean.gauss_pstf_reduction,C3,CMBLean.CurvaturePotential,eq:gauss-54 eq:gauss-tf,named,result support,CMBLean.gauss_pstf_reduction,-
+CMBLean.gauss_shear_free,C3,CMBLean.CurvaturePotential,eq:gauss-54 eq:gauss-tf,named,boundary result support,CMBLean.gauss_shear_free,-
+CMBLean.gauss_tensor_expansion,C3,CMBLean.CurvaturePotential,eq:gauss-tf eq:gauss-tensor,named,boundary result support,CMBLean.gauss_tensor_expansion,-
+CMBLean.harmonic_raise_eval_split,C1,CMBLean.HarmonicRaising,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.tensor_raise_projector_rank_factor CMBLean.harmonic_raise_eval_split,-
+CMBLean.harmonic_raise_harmonic,C1,CMBLean.HarmonicRaising,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.harmonic_raise_projector_polynomial CMBLean.harmonic_raise_unique_tensor CMBLean.harmonic_raise_harmonic,-
+CMBLean.harmonic_raise_homogeneous,C1,CMBLean.HarmonicRaising,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.harmonic_raise_projector_polynomial CMBLean.harmonic_raise_unique_tensor CMBLean.harmonic_raise_homogeneous,-
+CMBLean.harmonic_raise_projector_exists,C1,CMBLean.HarmonicProjection,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists,-
+CMBLean.harmonic_raise_projector_polynomial,C1,CMBLean.HarmonicProjection,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.harmonic_raise_projector_polynomial,-
+CMBLean.harmonic_raise_projector_tensor,C1,CMBLean.AngularTensor,eq:eO,named,support,CMBLean.harmonic_raise_projector_tensor,-
+CMBLean.harmonic_raise_unique_tensor,C1,CMBLean.HarmonicRaising,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.harmonic_raise_projector_polynomial CMBLean.harmonic_raise_unique_tensor,-
+CMBLean.harmonic_raise_unit_split,C1,CMBLean.HarmonicRaising,eq:eO,separate,-,CMBLean.harmonic_raise_unit_split,The unit-sphere split of a linear factor uses the derivative weight 1/(2n+3). The equality alone imposes no degree or harmonicity condition on the input.
+CMBLean.hierarchy_coefficient_table,C1,CMBLean.HierarchyTable,tab:coefficients,named,result support,CMBLean.hierarchy_coefficient_table,-
+CMBLean.hierarchy_denominators_pos,C1,CMBLean.HierarchyTable,tab:coefficients,named,support,CMBLean.hierarchy_denominators_pos,-
+CMBLean.hierarchy_redshift_bounds,C1,CMBLean.HierarchyTable,tab:coefficients,named,boundary result support,CMBLean.hierarchy_redshift_bounds,-
+CMBLean.hierarchy_signed_limits,C1,CMBLean.HierarchyTable,tab:coefficients,named,boundary result support,CMBLean.hierarchy_signed_limits,-
+CMBLean.homogeneous_coordinate_products,C1,CMBLean.MonomialSlots,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.homogeneous_coordinate_products,-
+CMBLean.homogeneous_finite_monomial_expansion,C1,CMBLean.MonomialExpansion,eq:plain,separate,-,CMBLean.homogeneous_finite_monomial_expansion,A homogeneous polynomial admits a finite expansion with each monomial of the specified degree. Infinite sky expansions require separate control.
+CMBLean.homogeneous_formal_harmonic_unique_tensor,C1,CMBLean.PolynomialCalculus,eq:plain,dependency,-,CMBLean.shear_longitudinal_dipole CMBLean.pstf_polynomial_of_radial_remainder CMBLean.homogeneous_formal_harmonic_unique_tensor,-
+CMBLean.homogeneous_harmonic_unique_pstf,C1,CMBLean.HarmonicFixedPoints,eq:plain,separate,-,CMBLean.homogeneous_harmonic_unique_pstf,A homogeneous harmonic polynomial determines a unique PSTF tensor in an orthonormal basis. Harmonicity here concerns auxiliary coordinates.
+CMBLean.homogeneous_harmonic_unique_stf,C1,CMBLean.QuadraticEquivalence,eq:detrace,separate,-,CMBLean.homogeneous_harmonic_unique_stf,A homogeneous harmonic quadratic has a unique STF matrix representative in dimension three.
+CMBLean.homogeneous_harmonic_unique_tracefree_tensor,C1,CMBLean.TraceLaplacian,eq:plain,dependency,-,CMBLean.shear_longitudinal_dipole CMBLean.pstf_polynomial_of_radial_remainder CMBLean.homogeneous_formal_harmonic_unique_tensor CMBLean.homogeneous_harmonic_unique_tracefree_tensor,-
+CMBLean.homogeneous_quadratic_harmonic_iff_recovered_trace,C1,CMBLean.QuadraticEquivalence,eq:detrace,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.homogeneous_quadratic_harmonic_iff_recovered_trace,For homogeneous degree two the recovered matrix has zero trace exactly for a harmonic polynomial.
+CMBLean.homogeneous_quadratic_reconstruction,C1,CMBLean.QuadraticEquivalence,eq:plain,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.homogeneous_quadratic_reconstruction,The recovered matrix represents the original homogeneous quadratic.
+CMBLean.homogeneous_quadratic_unique_matrix,C1,CMBLean.QuadraticEquivalence,eq:plain,separate,-,CMBLean.homogeneous_quadratic_unique_matrix,The symmetric matrix representing a homogeneous quadratic is unique. Trace freedom is additional.
+CMBLean.homogeneous_quadratic_unique_tensor,C1,CMBLean.QuadraticEquivalence,eq:plain,separate,-,CMBLean.homogeneous_quadratic_unique_tensor,A homogeneous quadratic determines a unique symmetric tensor in the rest basis.
+CMBLean.homogeneous_support_degree,C1,CMBLean.MonomialExpansion,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.homogeneous_coordinate_products CMBLean.homogeneous_support_degree,-
+CMBLean.homogeneous_unique_basis_diagonal_tensor,C1,CMBLean.BasisTransport,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor,-
+CMBLean.homogeneous_unique_basis_polynomial_tensor,C1,CMBLean.BasisTransport,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor,-
+CMBLean.homogeneous_unique_coordinate_polynomial_tensor,C1,CMBLean.MonomialSlots,eq:plain,separate,-,CMBLean.homogeneous_unique_coordinate_polynomial_tensor,Homogeneity fixes the rank of a unique symmetric coordinate tensor. Trace freedom needs harmonicity.
+CMBLean.homogeneous_unique_coordinate_tensor,C1,CMBLean.MonomialSlots,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor,-
+CMBLean.infinite_pstf_sky_screen_derivative,C1,CMBLean.InfiniteAngularSky,eq:abersplit,named,boundary support,CMBLean.infinite_pstf_sky_screen_derivative,-
+CMBLean.infinite_pstf_sky_screen_split,C1,CMBLean.InfiniteAngularSky,eq:abersplit,named,result,CMBLean.infinite_pstf_sky_screen_split,-
+CMBLean.kernel_eval_square,C6,CMBLean.CircleMoments,eq:kern,named,result support,CMBLean.kernel_eval_square,-
+CMBLean.kinematic_screen_rate_shift,C2,CMBLean.MovingScreen,eq:frame-transf eq:dK,named,input result,CMBLean.kinematic_screen_rate_shift,-
+CMBLean.laplacian_constant_direction,C1,CMBLean.HarmonicRaising,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.harmonic_raise_projector_polynomial CMBLean.harmonic_raise_unique_tensor CMBLean.harmonic_raise_harmonic CMBLean.laplacian_constant_direction,-
+CMBLean.laplacian_linear_product,C1,CMBLean.HarmonicRaising,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.harmonic_raise_projector_polynomial CMBLean.harmonic_raise_unique_tensor CMBLean.harmonic_raise_harmonic CMBLean.laplacian_linear_product,-
+CMBLean.laplacian_radius_product,C1,CMBLean.HarmonicRaising,eq:eO,named,support,CMBLean.laplacian_radius_product,-
+CMBLean.lens_potential_direction,C4,CMBLean.LineOfSight,eq:psi,named,result support,CMBLean.lens_potential_direction,-
+CMBLean.lens_potential_weight,C4,CMBLean.LineOfSight,eq:psi,named,boundary result support,CMBLean.lens_potential_weight,-
+CMBLean.linear_product_degree_zero_harmonic,C1,CMBLean.RaisingRankFactor,eq:eO,separate,-,CMBLean.linear_product_degree_zero_harmonic,A linear factor times a constant is harmonic. This is the lowest raising case.
+CMBLean.linear_product_degree_zero_homogeneous,C1,CMBLean.RaisingRankFactor,eq:eO,auxiliary,-,CMBLean.linear_product_degree_zero_harmonic CMBLean.linear_product_degree_zero_homogeneous,A linear factor times a homogeneous degree-zero input is homogeneous of degree one.
+CMBLean.linear_screen_split,C1,CMBLean.Angular,eq:abersplit,named,support,CMBLean.linear_screen_split,-
+CMBLean.matrix_from_polynomial_symmetric,C1,CMBLean.QuadraticEquivalence,eq:plain,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.matrix_from_polynomial_symmetric,Matrix recovery always produces a symmetric matrix. Reproducing the polynomial requires a degree condition.
+CMBLean.matrix_from_quadratic,C1,CMBLean.Polarization,eq:plain,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.homogeneous_quadratic_reconstruction CMBLean.matrix_from_quadratic,Matrix recovery inverts the quadratic representation on symmetric matrices.
+CMBLean.matrix_from_tensor_polynomial,C1,CMBLean.Polarization,eq:plain,auxiliary,-,CMBLean.reconstruct_from_tensor_polynomial CMBLean.matrix_from_tensor_polynomial,The polynomial of a symmetric rank-two tensor recovers its matrix in the rest basis.
+CMBLean.matrix_tensor_apply,C1,CMBLean.MatrixBridge,eq:plain,dependency,-,CMBLean.matrix_tensor_pstf_apply CMBLean.matrix_tensor_apply,-
+CMBLean.matrix_tensor_components,C1,CMBLean.MatrixBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_components CMBLean.matrix_tensor_components,-
+CMBLean.matrix_tensor_derivative,C1,CMBLean.MatrixBridge,eq:dPide,dependency,-,CMBLean.matrix_tensor_screen_derivative CMBLean.matrix_tensor_derivative,-
+CMBLean.matrix_tensor_diagonal,C1,CMBLean.MatrixBridge,eq:plain,dependency,-,CMBLean.matrix_tensor_screen_derivative CMBLean.matrix_tensor_diagonal,-
+CMBLean.matrix_tensor_injective,C1,CMBLean.MatrixBridge,eq:plain,separate,-,CMBLean.matrix_tensor_injective,The full bilinear form identifies a matrix even when its diagonal cannot.
+CMBLean.matrix_tensor_polynomial,C1,CMBLean.MatrixBridge,eq:plain,auxiliary,-,CMBLean.homogeneous_quadratic_unique_tensor CMBLean.matrix_tensor_polynomial,The rank-two tensor polynomial in the rest basis equals the matrix quadratic polynomial. This representation loses the skew part.
+CMBLean.matrix_tensor_pstf_apply,C1,CMBLean.PSTFCompatibility,eq:plain,named,support,CMBLean.matrix_tensor_pstf_apply,-
+CMBLean.matrix_tensor_pstf_diagonal,C1,CMBLean.MatrixBridge,eq:plain,separate,-,CMBLean.matrix_tensor_pstf_diagonal,For an STF matrix the diagonal equals its pairing with the projected raw square.
+CMBLean.matrix_tensor_reconstruct,C1,CMBLean.MatrixBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.matrix_tensor_reconstruct,-
+CMBLean.matrix_tensor_screen_derivative,C1,CMBLean.MatrixBridge,eq:abersplit,named,support,CMBLean.matrix_tensor_screen_derivative,-
+CMBLean.matrix_tensor_symmetric,C1,CMBLean.MatrixBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.matrix_tensor_symmetric,-
+CMBLean.matrix_tensor_symmetric_iff,C1,CMBLean.MatrixBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.tensor_components_stf_iff CMBLean.tensor_components_symmetric_iff CMBLean.matrix_tensor_symmetric_iff,-
+CMBLean.matrix_tensor_trace,C1,CMBLean.MatrixBridge,eq:detrace,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.matrix_tensor_trace,-
+CMBLean.monomial_fin_factors,C1,CMBLean.MonomialSlots,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.homogeneous_coordinate_products CMBLean.monomial_fin_factors,-
+CMBLean.monomial_slot_card,C1,CMBLean.MonomialSlots,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.homogeneous_coordinate_products CMBLean.monomial_fin_factors CMBLean.monomial_slot_card,-
+CMBLean.monomial_slot_product,C1,CMBLean.MonomialSlots,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.homogeneous_coordinate_products CMBLean.monomial_fin_factors CMBLean.monomial_slot_product,-
+CMBLean.moving_projector_derivative,C2,CMBLean.MovingScreen,eq:tworates eq:redshiftcoef,named,result support,CMBLean.moving_projector_derivative,-
+CMBLean.moving_screen_rate_shift,C2,CMBLean.MovingScreen,eq:dK eq:dK-again,named,boundary result support,CMBLean.moving_screen_rate_shift,-
+CMBLean.observer_read_write,C2,CMBLean.FixedEndpoint,eq:doppler eq:aber,named,result support,CMBLean.observer_read_write,-
+CMBLean.orthonormal_bilinear_contraction,C1,CMBLean.MetricTrace,eq:plain,named,support,CMBLean.orthonormal_bilinear_contraction,-
+CMBLean.photon_boost_energy_ray,C2,CMBLean.BrightnessBoost,sec:relabel eq:bolometric,named,boundary support,CMBLean.photon_boost_energy_ray,-
+CMBLean.photon_boost_first_variation,C2,CMBLean.PhotonBoost,eq:doppler eq:aber,named,boundary result support,CMBLean.photon_boost_first_variation,-
+CMBLean.photon_boost_split,C2,CMBLean.PhotonBoost,sec:relabel eq:doppler eq:aber,named,boundary result support,CMBLean.photon_boost_split,-
+CMBLean.photon_brightness_boost,C2,CMBLean.BrightnessBoost,sec:relabel eq:bolometric,named,result support,CMBLean.photon_brightness_boost,-
+CMBLean.photon_deflection_radial,C1,CMBLean.PhotonDirectionRate,eq:K,named,support,CMBLean.photon_deflection_radial,-
+CMBLean.photon_direction_rate,C1,CMBLean.PhotonDirectionRate,eq:de,named,result support,CMBLean.photon_direction_rate,-
+CMBLean.photon_direction_split,C1,CMBLean.PhotonEnergyRate,eq:dE,named,result support,CMBLean.photon_direction_split,-
+CMBLean.photon_directional_temperature,C2,CMBLean.BrightnessBoost,sec:relabel eq:bolometric,named,result support,CMBLean.photon_directional_temperature,-
+CMBLean.photon_energy_rate,C1,CMBLean.PhotonEnergyRate,eq:dE,named,result support,CMBLean.photon_energy_rate,-
+CMBLean.photon_label_composition,C2,CMBLean.FixedEndpoint,sec:relabel eq:doppler eq:aber,named,result support,CMBLean.photon_label_composition,-
+CMBLean.photon_label_variation,C2,CMBLean.MultipoleRelabelling,eq:slot,named,result support,CMBLean.photon_label_variation,-
+CMBLean.photon_rotation_rate_sign,C1,CMBLean.PhotonDirectionRate,eq:de,named,result support,CMBLean.photon_rotation_rate_sign,-
+CMBLean.photon_screen_kernel,C2,CMBLean.MovingScreen,eq:dK,named,support,CMBLean.photon_screen_kernel,-
+CMBLean.photon_screen_rest_components,C2,CMBLean.MovingScreen,eq:dK,named,support,CMBLean.photon_screen_rest_components,-
+CMBLean.photon_threading_contraction,C1,CMBLean.PhotonEnergyRate,eq:dE,named,input support,CMBLean.photon_threading_contraction,-
+CMBLean.point_mass_half,C3,CMBLean.PointMass,eq:bendK eq:bendH app:endpoints,named,result support,CMBLean.point_mass_half,-
+CMBLean.point_mass_integrable,C3,CMBLean.PointMass,eq:bendK eq:bendH app:endpoints,named,support,CMBLean.point_mass_integrable,-
+CMBLean.point_mass_magnitude,C3,CMBLean.PointMass,eq:bendK eq:bendH app:endpoints,named,boundary result,CMBLean.point_mass_magnitude,-
+CMBLean.point_mass_signed_bending,C3,CMBLean.PointMass,eq:bendK eq:bendH app:endpoints,named,boundary result support,CMBLean.point_mass_signed_bending,-
+CMBLean.polynomial_basis_directional_derivative,C1,CMBLean.PolynomialCalculus,eq:dPide,dependency,-,CMBLean.shear_longitudinal_dipole CMBLean.polynomial_basis_directional_derivative,-
+CMBLean.polynomial_basis_harmonic_low_degree,C1,CMBLean.PolynomialCalculus,eq:plain,separate,-,CMBLean.polynomial_basis_harmonic_low_degree,A homogeneous constant or linear polynomial has zero basis Laplacian.
+CMBLean.polynomial_basis_laplacian,C1,CMBLean.PolynomialCalculus,eq:plain,dependency,-,CMBLean.tensor_formal_harmonic_iff_trace CMBLean.polynomial_basis_laplacian,-
+CMBLean.polynomial_coefficient_expansion,C1,CMBLean.MonomialExpansion,eq:plain,auxiliary,-,CMBLean.homogeneous_finite_monomial_expansion CMBLean.polynomial_coefficient_expansion,Summing over the finite support recovers the polynomial from its coefficients.
+CMBLean.polynomial_evaluation_expansion,C1,CMBLean.MonomialExpansion,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.homogeneous_coordinate_products CMBLean.polynomial_evaluation_expansion,-
+CMBLean.polynomial_linear_eval_hasFDerivAt,C1,CMBLean.PolynomialCalculus,eq:dPide,dependency,-,CMBLean.shear_longitudinal_dipole CMBLean.polynomial_basis_directional_derivative CMBLean.polynomial_linear_eval_hasFDerivAt,-
+CMBLean.polynomial_partials_commute,C1,CMBLean.HarmonicRaising,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.harmonic_raise_projector_polynomial CMBLean.harmonic_raise_unique_tensor CMBLean.harmonic_raise_harmonic CMBLean.laplacian_constant_direction CMBLean.polynomial_partials_commute,-
+CMBLean.primary_emission_integral,C4,CMBLean.LineOfSight,eq:Kint,named,result support,CMBLean.primary_emission_integral,-
+CMBLean.product_tensor_diagonal,C1,CMBLean.Symmetrization,eq:plain,dependency,-,CMBLean.aligned_cdm_screen CMBLean.product_tensor_diagonal,-
+CMBLean.projected_metric_slot_pairing,C1,CMBLean.AngularNorm,eq:eO,named,support,CMBLean.projected_metric_slot_pairing,-
+CMBLean.projected_threading_gradient,C1,CMBLean.PhotonDirectionRate,eq:K,named,input support,CMBLean.projected_threading_gradient,-
+CMBLean.projected_tilt_derivative,C2,CMBLean.MovingScreen,eq:dvperp,named,result support,CMBLean.projected_tilt_derivative,-
+CMBLean.pstf2_contraction,C1,CMBLean.PSTF2,eq:plain,dependency,-,CMBLean.pstf2_raw_contraction CMBLean.pstf2_contraction,-
+CMBLean.pstf2_idempotent,C1,CMBLean.PSTF2,eq:detrace,separate,-,CMBLean.pstf2_idempotent,Applying the rank-two projector twice gives the same matrix.
+CMBLean.pstf2_is_projection,C1,CMBLean.PSTF2,eq:detrace,separate,-,CMBLean.pstf2_is_projection,The projected matrix satisfies the STF projection specification in three dimensions.
+CMBLean.pstf2_mem,C1,CMBLean.PSTF2,eq:detrace,auxiliary,-,CMBLean.pstf2_idempotent CMBLean.pstf2_mem,The image of the rank-two projector is symmetric and trace-free.
+CMBLean.pstf2_of_stf,C1,CMBLean.PSTF2,eq:detrace,auxiliary,-,CMBLean.pstf2_idempotent CMBLean.pstf2_of_stf,An already STF matrix is fixed by the rank-two projector.
+CMBLean.pstf2_orthogonal_equivariant,C1,CMBLean.PSTF2,eq:detrace,dependency,-,CMBLean.tensor_pstf_components CMBLean.pstf2_orthogonal_equivariant,-
+CMBLean.pstf2_projection_unique,C1,CMBLean.PSTF2,eq:detrace,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.pstf2_projection_unique,-
+CMBLean.pstf2_raw_contraction,C1,CMBLean.PSTF2,eq:plain,named,support,CMBLean.pstf2_raw_contraction,-
+CMBLean.pstf2_raw_norm,C1,CMBLean.PSTF2,eq:betaratios,dependency,-,CMBLean.flat_mode_symbol_ne_zero CMBLean.pstf2_raw_norm,-
+CMBLean.pstf2_raw_norm_unit,C1,CMBLean.PSTF2,eq:betaratios,separate,-,CMBLean.pstf2_raw_norm_unit,For a unit vector the projected quadratic direction has squared norm 2/3. This is the rank-two case only.
+CMBLean.pstf2_residual_orthogonal,C1,CMBLean.PSTF2,eq:detrace,dependency,-,CMBLean.pstf2_raw_contraction CMBLean.pstf2_contraction CMBLean.pstf2_residual_orthogonal,-
+CMBLean.pstf2_symmetric,C1,CMBLean.PSTF2,eq:detrace,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.pstf2_projection_unique CMBLean.pstf2_symmetric,-
+CMBLean.pstf2_trace,C1,CMBLean.PSTF2,eq:detrace,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.pstf2_projection_unique CMBLean.pstf2_trace,-
+CMBLean.pstf_curry_left_fixed,C1,CMBLean.FiniteAngularSky,eq:abersplit,named,support,CMBLean.pstf_curry_left_fixed,-
+CMBLean.pstf_polynomial_of_radial_remainder,C1,CMBLean.ShearLongitudinal,eq:red-s,dependency,-,CMBLean.shear_longitudinal_dipole CMBLean.pstf_polynomial_of_radial_remainder,-
+CMBLean.pstf_sky_screen_derivative,C1,CMBLean.FiniteAngularSky,eq:abersplit,named,result support,CMBLean.pstf_sky_screen_derivative,-
+CMBLean.quadratic_harmonic_iff_trace,C1,CMBLean.PSTF2,eq:detrace,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.homogeneous_quadratic_harmonic_iff_recovered_trace CMBLean.quadratic_harmonic_iff_trace,The quadratic polynomial is harmonic exactly when the matrix trace vanishes. Symmetry is separate.
+CMBLean.quadratic_hessian_reconstruction,C1,CMBLean.QuadraticEquivalence,eq:plain,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.homogeneous_quadratic_reconstruction CMBLean.quadratic_hessian_reconstruction,The quadratic Hessian construction represents a homogeneous degree-two polynomial.
+CMBLean.quadratic_laplacian,C1,CMBLean.PSTF2,eq:detrace,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.homogeneous_quadratic_harmonic_iff_recovered_trace CMBLean.quadratic_harmonic_iff_trace CMBLean.quadratic_laplacian,The formal Laplacian of a matrix quadratic is twice its trace.
+CMBLean.quadratic_polynomial_eval,C1,CMBLean.PSTF2,eq:plain,auxiliary,-,CMBLean.homogeneous_quadratic_unique_tensor CMBLean.matrix_tensor_polynomial CMBLean.quadratic_polynomial_eval,Evaluation of a matrix quadratic equals contraction with the raw direction square.
+CMBLean.quadratic_polynomial_homogeneous,C1,CMBLean.QuadraticEquivalence,eq:plain,separate,-,CMBLean.quadratic_polynomial_homogeneous,"A matrix quadratic is homogeneous of degree two, including the zero polynomial."
+CMBLean.quadratic_polynomial_injective,C1,CMBLean.Polarization,eq:plain,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.quadratic_polynomial_injective,Equal quadratics identify symmetric matrices. The skew part is invisible.
+CMBLean.quadratic_requires_symmetry,C1,CMBLean.Polarization,eq:plain,separate,-,CMBLean.quadratic_requires_symmetry,A nonzero matrix can have zero quadratic polynomial. This counterexample rules out unrestricted diagonal recovery.
+CMBLean.quadratic_symmetrize,C1,CMBLean.QuadraticEquivalence,eq:plain,auxiliary,-,CMBLean.homogeneous_harmonic_unique_stf CMBLean.homogeneous_quadratic_reconstruction CMBLean.quadratic_symmetrize,Symmetrising a matrix leaves the quadratic polynomial unchanged.
+CMBLean.quartic_coefficient,C6,CMBLean.Quartic,eq:angavg,named,support,CMBLean.quartic_coefficient,-
+CMBLean.quartic_moment_substitution,C6,CMBLean.Quartic,eq:angavg,named,support,CMBLean.quartic_moment_substitution,-
+CMBLean.rank_one_diagonal,C1,CMBLean.GeneralReconstruction,eq:plain,separate,-,CMBLean.rank_one_diagonal,One slot already determines the diagonal of a rank-one form.
+CMBLean.rank_two_bilinear_apply,C1,CMBLean.ShearTensor,eq:red-sT,dependency,-,CMBLean.aligned_cdm_screen CMBLean.rank_two_bilinear_apply,-
+CMBLean.rank_zero_diagonal,C1,CMBLean.GeneralReconstruction,eq:plain,dependency,-,CMBLean.scalar_angular_deflection CMBLean.rank_zero_diagonal,-
+CMBLean.ray_brightness_derivative,C1,CMBLean.BrightnessLiouville,eq:liouville,named,input support,CMBLean.ray_brightness_derivative,-
+CMBLean.ray_deflection_rate,C4,CMBLean.LineOfSight,eq:byparts eq:swap,named,result support,CMBLean.ray_deflection_rate,-
+CMBLean.ray_deflection_zero,C4,CMBLean.LineOfSight,eq:byparts,named,result support,CMBLean.ray_deflection_zero,-
+CMBLean.ray_emitter_term,C4,CMBLean.LineOfSight,eq:byparts,named,result support,CMBLean.ray_emitter_term,-
+CMBLean.ray_metric_pairing_derivative,C1,CMBLean.PhotonEnergyRate,eq:dE,named,support,CMBLean.ray_metric_pairing_derivative,-
+CMBLean.receiver_angular_hierarchy,C2,CMBLean.ReceiverHierarchy,eq:dPide eq:abersplit eq:red-A eq:red-s eq:red-sT eq:red-w,named,support,CMBLean.receiver_angular_hierarchy,-
+CMBLean.receiver_mode_reduction,C2,CMBLean.ReceiverHierarchy,eq:abersplit eq:red-A eq:red-s eq:red-sT eq:red-w,dependency,-,CMBLean.receiver_angular_hierarchy CMBLean.receiver_mode_reduction,-
+CMBLean.reconstruct_from_tensor_polynomial,C1,CMBLean.Polarization,eq:plain,separate,-,CMBLean.reconstruct_from_tensor_polynomial,Polarisation followed by matrix conversion recovers a slot-symmetric rank-two tensor.
+CMBLean.remap_cubic_cancellation,C6,CMBLean.RemapPower,eq:remap sec:quartic,named,result support,CMBLean.remap_cubic_cancellation,-
+CMBLean.remap_local_coefficients,C6,CMBLean.RemapPower,eq:remap sec:quartic,named,boundary result support,CMBLean.remap_local_coefficients,-
+CMBLean.remap_power_cubic,C6,CMBLean.RemapPower,eq:remap sec:quartic,named,result support,CMBLean.remap_power_cubic,-
+CMBLean.remap_power_eval,C6,CMBLean.RemapPower,eq:remap sec:quartic,named,result,CMBLean.remap_power_eval,-
+CMBLean.remap_power_quartic,C6,CMBLean.RemapPower,eq:remap sec:quartic,named,result support,CMBLean.remap_power_quartic,-
+CMBLean.remap_quartic_factor,C6,CMBLean.RemapPower,eq:remap sec:quartic,named,boundary support,CMBLean.remap_quartic_factor,-
+CMBLean.rest_basis_inner,C1,CMBLean.OrthonormalBridge,eq:plain,named,input support,CMBLean.rest_basis_inner,-
+CMBLean.rotation_action_inner,C1,CMBLean.Rotation,eq:red-w,named,support,CMBLean.rotation_action_inner,-
+CMBLean.rotation_action_isometry,C1,CMBLean.Rotation,eq:red-w,named,support,CMBLean.rotation_action_isometry,-
+CMBLean.rotation_action_tangent,C1,CMBLean.Rotation,eq:red-w,named,support,CMBLean.rotation_action_tangent,-
+CMBLean.rotation_coefficient_basis_independent,C1,CMBLean.Rotation,eq:red-w,separate,-,CMBLean.rotation_coefficient_basis_independent,At fixed orientation the rotation coefficient is independent of the orthonormal basis. A change of observer is separate.
+CMBLean.rotation_dipole,C1,CMBLean.Rotation,eq:red-w,named,boundary,CMBLean.rotation_dipole,-
+CMBLean.rotation_double_contraction_zero,C1,CMBLean.Rotation,eq:red-w,named,result,CMBLean.rotation_double_contraction_zero,-
+CMBLean.rotation_hierarchy_row,C1,CMBLean.RotationHierarchy,eq:hierarchy-exact,named,result,CMBLean.rotation_hierarchy_row,-
+CMBLean.rotation_mode_test,C1,CMBLean.RotationHierarchy,eq:hierarchy-exact,named,support,CMBLean.rotation_mode_test,-
+CMBLean.rotation_mode_test_off_rank,C1,CMBLean.RotationHierarchy,eq:hierarchy-exact,named,support,CMBLean.rotation_mode_test_off_rank,-
+CMBLean.rotation_orientation_sign,C1,CMBLean.Rotation,eq:red-w,named,support,CMBLean.rotation_orientation_sign,-
+CMBLean.rotation_reduction,C1,CMBLean.Rotation,eq:red-w,named,result,CMBLean.rotation_reduction,-
+CMBLean.rotation_two_form_apply,C1,CMBLean.Rotation,eq:red-w,dependency,-,CMBLean.rotation_action_inner CMBLean.rotation_two_form_apply,-
+CMBLean.scalar_angular_deflection,C1,CMBLean.Rotation,eq:abersplit,named,boundary support,CMBLean.scalar_angular_deflection,-
+CMBLean.scalar_arrival_formula,C2,CMBLean.FixedEndpoint,sec:relabel,named,boundary support,CMBLean.scalar_arrival_formula,-
+CMBLean.scalar_born_displacement,C4,CMBLean.LineOfSight,eq:Kint eq:deltax eq:PhiCPhiH,named,boundary result support,CMBLean.scalar_born_displacement,-
+CMBLean.scalar_sky_screen_derivative,C1,CMBLean.FiniteAngularSky,eq:abersplit,named,boundary support,CMBLean.scalar_sky_screen_derivative,-
+CMBLean.scalar_trace_derivative,C2,CMBLean.FixedEndpoint,sec:relabel,named,support,CMBLean.scalar_trace_derivative,-
+CMBLean.screen_idempotent,C1,CMBLean.Angular,eq:K,named,support,CMBLean.screen_idempotent,-
+CMBLean.screen_of_tangent,C1,CMBLean.Angular,eq:K,dependency,-,CMBLean.photon_rotation_rate_sign CMBLean.screen_of_tangent,-
+CMBLean.screen_radial_zero,C1,CMBLean.Angular,eq:K,named,support,CMBLean.screen_radial_zero,-
+CMBLean.screen_tangent,C1,CMBLean.Angular,eq:K,dependency,-,CMBLean.screen_idempotent CMBLean.screen_tangent,-
+CMBLean.screened_rate_first_variation,C2,CMBLean.MovingScreen,eq:tworates eq:redshiftcoef,named,result support,CMBLean.screened_rate_first_variation,-
+CMBLean.shear_double_basis_independent,C1,CMBLean.ShearContraction,eq:red-sT,named,support,CMBLean.shear_double_basis_independent,-
+CMBLean.shear_double_hierarchy_row,C1,CMBLean.ShearHierarchy,eq:hierarchy-exact,named,result support,CMBLean.shear_double_hierarchy_row,-
+CMBLean.shear_double_mode_test,C1,CMBLean.ShearHierarchy,eq:hierarchy-exact,named,result support,CMBLean.shear_double_mode_test,-
+CMBLean.shear_endomorphism_basis_independent,C1,CMBLean.ShearTensor,eq:red-sT,named,support,CMBLean.shear_endomorphism_basis_independent,-
+CMBLean.shear_endomorphism_diagonal,C1,CMBLean.ShearTensor,eq:red-sT,dependency,-,CMBLean.brightness_shear_source_split CMBLean.shear_endomorphism_diagonal,-
+CMBLean.shear_endomorphism_inner,C1,CMBLean.ShearTensor,eq:red-sT,dependency,-,CMBLean.aligned_cdm_screen CMBLean.shear_endomorphism_inner,-
+CMBLean.shear_longitudinal_dipole,C1,CMBLean.ShearLongitudinal,eq:red-s,named,boundary,CMBLean.shear_longitudinal_dipole,-
+CMBLean.shear_longitudinal_first_split,C1,CMBLean.ShearLongitudinal,eq:red-s,named,result support,CMBLean.shear_longitudinal_first_split,-
+CMBLean.shear_longitudinal_polynomial,C1,CMBLean.ShearLongitudinal,eq:red-s,named,support,CMBLean.shear_longitudinal_polynomial,-
+CMBLean.shear_longitudinal_rank_one,C1,CMBLean.ShearLongitudinal,eq:red-s,separate,-,CMBLean.shear_longitudinal_rank_one,For a dipole and STF shear on the unit sphere the longitudinal product splits into rank three and a 2/5 bilinear term.
+CMBLean.shear_longitudinal_reduction,C1,CMBLean.ShearLongitudinal,eq:red-s,named,result support,CMBLean.shear_longitudinal_reduction,-
+CMBLean.shear_longitudinal_scalar,C1,CMBLean.ShearLongitudinal,eq:red-s,named,boundary support,CMBLean.shear_longitudinal_scalar,-
+CMBLean.shear_mixed_eq_pstf,C1,CMBLean.ShearContraction,eq:red-sT,dependency,-,CMBLean.shear_double_mode_test CMBLean.shear_mixed_eq_pstf,-
+CMBLean.shear_mixed_hierarchy_row,C1,CMBLean.ShearHierarchy,eq:hierarchy-exact,named,result support,CMBLean.shear_mixed_hierarchy_row,-
+CMBLean.shear_mixed_mode_test,C1,CMBLean.ShearHierarchy,eq:hierarchy-exact,named,result support,CMBLean.shear_mixed_mode_test,-
+CMBLean.shear_mixed_polynomial_detrace,C1,CMBLean.ShearLongitudinal,eq:red-s,dependency,-,CMBLean.shear_longitudinal_polynomial CMBLean.shear_mixed_polynomial_detrace,-
+CMBLean.shear_product_representative,C1,CMBLean.ShearLongitudinal,eq:red-s,dependency,-,CMBLean.hierarchy_coefficient_table CMBLean.shear_product_representative,-
+CMBLean.shear_sym_product_diagonal,C1,CMBLean.ShearLongitudinal,eq:red-s,named,support,CMBLean.shear_sym_product_diagonal,-
+CMBLean.shear_tensor_double_basis_independent,C1,CMBLean.ShearContraction,eq:red-sT,named,support,CMBLean.shear_tensor_double_basis_independent,-
+CMBLean.shear_tensor_double_contraction,C1,CMBLean.ShearContraction,eq:red-sT,named,support,CMBLean.shear_tensor_double_contraction,-
+CMBLean.shear_tensor_mixed_basis_independent,C1,CMBLean.ShearContraction,eq:red-sT,named,support,CMBLean.shear_tensor_mixed_basis_independent,-
+CMBLean.shear_tensor_mixed_contraction,C1,CMBLean.ShearContraction,eq:red-sT,named,support,CMBLean.shear_tensor_mixed_contraction,-
+CMBLean.shear_tensor_transverse,C1,CMBLean.ShearTensor,eq:red-sT,named,result support,CMBLean.shear_tensor_transverse,-
+CMBLean.shear_top_basis_independent,C1,CMBLean.ShearLongitudinal,eq:red-s,named,support,CMBLean.shear_top_basis_independent,-
+CMBLean.shear_top_hierarchy_sign,C1,CMBLean.ShearHierarchy,eq:hierarchy-exact,named,result support,CMBLean.shear_top_hierarchy_sign,-
+CMBLean.shear_top_mode_test,C1,CMBLean.ShearHierarchy,eq:hierarchy-exact,named,result support,CMBLean.shear_top_mode_test,-
+CMBLean.shear_top_rhs_limit,C1,CMBLean.ShearHierarchy,eq:nl-source,named,result support,CMBLean.shear_top_rhs_limit,-
+CMBLean.shear_transverse_rank_one,C1,CMBLean.ShearReduction,eq:red-sT,named,boundary,CMBLean.shear_transverse_rank_one,-
+CMBLean.shear_transverse_reduction,C1,CMBLean.ShearReduction,eq:red-sT,named,result support,CMBLean.shear_transverse_reduction,-
+CMBLean.single_trace_detrace,C1,CMBLean.SingleTrace,eq:detrace,named,result support,CMBLean.single_trace_detrace,-
+CMBLean.single_trace_detrace_low_rank,C1,CMBLean.SingleTrace,eq:detrace,named,boundary result,CMBLean.single_trace_detrace_low_rank,-
+CMBLean.single_trace_detrace_of_double_trace_zero,C1,CMBLean.SingleTrace,eq:detrace,named,boundary result,CMBLean.single_trace_detrace_of_double_trace_zero,-
+CMBLean.sky_along_derivatives,C6,CMBLean.SkyLocal,eq:argexp,named,result support,CMBLean.sky_along_derivatives,-
+CMBLean.sky_along_error,C6,CMBLean.SkyLocal,eq:argexp eq:angavg,named,result support,CMBLean.sky_along_error,-
+CMBLean.sky_background_energy,C5,CMBLean.SkyObservation,tab:physics tab:enumeration sec:residue app:enumeration,named,boundary result support,CMBLean.sky_background_energy,-
+CMBLean.sky_circle_shift,C6,CMBLean.SkyPolar,eq:angavg,named,support,CMBLean.sky_circle_shift,-
+CMBLean.sky_component_sum,C6,CMBLean.SkySpectrum,eq:dCl,named,support,CMBLean.sky_component_sum,-
+CMBLean.sky_conformal_exclusion,C8,CMBLean.SkyShear,app:tensor tab:physics,named,boundary support,CMBLean.sky_conformal_exclusion,-
+CMBLean.sky_correction_integrable,C6,CMBLean.SkySpectrum,eq:dCl,named,support,CMBLean.sky_correction_integrable,-
+CMBLean.sky_correction_integral_zero,C7,CMBLean.SkyIntegratedPower,sec:quartic eq:dCl,named,result,CMBLean.sky_correction_integral_zero,-
+CMBLean.sky_correction_inverse,C6,CMBLean.SkySpectrum,eq:dCl,named,support,CMBLean.sky_correction_inverse,-
+CMBLean.sky_correction_polar,C6,CMBLean.SkyPolar,eq:dCl eq:dCl-L,named,support,CMBLean.sky_correction_polar,-
+CMBLean.sky_correction_represents,C6,CMBLean.SkyUniqueness,eq:remap eq:dCl,named,result,CMBLean.sky_correction_represents,-
+CMBLean.sky_correction_zero_lag,C7,CMBLean.SkyIntegratedPower,sec:quartic eq:dCl,named,support,CMBLean.sky_correction_zero_lag,-
+CMBLean.sky_delta_pos,C1,CMBLean.ProjectorTrace,tab:conventions,named,support,CMBLean.sky_delta_pos,-
+CMBLean.sky_delta_succ,C1,CMBLean.AngularNormalization,tab:conventions,named,support,CMBLean.sky_delta_succ,-
+CMBLean.sky_delta_zero,C1,CMBLean.AngularNormalization,tab:conventions,named,support,CMBLean.sky_delta_zero,-
+CMBLean.sky_enhanced_classification,C5,CMBLean.SkyObservation,tab:physics tab:enumeration sec:residue app:enumeration,named,boundary input result support,CMBLean.sky_enhanced_classification,-
+CMBLean.sky_exact_mean_integrable,C6,CMBLean.SkyPolar,eq:dCl-L,named,boundary support,CMBLean.sky_exact_mean_integrable,-
+CMBLean.sky_frame_variation,C8,CMBLean.SkyShear,app:tensor tab:physics,named,result support,CMBLean.sky_frame_variation,-
+CMBLean.sky_full_taylor_mean,C6,CMBLean.SkyAngularError,eq:argexp eq:angavg,named,support,CMBLean.sky_full_taylor_mean,-
+CMBLean.sky_gradient_pair,C6,CMBLean.SkyDerivatives,eq:dCl,named,support,CMBLean.sky_gradient_pair,-
+CMBLean.sky_gradient_scalar,C6,CMBLean.SkyDerivatives,eq:dCl,dependency,-,CMBLean.sky_gradient_pair CMBLean.sky_gradient_scalar,-
+CMBLean.sky_hessian_scalar,C6,CMBLean.SkyDerivatives,eq:dCl,named,support,CMBLean.sky_hessian_scalar,-
+CMBLean.sky_integrated_change_iff,C7,CMBLean.SkyIntegratedPower,sec:quartic,named,support,CMBLean.sky_integrated_change_iff,-
+CMBLean.sky_inverse_convolution,C6,CMBLean.SkySpectrum,eq:dCl,dependency,-,CMBLean.sky_correction_inverse CMBLean.sky_inverse_convolution,-
+CMBLean.sky_kernel_bound,C6,CMBLean.SkyAngularError,eq:kern,named,support,CMBLean.sky_kernel_bound,-
+CMBLean.sky_lens_polar,C6,CMBLean.SkyPolar,eq:dCl-L,named,support,CMBLean.sky_lens_polar,-
+CMBLean.sky_lens_spectrum_ae,C6,CMBLean.SkyUniqueness,eq:dCl eq:dCl-L,named,result,CMBLean.sky_lens_spectrum_ae,-
+CMBLean.sky_lens_variable,C6,CMBLean.SkySpectrum,eq:dCl eq:dCl-L,named,result support,CMBLean.sky_lens_variable,-
+CMBLean.sky_local_mean_error,C6,CMBLean.SkyAngularError,eq:argexp eq:angavg eq:remainder,named,boundary support,CMBLean.sky_local_mean_error,-
+CMBLean.sky_low_emission_bound,C5,CMBLean.SkyObservation,tab:physics tab:enumeration sec:residue app:enumeration,named,boundary result support,CMBLean.sky_low_emission_bound,-
+CMBLean.sky_mean_abs_le,C6,CMBLean.SkyAngularError,eq:angavg,named,support,CMBLean.sky_mean_abs_le,-
+CMBLean.sky_mode_product_integrable,C1,CMBLean.SkyModeTest,eq:hierarchy-exact,dependency,-,CMBLean.acceleration_contracted_mode_test CMBLean.sky_mode_product_integrable,-
+CMBLean.sky_mode_test_distinct_ranks,C1,CMBLean.SkyModeTest,eq:hierarchy-exact,named,support,CMBLean.sky_mode_test_distinct_ranks,-
+CMBLean.sky_mode_test_same_rank,C1,CMBLean.SkyModeTest,eq:hierarchy-exact,named,support,CMBLean.sky_mode_test_same_rank,-
+CMBLean.sky_moment_pairing,C1,CMBLean.AngularOrthogonality,tab:conventions,dependency,-,CMBLean.sky_mode_test_distinct_ranks CMBLean.sphere_stf_orthogonality_lt CMBLean.sphere_stf_mean_zero CMBLean.sky_moment_pairing,-
+CMBLean.sky_nine_slots,C5,CMBLean.SkyObservation,tab:physics tab:enumeration sec:residue app:enumeration,named,result support,CMBLean.sky_nine_slots,-
+CMBLean.sky_pair_coincident,C6,CMBLean.SkyPairPower,eq:remap eq:dCl,named,support,CMBLean.sky_pair_coincident,-
+CMBLean.sky_pair_expansion,C6,CMBLean.SkyPairPower,eq:remap eq:dCl,named,support,CMBLean.sky_pair_expansion,-
+CMBLean.sky_pair_factor,C6,CMBLean.SkyPairPower,eq:dCl,named,boundary support,CMBLean.sky_pair_factor,-
+CMBLean.sky_pair_spectrum,C6,CMBLean.SkyPairPower,eq:dCl,named,support,CMBLean.sky_pair_spectrum,-
+CMBLean.sky_plane_error_bound,C6,CMBLean.SkyPlaneLimit,eq:dCl eq:dCl-L eq:remainder,named,boundary result support,CMBLean.sky_plane_error_bound,-
+CMBLean.sky_plane_squeezed_limit,C6,CMBLean.SkyPlaneLimit,eq:dCl eq:dCl-L eq:remainder,named,boundary result,CMBLean.sky_plane_squeezed_limit,-
+CMBLean.sky_polar_angle,C6,CMBLean.SkyPolar,eq:dCl-L eq:kern,named,support,CMBLean.sky_polar_angle,-
+CMBLean.sky_polar_integrable,C6,CMBLean.SkyPolar,eq:dCl-L,named,support,CMBLean.sky_polar_integrable,-
+CMBLean.sky_polar_trace,C6,CMBLean.SkyRadial,sec:quartic,named,support,CMBLean.sky_polar_trace,-
+CMBLean.sky_product_derivative,C6,CMBLean.SkyDerivatives,eq:dCl,dependency,-,CMBLean.sky_gradient_pair CMBLean.sky_product_derivative,-
+CMBLean.sky_quadratic_integral,C6,CMBLean.SkyRetained,sec:quartic eq:dCl-L eq:angavg,named,result support,CMBLean.sky_quadratic_integral,-
+CMBLean.sky_radial_deflection,C6,CMBLean.SkyScalarPower,sec:quartic eq:dCl,named,result,CMBLean.sky_radial_deflection,-
+CMBLean.sky_radial_error_bound,C6,CMBLean.SkyRadialError,eq:dCl-L eq:argexp eq:angavg eq:remainder,named,boundary support,CMBLean.sky_radial_error_bound,-
+CMBLean.sky_radial_error_identity,C6,CMBLean.SkyRetained,eq:dCl-L eq:remainder,named,support,CMBLean.sky_radial_error_identity,-
+CMBLean.sky_radial_variance,C6,CMBLean.SkyScalarPower,sec:quartic,named,result support,CMBLean.sky_radial_variance,-
+CMBLean.sky_radial_zero_lag,C6,CMBLean.SkyRadial,sec:quartic eq:dCl,named,support,CMBLean.sky_radial_zero_lag,-
+CMBLean.sky_representative_polar_ae,C6,CMBLean.SkyPlaneLimit,eq:dCl eq:dCl-L,named,boundary,CMBLean.sky_representative_polar_ae,-
+CMBLean.sky_represented_integral_zero,C7,CMBLean.SkyIntegratedPower,sec:quartic eq:dCl,named,result,CMBLean.sky_represented_integral_zero,-
+CMBLean.sky_retained_cancellation,C6,CMBLean.SkyRetained,eq:dCl-L eq:angavg eq:remainder,named,result,CMBLean.sky_retained_cancellation,-
+CMBLean.sky_retained_map,C5,CMBLean.SkyObservation,tab:physics tab:enumeration sec:residue app:enumeration,named,boundary result support,CMBLean.sky_retained_map,-
+CMBLean.sky_sample_integrated_change,C7,CMBLean.SkyIntegratedPower,sec:quartic,named,result,CMBLean.sky_sample_integrated_change,-
+CMBLean.sky_sample_mean,C7,CMBLean.SkyEnsemble,sec:quartic,named,result support,CMBLean.sky_sample_mean,-
+CMBLean.sky_sample_measurable,C7,CMBLean.SkyEnsemble,sec:quartic,named,support,CMBLean.sky_sample_measurable,-
+CMBLean.sky_sample_memLp,C7,CMBLean.SkyEnsemble,sec:quartic,named,support,CMBLean.sky_sample_memLp,-
+CMBLean.sky_sample_second,C7,CMBLean.SkyEnsemble,sec:quartic,named,result support,CMBLean.sky_sample_second,-
+CMBLean.sky_sample_variance,C7,CMBLean.SkyEnsemble,sec:quartic,named,result support,CMBLean.sky_sample_variance,-
+CMBLean.sky_scalar_remapping,C6,CMBLean.SkyScalarPower,eq:remap sec:quartic eq:dCl,named,result,CMBLean.sky_scalar_remapping,-
+CMBLean.sky_screen_asymptotic,C5,CMBLean.SkyObservation,tab:physics tab:enumeration sec:residue app:enumeration,named,boundary result support,CMBLean.sky_screen_asymptotic,-
+CMBLean.sky_shear_operator,C8,CMBLean.SkyShear,app:tensor tab:physics,named,boundary result support,CMBLean.sky_shear_operator,-
+CMBLean.sky_spectrum_iff,C6,CMBLean.SkyUniqueness,eq:dCl,named,result support,CMBLean.sky_spectrum_iff,-
+CMBLean.sky_squeezed_limit,C6,CMBLean.SkySqueezed,eq:remainder eq:argexp eq:angavg,named,boundary support,CMBLean.sky_squeezed_limit,-
+CMBLean.sky_synthesis_derivative,C6,CMBLean.SkyDerivatives,eq:dCl,dependency,-,CMBLean.sky_gradient_pair CMBLean.sky_synthesis_derivative,-
+CMBLean.sky_synthesis_eq_iff,C6,CMBLean.SkyUniqueness,eq:dCl,dependency,-,CMBLean.sky_spectrum_iff CMBLean.sky_synthesis_eq_iff,-
+CMBLean.sky_synthesis_unique,C6,CMBLean.SkyUniqueness,eq:dCl,named,support,CMBLean.sky_synthesis_unique,-
+CMBLean.sky_tail_mean_error,C6,CMBLean.SkyRadialError,eq:dCl-L eq:angavg eq:remainder,named,boundary support,CMBLean.sky_tail_mean_error,-
+CMBLean.sky_variance_preserved,C7,CMBLean.SkyEnsemble,sec:quartic,named,result,CMBLean.sky_variance_preserved,-
+CMBLean.sky_variance_trace,C6,CMBLean.SkyPairPower,sec:quartic,named,support,CMBLean.sky_variance_trace,-
+CMBLean.sky_wave_measure_unique,C6,CMBLean.SkyUniqueness,eq:dCl,dependency,-,CMBLean.sky_synthesis_unique CMBLean.sky_wave_measure_unique,-
+CMBLean.slot_symmetric_smul,C1,CMBLean.FiniteProductSums,eq:plain,dependency,-,CMBLean.angular_single_contraction CMBLean.slot_symmetric_smul,-
+CMBLean.slot_symmetric_sum,C1,CMBLean.FiniteProductSums,eq:plain,dependency,-,CMBLean.tensor_metric_trace_symmetric CMBLean.slot_symmetric_sum,-
+CMBLean.source_angular_efficiency,C4,CMBLean.LineOfSight,eq:deltax eq:psi,named,result support,CMBLean.source_angular_efficiency,-
+CMBLean.source_displacement,C4,CMBLean.LineOfSight,eq:swap,named,boundary result support,CMBLean.source_displacement,-
+CMBLean.sphere_angular_orthogonality,C1,CMBLean.AngularNormalization,tab:conventions,named,result support,CMBLean.sphere_angular_orthogonality,-
+CMBLean.sphere_angular_orthogonality_eq,C1,CMBLean.AngularNormalization,tab:conventions,named,support,CMBLean.sphere_angular_orthogonality_eq,-
+CMBLean.sphere_angular_orthogonality_ne,C1,CMBLean.AngularOrthogonality,tab:conventions,named,support,CMBLean.sphere_angular_orthogonality_ne,-
+CMBLean.sphere_angular_orthogonality_opposite_parity,C1,CMBLean.AngularOrthogonality,tab:conventions,separate,-,CMBLean.sphere_angular_orthogonality_opposite_parity,Odd total degree forces a zero sphere pairing. This alone does not address unequal ranks of even total degree.
+CMBLean.sphere_area_integral_const,C1,CMBLean.SphereArea,tab:conventions,named,support,CMBLean.sphere_area_integral_const,-
+CMBLean.sphere_area_integral_orthogonal,C1,CMBLean.SphereArea,tab:conventions,dependency,-,CMBLean.sky_mode_test_distinct_ranks CMBLean.sphere_stf_orthogonality_lt CMBLean.sphere_stf_mean_zero CMBLean.sphere_area_integral_orthogonal,-
+CMBLean.sphere_area_orthogonal,C1,CMBLean.SphereArea,tab:conventions,dependency,-,CMBLean.sky_mode_test_distinct_ranks CMBLean.sphere_stf_orthogonality_lt CMBLean.sphere_stf_mean_zero CMBLean.sphere_area_integral_orthogonal CMBLean.sphere_area_orthogonal,-
+CMBLean.sphere_area_total,C1,CMBLean.SphereArea,tab:conventions,named,support,CMBLean.sphere_area_total,-
+CMBLean.sphere_coordinate_moment_radial,C1,CMBLean.AngularOrthogonality,tab:conventions,dependency,-,CMBLean.sky_mode_test_distinct_ranks CMBLean.sphere_stf_orthogonality_lt CMBLean.sphere_stf_mean_zero CMBLean.sphere_coordinate_moment_radial,-
+CMBLean.sphere_diagonal_product_transfer,C1,CMBLean.AngularOrthogonality,tab:conventions,dependency,-,CMBLean.sphere_stf_pairing_eq CMBLean.sphere_diagonal_product_transfer,-
+CMBLean.sphere_integral_angular_norm,C1,CMBLean.SphereArea,tab:conventions,named,support,CMBLean.sphere_integral_angular_norm,-
+CMBLean.sphere_integral_angular_norm_trace,C1,CMBLean.ProjectorTrace,tab:conventions,named,support,CMBLean.sphere_integral_angular_norm_trace,-
+CMBLean.sphere_restriction_screen_derivative,C1,CMBLean.SphereRestriction,eq:abersplit,named,support,CMBLean.sphere_restriction_screen_derivative,-
+CMBLean.sphere_restriction_symmetric_diagonal,C1,CMBLean.AngularTensor,eq:abersplit,separate,-,CMBLean.sphere_restriction_symmetric_diagonal,A differentiable extension agreeing on the unit sphere has the same screened derivative at a unit point. Slot symmetry and a chosen slot are required.
+CMBLean.sphere_restriction_tangent_derivative,C1,CMBLean.SphereRestriction,eq:abersplit,dependency,-,CMBLean.sphere_restriction_screen_derivative CMBLean.sphere_restriction_tangent_derivative,-
+CMBLean.sphere_stf_mean_zero,C1,CMBLean.AngularOrthogonality,tab:conventions,dependency,-,CMBLean.sky_mode_test_distinct_ranks CMBLean.sphere_stf_orthogonality_lt CMBLean.sphere_stf_mean_zero,-
+CMBLean.sphere_stf_orthogonality_lt,C1,CMBLean.AngularOrthogonality,tab:conventions,dependency,-,CMBLean.sky_mode_test_distinct_ranks CMBLean.sphere_stf_orthogonality_lt,-
+CMBLean.sphere_stf_pairing_eq,C1,CMBLean.AngularNormalization,tab:conventions,named,support,CMBLean.sphere_stf_pairing_eq,-
+CMBLean.sphere_tangent_curve_unit,C1,CMBLean.SphereRestriction,eq:abersplit,dependency,-,CMBLean.sphere_restriction_screen_derivative CMBLean.sphere_restriction_tangent_derivative CMBLean.sphere_tangent_curve_unit,-
+CMBLean.sphere_tangent_curve_velocity,C1,CMBLean.SphereRestriction,eq:abersplit,dependency,-,CMBLean.sphere_restriction_screen_derivative CMBLean.sphere_restriction_tangent_derivative CMBLean.sphere_tangent_curve_velocity,-
+CMBLean.symmetric_bilinear_diagonal_injective,C1,CMBLean.Polarization,eq:plain,auxiliary,-,CMBLean.homogeneous_quadratic_unique_tensor CMBLean.symmetric_bilinear_polynomial_injective CMBLean.symmetric_bilinear_diagonal_injective,Equality of diagonals on all vectors determines symmetric bilinear forms.
+CMBLean.symmetric_bilinear_polynomial_injective,C1,CMBLean.Polarization,eq:plain,auxiliary,-,CMBLean.homogeneous_quadratic_unique_tensor CMBLean.symmetric_bilinear_polynomial_injective,Equality of polynomials in a common basis determines symmetric bilinear forms.
+CMBLean.symmetric_curry_left,C1,CMBLean.GeneralReconstruction,eq:plain,dependency,-,CMBLean.conformal_degree_lower CMBLean.symmetric_curry_left,-
+CMBLean.symmetric_diagonal_curry,C1,CMBLean.GeneralReconstruction,eq:plain,dependency,-,CMBLean.conformal_ambient_derivative CMBLean.symmetric_diagonal_curry,-
+CMBLean.symmetric_diagonal_derivative,C1,CMBLean.Symmetry,eq:dPide,named,result support,CMBLean.symmetric_diagonal_derivative,-
+CMBLean.symmetric_diagonal_screen,C1,CMBLean.Symmetry,eq:abersplit,named,result,CMBLean.symmetric_diagonal_screen,-
+CMBLean.symmetric_diagonal_second_derivative,C1,CMBLean.TraceLaplacian,eq:plain,dependency,-,CMBLean.tensor_metric_trace_zero_iff_laplacian CMBLean.diagonal_laplacian_eq_trace CMBLean.symmetric_diagonal_second_derivative,-
+CMBLean.symmetric_product_exists_unique,C1,CMBLean.Symmetrization,eq:plain,separate,-,CMBLean.symmetric_product_exists_unique,A product of linear forms on the diagonal determines a unique symmetric tensor. No trace constraint is imposed.
+CMBLean.symmetric_product_sum_diagonal,C1,CMBLean.FiniteProductSums,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.symmetric_product_sum_exists_unique CMBLean.symmetric_product_sum_diagonal,-
+CMBLean.symmetric_product_sum_exists_unique,C1,CMBLean.FiniteProductSums,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.symmetric_product_sum_exists_unique,-
+CMBLean.symmetric_product_sum_symmetric,C1,CMBLean.FiniteProductSums,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.homogeneous_unique_coordinate_tensor CMBLean.symmetric_product_sum_exists_unique CMBLean.symmetric_product_sum_symmetric,-
+CMBLean.symmetric_slot_equal,C1,CMBLean.Symmetry,eq:dPide,dependency,-,CMBLean.symmetric_diagonal_derivative CMBLean.symmetric_slot_equal,-
+CMBLean.symmetric_tensor_diagonal_injective,C1,CMBLean.GeneralReconstruction,eq:plain,named,support,CMBLean.symmetric_tensor_diagonal_injective,-
+CMBLean.symmetric_tensor_dom_permute,C1,CMBLean.TraceLaplacian,eq:plain,auxiliary,-,CMBLean.tensor_metric_trace_dom_permute CMBLean.symmetric_tensor_dom_permute,Permuting the domain slots fixes a symmetric tensor.
+CMBLean.symmetric_tensor_polynomial_injective,C1,CMBLean.GeneralReconstruction,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.symmetric_tensor_polynomial_injective,-
+CMBLean.symmetric_tensor_swap_front,C1,CMBLean.FiniteAngularSky,eq:red-w,dependency,-,CMBLean.conformal_degree_lower CMBLean.symmetric_tensor_swap_front,-
+CMBLean.symmetrized_metric_insert_polynomial,C1,CMBLean.SingleTrace,eq:detrace,named,support,CMBLean.symmetrized_metric_insert_polynomial,-
+CMBLean.t03_angular_reductions,C1,CMBLean.AngularReductions,eq:red-w,named,support,CMBLean.t03_angular_reductions,-
+CMBLean.tensorPair2_definite,C1,CMBLean.PSTF2,eq:detrace,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.pstf2_projection_unique CMBLean.tensorPair2_definite,-
+CMBLean.tensor_components_change_basis,C1,CMBLean.OrthonormalBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_components CMBLean.tensor_components_change_basis,-
+CMBLean.tensor_components_reconstruct,C1,CMBLean.OrthonormalBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_basis_independent CMBLean.tensor_from_basis_components CMBLean.tensor_components_reconstruct,-
+CMBLean.tensor_components_stf_iff,C1,CMBLean.OrthonormalBridge,eq:detrace,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.tensor_components_stf_iff,-
+CMBLean.tensor_components_symmetric_iff,C1,CMBLean.OrthonormalBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.tensor_components_stf_iff CMBLean.tensor_components_symmetric_iff,-
+CMBLean.tensor_constant_direction_rank_factor,C1,CMBLean.RaisingRankFactor,eq:eO,named,support,CMBLean.tensor_constant_direction_rank_factor,-
+CMBLean.tensor_coordinate_expansion,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.angular_pstf_pairing CMBLean.tensor_coordinate_expansion,-
+CMBLean.tensor_coordinates_change_basis,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.tensor_pairing_basis_independent CMBLean.tensor_coordinates_change_basis,-
+CMBLean.tensor_coordinates_from_coordinates,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.acceleration_contracted_hierarchy_row CMBLean.tensor_coordinates_from_coordinates,-
+CMBLean.tensor_coordinates_injective,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.tensor_pstf_in_basis_independent CMBLean.tensor_coordinates_injective,-
+CMBLean.tensor_coordinates_pullback_isometry,C1,CMBLean.SpatialIsometry,eq:plain,auxiliary,-,CMBLean.angular_pstf_pullback_isometry CMBLean.tensor_pstf_pullback_isometry CMBLean.tensor_coordinates_pullback_isometry,Pullback components in a basis equal the original components in the isometrically mapped basis.
+CMBLean.tensor_coordinates_stf_basis_iff,C1,CMBLean.IntrinsicPSTF,eq:plain,dependency,-,CMBLean.tensor_pstf_in_basis_independent CMBLean.tensor_coordinates_stf_basis_iff,-
+CMBLean.tensor_coordinates_symmetric_iff,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.tensor_pstf_in_fixed_iff CMBLean.tensor_coordinates_symmetric_iff,-
+CMBLean.tensor_coordinates_tracefree_iff,C1,CMBLean.IntrinsicPSTF,eq:plain,dependency,-,CMBLean.tensor_pstf_in_fixed_iff CMBLean.tensor_coordinates_tracefree_iff,-
+CMBLean.tensor_formal_harmonic_iff_trace,C1,CMBLean.PolynomialCalculus,eq:plain,named,support,CMBLean.tensor_formal_harmonic_iff_trace,-
+CMBLean.tensor_from_basis_components,C1,CMBLean.OrthonormalBridge,eq:plain,dependency,-,CMBLean.tensor_pstf_basis_independent CMBLean.tensor_from_basis_components,-
+CMBLean.tensor_from_coordinates_apply,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.tensor_metric_insert_apply CMBLean.tensor_from_coordinates_apply,-
+CMBLean.tensor_from_coordinates_reconstruct,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.acceleration_contracted_hierarchy_row CMBLean.tensor_from_coordinates_reconstruct,-
+CMBLean.tensor_metric_insert_apply,C1,CMBLean.MetricInsertion,eq:eO,named,support,CMBLean.tensor_metric_insert_apply,-
+CMBLean.tensor_metric_insert_components,C1,CMBLean.MetricInsertion,eq:eO,named,support,CMBLean.tensor_metric_insert_components,-
+CMBLean.tensor_metric_insert_pairing,C1,CMBLean.MetricInsertion,eq:eO,dependency,-,CMBLean.tensor_symmetrized_metric_insert_tracefree_pairing CMBLean.tensor_metric_insert_tracefree_pairing CMBLean.tensor_metric_insert_pairing,-
+CMBLean.tensor_metric_insert_tracefree_pairing,C1,CMBLean.MetricInsertion,eq:eO,dependency,-,CMBLean.tensor_symmetrized_metric_insert_tracefree_pairing CMBLean.tensor_metric_insert_tracefree_pairing,-
+CMBLean.tensor_metric_trace_add,C1,CMBLean.MetricTrace,eq:plain,named,support,CMBLean.tensor_metric_trace_add,-
+CMBLean.tensor_metric_trace_apply,C1,CMBLean.MetricTrace,eq:plain,named,support,CMBLean.tensor_metric_trace_apply,-
+CMBLean.tensor_metric_trace_basis_independent,C1,CMBLean.MetricTrace,eq:plain,named,support,CMBLean.tensor_metric_trace_basis_independent,-
+CMBLean.tensor_metric_trace_diagonal,C1,CMBLean.MetricTrace,eq:plain,dependency,-,CMBLean.tensor_metric_trace_zero_iff_laplacian CMBLean.diagonal_laplacian_eq_trace CMBLean.tensor_metric_trace_diagonal,-
+CMBLean.tensor_metric_trace_dom_permute,C1,CMBLean.TraceLaplacian,eq:plain,separate,-,CMBLean.tensor_metric_trace_dom_permute,The metric trace of a symmetric tensor is unchanged after permuting its slots.
+CMBLean.tensor_metric_trace_permuted_apply,C1,CMBLean.TraceLaplacian,eq:plain,separate,-,CMBLean.tensor_metric_trace_permuted_apply,In an orthonormal basis any permuted pair of slots of a symmetric tensor computes the same metric trace.
+CMBLean.tensor_metric_trace_smul,C1,CMBLean.MetricTrace,eq:plain,named,support,CMBLean.tensor_metric_trace_smul,-
+CMBLean.tensor_metric_trace_symmetric,C1,CMBLean.MetricTrace,eq:plain,named,support,CMBLean.tensor_metric_trace_symmetric,-
+CMBLean.tensor_metric_trace_zero_iff_laplacian,C1,CMBLean.TraceLaplacian,eq:plain,named,support,CMBLean.tensor_metric_trace_zero_iff_laplacian,-
+CMBLean.tensor_pairing_basis_independent,C1,CMBLean.IntrinsicPSTF,eq:plain,named,support,CMBLean.tensor_pairing_basis_independent,-
+CMBLean.tensor_pairing_curry_sum,C1,CMBLean.AngularNormalization,tab:conventions,named,support,CMBLean.tensor_pairing_curry_sum,-
+CMBLean.tensor_pairing_eq_inner,C1,CMBLean.IntrinsicPSTF,eq:plain,named,support,CMBLean.tensor_pairing_eq_inner,-
+CMBLean.tensor_pairing_test_covectors,C1,CMBLean.AngularNormalization,tab:conventions,named,support,CMBLean.tensor_pairing_test_covectors,-
+CMBLean.tensor_polynomial_basis_compatible,C1,CMBLean.TensorPolynomial,eq:plain,separate,-,CMBLean.tensor_polynomial_basis_compatible,Evaluating the tensor polynomial in corresponding coordinates gives the same diagonal in two bases.
+CMBLean.tensor_polynomial_basis_eval,C1,CMBLean.TensorPolynomial,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.tensor_polynomial_basis_eval,-
+CMBLean.tensor_polynomial_coordinate_laplacian,C1,CMBLean.PolynomialCalculus,eq:plain,named,support,CMBLean.tensor_polynomial_coordinate_laplacian,-
+CMBLean.tensor_polynomial_eval,C1,CMBLean.TensorPolynomial,eq:plain,dependency,-,CMBLean.shear_longitudinal_dipole CMBLean.tensor_polynomial_eval,-
+CMBLean.tensor_polynomial_homogeneous,C1,CMBLean.TensorPolynomial,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.tensor_polynomial_homogeneous,-
+CMBLean.tensor_polynomial_inner_eval,C1,CMBLean.PolynomialCalculus,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.tensor_polynomial_inner_eval,-
+CMBLean.tensor_pstf_basis_independent,C1,CMBLean.OrthonormalBridge,eq:detrace,named,support,CMBLean.tensor_pstf_basis_independent,-
+CMBLean.tensor_pstf_components,C1,CMBLean.OrthonormalBridge,eq:detrace,named,support,CMBLean.tensor_pstf_components,-
+CMBLean.tensor_pstf_contraction,C1,CMBLean.IntrinsicPSTF,eq:plain,named,support,CMBLean.tensor_pstf_contraction,-
+CMBLean.tensor_pstf_eq_of_metric_correction,C1,CMBLean.MetricInsertion,eq:eO,named,support,CMBLean.tensor_pstf_eq_of_metric_correction,-
+CMBLean.tensor_pstf_fixed_iff_harmonic,C1,CMBLean.HarmonicFixedPoints,eq:plain,named,support,CMBLean.tensor_pstf_fixed_iff_harmonic,-
+CMBLean.tensor_pstf_full_contraction,C1,CMBLean.ProjectorTrace,tab:conventions,named,result,CMBLean.tensor_pstf_full_contraction,-
+CMBLean.tensor_pstf_in_add,C1,CMBLean.TensorCoordinates,eq:plain,separate,-,CMBLean.tensor_pstf_in_add,The tensor PSTF projector in a fixed orthonormal basis is additive.
+CMBLean.tensor_pstf_in_basis_independent,C1,CMBLean.IntrinsicPSTF,eq:plain,named,support,CMBLean.tensor_pstf_in_basis_independent,-
+CMBLean.tensor_pstf_in_components,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.tensor_pstf_in_basis_independent CMBLean.tensor_pstf_in_components,-
+CMBLean.tensor_pstf_in_fixed_iff,C1,CMBLean.IntrinsicPSTF,eq:plain,named,support,CMBLean.tensor_pstf_in_fixed_iff,-
+CMBLean.tensor_pstf_in_idempotent,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.acceleration_contracted_mode_test CMBLean.tensor_pstf_in_idempotent,-
+CMBLean.tensor_pstf_in_low_rank,C1,CMBLean.TensorCoordinates,eq:plain,named,support,CMBLean.tensor_pstf_in_low_rank,-
+CMBLean.tensor_pstf_in_smul,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.shear_longitudinal_scalar CMBLean.tensor_pstf_in_smul,-
+CMBLean.tensor_pstf_in_symmetric,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.tensor_pstf_in_symmetric,-
+CMBLean.tensor_pstf_in_trace_any_basis,C1,CMBLean.TensorCoordinates,eq:plain,named,support,CMBLean.tensor_pstf_in_trace_any_basis,-
+CMBLean.tensor_pstf_in_trace_zero,C1,CMBLean.TensorCoordinates,eq:plain,dependency,-,CMBLean.angular_norm_sq_succ CMBLean.tensor_pstf_in_trace_zero,-
+CMBLean.tensor_pstf_pullback_isometry,C1,CMBLean.SpatialIsometry,eq:plain,auxiliary,-,CMBLean.angular_pstf_pullback_isometry CMBLean.tensor_pstf_pullback_isometry,PSTF projection commutes with pullback along a linear isometric equivalence.
+CMBLean.tensor_pstf_range_finrank,C1,CMBLean.ProjectorTrace,tab:conventions,named,result,CMBLean.tensor_pstf_range_finrank,-
+CMBLean.tensor_pstf_rank_two_agrees,C1,CMBLean.PSTFCompatibility,eq:plain,named,support,CMBLean.tensor_pstf_rank_two_agrees,-
+CMBLean.tensor_pstf_rank_two_apply,C1,CMBLean.PSTFCompatibility,eq:plain,named,support,CMBLean.tensor_pstf_rank_two_apply,-
+CMBLean.tensor_pstf_rank_two_components,C1,CMBLean.PSTFCompatibility,eq:plain,separate,-,CMBLean.tensor_pstf_rank_two_components,In orthonormal components the general rank-two projection agrees with the matrix projector.
+CMBLean.tensor_pstf_residual_orthogonal,C1,CMBLean.IntrinsicPSTF,eq:plain,named,support,CMBLean.tensor_pstf_residual_orthogonal,-
+CMBLean.tensor_pstf_trace,C1,CMBLean.ProjectorTrace,tab:conventions,named,result,CMBLean.tensor_pstf_trace,-
+CMBLean.tensor_pstf_trace_components,C1,CMBLean.ProjectorTrace,tab:conventions,named,support,CMBLean.tensor_pstf_trace_components,-
+CMBLean.tensor_pstf_unique,C1,CMBLean.MetricInsertion,eq:eO,named,support,CMBLean.tensor_pstf_unique,-
+CMBLean.tensor_pullback_apply,C1,CMBLean.BasisTransport,eq:plain,separate,-,CMBLean.tensor_pullback_apply,Pullback evaluates each slot through a continuous linear map. Isometry is an additional condition for transporting traces.
+CMBLean.tensor_pullback_diagonal,C1,CMBLean.BasisTransport,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.tensor_pullback_diagonal,-
+CMBLean.tensor_pullback_symmetric,C1,CMBLean.BasisTransport,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.harmonic_raise_projector_exists CMBLean.homogeneous_unique_basis_polynomial_tensor CMBLean.homogeneous_unique_basis_diagonal_tensor CMBLean.tensor_pullback_symmetric,-
+CMBLean.tensor_raise_projector_rank_factor,C1,CMBLean.RaisingRankFactor,eq:eO,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.tensor_raise_projector_rank_factor,-
+CMBLean.tensor_rank_two_coordinates,C1,CMBLean.PSTFCompatibility,eq:plain,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.tensor_rank_two_pairing CMBLean.tensor_rank_two_coordinates,-
+CMBLean.tensor_rank_two_metric_trace,C1,CMBLean.PSTFCompatibility,eq:plain,named,support,CMBLean.tensor_rank_two_metric_trace,-
+CMBLean.tensor_rank_two_pairing,C1,CMBLean.PSTFCompatibility,eq:plain,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.tensor_rank_two_pairing,-
+CMBLean.tensor_rank_two_stf_iff,C1,CMBLean.PSTFCompatibility,eq:plain,separate,-,CMBLean.tensor_rank_two_stf_iff,Coordinate STF is equivalent to slot symmetry and zero intrinsic trace for a rank-two form.
+CMBLean.tensor_rank_two_trace_zero_iff,C1,CMBLean.PSTFCompatibility,eq:plain,dependency,-,CMBLean.tensor_pstf_rank_two_agrees CMBLean.tensor_rank_two_trace_zero_iff,-
+CMBLean.tensor_symmetrize_apply,C1,CMBLean.Symmetrization,eq:plain,dependency,-,CMBLean.tensor_symmetrize_diagonal CMBLean.tensor_symmetrize_apply,-
+CMBLean.tensor_symmetrize_diagonal,C1,CMBLean.Symmetrization,eq:plain,named,support,CMBLean.tensor_symmetrize_diagonal,-
+CMBLean.tensor_symmetrize_eq_iff_diagonal,C1,CMBLean.Symmetrization,eq:plain,dependency,-,CMBLean.conformal_slot_pairing CMBLean.tensor_symmetrize_eq_iff_diagonal,-
+CMBLean.tensor_symmetrize_idempotent,C1,CMBLean.Symmetrization,eq:plain,separate,-,CMBLean.tensor_symmetrize_idempotent,Symmetrising twice has the same effect as symmetrising once.
+CMBLean.tensor_symmetrize_of_symmetric,C1,CMBLean.Symmetrization,eq:plain,auxiliary,-,CMBLean.tensor_symmetrize_idempotent CMBLean.tensor_symmetrize_of_symmetric,Slot-symmetric tensors are fixed by symmetrisation.
+CMBLean.tensor_symmetrize_pairing,C1,CMBLean.MetricInsertion,eq:eO,dependency,-,CMBLean.angular_norm_sq_succ CMBLean.tensor_symmetrize_pairing,-
+CMBLean.tensor_symmetrize_smul,C1,CMBLean.FiniteProductSums,eq:plain,separate,-,CMBLean.tensor_symmetrize_smul,Symmetrisation commutes with scaling. It does not remove traces.
+CMBLean.tensor_symmetrize_sum,C1,CMBLean.FiniteProductSums,eq:plain,dependency,-,CMBLean.shear_double_mode_test CMBLean.shear_mixed_eq_pstf CMBLean.tensor_symmetrize_sum,-
+CMBLean.tensor_symmetrize_symmetric,C1,CMBLean.Symmetrization,eq:plain,named,support,CMBLean.tensor_symmetrize_symmetric,-
+CMBLean.tensor_symmetrize_unique,C1,CMBLean.Symmetrization,eq:plain,dependency,-,CMBLean.acceleration_pstf_reduction CMBLean.tensor_symmetrize_unique,-
+CMBLean.tensor_symmetrized_metric_insert_tracefree_pairing,C1,CMBLean.MetricInsertion,eq:eO,named,support,CMBLean.tensor_symmetrized_metric_insert_tracefree_pairing,-
+CMBLean.tensor_trace_basis_independent,C1,CMBLean.OrthonormalBridge,eq:detrace,named,support,CMBLean.tensor_trace_basis_independent,-
+CMBLean.threaded_momentum_eq,C2,CMBLean.FixedEndpoint,sec:relabel,named,support,CMBLean.threaded_momentum_eq,-
+CMBLean.through_observers_momentum,C2,CMBLean.FixedEndpoint,sec:relabel,named,support,CMBLean.through_observers_momentum,-
+CMBLean.trace_symmetrized_metric_insert_stf,C1,CMBLean.SingleTrace,eq:detrace,named,result support,CMBLean.trace_symmetrized_metric_insert_stf,-
+CMBLean.transported_brightness_multipoles,C2,CMBLean.FixedEndpoint,sec:relabel eq:eO,named,result,CMBLean.transported_brightness_multipoles,-
+CMBLean.transported_receiver_hierarchy,C2,CMBLean.ReceiverHierarchy,sec:relabel eq:liouville eq:abersplit eq:red-A eq:red-s eq:red-sT eq:red-w,named,boundary result support,CMBLean.transported_receiver_hierarchy,-
+CMBLean.transported_temperature_multipoles,C2,CMBLean.FixedEndpoint,sec:relabel eq:eO eq:bolometric,named,result,CMBLean.transported_temperature_multipoles,-
+CMBLean.upper_connection_slots,C3,CMBLean.ConformalConnection,eq:conndiff,named,result,CMBLean.upper_connection_slots,-
+CMBLean.upper_derivative_difference,C3,CMBLean.ConformalConnection,eq:conndiff,named,result,CMBLean.upper_derivative_difference,-
+CMBLean.upper_slot_sum_apply,C3,CMBLean.ConformalConnection,eq:conndiff,named,support,CMBLean.upper_slot_sum_apply,-

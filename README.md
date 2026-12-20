@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.23 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.24 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,9 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.23 review](AUDIT.md#threading-and-weyl-projections) completes the 164 observations for v1.1.6. The local direction rate changes under a tilt. Agreement at a fixed receiver also requires common ray and source data. The angular operator admits tensor shear without fixing its amplitude. The remaining work in this comparison concerns the supporting proofs and their links to the claims.
+**Programme II** opened at v2.0.0. The [v2.0.24 review](AUDIT.md#reconciliation-of-exports-and-claim-links) completes the evidence comparison for v1.1.6. All 563 exports and 26 claim-to-group relations are accounted for. The 164 observations comprise 92 results proved within scope, 48 partial results and 24 inputs. The next step is an independent reading of v1.2.5.
+
+The [v2.0.23 review](AUDIT.md#threading-and-weyl-projections) completes the 164 observations for v1.1.6. The local direction rate changes under a tilt. Agreement at a fixed receiver also requires common ray and source data. The angular operator admits tensor shear without fixing its amplitude. At that stage the supporting proofs and their links to the claims remained to be reconciled.
 
 The [v2.0.22 review](AUDIT.md#order-counting-and-scalar-harmonics) checks Eqs. (2)–(5). The scalar harmonic normalisation gives a negative raising coefficient. The flat Helmholtz equation supplies the further minus sign that makes the divergence coefficient positive. The general spatial result remains open in Lean.
 
@@ -64,7 +66,7 @@ The [v2.0.4 review](AUDIT.md#newtonian-pair-and-source-distance) follows the New
 
 The [v2.0.3 review of Tab. II](AUDIT.md#tab-ii-and-changes-of-frame) identifies the hypotheses under which only transverse displacement and receiver aberration can carry a linear rank enhancement. For the angular part of the boost, the first-order change of ensemble power vanishes when adjacent ranks have zero cross moments. Individual skies can have a nonzero change.
 
-The [v2.0.2 hierarchy review](AUDIT.md#hierarchy-evidence-for-v116) traces the local brightness equation and the six angular projections through T00–T05. The separate mixed-shear theorem gives the rank-two multiplier 10/7. The [T16 comparison](AUDIT.md#aligned-calculation-and-its-limits) distinguishes the coefficient residual from the action of the two stencils. The [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv) cover all 563 exports. Both frozen sources have been recovered and indexed. The [v1.1.6 source reading](AUDIT.md#programme-i-manuscript-reading) records the statements to compare with the released proofs. The [equation correspondence](evidence/programme-ii/equations.csv) and [label index](evidence/programme-ii/labels.csv) locate the statements. Their physical scope and the applicability of existing Lean proofs remain under review. [NEXT.md](NEXT.md) is the sole live handoff. The [historical handoff](history/HANDOFF.md) preserves earlier design and progress.
+The [v2.0.2 hierarchy review](AUDIT.md#hierarchy-evidence-for-v116) traces the local brightness equation and the six angular projections through T00–T05. The separate mixed-shear theorem gives the rank-two multiplier 10/7. The [T16 comparison](AUDIT.md#aligned-calculation-and-its-limits) distinguishes the coefficient residual from the action of the two stencils. The [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv) cover all 563 exports. Both frozen sources have been recovered and indexed. The [v1.1.6 source reading](AUDIT.md#programme-i-manuscript-reading) records the statements to compare with the released proofs. The [equation correspondence](evidence/programme-ii/equations.csv) and [label index](evidence/programme-ii/labels.csv) locate the statements. The applicability of these proofs to v1.2.5 remains under review. [NEXT.md](NEXT.md) is the sole live handoff. The [historical handoff](history/HANDOFF.md) preserves earlier design and progress.
 
 **Programme I** is complete for the [released v1.8.0 source](https://github.com/timgebbie/frame-covariant-cmb-lean/releases/tag/v1.8.0). [Closing audit](AUDIT.md#scientific-scope) · [Reproduction and recovery](#reproduce) · [Eight primary claims](#programme-i--eight-primary-claims). The results and equation numbers below refer to manuscript v1.1.6 unless marked otherwise.
 
@@ -144,7 +146,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [next comparison](NEXT.md#future-situation) reconciles the remaining exports and claim-to-group links for v1.1.6. The [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison) follows completion of the v1.1.6 evidence review.
+The [next task](NEXT.md#future-situation) is the [independent reading of v1.2.5](CONTRACTS.md#independent-claim-reviews-and-comparison). The two editions will be compared after this reading.
 
 ### Programme II extensions to the primary claims
 

@@ -82,3 +82,4 @@ python3 scripts/test-opening.py
 python3 scripts/test-introduction.py
 python3 scripts/test-scalar-modes.py
 python3 scripts/test-threading.py
+python3 scripts/test-reconciliation.py --compiled evidence/compiled-references.json

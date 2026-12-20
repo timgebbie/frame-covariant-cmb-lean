@@ -1,4 +1,4 @@
-# Programme II · v2.0.23 development
+# Programme II · v2.0.24 development
 
 ## Programme II source review
 
@@ -943,6 +943,40 @@ The [exact tests](scripts/test-threading.py) cover 165 rate shifts, 48 endpoint 
 **Step 2 remains open.** The 1,127 [links](evidence/programme-ii/v1.1.6-links.csv) name 357 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches a further 139, leaving 67 to account for. All 21 groups appear. The links use the individual declaration's [recorded claim](theorem-map.csv), so only 22 of the 26 [claim-to-group relations](claim-coverage.csv) appear directly. C2–T16, C4–T15, C8–T03 and C8–T10 need separate reconciliation against the [group contracts](CONTRACTS.md). These counts measure traceability. They do not change Programme I certification.
 
 **Verified v2.0.23 build.** [Run 50648741977](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50648741977) at [97df10386ef1f8cb4015135814b5ea3cd33ae590](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/97df10386ef1f8cb4015135814b5ea3cd33ae590) restored all 571 files from `CMBLean-v2.0.23.zip` (SHA-256 `005c97854ef9900626d998c005ffdcdb653cb5e49d7605cd9d710df62b6ab3e4`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty-three test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-021–026 with its links and detected all 18 deliberate test errors. An independent four-index contraction used four diagonal electric seeds scaled by $t$, eight boost directions and ten values of $t$ with signed speed $2t/(1+t^2)$. In 320 tetrads both quadratic invariants agreed. After clearing the common denominator $(1-t^2)^4$, the 288 magnetic component polynomials of degree at most nine had zero constant and linear coefficients. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50648741977/artifacts/17375044385) has SHA-256 `e999c474c2f568be8b79a9e2e53ddf7197daa6e16681f155232d1c013113e400`.
+
+### Reconciliation of exports and claim links
+
+**v2.0.24 · Step 2 complete for v1.1.6.** The [164 observations](evidence/programme-ii/v1.1.6-claims.csv) retain their [assessments](evidence/programme-ii/v1.1.6-evidence.csv). There are 92 results proved within scope, 48 partial results and 24 inputs. The [1,127 links](evidence/programme-ii/v1.1.6-links.csv) remain unchanged. The question here is how the 563 released declarations and 26 claim-to-group relations support those assessments.
+
+#### Which exports enter the comparison?
+
+The [export register](evidence/programme-ii/v1.1.6-exports.csv) retains each declaration's original claim, module and manuscript anchor. Read each path from left to right, from the result to the exports it references. A one-name path identifies a starting point. The register selects one shortest path, breaking ties by declaration name. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) retains other paths and distinguishes statement references from proof references.
+
+| Class | Count | Interpretation |
+|---|---:|---|
+| Named | 357 | Appears in at least one observation link. The roles include inputs, boundaries and two pilot calculations. A named export need not be a final result. |
+| Dependency | 139 | Reached from a named declaration through proof references, without a separate observation link. |
+| Separate | 42 | Outside those 496 declarations and not referenced by another member of the remaining set. |
+| Auxiliary | 25 | Reached from one of the 42 separate results while remaining outside the observation paths. |
+
+Following both statement and proof references from the 357 names reaches the same 496 exports as following proof references alone. Each step uses the first exported declaration reached after traversing any intervening helpers. A reference records use in the compiled expression. It does not establish logical necessity. The remaining 67 are all recorded under C1. Each has an individual scope note. Their paths are separate so that neither a parallel proof nor a low-rank check is counted as additional manuscript coverage.
+
+For example, [quadratic recovery](CMBLean/Polarization.lean) needs symmetry. A nonzero skew matrix can have zero quadratic polynomial. The [harmonic quadratic result](CMBLean/QuadraticEquivalence.lean) gives a unique STF representative under the degree and harmonicity hypotheses. The [rank-one longitudinal split](CMBLean/ShearLongitudinal.lean) supplies the dipole case with its $2/5$ term. The [isometry results](CMBLean/SpatialIsometry.lean) transport the spatial projector, without supplying the observer change of T08. These are distinct contributions even where their original manuscript anchor is shared.
+
+#### How do the groups serve more than one claim?
+
+The [group register](evidence/programme-ii/v1.1.6-groups.csv) agrees with both [claim coverage](claim-coverage.csv) and the [certificate groups](certificate-groups.csv). It gives one representative witness per relation. The full hypotheses remain in [the contracts](CONTRACTS.md). All eight claims and all 21 groups occur. Twenty-two relations have a result linked under the declaration's own claim. Four require the following distinctions.
+
+| Relation | Evidence | Scope |
+|---|---|---|
+| C2–T16 | [Aligned residual](CMBLean/AlignedResidual.lean), V4-106, recorded under C1 | Under alignment the scaled coefficient residual tends to $-1/2$. The two stencils act on different neighbours. A coefficient comparison cannot establish equality on arbitrary sequences. T10 supplies the separate fixed-receiver result. |
+| C4–T15 | [Point-mass magnitude](CMBLean/PointMass.lean), V4-157, recorded under C3 | With positive impact parameter, opposite gradients and nonnegative $GM$, the whole-line magnitude is $4GM/b$. This checks the force normalisation. The finite-source weight $(s-r)/s$ comes from [T14](CMBLean/LineOfSight.lean), V4-089. |
+| C8–T03 | [General shear operator](CMBLean/SkyShear.lean), V4-026, uses `t03_angular_reductions` recorded under C1 | The compiled proof uses the general PSTF reduction for specified shear. A scalar mode axis is unnecessary. Tensor evolution and amplitude remain outside scope. |
+| C8–T10 | [Arrival variation](CMBLean/SkyShear.lean), V4-135, uses [fixed endpoint arrival](CMBLean/FixedEndpoint.lean), V4-003, recorded under C2 | Pointwise equality on the same family of selected rays transfers the derivative when it exists for one solution. The common sources and endpoints are essential. |
+
+The last two relations appear in the compiled proof references of `sky_shear_operator` and `sky_frame_variation`, respectively. The first two are contractual comparisons. Neither requires inserting a new reference into a Lean proof or assigning a declaration to a second original claim.
+
+The [reconciliation check](scripts/test-reconciliation.py) verifies the paths, recorded roles, statement and axiom inventories, group witnesses and both compiled uses. Step 3 starts from the frozen v1.2.5 source with a blank claim list. No v1.1.6 result has yet been assigned to that edition.
 
 ---
 

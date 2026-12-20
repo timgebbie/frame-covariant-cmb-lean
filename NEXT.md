@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.23 · development.** The [threading and Weyl review](AUDIT.md#threading-and-weyl-projections) completes all 164 observations in the [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading). There are 92 results proved within scope, 48 partial results and 24 inputs. Step 2 remains open for export and claim reconciliation. The Lean proofs, manuscripts and primary claim statuses are unchanged.
+**Programme II · Lean v2.0.24 · development.** [Step 2 is complete](AUDIT.md#reconciliation-of-exports-and-claim-links). The 164 observations for v1.1.6 retain 92 results proved within scope, 48 partial results and 24 inputs. The [export register](evidence/programme-ii/v1.1.6-exports.csv) accounts for all 563 declarations. The [group register](evidence/programme-ii/v1.1.6-groups.csv) reconciles all 26 relations. Programme I and both manuscripts are unchanged.
 
 **Verified v2.0.23 checkpoint.** [Run 50648741977](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50648741977) at [97df10386ef1f8cb4015135814b5ea3cd33ae590](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/97df10386ef1f8cb4015135814b5ea3cd33ae590) restored 571 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty-three test scripts passed, including the [threading checks](scripts/test-threading.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50648741977/artifacts/17375044385) includes `evidence/CMBLean-v2.0.23.zip` with SHA-256 `005c97854ef9900626d998c005ffdcdb653cb5e49d7605cd9d710df62b6ab3e4`. This handoff records the result without changing any proof, script, pin or evidence table.
 
@@ -41,6 +41,7 @@ python3 scripts/test-opening.py
 python3 scripts/test-introduction.py
 python3 scripts/test-scalar-modes.py
 python3 scripts/test-threading.py
+python3 scripts/test-reconciliation.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 ```
 
@@ -68,6 +69,7 @@ Expected results for the restored source
 | Introduction and metric | 20 pullbacks, 32 rank tests, 24 remappings, 48 shear projections and 35 boosted screens |
 | Scalar harmonics | 16 order checks, 54 gradient and divergence pairs, 12 scalar sign pairs, 162 scale checks, 144 phase conversions and zero-mode rejection |
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
+| Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -76,9 +78,9 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v1.1.6 reconciliation.** Complete [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison). Check the 67 [exports](theorem-map.csv) outside the current [dependency closure](evidence/programme-ii/v1.1.6-dependencies.csv) and record the role and limits of each. Reconcile all 26 [claim links](claim-coverage.csv) against the 21 [groups](certificate-groups.csv), including C2–T16, C4–T15, C8–T03 and C8–T10. Keep the original claim assignment of each declaration intact. Verify the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) against the [source ledger](evidence/programme-ii/v1.1.6-claims.csv) and compiled dependencies before step 3.
+**Next task · independent reading of v1.2.5.** Begin [step 3](CONTRACTS.md#independent-claim-reviews-and-comparison) with a blank claim list. Recover the [pinned source](SOURCE-RECOVERY.md#public-manuscript-intakes) using the command above. Read the revised text in full before consulting the v1.1.6 claim list, correspondence tables or provisional proposals. Record the reasoning either side of each display, including assumptions, limits, exclusions, footnotes, captions and unnumbered statements. Specify the evidence each conclusion requires. Account for all 116 numbered rows, 164 labels, three figures and four tables in `evidence/programme-ii/v1.2.5-claims.csv`.
 
-Read v1.2.5 independently, then reconcile both editions with the Lean declarations. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
+Compare the independent readings and the Lean declarations in step 4. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 
 **README presentation at the end of the review.** Under [Current situation](README.md#current-situation), keep the opening Programme II paragraph separate. Condense only the older review summaries after it and before “Programme I is complete” into at most two paragraphs. Link to the [full stage records](AUDIT.md#programme-ii-source-review) and retain the evidence and recovery links. Leave Programme I intact. The agreed table and diagram sequence in §11 is unchanged.
 
