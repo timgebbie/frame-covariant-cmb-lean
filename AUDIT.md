@@ -1,4 +1,4 @@
-# Programme II · v2.0.21 development
+# Programme II · v2.0.22 development
 
 ## Programme II source review
 
@@ -873,6 +873,40 @@ The comparison covers 147 of 164 observations. Of these, 88 are proved within sc
 The [exact checks](scripts/test-introduction.py) cover 20 pullbacks, 32 rank tests, 24 remappings, 48 shear projections and 35 boosted screens. Reversing the screen subtraction gives trace four and fails idempotence. The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) now covers 153 of 164 observations, with 90 proved within scope, 45 partial and 18 inputs. The 1,022 [links](evidence/programme-ii/v1.1.6-links.csv) name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 including the roots. V4-014–018 and V4-021–026 remain.
 
 **Verified v2.0.21 build.** [Run 50620456212](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50620456212) at [ee33d172222642a0e09fd2b92795889d35fb84e8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/ee33d172222642a0e09fd2b92795889d35fb84e8) restored all 569 files from `CMBLean-v2.0.21.zip` (SHA-256 `a0f62dc583c44d1554fa2cd10f9524957a6aa5dab34e9dbeb7be8f8c6bdcb62d`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty-one test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-007–012 with its links and detected all 16 deliberate test errors. A second calculation using Rodrigues’ formula and polynomial elimination confirmed 576 outer shear coefficients for input ranks 2–25, including the angular derivative and both signs of the full source. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50620456212/artifacts/17364516750) has SHA-256 `09295008bec2932187e62b061031e2f24f266f8fc0c34995e8a7ee7f3ffbfb68`.
+
+### Order counting and scalar harmonics
+
+**v2.0.22 · V4-014–018.** Secs. II B–C, lines 255–368 of [v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), fix the magnitudes and signs used in the hierarchy. The [Tab. III comparison](#conventions-and-the-single-trace) checks a plane mode. Here the spatial calculation allows any sufficiently smooth solution of the flat Helmholtz equation at a fixed nonzero wavenumber.
+
+**V4-014 · Two orders · input.** The almost-FLRW magnitude counts normalised departures from the background. Angular differentiation of a homogeneous polynomial supplies its [degree](CMBLean/RaisingRankFactor.lean). The two counts are independent. For $\epsilon=1/m$, the magnitude $\epsilon^2\ell$ takes values $\epsilon^2$, $\epsilon$ and one at ranks $1,m,m^2$. A choice of observable scales is therefore needed to decide which terms to retain. Neither the [finite angular expansion](CMBLean/FiniteAngularSky.lean) nor a limit of a hierarchy coefficient supplies a uniform joint expansion. Further smallness assumptions, such as short relaxation time, require separate estimates.
+
+**V4-015 · Real basis · input.** On one flat spatial slice let $D^2 Q=-k^2 Q$ with $Q$ real and $k>0$ spatially constant. Put $S_{A_n}=D_{\langle A_n\rangle}Q$. Eq. (2) chooses $Q_{A_n}=(-k)^{-n}S_{A_n}$. The [harmonic polynomial criterion](CMBLean/HarmonicFixedPoints.lean) says that the trace-free tensor has zero Laplacian in an auxiliary vector. The spatial Laplacian of $Q$ has a different argument and a nonzero eigenvalue. The homogeneous mode needs separate treatment because the normalisation divides by $k$ at positive rank.
+
+**V4-016 · Spatial rank changes · partial.** Commuting the flat derivatives and projecting all free slots removes the trace terms from the previous projection. Thus $D_{\langle a} S_{A_n\rangle}=S_{aA_n}$ and raising the normalised mode gives $-k Q_{aA_n}$.
+
+For lowering, first take $n\geq 1$. In the rank $n+1$ projection the first trace subtraction has coefficient $n(n+1)/[2(2n+1)]$ multiplying a symmetrised metric insertion into $D_{A_{n-1}}D^2Q$. Take the divergence and project the remaining $n$ slots. Of the $n(n+1)/2$ possible metric pairs, just the $n$ containing the contracted slot survive. Every higher trace term leaves a metric between free slots and drops out. The divergence of a symmetric trace-free tensor already has zero trace on the free slots. Hence
+
+$$
+D^a S_{aA_n}
+=\left(1-\frac{n}{2n+1}\right)D_{\langle A_n\rangle}D^2Q
+=-k^2\frac{n+1}{2n+1}S_{A_n}.
+$$
+
+The extra factor $(-k)^{-1}$ changes the sign. This gives Eq. (4), $D^a Q_{aA_n}=+k(n+1)Q_{A_n}/(2n+1)$. At $n=0$ the same result follows directly from $D^2Q=-k^2Q$. The [angular contraction](CMBLean/AngularContractions.lean) has the same weight but differentiates no spatial field. The released proofs provide the tensor algebra and a [cosine Hessian](CMBLean/CurvaturePotential.lean). A Lean proof for general spatial Helmholtz data remains open. Commuting derivatives on curved slices would require a separate calculation.
+
+**V4-017 · Scalar coefficients · partial.** For $X=-A Q$ with spatially constant $A$, the single derivative gives $+kA Q_a$ and the projected Hessian gives $-k^2A Q_{ab}$. The leading minus in $X$ is stipulated. For the cosine example, T13 computes the projected Hessian in matrix components. The [rank-two compatibility result](CMBLean/PSTFCompatibility.lean) and [orthonormal change of basis](CMBLean/OrthonormalBridge.lean) identify this projection with the general tensor operation. At fixed comoving $q=ak$, differentiating gives $\dot k=-Hk$. In the adopted FLRW basis the factor $a^{-n}(-k)^{-n}=(-q)^{-n}$ is constant. These scale and amplitude conventions are additional to the spatial Hessian theorem. An infinite sum also requires justification for termwise differentiation.
+
+**V4-018 · Phase comparison · input.** Replacing $(-k)^{-n}$ by $(ik)^{-n}$ multiplies the basis by $i^n$. To leave each term unchanged the amplitude must become $b_n=(-i)^n a_n$. For adjacent ranks the conversion is
+
+$$
+(-i)^n(p a_{n-1}-q' a_{n+1})=-i(p b_{n-1}+q' b_{n+1}).
+$$
+
+This explains the printed sign change without changing either weight. The [aligned recurrence](CMBLean/AlignedRecurrence.lean) fixes angular factors only. As a check on edition numbering, [Gebbie and Ellis, preprint](https://arxiv.org/pdf/astro-ph/9804316#page=12), Eqs. (49), (59) and (60), give the stripped factor, the derivative of the flat wave and the reported phase respectively. Dividing the factor in (59) by $(-k_{\rm phys})^n$ gives $i^n$ for that wave. Division by $(ik_{\rm phys})^n$ gives the $(-1)^n$ in (60). [Pitrou, preprint](https://arxiv.org/pdf/0809.3036#page=46), Eq. (7.4), displays the rank phase together with a real normalisation. These are preprint locators. The manuscript uses the published numbering. No comparison of magnitudes alone establishes the conventions of all the cited recurrences.
+
+The [independent checks](scripts/test-scalar-modes.py) prescribe derivatives with zero or one index in the third direction and construct the rest by differentiating the Helmholtz equation. Full polynomial trace removal tests both spatial operations at ranks zero through eight for six data sets. The checks cover 16 order examples, 54 gradient and divergence pairs, 12 scalar sign pairs, 162 scale checks, 144 phase conversions and rejection of the zero mode.
+
+The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) now covers 158 of 164 observations, with 90 proved within scope, 47 partial and 21 inputs. The 1,058 [links](evidence/programme-ii/v1.1.6-links.csv) name 347 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 485 of 563 including the roots. Six observations remain, V4-021–026.
 
 ---
 

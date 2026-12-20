@@ -35,6 +35,10 @@ def ledger(exports):
     groups = unique(rows(ROOT / "certificate-groups.csv"), "group")
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
+    require({f"V4-{i:03}" for i in range(14, 19)} <= reviews.keys(),
+            "Missing scalar mode comparison")
+    require(all(reviews[k]["status"] == "input" for k in ("V4-014", "V4-015", "V4-018")),
+            "Order counting, scalar basis and phase convention are supplied inputs")
     require({f"V4-{i:03}" for i in range(7, 13)} <= reviews.keys(),
             "Missing introductory comparison")
     require(all(reviews[k]["status"] == "input" for k in ("V4-007", "V4-008", "V4-012")),
