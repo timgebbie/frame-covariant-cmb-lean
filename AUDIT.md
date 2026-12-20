@@ -765,6 +765,8 @@ For equal neighbouring amplitudes the terms linear in rank cancel. The [residual
 
 The comparison covers 134 of 164 observations. Of these, 78 are proved within scope, 42 are partial and 14 are inputs. The 881 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots.
 
+**Verified v2.0.18 build.** [Run 50590579779](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50590579779) at [7a0ca27847f64190854e40cde21fecae4dd72a33](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7a0ca27847f64190854e40cde21fecae4dd72a33) restored all 566 files from `CMBLean-v2.0.18.zip` (SHA-256 `739a6b3b657c7b7ae60f66ec07845d55c1d1c56f05c32907249d71f78a32781d`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all eighteen test scripts passed. Separate local checks on disposable copies rejected removal of V4-157 with its links and detected all 16 deliberate errors in the integrand, direction signs, distance weighting and angular coefficients. For 300 additional weak-field rays, direct numerical integration agreed with the finite endpoint formulae to within a relative error of $2.1\times10^{-12}$. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50590579779/artifacts/17352230343) has SHA-256 `f18b139b37b3e86a12634d5d4721b9f49216263c38d83bbd68681b555edf9c7d`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
