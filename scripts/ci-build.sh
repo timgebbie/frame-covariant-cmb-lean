@@ -76,3 +76,4 @@ python3 scripts/test-conventions.py
 python3 scripts/test-appendix-c.py
 python3 scripts/test-appendix-d.py
 python3 scripts/test-appendix-e.py
+python3 scripts/test-appendix-f.py

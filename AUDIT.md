@@ -1,4 +1,4 @@
-# Programme II · v2.0.17 development
+# Programme II · v2.0.18 development
 
 ## Programme II source review
 
@@ -707,6 +707,63 @@ Here $R$ is the intrinsic PSTF Ricci tensor and $\mathsf T$ in the product denot
 The comparison covers 133 of 164 observations. Of these, 77 are proved within scope, 42 are partial and 14 are inputs. The 861 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots.
 
 **Verified v2.0.17 build.** [Run 50588812278](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50588812278) at [cac8719ac8d10353b99bc2e6b087e26acf22b3ed](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/cac8719ac8d10353b99bc2e6b087e26acf22b3ed) restored all 565 files from `CMBLean-v2.0.17.zip` (SHA-256 `032d5aa21095b44efba2616b921eba528799c9e68f02bd19bb0aade4b242632b`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all seventeen test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-154–156 with its links and detected all 18 deliberate errors in the angular weights, projections, divergence and Gauss coefficients. In 300 additional rational cases the transverse trace-free projector agreed with an expansion in two orthogonal polarisation tensors. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50588812278/artifacts/17351620510) has SHA-256 `1f51849f8e315786276d5460e6a7425425db12305a59dcb4e1bf48767c4fea13`.
+
+### Total bending and the point-mass limit
+
+**v2.0.18 · V4-157.** [App. F of v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), lines 2932–2947, compares the two direction integrals in Eqs. (52) and (62). The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) records a proof within the scalar Born assumptions. Equal contributions to the bending still require the source distance when computing the remapping.
+
+**Signed direction change.** Fix the same ray and screen orientation for both terms. On the [scalar domain](CMBLean/CurvaturePotential.lean) where the trace-free Hessian identifies $\Phi_C=\Phi_H$, write $F_A=\nabla_\perp\Phi_A$ and $F_H=\nabla_\perp\Phi_H$. For $F_H=-F_A$ the [screen force](CMBLean/LineOfSight.lean) gives
+
+$$
+d_K=-\int F_A\,d\chi,\qquad
+d_{\rm sections}=+\int F_H\,d\chi=d_K,\qquad d=2d_K .
+$$
+
+The equality holds on any common segment under this gradient relation. The [point-mass normalisation](CMBLean/PointMass.lean) uses the full straight ray, $b>0$ and $c=1$. Take the positive transverse direction to point away from the mass. With $z$ measured from closest approach,
+
+$$
+\int_{-\infty}^{\infty}\frac{GMb\,dz}{(b^2+z^2)^{3/2}}
+=\frac{GM}{b}\left[\frac{z}{\sqrt{b^2+z^2}}\right]_{-\infty}^{\infty}
+=\frac{2GM}{b}.
+$$
+
+T15 proves absolute integrability. Each signed contribution is $-2GM/b$. The sum is inward for $GM>0$ and its magnitude is $4GM/b$ for $GM\geq0$. This calculation assumes the supplied point-mass force and the opposite curvature gradient. It excludes a ray through the mass.
+
+**Finite endpoints.** Let $s>0$ be the distance to the emitter, $F=F_A-F_H$ continuous on the segment and $d(x)=-\int_0^x F(r)\,dr$. T14 gives
+
+$$
+\delta x_\perp=\int_0^s d(x)\,dx=-\int_0^s(s-r)F(r)\,dr,\qquad
+\frac{\delta x_\perp}{s}=-\int_0^s\frac{s-r}{s}F(r)\,dr .
+$$
+
+For the primary term, the spatial derivative $X$ and intrinsic direction derivative $B$ of the emitted field enter as $X(\delta x_\perp)-B(d(s))$. The second term is the emission aberration. The angular shift in the first term depends on where along the ray the bending occurred.
+
+As an independent check, put the lens at distance $L$ from reception and distance $R$ from emission. Set $s=L+R$ and $r_u=\sqrt{b^2+u^2}$. Integrating the accumulated direction instead of the weighted force gives
+
+$$
+d(s)=-\frac{2GM}{b}\left(\frac{L}{r_L}+\frac{R}{r_R}\right),\qquad
+\delta x_\perp=-\frac{2GM}{b}\left(r_R-r_L+\frac{sL}{r_L}\right).
+$$
+
+| $L/b$ | $R/b$ | Coefficient of $GM/b$ in $d(s)$ | Coefficient of $GM/b$ in $\delta x_\perp/s$ |
+|---:|---:|---:|---:|
+| $3/4$ | $4/3$ | $-14/5$ | $-8/5$ |
+| $4/3$ | $3/4$ | $-14/5$ | $-6/5$ |
+
+Exchanging the two distances keeps the direction change fixed. The two angular shifts sum to that change. Equal distances give $\delta x_\perp/s=d(s)/2$ by reflection symmetry. This factor of two has a different origin from the equality of the acceleration and section contributions.
+
+**Angular structure.** The [first-order section derivative](CMBLean/ConformalNormalisation.lean) combines with the acceleration derivative on the same screen. For a unit axis $k$, $\mu=k\cdot e$ and a unit direction $e$, $k\cdot(k-\mu e)=1-\mu^2$. Both terms therefore use $(1-\mu^2)\partial_\mu$ with the signed difference of the gradient amplitudes. The [aligned coefficients](CMBLean/AlignedBeta.lean) for $f_j=\beta_j\tau_j$ give the same pair of offsets,
+
+$$
+\frac{(\ell+1)(\ell+2)}{2\ell+3}f_{\ell+1}
+-\frac{\ell(\ell-1)}{2\ell-1}f_{\ell-1}.
+$$
+
+For equal neighbouring amplitudes the terms linear in rank cancel. The [residual coefficient](CMBLean/AlignedResidual.lean) is $2(2\ell^2+2\ell-1)/[(2\ell-1)(2\ell+3)]$ for $\ell\geq4$ and tends to one. The common operator preserves this cancellation without implying that the finite expression vanishes.
+
+**Independent checks.** The [App. F tests](scripts/test-appendix-f.py) use $z=2bt/(1-t^2)$ to check the transformed full-ray integrand and the two limits of its primitive. They cover 36 signed cases including equal and zero curvature gradients, 192 finite rays with the emitter term and 273 direct Legendre projections. The [20 links](evidence/programme-ii/v1.1.6-links.csv) reuse existing declarations.
+
+The comparison covers 134 of 164 observations. Of these, 78 are proved within scope, 42 are partial and 14 are inputs. The 881 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots.
 
 ---
 
