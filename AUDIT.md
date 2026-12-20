@@ -908,6 +908,8 @@ The [independent checks](scripts/test-scalar-modes.py) prescribe derivatives wit
 
 The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) now covers 158 of 164 observations, with 90 proved within scope, 47 partial and 21 inputs. The 1,058 [links](evidence/programme-ii/v1.1.6-links.csv) name 347 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 485 of 563 including the roots. Six observations remain, V4-021–026.
 
+**Verified v2.0.22 build.** [Run 50622354729](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50622354729) at [7fde6b8bdee96fcbfa73230e7f98d19cad695fcc](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7fde6b8bdee96fcbfa73230e7f98d19cad695fcc) restored all 570 files from `CMBLean-v2.0.22.zip` (SHA-256 `d3269a7d4dbd7b4792d906fbe1c9255832f85d86a63d86dafc043768ce0510c1`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty-two test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-014–018 with its links and detected all 18 deliberate test errors. A further local test set each of the 121 freely specified derivatives through order ten to one in turn, with the other free data zero. At $k=1$ and $k=7/4$ all 2,178 pairs of rank changes agreed for ranks zero to eight. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50622354729/artifacts/17364529867) has SHA-256 `2165bb637b7f05f206516f4b386f18da7e1a1f2c82e63bf0ac4c8171e60801a0`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
