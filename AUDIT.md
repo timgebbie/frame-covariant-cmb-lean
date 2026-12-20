@@ -1,4 +1,4 @@
-# Programme II · v2.0.16 development
+# Programme II · v2.0.17 development
 
 ## Programme II source review
 
@@ -665,6 +665,46 @@ Here $\Delta K$ denotes the difference of the first variations and $dv/dt=L(u)+L
 The comparison now covers 130 of 164 observations. Of these, 75 are proved within scope, 41 are partial and 14 are inputs. The 835 links name 335 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 452 of the 563 exports including those roots.
 
 **Verified v2.0.16 build.** [Run 50104804163](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50104804163) at [5bedfa66c06481eb5f797411bd30795014ea5f8c](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5bedfa66c06481eb5f797411bd30795014ea5f8c) restored all 564 files from `CMBLean-v2.0.16.zip` (SHA-256 `ba37cb7f98fe9086774a3f5ac39b3222d5e611a37098544fd54bd011bc654df9`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all sixteen test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-149–153 with its links and detected all 14 deliberate errors in the boost, redshift, projector and kinematic calculations. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50104804163/artifacts/17141602715) has SHA-256 `f6a415570902ab0493c0e02f41d92169dd19572631745ba4599989a32f5b73fe`.
+
+### Tensor shear and spatial curvature
+
+**v2.0.17 · V4-154–156.** [App. E of v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), lines 2846–2931, distinguishes the general angular operator from the scalar construction of the intrinsic connection. The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) records two proofs within scope and one partial result.
+
+**V4-154 · Tensor shear in the hierarchy.** The [screen derivative](CMBLean/SkyShear.lean) acts on a PSTF mode of rank $n\geq 2$ with an arbitrary PSTF shear. The reduction uses $\sigma e$ and $\sigma_{ab}e^ae^b$. Neither contraction requires a scalar potential. The [hierarchy projections](CMBLean/ShearHierarchy.lean) therefore have the same weights for tensor shear. For output rank $\ell\geq 4$, put $q=\ell/(2\ell+3)$ and $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$. The left side of Eq. (16) has the following coefficients of the corresponding tensor pairings.
+
+| Input rank | Redshift | Angular derivative | Sum |
+|---|---:|---:|---:|
+| $\ell-2$ | $4$ | $\ell-2$ | $\ell+2$ |
+| $\ell$ | $8q$ | $-3q$ | $5q$ |
+| $\ell+2$ | $4c_2$ | $-(\ell+3)c_2$ | $-(\ell-1)c_2$ |
+
+The common range keeps all three input ranks at least two. The mixed row extends to $\ell=2$ and the double contraction to $\ell=0$. The separate [low-rank reductions](CMBLean/ShearLongitudinal.lean) apply to lower inputs. Setting the Newtonian shear to zero in the scalar calculation cannot eliminate the tensor contribution. The [change of threading](CMBLean/MovingScreen.lean) retains its original hypotheses.
+
+**V4-155 · Divergence of the scalar Hessian.** On a flat spatial section, commuting derivatives of a smooth scalar gives
+
+$$
+D^aD_{\langle a}D_{b\rangle}S
+=D^aD_aD_bS-\frac13D_bD^2S
+=\frac23D_bD^2S .
+$$
+
+For a Fourier mode with spatial wavevector $k$, the Hessian symbol is $B_{ab}=-k_a k_b+h_{ab}|k|^2/3$. Its divergence has symbol $i k^a B_{ab}=-(2i/3)|k|^2k_b$. Transversality forces the scalar amplitude to vanish for $k\ne0$. At $k=0$ a constant amplitude already has zero Hessian. This argument is restricted to flat modes.
+
+The [T13 declarations](CMBLean/CurvaturePotential.lean) give the real wave Hessian and injectivity at non-zero wave number. Injectivity alone does not identify the intersection of its image with the transverse subspace. T20 excludes unequal directional rates under conformal compatibility. The divergence calculation above remains outside the [linked Lean results](evidence/programme-ii/v1.1.6-links.csv).
+
+**V4-156 · Eq. (E1).** Given the irrotational Gauss and shear propagation equations, T13 eliminates the shear rate and acceleration terms in Eq. (66). Scale $E$, $\pi$ and $\sigma$ by $\epsilon$, hold $\Theta=3H$ fixed and supply a linear sector map $P$. The [projected expansion](CMBLean/CurvaturePotential.lean) retains the quadratic term,
+
+$$
+P R(\epsilon)=
+\epsilon\left(P E+\frac12 P\pi-H P\sigma\right)
++\epsilon^2 P\left[(\sigma\sigma^{\mathsf T})_{\rm PSTF}\right].
+$$
+
+Here $R$ is the intrinsic PSTF Ricci tensor and $\mathsf T$ in the product denotes matrix transpose. Taking $P$ to select the tensor sector gives Eq. (E1) at linear order. The proof assumes the projection. Constructing the tensor connection, evolving the tensor amplitude and treating polarisation remain separate tasks. The scalar point-mass division into equal contributions has no justification from this projection.
+
+**Independent checks.** The [rational tests](scripts/test-appendix-e.py) integrate both terms in each row directly against real spherical harmonics. Two oblique wavevectors and two tensor seeds give 140 non-zero pairings for $\ell=4$ through $10$. For 124 non-zero wavevectors the scalar symbol has non-zero divergence and zero transverse trace-free projection. In each case a transverse tensor has zero divergence and survives the same projection. A constant mode supplies the zero-wavevector control. In 72 Gauss comparisons, opposite amplitudes isolate the odd and even parts. Mixed shear supplies non-zero quadratic projections where a purely transverse trace-free matrix squared has an isotropic transverse block.
+
+The comparison covers 133 of 164 observations. Of these, 77 are proved within scope, 42 are partial and 14 are inputs. The 861 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots.
 
 ---
 

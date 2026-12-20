@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.16 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [App. D review](AUDIT.md#threading-shift-along-a-ray) brings the comparison to 130. T08 recovers the positive Hubble term in Eq. (D5) from the moving projector. Eq. (D4) remains partial for the general contraction. The Lean proofs, manuscripts and primary claim statuses are unchanged.
+**Programme II · Lean v2.0.17 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [App. E review](AUDIT.md#tensor-shear-and-spatial-curvature) brings the comparison to 133. Tensor shear retains the angular weights. T13 gives Eq. (E1) under a supplied sector projection. The spatial divergence argument remains partial. The Lean proofs, manuscripts and primary claim statuses are unchanged.
 
 **Verified v2.0.16 checkpoint.** [Run 50104804163](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50104804163) at [5bedfa66c06481eb5f797411bd30795014ea5f8c](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5bedfa66c06481eb5f797411bd30795014ea5f8c) restored 564 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all sixteen test scripts passed, including the [App. D checks](scripts/test-appendix-d.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50104804163/artifacts/17141602715) includes `evidence/CMBLean-v2.0.16.zip` with SHA-256 `ba37cb7f98fe9086774a3f5ac39b3222d5e611a37098544fd54bd011bc654df9`. This handoff records the result without changing any proof, script, pin or evidence table.
 
@@ -34,6 +34,7 @@ python3 scripts/test-interpretation.py
 python3 scripts/test-conventions.py
 python3 scripts/test-appendix-c.py
 python3 scripts/test-appendix-d.py
+python3 scripts/test-appendix-e.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 ```
 
@@ -41,7 +42,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 exports, 21 groups, 26 claim links, 130 observations and 835 evidence links |
+| Release and evidence | 563 exports, 21 groups, 26 claim links, 133 observations and 861 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -54,6 +55,7 @@ Expected results for the restored source
 | Conventions | 18 photon splits, 27 Gauss components, 60 real mode checks, 121 angular integrals, 286 trace components and a nonzero double-trace control |
 | App. C | 25 plane substitutions, 625 vector kernels, 900 radius bounds and 96 circle averages |
 | App. D | 60 finite boosts, 360 paired ray variations and 72 nonzero fixed-projector discrepancies |
+| App. E | 140 tensor shear projections, 124 nonzero divergence tests and 72 projected Gauss comparisons |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -62,7 +64,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-154–156 (lines 2846–2931). Check the tensor extension in App. E. Identify which angular rank weights apply to general shear, test the divergence obstruction for a scalar Hessian at nonzero wave number and assess the tensor curvature terms in Eq. (E1). Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
+**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-157 (lines 2932–2947). Check the point-mass limit in App. F against T14 and T15. Distinguish the two equal direction integrals from the weighted displacement at emission, check the sign and normalisation and recover the common angular operator. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
 
 Read v1.2.5 independently, then reconcile both editions with the Lean declarations. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 

@@ -69,6 +69,8 @@ def ledger(exports):
             "Missing Appendix C comparison")
     require({f"V4-{i:03}" for i in range(149, 154)} <= reviews.keys(),
             "Missing Appendix D comparison")
+    require({f"V4-{i:03}" for i in range(154, 157)} <= reviews.keys(),
+            "Missing Appendix E comparison")
     # The energy-frame and growth assumptions, literature comparison and
     # companion provenance have no corresponding Lean declaration.
     inputs = {"V4-074", "V4-075", "V4-076", "V4-134", "V4-137"}
