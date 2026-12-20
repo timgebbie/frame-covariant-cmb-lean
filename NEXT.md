@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.20 · development.** The [v1.1.6 reading](AUDIT.md#programme-i-manuscript-reading) lists 164 observations. The [opening review](AUDIT.md#abstract-and-opening-claims) brings the comparison to 147. Five claims are proved within scope. The general inference about recovery from the linearised solution remains partial. The Lean proofs, manuscripts and primary claim statuses are unchanged.
+**Programme II · Lean v2.0.21 · development.** The [introduction and metric review](AUDIT.md#introduction-and-metric-conventions) brings the [v1.1.6 comparison](AUDIT.md#programme-i-manuscript-reading) to 153 of 164 observations. Two more results hold within scope. The exhaustion claim is partial. The first-order gauge criterion, scale estimate and spatial signature are inputs. The Lean proofs, manuscripts and primary claim statuses are unchanged.
 
 **Verified v2.0.20 checkpoint.** [Run 50618704946](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50618704946) at [33c677090b8e09f785594aceac35aecc7a73c296](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/33c677090b8e09f785594aceac35aecc7a73c296) restored 568 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty test scripts passed, including the [opening checks](scripts/test-opening.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50618704946/artifacts/17363685721) includes `evidence/CMBLean-v2.0.20.zip` with SHA-256 `afc87946706d4a93d6ecf36704b02968be43cadb7842e761088c06ea3e08996c`. This handoff records the result without changing any proof, script, pin or evidence table.
 
@@ -38,6 +38,7 @@ python3 scripts/test-appendix-e.py
 python3 scripts/test-appendix-f.py
 python3 scripts/test-appendix-g.py
 python3 scripts/test-opening.py
+python3 scripts/test-introduction.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 ```
 
@@ -45,7 +46,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 exports, 21 groups, 26 claim links, 147 observations and 984 evidence links |
+| Release and evidence | 563 exports, 21 groups, 26 claim links, 153 observations and 1,022 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -62,6 +63,7 @@ Expected results for the restored source
 | App. F | 36 signed bending cases, 192 finite rays and 273 aligned projections |
 | App. G | 144 coupled map variations, 60 distance tests, 200 intrinsic slopes, 25 lost-bound cases, 81 background pairs and 12 two-plane tests |
 | Opening claims | 96 angular variations, 48 receiver comparisons, 75 scalar rays, 36 quartic coefficients, 36 kernel checks and 256 maps with 248 changed spectra |
+| Introduction and metric | 20 pullbacks, 32 rank tests, 24 remappings, 48 shear projections and 35 boosted screens |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -70,8 +72,10 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-007–012 (lines 107–240). Check the first-order variable choice, the motivation for the scale estimate, the scope of the enhanced terms, the interpretation of remapping power, the frame comparison and the spatial sign convention. Distinguish contextual claims from formal results. The other open observations are V4-014–018 and V4-021–026. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
+**Next task · v1.1.6 evidence.** Continue [step 2](CONTRACTS.md#independent-claim-reviews-and-comparison) with V4-014–018 (lines 255–368). Check the two orders, scalar basis, gradient and divergence signs, scalar coefficients and phase comparison. The other open observations are V4-021–026. Extend the [evidence](evidence/programme-ii/v1.1.6-evidence.csv) and [links](evidence/programme-ii/v1.1.6-links.csv) alongside the [source ledger](evidence/programme-ii/v1.1.6-claims.csv). Account for the remaining observations and unassigned exports before step 3.
 
 Read v1.2.5 independently, then reconcile both editions with the Lean declarations. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
+
+**README presentation at the end of the review.** Under [Current situation](README.md#current-situation), keep the opening Programme II paragraph separate. Condense only the older review summaries after it and before “Programme I is complete” into at most two paragraphs. Link to the [full stage records](AUDIT.md#programme-ii-source-review) and retain the evidence and recovery links. Leave Programme I intact. The agreed table and diagram sequence in §11 is unchanged.
 
 This is the sole live handoff. [Proof sequence](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Version policy](VERSION_POLICY.md#9-programme-ii--extension-to-manuscript-v125) · [Contribution workflow](CONTRIBUTING.md) · [Earlier history](history/HANDOFF.md)

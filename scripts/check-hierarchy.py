@@ -35,6 +35,10 @@ def ledger(exports):
     groups = unique(rows(ROOT / "certificate-groups.csv"), "group")
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
+    require({f"V4-{i:03}" for i in range(7, 13)} <= reviews.keys(),
+            "Missing introductory comparison")
+    require(all(reviews[k]["status"] == "input" for k in ("V4-007", "V4-008", "V4-012")),
+            "Gauge criterion, scale estimate and signature are supplied inputs")
     require({f"V4-{i:03}" for i in range(1, 7)} <= reviews.keys(),
             "Missing opening comparison")
     require({f"V4-{i:03}" for i in (13, 19, 20, *range(27, 77), *range(115, 124))} <= reviews.keys(),
@@ -78,9 +82,9 @@ def ledger(exports):
             "Missing Appendix G comparison")
     require(reviews["V4-160"]["status"] == "input",
             "The uniform radial bound is a supplied input")
-    # The energy-frame and growth assumptions, literature comparison and
+    # The gauge criterion, energy-frame and growth assumptions, literature comparison and
     # companion provenance have no corresponding Lean declaration.
-    inputs = {"V4-074", "V4-075", "V4-076", "V4-134", "V4-137"}
+    inputs = {"V4-007", "V4-074", "V4-075", "V4-076", "V4-134", "V4-137"}
     require(reviews.keys() <= sources.keys()
             and {r["key"] for r in links} == reviews.keys() - inputs
             and all(reviews[k]["status"] == "input" for k in inputs),
