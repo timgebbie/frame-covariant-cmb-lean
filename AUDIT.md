@@ -706,6 +706,8 @@ Here $R$ is the intrinsic PSTF Ricci tensor and $\mathsf T$ in the product denot
 
 The comparison covers 133 of 164 observations. Of these, 77 are proved within scope, 42 are partial and 14 are inputs. The 861 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots.
 
+**Verified v2.0.17 build.** [Run 50588812278](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50588812278) at [cac8719ac8d10353b99bc2e6b087e26acf22b3ed](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/cac8719ac8d10353b99bc2e6b087e26acf22b3ed) restored all 565 files from `CMBLean-v2.0.17.zip` (SHA-256 `032d5aa21095b44efba2616b921eba528799c9e68f02bd19bb0aade4b242632b`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all seventeen test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-154–156 with its links and detected all 18 deliberate errors in the angular weights, projections, divergence and Gauss coefficients. In 300 additional rational cases the transverse trace-free projector agreed with an expansion in two orthogonal polarisation tensors. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50588812278/artifacts/17351620510) has SHA-256 `1f51849f8e315786276d5460e6a7425425db12305a59dcb4e1bf48767c4fea13`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
