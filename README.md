@@ -24,17 +24,16 @@
 
 **Programme II** opened at v2.0.0. The [v2.0.24 review](AUDIT.md#reconciliation-of-exports-and-claim-links) completes the evidence comparison for v1.1.6. All 563 exports and 26 claim-to-group relations are accounted for. The 164 observations comprise 92 results proved within scope, 48 partial results and 24 inputs. The next step is an independent reading of v1.2.5.
 
-| Observations | Review of manuscript v1.1.6 | Lean checkpoints | Proved within scope | Partial | Inputs |
-|---|---|---|---:|---:|---:|
-| V4-001–026 | [Opening claims](AUDIT.md#abstract-and-opening-claims), [metric](AUDIT.md#introduction-and-metric-conventions), [scalar harmonics](AUDIT.md#order-counting-and-scalar-harmonics) and [threading](AUDIT.md#threading-and-weyl-projections) | v2.0.2, v2.0.20–23 | 11 | 5 | 10 |
-| V4-027–076 | [Radiation hierarchy and angular couplings](AUDIT.md#hierarchy-evidence-for-v116) | v2.0.2 | 24 | 19 | 7 |
-| V4-077–105 | [Observed sky](AUDIT.md#tab-ii-and-changes-of-frame), [source distance](AUDIT.md#newtonian-pair-and-source-distance), [connection](AUDIT.md#spatial-connection-and-bending), [curvature](AUDIT.md#curvature-potential-and-equal-bending), [endpoints](AUDIT.md#bulk-and-endpoint-terms) and [distributed emission](AUDIT.md#nine-components-and-distributed-emission) | v2.0.3–8 | 17 | 10 | 2 |
-| V4-106–123 | [CDM shear](AUDIT.md#fig-3-and-the-cdm-shear-triple), [angular labels](AUDIT.md#angular-labels-and-physical-endpoints) and [aligned modes](AUDIT.md#aligned-calculation-and-its-limits) | v2.0.2, v2.0.9–10 | 14 | 4 | 0 |
-| V4-124–137 | [Remapping](AUDIT.md#remapping-and-fourth-order-power), [ensemble variance](AUDIT.md#squeezed-residual-and-ensemble-variance) and [interpretation](AUDIT.md#interpretation-and-reproducibility) | v2.0.11–13 | 8 | 4 | 2 |
-| V4-138–164 | Apps. [A–B](AUDIT.md#conventions-and-the-single-trace), [C](AUDIT.md#fourier-substitution-and-angular-average), [D](AUDIT.md#threading-shift-along-a-ray), [E](AUDIT.md#tensor-shear-and-spatial-curvature), [F](AUDIT.md#total-bending-and-the-point-mass-limit) and [G](AUDIT.md#table-iv-and-the-nine-components) | v2.0.14–19 | 18 | 6 | 3 |
-| **164** | **[All observations](evidence/programme-ii/v1.1.6-evidence.csv)** | **[v2.0.24](AUDIT.md#reconciliation-of-exports-and-claim-links)** | **92** | **48** | **24** |
+| Observations | Physical target | Claims | Current evidence |
+|---|---|---|---|
+| [V4-001–026](AUDIT.md#threading-and-weyl-projections) | Frame covariance | C2 | A tilt changes the direction assigned to a photon. For the same ray, emission and source data, a fixed receiver measures the same sky. |
+| [V4-027–076](AUDIT.md#hierarchy-evidence-for-v116) | Multipole couplings | C1 | Acceleration, shear and vorticity act through a single angular derivative. Its coefficients can grow linearly with $\ell$, while the redshift coefficients stay bounded. |
+| [V4-077–105](AUDIT.md#newtonian-pair-and-source-distance) | Lensing and source distance | C3 C4 | In the scalar Born approximation, acceleration and spatial curvature contribute equally when $\Phi_H=-\Phi_A$. A lens at distance $r$ contributes with weight $(s-r)/s$ for a source at $s>r$. |
+| [V4-106–123](AUDIT.md#fig-3-and-the-cdm-shear-triple) | Newtonian and CDM frames | C1 C2 | For aligned scalar modes at $\ell\geq4$, Newtonian acceleration couples $\ell$ to $\ell\pm1$, while CDM shear couples it to $\ell$ and $\ell\pm2$. |
+| [V4-124–137](AUDIT.md#remapping-and-fourth-order-power) | Lensed power spectrum | C6 C7 | Lensing can redistribute power among multipoles. If the deflection is independent of the source and the source has common finite first and second moments, the ensemble variance is preserved. |
+| [V4-138–164](AUDIT.md#table-iv-and-the-nine-components) | Tensor shear and large $\ell$ | C5 C8 | Tensor shear has the same angular weights as scalar shear. Under the stated bounds, only the contributions from transverse displacement and observer aberration can grow linearly with $\ell$. |
 
-The [source reading](AUDIT.md#programme-i-manuscript-reading) numbers observations in manuscript order. The [evidence links](evidence/programme-ii/v1.1.6-links.csv), [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv) and [full audit](AUDIT.md#programme-ii-source-review) give the hypotheses and limits of each result. These counts apply to v1.1.6 only.
+The [review index](AUDIT.md#v4-review-index) gives the checkpoints and counts for each range. The [observations](evidence/programme-ii/v1.1.6-evidence.csv), [evidence links](evidence/programme-ii/v1.1.6-links.csv) and [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv) record the scope of each result.
 
 [Source recovery](SOURCE-RECOVERY.md#public-manuscript-intakes) · [Equation correspondence](evidence/programme-ii/equations.csv) · [Label index](evidence/programme-ii/labels.csv) · [Live handoff](NEXT.md) · [Earlier history](history/HANDOFF.md)
 

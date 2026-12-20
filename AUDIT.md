@@ -982,6 +982,20 @@ The [reconciliation check](scripts/test-reconciliation.py) verifies the paths, r
 
 **README presentation.** At the close of this reading the [six review rows](README.md#current-situation) replaced the historical paragraphs between the opening Programme II paragraph and Programme I. The row counts were checked against the 164 observations, each appearing once. Checkpoint v2.0.2 covered V4-013, V4-019–020, V4-027–076 and V4-115–123, so it appears in three rows. The source and audit links are retained. This table summarises v1.1.6 only.
 
+#### V4 review index
+
+The [v1.1.6 source reading](#programme-i-manuscript-reading) numbers the observations in manuscript order. The [README](README.md#current-situation) gives selected physical results for each range. Its claim numbers refer to those results. The table below counts all observations in each range and links to the [full review](#programme-ii-source-review).
+
+| Observations | Review of manuscript v1.1.6 | Lean checkpoints | Proved within scope | Partial | Inputs |
+|---|---|---|---:|---:|---:|
+| V4-001–026 | [Opening claims](#abstract-and-opening-claims), [metric](#introduction-and-metric-conventions), [scalar harmonics](#order-counting-and-scalar-harmonics) and [threading](#threading-and-weyl-projections) | v2.0.2, v2.0.20–23 | 11 | 5 | 10 |
+| V4-027–076 | [Radiation hierarchy and angular couplings](#hierarchy-evidence-for-v116) | v2.0.2 | 24 | 19 | 7 |
+| V4-077–105 | [Observed sky](#tab-ii-and-changes-of-frame), [source distance](#newtonian-pair-and-source-distance), [connection](#spatial-connection-and-bending), [curvature](#curvature-potential-and-equal-bending), [endpoints](#bulk-and-endpoint-terms) and [distributed emission](#nine-components-and-distributed-emission) | v2.0.3–8 | 17 | 10 | 2 |
+| V4-106–123 | [CDM shear](#fig-3-and-the-cdm-shear-triple), [angular labels](#angular-labels-and-physical-endpoints) and [aligned modes](#aligned-calculation-and-its-limits) | v2.0.2, v2.0.9–10 | 14 | 4 | 0 |
+| V4-124–137 | [Remapping](#remapping-and-fourth-order-power), [ensemble variance](#squeezed-residual-and-ensemble-variance) and [interpretation](#interpretation-and-reproducibility) | v2.0.11–13 | 8 | 4 | 2 |
+| V4-138–164 | Apps. [A–B](#conventions-and-the-single-trace), [C](#fourier-substitution-and-angular-average), [D](#threading-shift-along-a-ray), [E](#tensor-shear-and-spatial-curvature), [F](#total-bending-and-the-point-mass-limit) and [G](#table-iv-and-the-nine-components) | v2.0.14–19 | 18 | 6 | 3 |
+| **164** | **[All observations](evidence/programme-ii/v1.1.6-evidence.csv)** | **[v2.0.24](#reconciliation-of-exports-and-claim-links)** | **92** | **48** | **24** |
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
