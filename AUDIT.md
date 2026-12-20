@@ -1,4 +1,4 @@
-# Programme II · v2.0.19 development
+# Programme II · v2.0.20 development
 
 ## Programme II source review
 
@@ -808,6 +808,49 @@ Thus the remainder divided by $\ell$ tends to zero. The two transverse pairs can
 The comparison covers 141 of 164 observations. Of these, 83 are proved within scope, 43 are partial and 15 are inputs. The 919 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots. The remaining observations are V4-001–012, V4-014–018 and V4-021–026.
 
 **Verified v2.0.19 build.** [Run 50616963997](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50616963997) at [03e863a6444926f6ab9dc7ce162494cdeb1894f8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/03e863a6444926f6ab9dc7ce162494cdeb1894f8) restored all 567 files from `CMBLean-v2.0.19.zip` (SHA-256 `5b478275a2232097f70f7124460fa65c05490d06e05f43506fb5cfda6454429b`). The independently assembled ZIP matched this digest. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all nineteen test scripts passed. Separate local checks on disposable copies rejected removal of each of V4-158–164 with its links, rejected promotion of the radial input to a proved result and detected all 16 deliberate test errors. Centred differences on 500 additional emission profiles agreed with the great-circle slope to within $1.6\times10^{-10}$ in absolute value. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50616963997/artifacts/17363260071) has SHA-256 `a4ed0bef975eba94ac33c6d3bc269da7f06b9e2670ac5c737266590d40c47920`.
+
+### Abstract and opening claims
+
+**v2.0.20 · V4-001–006.** The [opening observations](evidence/programme-ii/v1.1.6-claims.csv), lines 85–105 of v1.1.6, are compared with the detailed results in the hierarchy, transport and power calculations. The [review](evidence/programme-ii/v1.1.6-evidence.csv) records five proofs within scope and one partial result. The qualifications concern the physical hypotheses and the order at which each statement holds.
+
+**V4-001 · Linearisation.** Write the brightness as $\bar\Pi+\epsilon\Pi_1$ with isotropic $\bar\Pi$ and the screen rate as $\epsilon K_1$. At fixed rank the angular source in the [brightness equation](CMBLean/BrightnessLiouville.lean) starts at $\epsilon^2 K_1\cdot\partial_e\Pi_1$. A redshift perturbation $Z_1$ acting on the monopole already contributes $-4\epsilon Z_1\bar\Pi$. Thus linearisation removes the former product while retaining the latter source. Two families $F_0+\epsilon F_1+\epsilon^2 G$ with different $G$ have the same linearisation. This elementary observation explains why the next coefficient needs further information. The [map expansion](CMBLean/SkyObservation.lean) supplies a mixed coefficient given a field and a displacement. The linked proofs do not establish a general non-recovery theorem for solutions of the full coupled hierarchy.
+
+**V4-002 · Common angular operator.** The [direction rate](CMBLean/PhotonDirectionRate.lean) combines acceleration, shear and rotation before screen projection. The [six gravitational projections](CMBLean/HierarchyTable.lean) separate redshift from angular differentiation at output rank $\ell\geq4$. All redshift weights lie between zero and four. In Table I order the limits of the signed left-hand coefficients divided by $\ell$ are
+
+$$
+\left(1,-\frac12,1,-\frac14,0,-1\right).
+$$
+
+The fifth entry is the rank-preserving shear channel. The slopes concern the coefficients of the corresponding pairings. Their amplitudes depend on the input sky. [Passing to an infinite sky](CMBLean/InfiniteAngularSky.lean) requires the stated convergence and differentiability hypotheses.
+
+**V4-003 · Observed sky.** The [fixed-endpoint comparison](CMBLean/FixedEndpoint.lean) follows the same selected characteristic with the same emission and source data. Reading the same photon at the fixed physical receiver gives the same distribution, hence equal receiver brightness and temperature tests at every rank under the moment and temperature hypotheses. The [moving screen](CMBLean/MovingScreen.lean) and [direction relabelling](CMBLean/MultipoleRelabelling.lean) describe the local change of intermediate frame. Changing the physical receiver can change the measured direction and energy.
+
+**V4-004 · Scalar bending.** The [first-order section term](CMBLean/ConformalNormalisation.lean) combines with the accelerated threading term. With the [scalar Hessian domain](CMBLean/CurvaturePotential.lean) fixed so that $\Phi_C=\Phi_H$, the [Born calculation](CMBLean/LineOfSight.lean) gives the angular displacement at $s>0$,
+
+$$
+\frac{\delta x_\perp}{s}=-\int_0^s\frac{s-r}{s}
+\nabla_\perp(\Phi_A-\Phi_H)\,dr .
+$$
+
+The distance factor follows from the change of emission position along a varied direction. Equal contributions follow pointwise for opposite projected gradients. The [point-mass test](CMBLean/PointMass.lean) concerns the unweighted direction change. The distance weight remains in the remapping.
+
+**V4-005 · Power.** Scale the primary and deflection together. The retained field $\lambda u+\lambda^2v+\lambda^3w$ has [fourth-order power coefficient](CMBLean/RemapPower.lean) $|v|^2+2\mathrm{Re}(u\overline{w})$. The original power is quadratic. The local cubic expectation vanishes under centring, independence of the deflection from the joint source and gradient, and integrability. The [two-point correction](CMBLean/SkyScalarPower.lean) also uses the joint independence of both deflection values from the source data at both positions, with the specified covariance and derivative hypotheses.
+
+There are two separate steps in the cancellation. The [retained angular mean](CMBLean/SkyRetained.lean) contributes $\ell^2 L^2 C_\ell/2$, whose radial integral cancels the subtraction $\ell^2 R C_\ell$. For a local test spectrum $C(r)=r^4$, the exact angular mean of the convolution kernel times the shifted spectrum, after subtracting that leading term, is
+
+$$
+\frac{15}{2}\ell^4 L^4+\frac{17}{2}\ell^2 L^6+L^8 .
+$$
+
+The nonzero residual is compatible with the cancellation. The [plane limit](CMBLean/SkyPlaneLimit.lean) controls the error of retaining the first term at fixed $\ell>0$. It assumes a bounded continuous spectrum with the local derivative bounds, integrable third and fifth lens moments and concentration of the lens family. Specifically, with $J_n(d)=\int_d^\infty |L^5P_n(L)|\,dL$, require $J_n(0)>0$, $d_n\to0$ and $J_n(d_n)=o(d_n^2J_n(0))$. This yields an error $o(J_n(0))$. Smoothness alone gives no general large-$\ell$ limit.
+
+**V4-006 · Variance.** [Independent measurable sampling](CMBLean/SkyEnsemble.lean) preserves the one-point ensemble variance when the field has common finite first and second moments across positions. No inverse map or Taylor expansion is required. [Equal spectral integrals](CMBLean/SkyIntegratedPower.lean) follow when integrable spectra represent those variances at zero separation. The integrated fourth-order correction also vanishes under the separate spectral moment hypotheses.
+
+For the four equally likely cyclic shifts of $(-3,-1,1,3)$, every site has mean zero and variance five. All 256 fixed maps from four sites to four sites preserve those moments. Of these, 248 change the ensemble Fourier powers. A constant map sends all power to the zero mode and removes spatial variation on each realisation. Selecting the maximum of each field instead returns three with probability one and violates independence.
+
+**Independent checks.** The [opening tests](scripts/test-opening.py) cover 96 angular variations, 48 receiver comparisons, 75 scalar rays, 36 quartic coefficients, 36 angular kernel checks and the 256 maps. The [65 links](evidence/programme-ii/v1.1.6-links.csv) refer to 61 declarations.
+
+The comparison covers 147 of 164 observations. Of these, 88 are proved within scope, 44 are partial and 15 are inputs. The 984 links name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 exports including the roots. The remaining observations are V4-007–012, V4-014–018 and V4-021–026.
 
 ---
 

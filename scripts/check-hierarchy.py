@@ -35,6 +35,8 @@ def ledger(exports):
     groups = unique(rows(ROOT / "certificate-groups.csv"), "group")
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
+    require({f"V4-{i:03}" for i in range(1, 7)} <= reviews.keys(),
+            "Missing opening comparison")
     require({f"V4-{i:03}" for i in (13, 19, 20, *range(27, 77), *range(115, 124))} <= reviews.keys(),
             "Missing hierarchy observation")
     require({f"V4-{i:03}" for i in range(77, 86)} <= reviews.keys(),
