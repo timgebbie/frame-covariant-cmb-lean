@@ -978,6 +978,10 @@ The last two relations appear in the compiled proof references of `sky_shear_ope
 
 The [reconciliation check](scripts/test-reconciliation.py) verifies the paths, recorded roles, statement and axiom inventories, group witnesses and both compiled uses. Step 3 starts from the frozen v1.2.5 source with a blank claim list. No v1.1.6 result has yet been assigned to that edition.
 
+**Verified v2.0.24 reconciliation.** [Run 50650960971](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50650960971) at [3a999cd1f278e7cb6c30ed3af68b5a55465a950d](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/3a999cd1f278e7cb6c30ed3af68b5a55465a950d) restored 574 files. The independently assembled ZIP for this commit matched SHA-256 `e0de2f4bb6bbd430e85628f4031feb69d40222de1696f000198af610eac5ee14`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all twenty-four test scripts passed. Independently traversing the 1,836 compiled constants without stopping at exported declarations recovered the same 496 exports from the 357 names. Adding the 42 separate results reached all 563. Local checks rejected each of 563 single export deletions and 26 single relation deletions, plus 24 changes to paths or attribution, four false direct assignments and two missing compiled uses. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50650960971/artifacts/17377015483) has SHA-256 `547c8192789d259b47c70aab80de5388db8b4eea5b73d389e9c2b6c004c5e3bc`.
+
+**README presentation.** At the close of this reading the [six review rows](README.md#current-situation) replaced the historical paragraphs between the opening Programme II paragraph and Programme I. The row counts were checked against the 164 observations, each appearing once. Checkpoint v2.0.2 covered V4-013, V4-019–020, V4-027–076 and V4-115–123, so it appears in three rows. The source and audit links are retained. This table summarises v1.1.6 only.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
