@@ -1,5 +1,8 @@
-"""Step 4. Check the comparisons through Sec. IV and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through Sec. V and App. J in both directions and test their limits."""
+import argparse
 import csv
+import re
+from math import hypot
 import json
 from collections import Counter
 from functools import lru_cache
@@ -159,7 +162,64 @@ SECTION_IV = {
     (123, 228, "Remapped"): 2,
     (123, 229, "Strengthened or revised"): 1,
 }
-CHECKS = {"Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
+SECTION_V = {
+    (80, 78, "Inherited"): 3,
+    (80, 79, "Unresolved"): 3,
+    (80, 80, "Remapped"): 1,
+    (80, 80, "Unresolved"): 1,
+    (81, 81, "Inherited"): 4,
+    (81, 82, "Unresolved"): 1,
+    (82, 83, "Inherited"): 5,
+    (82, 83, "Strengthened or revised"): 1,
+    (83, 84, "Inherited"): 7,
+    (84, 119, "Remapped"): 5,
+    (84, 121, "Remapped"): 2,
+    (84, 126, "Remapped"): 10,
+    (84, 114, "Unresolved"): 1,
+    (85, 127, "Remapped"): 8,
+    (85, 122, "Remapped"): 5,
+    (85, 202, "Remapped"): 4,
+    (85, 201, "Unresolved"): 1,
+    (86, 85, "Inherited"): 7,
+    (87, 86, "Inherited"): 1,
+    (88, 87, "Inherited"): 5,
+    (89, 88, "Inherited"): 7,
+    (89, 89, "Remapped"): 1,
+    (90, 90, "Remapped"): 3,
+    (90, 90, "Unresolved"): 1,
+    (91, 91, "Inherited"): 3,
+    (92, 92, "Inherited"): 1,
+    (92, 93, "Inherited"): 2,
+    (93, 94, "Inherited"): 4,
+    (93, 95, "Inherited"): 2,
+    (93, 97, "Remapped"): 11,
+    (93, 95, "Unresolved"): 1,
+    (94, 96, "Inherited"): 9,
+    (95, 98, "Unresolved"): 3,
+    (96, 99, "Unresolved"): 4,
+    (97, 100, "Unresolved"): 1,
+    (97, 101, "Inherited"): 2,
+    (98, 102, "Inherited"): 7,
+    (98, 103, "Strengthened or revised"): 2,
+    (99, 104, "Inherited"): 9,
+    (100, 105, "Inherited"): 3,
+    (100, 106, "Inherited"): 3,
+    (101, 107, "Inherited"): 6,
+    (101, 108, "Unresolved"): 1,
+    (102, 109, "Inherited"): 5,
+    (102, 110, "Inherited"): 7,
+    (102, 111, "Inherited"): 3,
+    (102, 111, "Unresolved"): 1,
+    (103, 126, "Remapped"): 11,
+    (103, 115, "Remapped"): 3,
+    (103, 0, "Relocated, removed or editorial"): 1,
+    (104, 112, "Remapped"): 6,
+    (104, 112, "Strengthened or revised"): 1,
+    (105, 89, "Remapped"): 1,
+    (105, 112, "Remapped"): 3,
+    (105, 198, "Unresolved"): 1,
+}
+CHECKS = {"Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
 CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helmholtz", "Mode signs", "Scale",
                "Phase", "Norm", "Tilt law", "Moving screen", "Boost", "Receiver", "Transport", "Scalar choice",
@@ -190,14 +250,13 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-079" or k[0] == "V4-123"}
+    expected = {k for k in links if k[0] <= "V4-105" or k[0] == "V4-123"}
     expected.update((local(4, i), "CMBLean." + name) for i, name in [
-        (105, "source_angular_efficiency"), (105, "distributed_source_swap"),
         (108, "shear_mixed_mode_test"), (111, "fixed_label_variation"), (111, "finite_relabelling_test")])
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -249,8 +308,8 @@ def check(records):
             integrated = name.endswith(("integrated_change", "integral_zero", "zero_lag", "integrable"))
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
-    require(refs == expected and len({n for _, n in refs}) == 200, "Incomplete witnesses")
-    for v, end in [(4, 79), (5, 77)]:
+    require(refs == expected and len({n for _, n in refs}) == 245, "Incomplete witnesses")
+    for v, end in [(4, 105), (5, 112)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -568,15 +627,115 @@ def growth():
     return count
 
 
+def lensing_anchors():
+    pairs = {r["v4 equation"]: r for r in rows("equations.csv")}
+    claims = [{r["key"]: r for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
+    old = [83, 86, 87, 88, 89, 91, 92, 92, 93, 93, 94, 95, 96, 97, 97, 98, 100, 101, 102]
+    new = [84, 85, 86, 87, 88, 91, 92, 93, 94, 95, 96, 98, 99, 100, 101, 102, 105, 107, 109]
+    for n, (a, b) in enumerate(zip(old, new), 52):
+        pair = pairs[str(n)]
+        label = pair["v4 labels"]
+        require(pair["v5 equation"] == str(n-11) and label == pair["v5 labels"] and
+                any(x == a and y == b for x, y, _ in SECTION_V), f"Sec. V correspondence {n}")
+        for v, j, number in ((4, a, n), (5, b, n-11)):
+            claim = claims[v-4][local(v, j)]
+            require(str(number) in claim["equations"].split() and label in claim["labels"].split(),
+                    f"Wrong Sec. V display {number}")
+    for v in (4, 5):
+        for j, label in ((81, "fig:halves"), (90, "fig:efficiency")):
+            require(label in claims[v-4][local(v, j)]["labels"].split(), f"Figure {v}, {j}")
+
+
+def lensing():
+    # F=r^p, G=r^q on [0,s]. Integrate G F directly and via the angular endpoint.
+    count = 0
+    for p, q, s in product(range(5), range(4), (Q(1, 3), Q(1), Q(5, 2))):
+        delta = -s**(p+1)/(p+1)
+        integral = s**(p+q+1)/(p+q+1)
+        bulk = -q*integral/(p+1)
+        require(integral == -s**q*delta + bulk != s**q*delta + bulk, "Emitter sign")
+        displacement = -s**(p+2)/((p+1)*(p+2))
+        require(displacement == s*delta+s**(p+2)/(p+2), "Remaining distance")
+        count += 1
+    # Thin lens with Φ=k|x|². Differentiate by centred differences on three axes.
+    for k in (-3, 0, 2):
+        phi = lambda x: k*sum(y*y for y in x)
+        x = (2, -3, 5)
+        shift = lambda i, d: tuple(y+d*(i == j) for j, y in enumerate(x))
+        diag = [phi(shift(i, 1))-2*phi(x)+phi(shift(i, -1)) for i in range(3)]
+        require(all(3*d == sum(diag) for d in diag) and sum(diag[:2]) == 4*k, "Screen trace")
+    # Exact trapezoid over [0,s] only, in units of χ_*.
+    for j in range(1, 21):
+        s = Q(j, 20)
+        true = s/2
+        inserted = s*(1+(1-s))/2
+        require(inserted/true == 2-s and (inserted/true == Q(3, 2)) == (j == 10), "Area ratio")
+    return count
+
+
+def adjacent_power():
+    # Project (1−μ²)P'_{l+1} directly onto P_l by exact polynomial integration.
+    for l in range(2, 17):
+        low, high = zonal(l), zonal(l+1)
+        value = Q(0)
+        for i, a in enumerate(low):
+            for j, b in enumerate(high):
+                p = l+1-2*j
+                if p:
+                    n = l-2*i+p-1
+                    value += a*b*p*(Q(1, n+1)-Q(1, n+3))
+        coeff = (2*l+1)*value/(sum(low)*sum(high))
+        require(coeff == Q((l+1)*(l+2), 2*l+3), "Angular coupling")
+        # Two real m=0 coefficients. Vary the signs at fixed velocity.
+        change = lambda a, b: 2*a*b*coeff/(2*l+1)
+        values = [change(a, b) for a, b in product((-1, 1), repeat=2)]
+        require(all(values) and sum(values) == 0 and change(1, 1)+change(-1, -1) != 0,
+                "Adjacent cross moment")
+    return 15
+
+
+def figures(source):
+    directory = source / "figures"
+    curves = (directory / "two_halves.tex").read_text(encoding="utf-8")
+    total = 0
+    for style, scale, size in (("alt", 1, 122), ("main", 2, 194)):
+        block = curves.split(r"\draw[cmb " + style + "] plot coordinates {")[1].split("};")[0]
+        points = [(float(x), float(y)) for x, y in re.findall(r"\(([\d.]+),([\d.]+)\)", block)]
+        require(len(points) == size and points[0][0] == 36 and points[-1][0] == 360 and
+                all(x < y for (x, _), (y, _) in zip(points, points[1:])), "Fig. 1 sampling")
+        for x, y in points:
+            u = (x-198)/27
+            require(abs(y-(37+41*scale*(1+u/hypot(1, u)))) <= 0.000051, "Fig. 1 ordinate")
+        total += len(points)
+    graph = (directory / "efficiency.tex").read_text(encoding="utf-8")
+    ends = re.search(r"\\foreach \\endpoint in \{([^}]+)\}", graph)
+    require(ends and [Q(x) for x in ends[1].split(",")] == [44+252*Q(i, 10) for i in (2, 5, 8)]
+            and r"\draw[cmb main] (44,283) -- (\endpoint,37);" in graph
+            and r"\draw[cmb alt] (44,283) -- (296,37);" in graph, "Fig. 2 source distances")
+    inset = re.search(r"\\draw\[line width=1bp\] \(([\d.]+),([\d.]+)\) -- \(([\d.]+),([\d.]+)\);", graph)
+    require(inset, "Fig. 2 inset")
+    x, y, u, v = map(Q, inset.groups())
+    for a, b, s in ((x, y, Q(1, 20)), (u, v, Q(1))):
+        require((a-190)/98 == s and 1+(b-202)/74 == 2-s, "Fig. 2 foreground ratio")
+    print(f"PASS: {total} cumulative bending ordinates, four source distances and both inset endpoints.")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
+    args = parser.parse_args()
+    if args.source:
+        figures(args.source)
+    lensing_anchors()
     anchors()
     weak_anchors()
     projection()
     n, m = check(rows("coverage.csv"))
     q, nonzero = quadrupole()
-    print(f"PASS: {n} comparisons, {m} declaration links, 200 distinct exports, "
+    print(f"PASS: {n} comparisons, {m} declaration links, 245 distinct exports, "
           f"12 tilt cases, 12 transport cases, {controls()} source-plane cases, "
           f"24 projections, {divergence()} plane-wave checks, {q} quadrupole tests "
           f"({nonzero} nonzero), {spectral()} spectral integrals, {mean_rate()} mean rates, "
           f"{scattering()} scattering projections, {aligned_limits()} aligned pairs and "
-          f"{growth()} growth derivatives.")
+          f"{growth()} growth derivatives, {lensing()} endpoint integrals and "
+          f"{adjacent_power()} adjacent-mode projections.")

@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.29 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.30 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.29 comparison](AUDIT.md#weakly-nonlinear-transport-across-editions) shows why the weights of the two velocity terms in Thomson scattering remain bounded as the angular rank grows. The upper weight in Eq. (40) is $(\ell+1)/(2\ell+3)$ and approaches $1/2$. In App. J the leading aligned terms cancel when the source and damping change negligibly between the two samples. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.30 comparison](AUDIT.md#lensing-and-aberration-across-editions) traces the two contributions to light bending. For $\Phi_H=-\Phi_A$, acceleration and spatial curvature contribute equally. A lens at distance $r$ displaces the image of a source at distance $s>r$ with angular weight $1-r/s$. Each source therefore requires its own foreground integral. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the opening through Sec. IV and App. J. The [next task](NEXT.md#future-situation) is to compare the geometric sources of lensing and aberration in Sec. V.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the opening through Sec. V and App. J. The [next task](NEXT.md#future-situation) is to compare the Newtonian and CDM descriptions and their predictions for a fixed observer in Sec. VI.
 
 ### Programme II extensions to the primary claims
 

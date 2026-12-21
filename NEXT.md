@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.29 · development.** [Step 4](CONTRACTS.md#independent-claim-reviews-and-comparison) covers the [opening](AUDIT.md#opening-claims-across-editions), [Sec. II](AUDIT.md#conventions-across-editions), [Sec. III](AUDIT.md#radiation-hierarchy-across-editions) and [Sec. IV with App. J](AUDIT.md#weakly-nonlinear-transport-across-editions). The [ledger](evidence/programme-ii/coverage.csv) covers V4-001–079 and V5-001–077, plus V4-123 and V5-214–229 and selected supporting passages. The citation discrepancy at V5-064 remains recorded. The independent readings are intact. No Programme II certificate has been assigned.
+**Programme II · Lean v2.0.30 · development.** [Step 4](CONTRACTS.md#independent-claim-reviews-and-comparison) covers the [opening](AUDIT.md#opening-claims-across-editions), [Sec. II](AUDIT.md#conventions-across-editions), [Sec. III](AUDIT.md#radiation-hierarchy-across-editions), [Sec. IV with App. J](AUDIT.md#weakly-nonlinear-transport-across-editions) and [Sec. V](AUDIT.md#lensing-and-aberration-across-editions). The [ledger](evidence/programme-ii/coverage.csv) covers V4-001–105 and V5-001–112, plus V4-123 and V5-214–229 and selected supporting passages. The citation discrepancy at V5-064 remains recorded. The independent readings are intact. No Programme II certificate has been assigned.
 
 **Verified v2.0.29 Sec. IV and App. J comparison.** [Run 50733601022](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) at [a9fd0adfc9a5b54faf4d8ba8515a259197ef456e](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/a9fd0adfc9a5b54faf4d8ba8515a259197ef456e) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed, including the [comparison checks](scripts/test-coverage.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022/artifacts/17409539235) contains the source ZIP for that commit with SHA-256 `05fb618b2938cbb23b387d9e5b65409f84eff3c5e357354aad15a3f986515e99`. The subsequent verification notes change only AUDIT.md and NEXT.md.
 
@@ -46,6 +46,7 @@ python3 scripts/test-reading.py
 python3 scripts/test-coverage.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 python3 scripts/test-reading.py --source ../paper1-intakes/v1.2.5
+python3 scripts/test-coverage.py --source ../paper1-intakes/v1.2.5
 ```
 
 Expected results for the restored source
@@ -74,7 +75,7 @@ Expected results for the restored source
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
-| Comparison through Sec. IV and App. J | 148 comparisons, 422 declaration links and 200 distinct exports. The additional controls cover 24 mean rates, 108 scattering projections, 2,042 aligned pairs and 24 growth derivatives. |
+| Comparison through Sec. V and App. J | 203 comparisons, 615 declaration links and 245 distinct exports. The new checks include 60 endpoint integrals and 15 adjacent-mode projections. The source option checks 316 ordinates, four source distances and two inset endpoints. |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -83,7 +84,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · Sec. V.** Continue step 4 with [V4-080–105](evidence/programme-ii/v1.1.6-claims.csv) and [V5-078–112](evidence/programme-ii/v1.2.5-claims.csv). Compare the geometric sources, observer aberration, scalar bending, perturbed spatial connection, source distances and endpoint conditions. Follow the relocated threading discussion and check both figures. Reuse the Tab. II comparisons at V4-077–079 and the two existing V4-105 links without duplication. V4-123 has already been compared with App. J. Use the [equations](evidence/programme-ii/equations.csv) and [labels](evidence/programme-ii/labels.csv) as locators. Check definitions, premises, signs, domains, orders and conclusions against the printed types, including splits, mergers and omissions in both directions.
+**Next task · Sec. VI.** Continue step 4 with [V4-106–122](evidence/programme-ii/v1.1.6-claims.csv) and [V5-113–138](evidence/programme-ii/v1.2.5-claims.csv). Check Fig. 3, the Newtonian and CDM rates, boost and label conventions, physical endpoints and aligned residuals. Reuse the existing V4-108 and V4-111 links and the threading comparisons from Sec. V without duplication. V4-123 has already been compared with App. J. Use the [equations](evidence/programme-ii/equations.csv) and [labels](evidence/programme-ii/labels.csv) as locators. Check definitions, premises, signs, domains, orders and conclusions against the printed types, including splits, mergers and omissions in both directions.
 
 Record each relation to groups and declarations in `evidence/programme-ii/coverage.csv` under [§9.1](VERSION_POLICY.md#91-intake-and-gap-analysis). For each unresolved relation specify the missing argument, affected conclusion and next test. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 
