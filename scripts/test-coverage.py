@@ -1,4 +1,4 @@
-"""Step 4. Check the opening comparisons in both directions and test their limits."""
+"""Step 4. Check the opening and Sec. II comparisons in both directions and test their limits."""
 import csv
 import json
 from collections import Counter
@@ -30,8 +30,45 @@ OPENING = {
     (105, 11, "Remapped"): 2, (105, 11, "New"): 1,
     (111, 3, "Remapped"): 2, (108, 9, "Remapped"): 1,
 }
+SECTION_II = {
+    (12, 12, "Inherited"): 5,
+    (12, 0, "Relocated, removed or editorial"): 1,
+    (12, 14, "Inherited"): 1,
+    (13, 12, "Strengthened or revised"): 1,
+    (13, 13, "Inherited"): 2,
+    (13, 14, "Relocated, removed or editorial"): 1,
+    (14, 15, "Inherited"): 5,
+    (14, 15, "Strengthened or revised"): 1,
+    (15, 16, "Unresolved"): 6,
+    (16, 17, "Unresolved"): 10,
+    (17, 18, "Inherited"): 10,
+    (17, 18, "Unresolved"): 1,
+    (17, 19, "Unresolved"): 1,
+    (18, 158, "Relocated, removed or editorial"): 5,
+    (19, 20, "Inherited"): 4,
+    (20, 21, "Inherited"): 5,
+    (21, 22, "Unresolved"): 8,
+    (22, 23, "Inherited"): 9,
+    (22, 124, "Remapped"): 5,
+    (22, 202, "Remapped"): 9,
+    (22, 201, "New"): 1,
+    (23, 24, "Inherited"): 8,
+    (23, 24, "Strengthened or revised"): 2,
+    (23, 25, "Unresolved"): 1,
+    (24, 26, "Unresolved"): 1,
+    (24, 27, "Inherited"): 5,
+    (24, 27, "Strengthened or revised"): 3,
+    (24, 28, "Unresolved"): 1,
+    (25, 29, "Unresolved"): 1,
+    (25, 30, "Relocated, removed or editorial"): 1,
+    (26, 31, "Inherited"): 17,
+    (26, 181, "Unresolved"): 3,
+}
 CHECKS = {"Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
+CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helmholtz", "Mode signs", "Scale",
+               "Phase", "Norm", "Tilt law", "Moving screen", "Boost", "Receiver", "Transport", "Scalar choice",
+               "Kernel", "Weyl", "Shear", "Curvature", "Averaging", "Tensor"])
 
 
 def require(ok, message):
@@ -51,14 +88,14 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-011"}
+    expected = {k for k in links if k[0] <= "V4-026"}
     expected.update((local(4, i), "CMBLean." + name) for i, name in [
         (105, "source_angular_efficiency"), (105, "distributed_source_swap"),
         (108, "shear_mixed_mode_test"), (111, "fixed_label_variation"), (111, "finite_relabelling_test")])
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in OPENING.items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -100,10 +137,10 @@ def check(records):
         if a == "V4-006":
             integrated = name.endswith(("integrated_change", "integral_zero", "zero_lag", "integrable"))
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
-    require(groups == targets and tests == CHECKS, "Missing or misclassified opening comparison")
-    require(refs == expected and len({n for _, n in refs}) == 71, "Incomplete opening witnesses")
-    require(all(any(x == local(4, i) for x, _, _ in groups) and
-                any(y == local(5, i) for _, y, _ in groups) for i in range(1, 12)), "Missing direction")
+    require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
+    require(refs == expected and len({n for _, n in refs}) == 145, "Incomplete witnesses")
+    for v, end in [(4, 26), (5, 31)]:
+        require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     return len(groups), len(refs)
 
 
@@ -161,7 +198,79 @@ def controls():
     return count
 
 
+def anchors():
+    pairs = rows("equations.csv")[:11]
+    require(len(pairs) == 11, "Missing Sec. II equation")
+    for v, edition, keys in [(4, "v1.1.6", [13, 15, 16, 16, 17, 19, 20, 21, 22, 23, 24]),
+                             (5, "v1.2.5", [13, 16, 17, 17, 18, 20, 21, 22, 23, 24, 26])]:
+        claims = {r["key"]: r for r in rows(edition + "-claims.csv")}
+        for i, (pair, key) in enumerate(zip(pairs, keys), 1):
+            claim = claims[local(v, key)]
+            require(pair[f"v{v} equation"] == str(i) and str(i) in claim["equations"].split() and
+                    pair["v4 labels"] == pair["v5 labels"] in claim["labels"].split(),
+                    f"Incorrect equation anchor {v}, {i}")
+
+
+def projection():
+    # A Minkowski tetrad (u,X) with rapidity varying at rate r along X.
+    # At the event, ∇_X X = r u even though X is spatial everywhere.
+    dot = lambda a, b: -a[0]*b[0] + a[1]*b[1]
+    for n in range(1, 9):
+        c, s = Q(n*n+1, 2*n), Q(n*n-1, 2*n)
+        u, x = (c, s), (s, c)
+        require(dot(u, x) == 0 and dot(x, x) == 1 and dot(u, u) == -1, "Rest pair")
+        for rate in (-3, 1, 4):
+            dx = (rate*c, rate*s)
+            require(dot(u, dx) == -rate and
+                    all(dx[j] + u[j]*dot(u, dx) == 0 for j in (0, 1)), "Free index projection")
+
+
+def zonal(n):
+    # Harmonic projection of z^n in three dimensions. The basis term j is
+    # z^(n-2j) |x|^(2j). Cancel each coefficient of the auxiliary Laplacian.
+    a = [Q(1)]
+    for j in range(1, n//2+1):
+        p = n-2*j+2
+        a.append(-a[-1]*Q(p*(p-1), 2*j*(2*n-2*j+1)))
+    return a
+
+
+def divergence():
+    # For the flat plane wave cos θ along z, form each PSTF product
+    # independently. The derivative in the auxiliary z direction divided
+    # by rank inserts one wave direction. The spatial derivative acts on θ.
+    count = 0
+    for ell in range(33):
+        n = ell+1
+        high = zonal(n)
+        low = zonal(ell)
+        weight = Q(n, 2*ell+1)
+        contracted = []
+        for j in range(len(low)):
+            term = (n-2*j)*high[j]
+            if j+1 < len(high):
+                term += 2*(j+1)*high[j+1]
+            contracted.append(term/n)
+        require(contracted == [weight*a for a in low], "Trace removal or contraction")
+        for k in (Q(1, 3), Q(5, 2)):
+            for c, s in [(Q(3, 5), Q(4, 5)), (Q(-5, 13), Q(12, 13))]:
+                # The pair is (cos θ, sin θ). Each step takes -d/dθ.
+                value, derivative = c, -s
+                for _ in range(ell):
+                    value, derivative = -derivative, value
+                next_value, next_derivative = -derivative, value
+                phase = (c, s, -c, -s)
+                require(k*derivative == -k*phase[n % 4] == -k*next_value, "Gradient sign")
+                require([k*next_derivative*a for a in contracted] ==
+                        [k*weight*phase[ell % 4]*a for a in low], "Divergence sign")
+                count += 1
+    return count
+
+
 if __name__ == "__main__":
+    anchors()
+    projection()
     n, m = check(rows("coverage.csv"))
-    print(f"PASS: {n} opening comparisons, {m} declaration links, 71 distinct exports, "
-          f"12 tilt cases, 12 transport cases and {controls()} source-plane cases.")
+    print(f"PASS: {n} comparisons, {m} declaration links, 145 distinct exports, "
+          f"12 tilt cases, 12 transport cases, {controls()} source-plane cases, "
+          f"24 projections and {divergence()} plane-wave checks.")

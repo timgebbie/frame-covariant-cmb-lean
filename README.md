@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.26 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.27 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.26 comparison](AUDIT.md#opening-claims-across-editions) separates agreement at a fixed receiver from the transformation of the full transport equation. It also shows why each source needs its own lensing distance. Applying the last-scattering weight to a nearer source gives foreground lenses too much weight and includes lenses behind that source. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.27 comparison](AUDIT.md#conventions-across-editions) explains how spatial curvature can affect photon propagation even when the scalar shear vanishes. It also distinguishes two occurrences of the same rank factor in Eqs. (4) and (7). Lean proves the angular contraction. The spatial divergence still requires a proof for flat scalar harmonics. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) has reached the end of the introductions. The [next task](NEXT.md#future-situation) is to compare the conventions, scalar harmonics and choice of threading in Sec. II.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) has reached the end of Sec. II. The [next task](NEXT.md#future-situation) is to compare the radiation hierarchy and its angular coefficients in Sec. III.
 
 ### Programme II extensions to the primary claims
 
