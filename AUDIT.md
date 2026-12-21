@@ -1,4 +1,4 @@
-# Programme II · v2.0.30 development
+# Programme II · v2.0.31 development
 
 ## Programme II source review
 
@@ -1163,6 +1163,49 @@ For a free primary the derivative of the fixed-position angular gradient along t
 **Evidence.** Of 55 comparisons, 23 are inherited, 15 remapped, three revised, one editorial and 13 unresolved. The 193 additional links involve 100 distinct exports. The cumulative ledger has 203 comparisons and 615 links to 245 distinct exports. The [checks](scripts/test-coverage.py) include 60 endpoint integrals, 15 exact adjacent-mode projections with independent and correlated signs, a screen trace test and 20 foreground ratios. Inspection of the original PDF figures and checks of the revised TikZ sources agree on the profiles and distances. The optional source check tests 316 ordinates to the rounding of Fig. 1, all four source distances and both endpoints of the inset in Fig. 2. These tests assign no Programme II certificate.
 
 **Reproduction at v2.0.30.** [Run 50787641963](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) at [091cb70aeebca6a7bc20c361c759b1eaf78aa8d8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/091cb70aeebca6a7bc20c361c759b1eaf78aa8d8) restored 578 files. Independent reconstruction matched the source ZIP with SHA-256 `508b6deb2745c6b44f614a3c59b4c3cabcb335142b8110c88e40bf105329725a`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. Separate local tests rejected deletion and duplication of each of the 670 rows and changes to any of the 615 evidence roles. For all 128 open or conditional rows the checker rejected unconditional transfer, omission of the missing argument and omission of the next test. It also rejected 322 individual changes to the plotted coordinates in temporary copies of the figures. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963/artifacts/17432452704) has SHA-256 `75aaafecc31fe4626a160e7cebe94e3d117520b09ad1a641480d0fa96cd49aa6`.
+
+## Frame covariance across editions
+
+**Sec. VI.** The [equation map](evidence/programme-ii/equations.csv) takes Eqs. (71)–(85) to Eqs. (60)–(74). The 15 labels and mathematical expressions agree. The changes that affect the interpretation are in the surrounding text, the caption of Fig. 3 and the unnumbered subtraction after Eq. (74). The [ledger](evidence/programme-ii/coverage.csv) compares V4-106–122 and V5-113–138. The weak-coupling argument at V4-123 was compared with App. J. The three earlier links at V4-108 and V4-111 remain in the opening comparison.
+
+**Which velocity enters?** In the Newtonian threading acceleration acts on adjacent ranks. Geodesic CDM has $A_C=0$, written explicitly in the revised paragraph before Eq. (60). The earlier tilde there conflicted with its use for Newtonian acceleration in Eq. (10). For a scalar CDM velocity, the curl vanishes and screening the trace of its spatial gradient removes a vector parallel to the photon direction. The transverse shear action is therefore the screened spatial derivative along the ray. At a single event the velocity fixes the label, while its gradient enters the shear. Two velocities that agree at that event can have different gradients.
+
+Eq. (61) uses the angular part of Tab. I moved to the source. Its weights for inputs $\ell-2,\ell+2,\ell$ are $-(\ell-2)$, $(\ell+3)c_2$ and $3\ell/(2\ell+3)$. The last tends to $3/2$ before the tensor contraction. After projection on a common axis the diagonal Legendre coefficient tends to $1/4$. These numbers describe different stages of the reduction. In the revised introduction the first-order electric Weyl field is insensitive to a first-order tilt about FLRW because the background Weyl tensor vanishes. The Gauss equation still contains the expansion times shear. The derivation of the tidal field and the integrated redshift comparison remain open in the ledger.
+
+**Photon labels and the quadrupole.** For corresponding directions the brightness factor is $D^4$, from $E^3\,dE$, and the temperature factor is $D$ before reference normalisation. In a common direction label Eq. (62) retains the negative Doppler dipole and drops bounded modulation. Eq. (63) gives agreement above the dipole at that order. Returning to native labels restores the screened velocity derivative and couples neighbouring ranks.
+
+The revised text after Eq. (64) specifies Newtonian inputs. The distinction matters at $\ell=2$, where the lower term contains the dipole $d_a$. Inserting $d_a-v_a$ changes it by
+
+$$
+-v_{\langle a}(d_{b\rangle}-v_{b\rangle})+v_{\langle a}d_{b\rangle}
+= v_{\langle a}v_{b\rangle}.
+$$
+
+This bounded quadratic contribution explains why the earlier permission to use either dipole is too broad for the full second-order quadrupole. The other bounded boost and normalisation terms are still required. For a fixed observer boost the change in a full-sky power estimate contains adjacent products. Their expectation vanishes for statistically isotropic input, although a particular sky can have nonzero products.
+
+**Which sky agrees?** The screen is parallel along the background FLRW ray in Eq. (65). Comparing the two screens under a tilt supplies $Hv_\perp$ once. The exact statement about the sky uses the same physical emitter and receiver, matched characteristics and common data. Passing to brightness requires finite moments, and temperature requires a common positive bolometric convention. The transformation of the full transport operator on arbitrary fields is a separate question in App. I.
+
+**Fig. 3 and the aligned limit.** With $f_\ell=\beta_\ell\tau_\ell$, Eq. (70) gives two differences with offsets one and two. Denote their upper weight minus their positive lower magnitude by $N$ and $C$, and the CDM diagonal in Eq. (74) by $P$. Then $N\to1$, $C\to3/4$ and $P\to1/4$. For $\ell\ge4$ the released [residual identity](evidence/sky-observation/exported-types.json) gives
+
+$$
+N-C-P =
+-\frac{4(2\ell^2+2\ell-3)}
+{(2\ell-3)(2\ell-1)(2\ell+3)(2\ell+5)} .
+$$
+
+Multiplication by $\ell^2$ gives a limit of $-1/2$. Panel (b) plots $N-C$ and $P$. Its inset takes $P-(N-C)$, hence the positive sign. Both editions use the same order in the inset. The revised caption specifies it.
+
+The graph starts at $\ell=3$. Direct projection of $\mu(1-\mu^2)P'_1(\mu)$ gives $(2/5)(P_1-P_3)$, so the dipole contributes $-2/5$ to the octupole. Including inputs three and five gives $P=4/15$ and $N-C=104/495$. Their plotted difference is $28/495$. The combined Lean theorem starts at target four. The direct calculation at three is an independent check, with the low-rank formal assembly still open.
+
+For offsets $n=1,2$, Eq. (71) omits the term
+
+$$
+\frac{c_+-c_-}{2}\left(f_{\ell+n}-2f_\ell+f_{\ell-n}\right).
+$$
+
+A profile $f_j=1+(j-\ell)^2$ has zero centred first difference on both pairs and different second differences. Agreement of local coefficients through constant order therefore does not give equality of the two actions on arbitrary sequences. Interpreting both as a rank derivative needs control across four ranks. The physical sky comparison uses transport.
+
+**Checks.** Of 39 comparisons, 20 are inherited, four remapped, three revised, one new, three editorial or relocated and eight unresolved. The 102 additional links involve 78 distinct exports. The cumulative totals are 242 comparisons, 717 links and 265 distinct exports. The [independent checks](scripts/test-coverage.py) project both angular operators for 110 input and target combinations, test 135 dipole substitutions and compare the signed residual at every integer rank from 3 to 2,000. The source option checks the five offsets in Fig. 3(a) and all 77 sampled points in Fig. 3(b), including the inset. The earlier PDF was inspected against the revised figure. No Programme II certificate is assigned.
 
 ---
 

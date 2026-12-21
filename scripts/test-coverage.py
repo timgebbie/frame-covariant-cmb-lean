@@ -1,13 +1,13 @@
-"""Step 4. Check the comparisons through Sec. V and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through Sec. VI and App. J in both directions and test their limits."""
 import argparse
 import csv
-import re
-from math import hypot
 import json
+import re
 from collections import Counter
 from functools import lru_cache
 from itertools import product
 from fractions import Fraction as Q
+from math import hypot, log, log10
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -219,7 +219,48 @@ SECTION_V = {
     (105, 112, "Remapped"): 3,
     (105, 198, "Unresolved"): 1,
 }
-CHECKS = {"Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
+SECTION_VI = {
+    (106, 113, "Inherited"): 10,
+    (106, 113, "Unresolved"): 2,
+    (106, 138, "Relocated, removed or editorial"): 1,
+    (107, 114, "New"): 1,
+    (107, 115, "Unresolved"): 1,
+    (107, 116, "Inherited"): 6,
+    (107, 116, "Relocated, removed or editorial"): 1,
+    (108, 117, "Inherited"): 8,
+    (108, 118, "Inherited"): 2,
+    (108, 118, "Unresolved"): 1,
+    (108, 126, "Remapped"): 1,
+    (109, 119, "Inherited"): 4,
+    (109, 120, "Inherited"): 2,
+    (110, 121, "Inherited"): 3,
+    (110, 121, "Unresolved"): 1,
+    (111, 122, "Inherited"): 4,
+    (111, 123, "Strengthened or revised"): 1,
+    (112, 124, "Inherited"): 6,
+    (112, 120, "Remapped"): 2,
+    (112, 201, "Unresolved"): 1,
+    (113, 125, "Strengthened or revised"): 1,
+    (113, 126, "Inherited"): 14,
+    (113, 126, "Remapped"): 2,
+    (114, 127, "Inherited"): 8,
+    (114, 127, "Unresolved"): 1,
+    (115, 128, "Inherited"): 4,
+    (116, 129, "Inherited"): 3,
+    (117, 130, "Inherited"): 3,
+    (118, 131, "Inherited"): 4,
+    (118, 131, "Unresolved"): 1,
+    (119, 132, "Inherited"): 4,
+    (120, 133, "Inherited"): 2,
+    (120, 133, "Unresolved"): 1,
+    (121, 134, "Inherited"): 2,
+    (121, 135, "Inherited"): 1,
+    (122, 136, "Inherited"): 2,
+    (122, 137, "Remapped"): 2,
+    (122, 138, "Strengthened or revised"): 1,
+    (122, 215, "Relocated, removed or editorial"): 1,
+}
+CHECKS = {"Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
 CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helmholtz", "Mode signs", "Scale",
                "Phase", "Norm", "Tilt law", "Moving screen", "Boost", "Receiver", "Transport", "Scalar choice",
@@ -250,13 +291,11 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-105" or k[0] == "V4-123"}
-    expected.update((local(4, i), "CMBLean." + name) for i, name in [
-        (108, "shear_mixed_mode_test"), (111, "fixed_label_variation"), (111, "finite_relabelling_test")])
+    expected = {k for k in links if k[0] <= "V4-123"}
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -291,6 +330,26 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if "V4-106" <= a <= "V4-122":
+            short = name.split(".")[-1]
+            # Keep the low-rank ingredients, transport and asymptotic results distinct.
+            if a == "V4-106":
+                require((k == "Unresolved") == short.startswith("shear_"), "Fig. 3 dipole inputs")
+            if a == "V4-108":
+                j = (9 if short == "shear_mixed_mode_test" else 126 if short == "fixed_endpoint_arrival"
+                     else 118 if short.startswith("aligned_") else 117)
+                require(b == local(5, j), "Shear, limits or arrival")
+            if a == "V4-111":
+                opening = short in {"finite_relabelling_test", "fixed_label_variation"}
+                require(b == local(5, 3 if opening else 122), "Relabelling inputs")
+            if a == "V4-113":
+                status = ("conditional" if short == "finite_relabelling_test" else "within scope")
+                require(r["status"] == status and (k == "Remapped") == short.startswith("sky_"),
+                        "Statistical, emission or transport scope")
+            if a == "V4-121":
+                require(b == local(5, 135 if short == "aligned_cdm_residual" else 134), "Residual branch")
+            if a == "V4-122":
+                require(b == local(5, 136 if "preserving" in short else 137), "Diagonal or signed residual")
         if a == "V4-070":
             target = {"aligned_newtonian_mode": 216, "angular_single_contraction": 217,
                       "aligned_cdm_mode": 218, "angular_double_contraction": 219,
@@ -308,8 +367,8 @@ def check(records):
             integrated = name.endswith(("integrated_change", "integral_zero", "zero_lag", "integrable"))
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
-    require(refs == expected and len({n for _, n in refs}) == 245, "Incomplete witnesses")
-    for v, end in [(4, 105), (5, 112)]:
+    require(refs == expected and len({n for _, n in refs}) == 265, "Incomplete witnesses")
+    for v, end in [(4, 123), (5, 138)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -720,22 +779,139 @@ def figures(source):
     print(f"PASS: {total} cumulative bending ordinates, four source distances and both inset endpoints.")
 
 
+def frame_anchors():
+    pairs = {r["v4 equation"]: r for r in rows("equations.csv")}
+    claims = [{r["key"]: r for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
+    for v, key in ((4, 106), (5, 113)):
+        require("fig:threadings" in claims[v-4][local(v, key)]["labels"].split(), "Fig. 3 anchor")
+    old = [107, 108, 109, 110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 121, 122]
+    new = [116, 117, 119, 121, 122, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136]
+    for n, (a, b) in enumerate(zip(old, new), 71):
+        pair = pairs[str(n)]
+        label = pair["v4 labels"]
+        require(pair["v5 equation"] == str(n-11) and label == pair["v5 labels"] and
+                (a, b, "Inherited") in SECTION_VI, f"Sec. VI correspondence {n}")
+        for v, j, number in ((4, a, n), (5, b, n-11)):
+            claim = claims[v-4][local(v, j)]
+            require(str(number) in claim["equations"].split() and label in claim["labels"].split(),
+                    f"Wrong Sec. VI display {number}")
+
+
+def weights(l):
+    # Upper and lower magnitudes in the Legendre basis, followed by the CDM diagonal.
+    return (Q((l+1)*(l+2), 2*l+3), Q(l*(l-1), 2*l-1),
+            Q((l+1)*(l+2)*(l+3), (2*l+3)*(2*l+5)), Q(l*(l-1)*(l-2), (2*l-1)*(2*l-3)),
+            Q(l*(l+1), (2*l-1)*(2*l+3)))
+
+
+def frame_modes():
+    # Project one input Legendre polynomial at a time, including monopole and dipole.
+    # Generate P_m directly by the three-term recurrence, in ascending powers of μ.
+    polys = [[Q(1)], [Q(0), Q(1)]]
+    for m in range(1, 15):
+        a, b = [Q(0)]+polys[-1], polys[-2]+[Q(0), Q(0)]
+        polys.append([((2*m+1)*x-m*y)/(m+1) for x, y in zip(a, b)])
+    count = 0
+    for l in range(2, 13):
+        up, down, high, low, keep = weights(l)
+        for shear, row in enumerate(({1: up, -1: -down}, {2: high, -2: -low, 0: keep})):
+            for m in range(l-2, l+3):
+                value = Q(0)
+                for i, a in enumerate(polys[l]):
+                    for j, b in enumerate(polys[m][1:], 1):
+                        n = i+j-1+shear
+                        if n % 2 == 0:
+                            value += a*j*b*(Q(1, n+1)-Q(1, n+3))
+                require((2*l+1)*value == row.get(m-l, 0), f"Frame projection {l}, {m}, {shear}")
+                count += 1
+    return count
+
+
+def frame_residuals():
+    for l in range(3, 2001):
+        up, down, high, low, keep = weights(l)
+        gap = (up-down)-(high-low)
+        signed = gap-keep
+        require(signed == Q(-4*(2*l*l+2*l-3), (2*l-3)*(2*l-1)*(2*l+3)*(2*l+5)),
+                "Signed aligned residual")
+        require(0 < gap < Q(1, 4) < keep and abs(l*l*signed+Q(1, 2)) <= Q(1, l),
+                "Opposite approaches or asymptotic error")
+        if l == 3:
+            require((-low, keep, signed) == (Q(-2, 5), Q(4, 15), Q(-28, 495)), "Octupole")
+        # A quadratic centred on this target has zero first difference. The
+        # symmetric second difference still contributes, even at unit amplitude.
+        require(2*(up-down)-5*(high-low)-keep != signed, "Stencil vs local coefficient")
+    return 1998
+
+
+def frame_quadrupole():
+    # Change only the input dipole, with Newtonian dipole d and CDM dipole d−v.
+    # Project the difference of the two angular actions against five PSTF tests.
+    tests = [{(i, i): 1, (2, 2): -1} for i in (0, 1)]
+    tests += [{(i, j): 2} for i, j in ((0, 1), (0, 2), (1, 2))]
+    count = 0
+    d = (2, -1, 3)
+    for v in product((-1, 0, 1), repeat=3):
+        def project(p, test):
+            return Q(15, 2)*sum(c*v[i]*p[j]*((i == j)*moment(t)-moment(t+(i, j)))
+                               for t, c in test.items() for i, j in product(range(3), repeat=2))
+        for test in tests:
+            difference = project([x-y for x, y in zip(d, v)], test)-project(d, test)
+            require(difference == sum(c*v[i]*v[j] for (i, j), c in test.items()), "Dipole substitution")
+            count += 1
+    return count
+
+
+def frame_figure(source):
+    graph = (source / "figures/threadings_residual.tex").read_text(encoding="utf-8")
+    # The two ladders are indexed by output rank. Check the five input offsets.
+    arrows = re.findall(r"\\draw\[cmb arrow\] \((\d+),\d+\).*? \.\. \(\d+,(\d+)\);", graph)
+    offsets = [(int(x) > 150, round((int(y)-312)/34)) for x, y in arrows]
+    require(offsets == [(False, 1), (False, -1), (True, 2), (True, -2), (True, 0)], "Fig. 3 ladders")
+    curves = re.findall(r"\\draw\[(.*?)\] plot coordinates \{([^}]+)\};", graph)
+    require([name for name, _ in curves] == ["cmb alt", "cmb main", "line width=1bp"], "Fig. 3 curves")
+    total = 0
+    for i, (_, block) in enumerate(curves):
+        pts = [(float(x), float(y)) for x, y in re.findall(r"\(([\d.]+),([\d.]+)\)", block)]
+        x0, span = (189, 83) if i == 2 else (49, 234)
+        require(len(pts) == (30, 36, 11)[i] and pts[0][0] == x0 and pts[-1][0] == x0+span,
+                "Fig. 3 interval")
+        previous = 2
+        for x, y in pts:
+            l = round(3*(2000/3)**((x-x0)/span))
+            require(previous < l <= 2000 and abs(x-x0-span*log(l/3)/log(2000/3)) < 0.000051,
+                    "Fig. 3 rank")
+            previous = l
+            up, down, high, low, keep = weights(l)
+            gap = (up-down)-(high-low)
+            if i == 2:
+                expected = 57+73*(7+log10(keep-gap))/6
+            else:
+                expected = 33+184*(float((keep, gap)[i])-0.2055)/0.066
+            require(abs(y-expected) < 0.000051, f"Fig. 3 curve {i} at rank {l}")
+        total += len(pts)
+    print(f"PASS: five rank offsets and {total} Fig. 3 ordinates including the positive inset.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
     args = parser.parse_args()
     if args.source:
         figures(args.source)
+        frame_figure(args.source)
+    frame_anchors()
     lensing_anchors()
     anchors()
     weak_anchors()
     projection()
     n, m = check(rows("coverage.csv"))
     q, nonzero = quadrupole()
-    print(f"PASS: {n} comparisons, {m} declaration links, 245 distinct exports, "
+    print(f"PASS: {n} comparisons, {m} declaration links, 265 distinct exports, "
           f"12 tilt cases, 12 transport cases, {controls()} source-plane cases, "
           f"24 projections, {divergence()} plane-wave checks, {q} quadrupole tests "
           f"({nonzero} nonzero), {spectral()} spectral integrals, {mean_rate()} mean rates, "
           f"{scattering()} scattering projections, {aligned_limits()} aligned pairs and "
           f"{growth()} growth derivatives, {lensing()} endpoint integrals and "
-          f"{adjacent_power()} adjacent-mode projections.")
+          f"{adjacent_power()} adjacent-mode projections, {frame_modes()} frame projections, "
+          f"{frame_quadrupole()} dipole substitutions and {frame_residuals()} signed residuals.")

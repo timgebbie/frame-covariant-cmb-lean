@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.30 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.31 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.30 comparison](AUDIT.md#lensing-and-aberration-across-editions) traces the two contributions to light bending. For $\Phi_H=-\Phi_A$, acceleration and spatial curvature contribute equally. A lens at distance $r$ displaces the image of a source at distance $s>r$ with angular weight $1-r/s$. Each source therefore requires its own foreground integral. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.31 comparison](AUDIT.md#frame-covariance-across-editions) shows how Newtonian acceleration couples neighbouring ranks while CDM shear couples ranks two apart and preserves rank. In the aligned limit the rank-preserving term supplies the remaining $1/4$ of the local coefficient in Fig. 3. Both descriptions give the same sky when they follow the same photons with common data and fixed physical emitter and observer frames. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the opening through Sec. V and App. J. The [next task](NEXT.md#future-situation) is to compare the Newtonian and CDM descriptions and their predictions for a fixed observer in Sec. VI.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the opening through Sec. VI and App. J. The [next task](NEXT.md#future-situation) is to compare the remapped angular power spectrum and the conditions for variance preservation in Sec. VII.
 
 ### Programme II extensions to the primary claims
 
