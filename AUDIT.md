@@ -1,4 +1,4 @@
-# Programme II · v2.0.27 development
+# Programme II · v2.0.28 development
 
 ## Programme II source review
 
@@ -1062,6 +1062,41 @@ The [exact rational checks](scripts/test-coverage.py) construct the trace-free p
 **Extent of the comparison.** The 32 Sec. II comparisons comprise 11 inherited, two remapped, four revised or strengthened, one new, four editorial or relocated and ten unresolved relations. The 134 additional rows include all 122 links to 98 distinct declarations in 14 groups and 12 rows without a direct witness. Together with the opening this gives 59 comparisons, 224 links and 145 distinct declarations in 20 groups. The earlier ledger rows are unchanged. The [scalar](scripts/test-scalar-modes.py), [curvature](scripts/test-curvature.py) and [tensor](scripts/test-appendix-e.py) checks remain independent of this classification. No new certificate follows from a numerical check or an inherited coefficient.
 
 **Reproduction at v2.0.27.** [Run 50728656415](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) at [3442e4337ed6b662d4a96096fe1deb49753ffbcc](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/3442e4337ed6b662d4a96096fe1deb49753ffbcc) restored 578 files. Independent reconstruction matched the source ZIP with SHA-256 `5003c73a1b6a21352afbf2c20876ad150b7957325ffe74d3ad29603b4501a110`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. In a separate local test the checker rejected deletion and duplication of each of the 245 rows and changes to any of the 224 evidence roles. For every one of the 62 open or conditional rows it rejected unconditional transfer, omission of the missing argument and omission of the next test. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415/artifacts/17407996713) has SHA-256 `10148936520d4bb70555990d7bf82f61385875ba0bfa352ba29529a71af2902c`.
+
+## Radiation hierarchy across editions
+
+**What survives in Sec. III.** The [comparison](evidence/programme-ii/coverage.csv) follows V4-027–060 and V5-032–066 and brings V4-077–079 forward to meet V5-067–069 at Tab. II. Eqs. (12)–(35) retain their numbers and mathematical content. Eq. (16) is rebroken, the nonlinear subscript in Eqs. (21) and (22) is typeset upright and Eq. (33) explicitly excludes the contracted index from symmetrisation. Eqs. (34) and (35) still have no labels. The revised Tab. I is a separate TeX input. Its six rows have the same coefficients.
+
+**Brightness and temperature.** The first three angular normalisations are $4\pi$, $4\pi/3$ and $8\pi/15$. The fourth root in Eq. (14) then gives $3/4$ and $15/8$ for the first-order flux and stress contributions relative to the density. The distinction between the means matters already for two equal areas at temperatures $1+s$ and $1-s$, with $0<s<1$. The mean temperature is one while the mean fourth power is $1+6s^2+s^4$. Eq. (15) is a linear conversion. Application to an infinite sky still requires control of the projections and the remainder.
+
+**From the geodesic to Tab. I.** The isotropic expansion in the direction equation is parallel to the ray and disappears under screen projection. In the energy equation it contributes the dilution term. With both energy boundaries zero the integrated derivative supplies the four in the left-hand redshift weight $4r$. Differentiating a direction polynomial of input rank $n$ gives the angular weight $nr+t$ after transposition to the left. Both raised terms have $r=1$ and $t=0$, so acceleration from $\ell-1$ and shear from $\ell-2$ give $+\ell+3$ and $+\ell+2$. The rotation row has $r=0$ and the chosen orientation gives $-\ell$. After transposition to the source the five growing weights divided by rank tend to $-1,+1/2,-1,+1/4,+1$ in the order of the acceleration pair, shear pair and rotation. These limits alone imply no stability result for the coupled evolution.
+
+**An independent quadrupole projection.** The complete table assumes $\ell>3$. The printed type of [the mixed shear row](evidence/sky-observation/exported-types.json) uses $\ell=m+2$ and allows $m=0$. Take symmetric trace-free matrices $S,T,U$ for the shear, input and test. Put $s=e^\top S e$, $t=e^\top T e$, $u=e^\top U e$ and $P=(ST):U$. For the uniform angular mean, the test of a quadrupole is normalised by $15/2$. Direct integration gives
+
+$
+\frac{15}{2}\langle 4stu\rangle=\frac{16}{7}P,\qquad
+\frac{15}{2}\langle -2[(Se)\cdot(Te)-st]u\rangle=-\frac{6}{7}P .
+$
+
+Thus the left-hand coefficient is $10/7$. The [test](scripts/test-coverage.py) pairs Cartesian indices in the fourth and sixth sphere moments. It runs over all 125 triples of a five-element basis, including 24 nonzero pairings. Trilinearity extends the result to arbitrary triples. This tests one kinematic term independently of a high-rank extrapolation. It leaves the full quadrupole evolution and the Thomson kernel as separate questions.
+
+**Comparison with the cited preprint.** In [Maartens, Gebbie and Ellis, astro-ph/9808163v2, Eq. (70)](https://arxiv.org/pdf/astro-ph/9808163#page=13), each acceleration and shear energy operator has the form $-r E^{1-p}(E^p F)'$. With energy weight $E^3$ its integral is $r(4-p)\Pi-r[E^4F]$. The following values use the left-hand convention and zero boundary term. Here $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$.
+
+| Input | $r$ | $p$ | Integrated weight |
+|---|---|---|---|
+| Acceleration from $\ell-1$ | $1$ | $1-\ell$ | $\ell+3$ |
+| Acceleration from $\ell+1$ | $(\ell+1)/(2\ell+3)$ | $\ell+2$ | $-(\ell+1)(\ell-2)/(2\ell+3)$ |
+| Shear from $\ell-2$ | $1$ | $2-\ell$ | $\ell+2$ |
+| Shear from $\ell+2$ | $c_2$ | $\ell+3$ | $-(\ell-1)c_2$ |
+| Shear from $\ell$ | $2\ell/(2\ell+3)$ | $3/2$ | $5\ell/(2\ell+3)$ |
+
+The 660 exact integrals use ranks 4–36, all five rows, three polynomial profiles with vanishing boundary terms and one with a nonzero endpoint. The positive sign of the raised shear term differs from the printed negative sign in [Eq. (71)](https://arxiv.org/pdf/astro-ph/9808163#page=14) and [Eqs. (88) and (90)](https://arxiv.org/pdf/astro-ph/9808163#page=16). The monopole contributions in [Eq. (87)](https://arxiv.org/pdf/astro-ph/9808163#page=15) and Eq. (89) have positive acceleration and shear signs. The diagonal shear term in Eq. (89) is printed as $2/7$.
+
+**Citation discrepancy at V5-064.** The v1.2.5 footnote at lines 760–764 attributes an extra factor $2\ell+5$ to the contracted acceleration denominator in preprint Eq. (71). On p. 14 of the cited v2 PDF the denominator there is $2\ell+3$, in agreement with Eq. (70) after integration and with Tab. I. The additional factor occurs in the double shear contraction. This finding concerns the attribution in the footnote. No change to Eq. (16), either frozen manuscript or the independent readings follows from it.
+
+**Tab. II.** The revised table moves from Sec. V to Sec. III. It distinguishes two scalar contributions that are equal in the static weak-field no-slip limit. Tensor shear uses the same angular operator but the tensor connection and amplitude need separate input. The scalar Born gradient has zero curl for commuting screen derivatives. A second-order scalar deflection acting on first-order temperature contributes at third order. The table does not compute a tensor curl. Emission and receiver modulation require their own bounds, and near transversality alone cannot supply a uniform radial bound. The estimate of a change of order 0.1% in the temperature–polarisation cross spectrum around $\ell=1000$ comes from [Hu and Cooray](https://arxiv.org/abs/astro-ph/0008001). It is an external model estimate. Collision terms retain their own velocity ordering.
+
+**Extent of the comparison.** The 55 additional comparisons comprise 30 inherited, six remapped, one revised, three editorial or relocated and 15 unresolved relations. Their 164 rows include all 131 Sec. III links and 22 Tab. II links, reaching 94 distinct declarations in 11 groups. Eleven rows have no direct witness. Cumulative totals are 114 comparisons, 377 links and 199 distinct declarations in 20 groups. The ledger preserves the earlier rows. The angular projections leave open the derivation of the complete spatial streaming and collision terms and the control of an infinite hierarchy.
 
 ---
 

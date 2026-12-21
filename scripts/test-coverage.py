@@ -1,7 +1,9 @@
-"""Step 4. Check the opening and Sec. II comparisons in both directions and test their limits."""
+"""Step 4. Check the comparisons through Sec. III in both directions and test their limits."""
 import csv
 import json
 from collections import Counter
+from functools import lru_cache
+from itertools import product
 from fractions import Fraction as Q
 from pathlib import Path
 
@@ -64,11 +66,73 @@ SECTION_II = {
     (26, 31, "Inherited"): 17,
     (26, 181, "Unresolved"): 3,
 }
+SECTION_III = {
+    (27, 32, "Inherited"): 3,
+    (27, 32, "Unresolved"): 1,
+    (27, 0, "Relocated, removed or editorial"): 1,
+    (28, 33, "Inherited"): 4,
+    (28, 33, "Unresolved"): 1,
+    (29, 34, "Unresolved"): 1,
+    (29, 35, "Inherited"): 3,
+    (30, 36, "Unresolved"): 1,
+    (31, 37, "Unresolved"): 2,
+    (31, 38, "Unresolved"): 1,
+    (32, 39, "Unresolved"): 2,
+    (33, 41, "Unresolved"): 3,
+    (34, 40, "Inherited"): 2,
+    (34, 64, "Unresolved"): 1,
+    (35, 43, "Inherited"): 4,
+    (36, 44, "Inherited"): 3,
+    (36, 63, "Remapped"): 1,
+    (37, 45, "Inherited"): 5,
+    (38, 46, "Inherited"): 3,
+    (38, 42, "Remapped"): 2,
+    (39, 47, "Inherited"): 3,
+    (39, 48, "Unresolved"): 1,
+    (40, 49, "Inherited"): 1,
+    (40, 50, "Inherited"): 2,
+    (41, 51, "Inherited"): 7,
+    (42, 52, "Inherited"): 6,
+    (43, 54, "Inherited"): 2,
+    (44, 55, "Inherited"): 5,
+    (45, 56, "Inherited"): 4,
+    (46, 57, "Inherited"): 6,
+    (47, 58, "Inherited"): 3,
+    (48, 59, "Inherited"): 4,
+    (49, 60, "Inherited"): 4,
+    (50, 61, "Inherited"): 4,
+    (51, 53, "Inherited"): 12,
+    (52, 62, "Inherited"): 3,
+    (53, 53, "Inherited"): 4,
+    (53, 64, "Unresolved"): 1,
+    (54, 62, "Inherited"): 3,
+    (55, 53, "Inherited"): 3,
+    (56, 48, "Inherited"): 3,
+    (57, 62, "Inherited"): 6,
+    (58, 65, "Inherited"): 2,
+    (58, 65, "Unresolved"): 1,
+    (59, 62, "Remapped"): 2,
+    (59, 48, "Relocated, removed or editorial"): 1,
+    (60, 66, "Inherited"): 3,
+    (77, 67, "Remapped"): 6,
+    (78, 67, "Remapped"): 6,
+    (78, 67, "Unresolved"): 1,
+    (79, 68, "Remapped"): 3,
+    (79, 68, "Strengthened or revised"): 3,
+    (79, 68, "Unresolved"): 3,
+    (79, 69, "Unresolved"): 1,
+    (33, 69, "Relocated, removed or editorial"): 1,
+}
 CHECKS = {"Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
 CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helmholtz", "Mode signs", "Scale",
                "Phase", "Norm", "Tilt law", "Moving screen", "Boost", "Receiver", "Transport", "Scalar choice",
                "Kernel", "Weyl", "Shear", "Curvature", "Averaging", "Tensor"])
+
+
+CHECKS.update({"Scope", "Mean", "Streaming", "Collision", "Top shear", "Spectral", "Energy", "Direction",
+               "Screen", "Limits", "Trace", "Acceleration", "Rotation", "Table I", "Quadrupole", "Bending",
+               "Curl"})
 
 
 def require(ok, message):
@@ -88,14 +152,14 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-026"}
+    expected = {k for k in links if k[0] <= "V4-060" or "V4-077" <= k[0] <= "V4-079"}
     expected.update((local(4, i), "CMBLean." + name) for i, name in [
         (105, "source_angular_efficiency"), (105, "distributed_source_swap"),
         (108, "shear_mixed_mode_test"), (111, "fixed_label_variation"), (111, "finite_relabelling_test")])
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -130,6 +194,10 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if a == "V4-058":
+            require(b == "V5-065" and k == "Inherited" and
+                    name in {"CMBLean.shear_mixed_hierarchy_row", "CMBLean.shear_mixed_mode_test"} and
+                    "(m + 2)" in types[name], "Wrong quadrupole witness")
         if a == "V4-005":
             squeezed = name.split(".")[-1] in {"sky_retained_cancellation", "sky_plane_squeezed_limit",
                         "circle_quartic", "sky_local_mean_error", "sky_tail_mean_error", "sky_plane_error_bound"}
@@ -138,9 +206,11 @@ def check(records):
             integrated = name.endswith(("integrated_change", "integral_zero", "zero_lag", "integrable"))
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
-    require(refs == expected and len({n for _, n in refs}) == 145, "Incomplete witnesses")
-    for v, end in [(4, 26), (5, 31)]:
+    require(refs == expected and len({n for _, n in refs}) == 199, "Incomplete witnesses")
+    for v, end in [(4, 60), (5, 69)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
+    for i in (77, 78, 79):
+        require(any(x == local(4, i) for x, _, _ in groups), "Missing Tab. II source")
     return len(groups), len(refs)
 
 
@@ -211,6 +281,25 @@ def anchors():
                     f"Incorrect equation anchor {v}, {i}")
 
 
+    # Eq. (16) has three entries in the first reading. Eqs. (34) and (35) lack labels.
+    displays = rows("equations.csv")[11:35]
+    require(len(displays) == 24, "Incomplete Sec. III equation map")
+    for v, edition, first, last, tables in [(4, "v1.1.6", 27, 60, (51, 77)),
+                                            (5, "v1.2.5", 32, 69, (53, 67))]:
+        claims = {r["key"]: r for r in rows(edition + "-claims.csv")}
+        for i, pair in enumerate(displays, 12):
+            hits = [claims[local(v, j)] for j in range(first, last+1)
+                    if str(i) in claims[local(v, j)]["equations"].split()]
+            label = pair["v4 labels"]
+            require(len(hits) == (3 if (v, i) == (4, 16) else 1) and
+                    pair[f"v{v} equation"] == str(i) and label == pair["v5 labels"] and
+                    (bool(label) == (i < 34)) and
+                    all(label in hit["labels"].split() if label else not hit["labels"] for hit in hits),
+                    f"Incorrect hierarchy anchor {v}, {i}")
+        for j, label in zip(tables, ("tab:coefficients", "tab:physics")):
+            require(label in claims[local(v, j)]["labels"].split(), f"Table anchor {v}, {j}")
+
+
 def projection():
     # A Minkowski tetrad (u,X) with rapidity varying at rate r along X.
     # At the event, ∇_X X = r u even though X is spatial everywhere.
@@ -267,10 +356,69 @@ def divergence():
     return count
 
 
+@lru_cache(None)
+def moment(indices):
+    # Uniform mean of a Cartesian monomial on S², by pairing one slot at a time.
+    if not indices:
+        return Q(1)
+    return sum((moment(indices[1:j] + indices[j+1:]) for j in range(1, len(indices))
+                if indices[j] == indices[0]), Q(0)) / (len(indices)+1)
+
+
+def quadrupole():
+    # Two diagonal and three off-diagonal generators span the symmetric trace-free matrices.
+    basis = [{(i, i): 1, (2, 2): -1} for i in (0, 1)]
+    basis += [{(i, j): 1, (j, i): 1} for i, j in ((0, 1), (0, 2), (1, 2))]
+    count = nonzero = 0
+    for shear, sky, test in product(basis, repeat=3):
+        # Project 4 σ(e,e)T(e,e) and −2 [σe−e σ(e,e)]·Te directly.
+        triple = direct = Q(0)
+        pairing = 0
+        for (a, x), (b, y), (c, z) in product(shear.items(), sky.items(), test.items()):
+            triple += x*y*z*moment(a+b+c)
+            if a[0] == b[0]:
+                direct += x*y*z*moment((a[1], b[1])+c)
+                if (a[1], b[1]) == c:
+                    pairing += x*y*z
+        # The test is symmetric and trace-free, so contraction removes the other parts.
+        red = Q(15, 2)*4*triple
+        angular = Q(15, 2)*2*(triple-direct)
+        require((red, angular, red+angular) == tuple(Q(p*pairing, 7) for p in (16, -6, 10)),
+                "Mixed quadrupole projection")
+        count += 1
+        nonzero += pairing != 0
+    require(0 < nonzero < count, "Missing zero or nonzero quadrupole control")
+    return count, nonzero
+
+
+def spectral():
+    # Maartens, Gebbie and Ellis, astro-ph/9808163v2, Eq. (70).
+    # Integrate −r E^(1−p) (E^p F)' with weight E³ on [0,1].
+    # Each profile lists powers and coefficients of F. The last has boundary 1.
+    profiles = [{j: 1, j+1: -2, j+2: 1} for j in (0, 1, 3)] + [{0: 1}]
+    count = 0
+    for l in range(4, 37):
+        c = Q(l+1, 2*l+3)
+        d = c*Q(l+2, 2*l+5)
+        rows70 = [(1, 1-l, l+3), (c, l+2, -(l-2)*c),
+                  (1, 2-l, l+2), (d, l+3, -(l-1)*d), (Q(2*l, 2*l+3), Q(3, 2), Q(5*l, 2*l+3))]
+        for r, p, target in rows70:
+            for f in profiles:
+                brightness = sum(Q(a, j+4) for j, a in f.items())
+                value = -r*sum((j+p)*Q(a, j+4) for j, a in f.items())
+                boundary = sum(f.values())
+                require(value == target*brightness - r*boundary, "Spectral derivative or endpoint")
+                require((value == target*brightness) == (boundary == 0), "Lost boundary control")
+                count += 1
+    return count
+
+
 if __name__ == "__main__":
     anchors()
     projection()
     n, m = check(rows("coverage.csv"))
-    print(f"PASS: {n} comparisons, {m} declaration links, 145 distinct exports, "
+    q, nonzero = quadrupole()
+    print(f"PASS: {n} comparisons, {m} declaration links, 199 distinct exports, "
           f"12 tilt cases, 12 transport cases, {controls()} source-plane cases, "
-          f"24 projections and {divergence()} plane-wave checks.")
+          f"24 projections, {divergence()} plane-wave checks, {q} quadrupole tests "
+          f"({nonzero} nonzero) and {spectral()} spectral integrals.")
