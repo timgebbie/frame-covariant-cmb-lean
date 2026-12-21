@@ -1402,6 +1402,8 @@ Average this expression with weight $t^3W(t)$. The signed disc residual relative
 
 These are tests of prescribed spectra. The finite computations supply no new Programme II certificate.
 
+**Reproduction at v2.0.35.** [Run 50859053881](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) at [8386946de23fab7efa305eea67d534cbbe527eca](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/8386946de23fab7efa305eea67d534cbbe527eca) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. The restored source ZIP has SHA-256 `46a9a00d8489895e6d8cb6d25241682c96e76ecb03af4770839df5b55077863d`. The [comparison checker](scripts/test-coverage.py) also passed locally against both verified manuscripts. Local tests rejected deletion and duplication of each of the 1,108 rows, changes to all 1,015 evidence roles and 179 exchanges of witnesses across App. C comparisons. For each of the 189 open or conditional rows, the checker rejected unconditional transfer and omission of either the missing argument or the next test. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881/artifacts/17463108047) has SHA-256 `7b8f8225fd5e6ac04dcb911cd92e48831ed726e6d5bce3e9bce2d6ad00d6fe68`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
