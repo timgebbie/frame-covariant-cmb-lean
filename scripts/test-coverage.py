@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through Sec. III in both directions and test their limits."""
+"""Step 4. Check the comparisons through Sec. IV and App. J in both directions and test their limits."""
 import csv
 import json
 from collections import Counter
@@ -123,6 +123,42 @@ SECTION_III = {
     (79, 69, "Unresolved"): 1,
     (33, 69, "Relocated, removed or editorial"): 1,
 }
+SECTION_IV = {
+    (61, 70, "Inherited"): 2,
+    (61, 70, "Strengthened or revised"): 1,
+    (62, 71, "Inherited"): 2,
+    (61, 71, "Relocated, removed or editorial"): 1,
+    (62, 70, "Remapped"): 2,
+    (62, 0, "Relocated, removed or editorial"): 1,
+    (63, 73, "Inherited"): 1,
+    (63, 73, "Unresolved"): 1,
+    (64, 71, "Inherited"): 2,
+    (64, 72, "Strengthened or revised"): 1,
+    (64, 73, "Unresolved"): 1,
+    (65, 74, "Strengthened or revised"): 1,
+    (66, 75, "Strengthened or revised"): 1,
+    (67, 76, "Inherited"): 5,
+    (68, 77, "Strengthened or revised"): 2,
+    (69, 214, "Relocated, removed or editorial"): 1,
+    (69, 215, "Remapped"): 5,
+    (70, 216, "Remapped"): 1,
+    (70, 217, "Remapped"): 1,
+    (70, 218, "Remapped"): 1,
+    (70, 219, "Remapped"): 2,
+    (70, 214, "Unresolved"): 1,
+    (71, 220, "Remapped"): 6,
+    (72, 221, "Remapped"): 4,
+    (72, 221, "Unresolved"): 1,
+    (73, 222, "Unresolved"): 1,
+    (74, 223, "Unresolved"): 1,
+    (74, 224, "Unresolved"): 1,
+    (75, 224, "Unresolved"): 1,
+    (76, 225, "Unresolved"): 1,
+    (76, 226, "Unresolved"): 1,
+    (123, 227, "Unresolved"): 1,
+    (123, 228, "Remapped"): 2,
+    (123, 229, "Strengthened or revised"): 1,
+}
 CHECKS = {"Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
 CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helmholtz", "Mode signs", "Scale",
@@ -133,6 +169,8 @@ CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helm
 CHECKS.update({"Scope", "Mean", "Streaming", "Collision", "Top shear", "Spectral", "Energy", "Direction",
                "Screen", "Limits", "Trace", "Acceleration", "Rotation", "Table I", "Quadrupole", "Bending",
                "Curl"})
+CHECKS.update({"Monopole", "Thomson", "Density", "Alignment", "Factorisation", "Flux", "Growth",
+               "Weak coupling"})
 
 
 def require(ok, message):
@@ -152,14 +190,14 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-060" or "V4-077" <= k[0] <= "V4-079"}
+    expected = {k for k in links if k[0] <= "V4-079" or k[0] == "V4-123"}
     expected.update((local(4, i), "CMBLean." + name) for i, name in [
         (105, "source_angular_efficiency"), (105, "distributed_source_swap"),
         (108, "shear_mixed_mode_test"), (111, "fixed_label_variation"), (111, "finite_relabelling_test")])
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -194,6 +232,11 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if a == "V4-070":
+            target = {"aligned_newtonian_mode": 216, "angular_single_contraction": 217,
+                      "aligned_cdm_mode": 218, "angular_double_contraction": 219,
+                      "angular_contraction_coefficient_limits": 219}
+            require(b == local(5, target.get(name.split(".")[-1], 0)), "Mixed aligned branches")
         if a == "V4-058":
             require(b == "V5-065" and k == "Inherited" and
                     name in {"CMBLean.shear_mixed_hierarchy_row", "CMBLean.shear_mixed_mode_test"} and
@@ -206,11 +249,10 @@ def check(records):
             integrated = name.endswith(("integrated_change", "integral_zero", "zero_lag", "integrable"))
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
-    require(refs == expected and len({n for _, n in refs}) == 199, "Incomplete witnesses")
-    for v, end in [(4, 60), (5, 69)]:
+    require(refs == expected and len({n for _, n in refs}) == 200, "Incomplete witnesses")
+    for v, end in [(4, 79), (5, 77)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
-    for i in (77, 78, 79):
-        require(any(x == local(4, i) for x, _, _ in groups), "Missing Tab. II source")
+    require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
 
 
@@ -413,12 +455,128 @@ def spectral():
     return count
 
 
+def weak_anchors():
+    pairs = {r["v4 equation"]: r for r in rows("equations.csv")}
+    claims = [{r["key"]: r for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
+    keys = [(63, 73), (64, 73), (65, 74), (67, 76), (68, 77),
+            (69, 215), (70, 216), (70, 217), (70, 218), (70, 219), (71, 220),
+            (72, 221), (73, 222), (74, 224), (75, 224), (76, 225), (123, 228)]
+    additions = {38: "eq:linear-thomson", 40: "eq:thomson-high", 86: "eq:weak-weights"}
+    for i, (a, b) in enumerate(keys):
+        n = 36+i if i < 16 else 86
+        new = str(n) if n <= 40 else f"J{i-4}"
+        pair = pairs[str(n)]
+        require(pair["v5 equation"] == new and pair["v5 labels"] == additions.get(n, pair["v4 labels"]),
+                f"Changed equation correspondence at {n}")
+        for v, j, number in ((4, a, str(n)), (5, b, new)):
+            claim = claims[v-4][local(v, j)]
+            label = pair[f"v{v} labels"]
+            require(number in claim["equations"].split() and
+                    (label in claim["labels"].split() if label else not label and
+                     (n in (43, 44, 49) or v == 4 and n in additions)), f"Anchor at {number}")
+        require(any(x == a and y == b for x, y, _ in SECTION_IV), f"Uncompared equation {n}")
+
+
+def scattering():
+    # The unpolarised rest-frame gain kernel is 3(1+μ²)/4 with normalised solid angle.
+    # Project independently on a scalar, three dipoles and five trace-free quadrupoles.
+    modes = [({(): 1}, 1)] + [({(i,): 1}, 0) for i in range(3)]
+    modes += [({(i, i): 1, (2, 2): -1}, Q(1, 10)) for i in (0, 1)]
+    modes += [({(i, j): 2}, Q(1, 10)) for i, j in ((0, 1), (0, 2), (1, 2))]
+    count = 0
+    for axis, sign in product(range(3), (-1, 1)):
+        for c, s in ((Q(1), Q(0)), (Q(3, 5), Q(4, 5))):
+            e = [Q(0)]*3
+            e[axis], e[(axis+1) % 3] = sign*c, s
+            for poly, gain in modes:
+                integral = value = Q(0)
+                for indices, weight in poly.items():
+                    term = Q(weight)
+                    for i in indices:
+                        term *= e[i]
+                    value += term
+                    mu2 = sum(e[i]*e[j]*moment(indices+(i, j)) for i, j in product(range(3), repeat=2))
+                    integral += weight*Q(3, 4)*(moment(indices)+mu2)
+                require(integral == gain*value, "Unpolarised angular gain")
+                count += 1
+    # Separate the electron density modulation of the velocity term from gain and loss.
+    for delta, v, dip, quad in product((Q(-1, 3), Q(1, 4)), (-2, 1), (-1, 3), (-3, 2)):
+        rest = -dip - Q(9, 10)*quad
+        linear = v + rest
+        require((1+delta)*linear == linear + delta*v + delta*rest, "Density modulation")
+    return count
+
+
+def mean_rate():
+    # In units of 4 Π₀, angular averaging selects the dipole divergence.
+    count = 0
+    for theta, a, b, c in product((-3, 0, 5), (-2, 1), (1, 3), (-4, 2)):
+        grad = ((a, 2, -3), (5, b, 1), (4, -2, c))
+        stream = sum(grad[i][j]*moment((i, j)) for i, j in product(range(3), repeat=2))
+        require(stream == Q(a+b+c, 3), "Dipole divergence")
+        mean = -Q(theta, 3)-stream
+        require(-Q(theta, 3)-mean == stream, "Mean subtraction sign")
+        # Background expansion on first-order anisotropy cancels the product rule term.
+        require(-Q(4*theta*a, 3) - 4*(-Q(theta, 3))*a == 0, "Isotropic expansion")
+        count += 1
+    return count
+
+
+def aligned_limits():
+    # Use the exact squared weights relative to √ℓ to avoid floating-point cancellation.
+    beta = [Q(1)]
+    for n in range(1, 1027):
+        beta.append(beta[-1]*Q(n, 2*n-1))
+    count = 0
+    for l in range(4, 1025):
+        c = Q(l+1, 2*l+3)
+        require(Q(1, 2)-c == Q(1, 4*l+6) > 0, "Finite velocity coefficient")
+        for step in (1, 2):
+            lo, hi = l-step, l+step
+            minus = ((2*lo+1)*beta[l]/beta[lo])**2 / (l*lo)
+            plus = ((2*hi+1)*beta[l]/(4**step*beta[hi]))**2 / (l*hi)
+            # Limiting squared weights are 1 for one step and 1/4 for two.
+            scale = 4**(step-1)
+            require(max(abs(scale*minus-1), abs(scale*plus-1)) <= Q(8, l), "Aligned magnitude")
+            if step == 1:
+                require(minus == Q(l, l-1) and
+                        plus == Q((2*l+3)**2*(2*l+1)**2, 16*l*(l+1)**3), "Eq. (J12)")
+            if l >= 64:
+                # Halving the upper sample leaves a residual despite equal leading weights.
+                require(4*minus > 2*plus, "Unequal damping control")
+            count += 1
+    return count
+
+
+def growth():
+    # At fixed comoving label assume D=a^p, Φ_H=Φ₀ D/a and k=q/a.
+    # Work in units where the present matter density divided by two is one.
+    count = 0
+    for a, q, p, delta in product((Q(1, 8), Q(1, 2), Q(1)), (2, 5), (1, 2), (-3, 4)):
+        k, phi = q/a, Q(delta, q*q)*a**(p-1)
+        # Choose a'=1. Proper-time differentiation is a^(-1) d/da.
+        hubble = 1/a**2
+        dk, dphi = -hubble*k, (p-1)*hubble*phi
+        hess = -k*k*phi
+        dhess = -2*k*dk*phi - k*k*dphi
+        shear = a**3*(dhess+3*hubble*hess)
+        require(a*shear == -delta*p*a**(p-1), "Fixed-label growth derivative")
+        require(a*a**3*(-k*k*dphi+3*hubble*hess) != a*shear, "Frozen physical k")
+        count += 1
+    for start in (Q(1, 1100), Q(1, 10), Q(1, 4)):
+        require(Q(1, 2)/(1-start)-Q(1, 2) == start/(2*(1-start)) > 0, "Finite emission time")
+    return count
+
+
 if __name__ == "__main__":
     anchors()
+    weak_anchors()
     projection()
     n, m = check(rows("coverage.csv"))
     q, nonzero = quadrupole()
-    print(f"PASS: {n} comparisons, {m} declaration links, 199 distinct exports, "
+    print(f"PASS: {n} comparisons, {m} declaration links, 200 distinct exports, "
           f"12 tilt cases, 12 transport cases, {controls()} source-plane cases, "
           f"24 projections, {divergence()} plane-wave checks, {q} quadrupole tests "
-          f"({nonzero} nonzero) and {spectral()} spectral integrals.")
+          f"({nonzero} nonzero), {spectral()} spectral integrals, {mean_rate()} mean rates, "
+          f"{scattering()} scattering projections, {aligned_limits()} aligned pairs and "
+          f"{growth()} growth derivatives.")

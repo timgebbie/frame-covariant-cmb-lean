@@ -1,4 +1,4 @@
-# Programme II · v2.0.28 development
+# Programme II · v2.0.29 development
 
 ## Programme II source review
 
@@ -1099,6 +1099,42 @@ The 660 exact integrals use ranks 4–36, all five rows, three polynomial profil
 **Extent of the comparison.** The 55 additional comparisons comprise 30 inherited, six remapped, one revised, three editorial or relocated and 15 unresolved relations. Their 164 rows include all 131 Sec. III links and 22 Tab. II links, reaching 94 distinct declarations in 11 groups. Eleven rows have no direct witness. Cumulative totals are 114 comparisons, 377 links and 199 distinct declarations in 20 groups. The ledger preserves the earlier rows. The angular projections leave open the derivation of the complete spatial streaming and collision terms and the control of an infinite hierarchy.
 
 **Reproduction at v2.0.28.** [Run 50731064198](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) at [648a401631f2d24c283a50e40fa3ce0b3c829fe1](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/648a401631f2d24c283a50e40fa3ce0b3c829fe1) restored 578 files. Independent reconstruction matched the source ZIP with SHA-256 `18596e0cd5021d366e5fbc3c63853efaab92c0b7ecca0366a0471755b3ae8484`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. In a separate local test the checker rejected deletion and duplication of each of the 409 rows and changes to any of the 377 evidence roles. For every one of the 86 open or conditional rows it rejected unconditional transfer, omission of the missing argument and omission of the next test. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198/artifacts/17408258149) has SHA-256 `6f58ac673a7d4547d158908354c157fc38584a5d058bc975f1efa948a15f87e9`.
+
+## Weakly nonlinear transport across editions
+
+**Sec. IV and App. J.** The [ledger](evidence/programme-ii/coverage.csv) compares V4-061–076 and V4-123 with V5-070–077 and V5-214–229. Eqs. (36)–(40) retain their numbers. The aligned calculation moves from Eqs. (41)–(51) to Eqs. (J1)–(J11). The weak-coupling estimate in Eq. (86) becomes Eq. (J12). The [equation map](evidence/programme-ii/equations.csv) records new labels for Eqs. (38), (40) and (J12). Tab. II was compared with Sec. III.
+
+**What linearisation removes.** At $\ell>3$ every kinematic product in Tab. I has an anisotropic input. Linearisation about FLRW discards these products and both velocity products in the collision term. Expansion acting on a first-order multipole survives through its background value. The revision distinguishes the angular derivative that supplies a factor of rank from the bounded redshift and scattering terms. Acceleration and shear still redshift the monopole into a dipole and quadrupole. The angular derivative of that same monopole vanishes. Under the stated scalar assumptions, negligible rotation and geodesic CDM leave the leading shear pair in Eq. (39). A shear-free Newtonian threading leaves the acceleration pair. The perturbed spatial connection remains in the streaming derivative.
+
+**Mean temperature.** To first order write $\Pi=\Pi_0(1+4\tau)$ with $\Pi_0$ proportional to $T^4$. For zero linear collision monopole the sphere mean of Eq. (20) gives
+
+$
+\frac{\dot T}{T}+\frac13 D^a\tau_a \simeq -\frac{\Theta}{3}.
+$
+
+Only the dipole contributes to the mean streaming term since $\langle e^a e^b\rangle=h^{ab}/3$. Subtraction therefore leaves **positive** dipole divergence in Eq. (37). The background part of $4\dot T\,\tau/T$ cancels expansion acting on the anisotropy. Streaming the monopole contributes $-e^aD_a\ln T$. These steps assume a positive mean and interchange of differentiation and angular averaging. The exact brightness theorem supplies a collision moment as input. A full quadratic temperature equation would also need the nonlinear fourth-root conversion.
+
+**Scattering at finite rank.** The unpolarised rest-frame gain kernel is $3(1+\mu^2)/4$ with normalised solid angle. Its eigenvalues on the monopole, dipole and quadrupole are $1,0,1/10$. Including loss gives quadrupole damping at $9/10$ of the scattering rate. The baryon velocity sets the moving-frame dipole. The [1999 preprint, p. 12](https://arxiv.org/pdf/astro-ph/9808163#page=12) gives the scattering kernel and its integrated form in Eqs. (59)–(60) and the projected dipole and quadrupole in Eqs. (63)–(64). Eq. (38) now gives both gains explicitly. Expanding $n_E=\bar n_E(1+\delta_E)$ once isolates the positive velocity-density source. The rest of the density modulation belongs to nonlinear scattering.
+
+For the two explicit velocity products, division by $4\Pi_0$ cancels the first-order brightness conversion on each input. Eq. (40) in v1.2.5 then retains the two weights from Eq. (16) at $\ell>3$. The lower input has weight one. For the upper input,
+
+$
+c_\ell=\frac{\ell+1}{2\ell+3},\qquad \frac12-c_\ell=\frac{1}{4\ell+6}.
+$
+
+At rank four this gives $5/11$ in place of the older limiting value $1/2$. Both coefficients are bounded. The vector projection checks the angular factor, while the full boosted Thomson law and its temperature remainder still require separate proofs.
+
+**Aligned amplitudes.** Eqs. (J1)–(J6) use one common axis. Multiplying the upper angular coefficient by the corresponding one- or two-index contraction gives the exact outer coefficient for that axis. After division by $\ell$ the two upper weights approach $1/4$ for acceleration and $1/16$ for shear. The lower weights approach $-1$. The exact shear projection also has a preserving term. Replacing a three-dimensional convolution by a radial integral is a separate assumption. For two perpendicular unit wavevectors the magnitude of their difference is $\sqrt{2}$ whereas the difference of their magnitudes is zero. The aligned angular identities cannot recover this missing dependence or justify exchanging a rank limit with a source integral.
+
+**Growth and propagation.** The two-fluid flux balance gives $v_C=-4\rho_R v_R/(3\rho_C)$ in the energy frame. With bounded radiation velocity the discrepancy is controlled by the radiation fraction. Vacuum energy contributes no enthalpy. Dropping the flux gradient in [Gebbie, Dunsby and Ellis, Eq. (29)](https://arxiv.org/pdf/astro-ph/9904408#page=9) requires the energy-frame condition. Applying the result in CDM needs the matter-era approximation and control of the neglected gradients.
+
+For a fixed comoving label $q=ak$, assume the transported harmonic, no slip, $\rho_m=\rho_{m0}a^{-3}$ and $\Phi_H=\Phi_{H0}D/a$ with $q^2\Phi_{H0}=\rho_{m0}\Delta_0/2$. The Hessian amplitude $X=-k^2\Phi_H$ is then $-\rho_m D\Delta_0/2$. Differentiating it gives $\dot X+3HX=-\rho_m\dot D\Delta_0/2$. Thus Eqs. (J9)–(J11) give $\sigma=-D'\Delta_0/a$ and $a\sigma\,d\eta=-\Delta_0\,dD$ under these assumptions. Holding physical $k$ fixed during the derivative loses the derivative of $a^{-2}$. Changing a radial integration variable would additionally transform its measure and limits.
+
+In Einstein–de Sitter the fraction of this local weight at $z<1$ is $1/[2(1-a_*)]$ for $0<a_*<1/2$. The quoted half is the negligible-start limit. At $a_*=1/1100$ the fraction is $550/1099$. The displacement of an emission point also depends on the distance from the lens to the source.
+
+**Weak coupling.** [Hu and White, Eq. (4)](https://arxiv.org/pdf/astro-ph/9507060#page=2) gives the constant-source spherical Bessel integral. Sampling an evolving source at $q(\eta_0-\eta_\ell)\simeq\ell$ requires an additional approximation. In Eq. (J12) the two positive magnitudes divided by $\sqrt{\ell}$ tend to one. The corresponding two-step shear magnitudes tend to $1/2$ after the same division. Their signs are opposite within each pair. At fixed $q$ the separation of the two sample times is approximately $2/q$ for acceleration and $4/q$ for shear. Increasing the rank alone does not shrink either separation. The revision requires both the source and damping to vary negligibly across the samples. Halving one sample leaves a leading residual even with equal limiting magnitudes.
+
+**Checks and scope.** The [comparison tests](scripts/test-coverage.py) cover 24 mean rates, 108 rest-frame scattering projections, 2,042 pairs of aligned weights over ranks 4–1,024 and 24 growth derivatives. The growth tests use prescribed powers of the scale factor to test the differentiation, independently of whether those powers solve a growth equation. The [direct Legendre integrations](scripts/test-aligned.py) remain in the build. The 34 additional comparisons comprise five inherited, nine remapped, six revised, three editorial or relocated and eleven unresolved relations. The 57 rows include 43 links from Sec. IV and two from V4-123, reaching 28 distinct declarations in seven groups. Twelve rows have no direct witness. The cumulative ledger contains 148 comparisons and 422 links to 200 distinct declarations in 20 groups. No new certificate is assigned.
 
 ---
 

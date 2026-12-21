@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.28 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.29 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.28 comparison](AUDIT.md#radiation-hierarchy-across-editions) separates redshift from angular deflection in the radiation hierarchy. Only the angular derivative produces coefficients that grow with rank. At the quadrupole, the two contributions to rank-preserving shear give $16/7-6/7=10/7$ on the left of the equation. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.29 comparison](AUDIT.md#weakly-nonlinear-transport-across-editions) shows why the weights of the two velocity terms in Thomson scattering remain bounded as the angular rank grows. The upper weight in Eq. (40) is $(\ell+1)/(2\ell+3)$ and approaches $1/2$. In App. J the leading aligned terms cancel when the source and damping change negligibly between the two samples. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers Sec. III and Tabs. I and II. The [next task](NEXT.md#future-situation) is to compare the weakly nonlinear hierarchy in Sec. IV and the aligned calculation in App. J.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the opening through Sec. IV and App. J. The [next task](NEXT.md#future-situation) is to compare the geometric sources of lensing and aberration in Sec. V.
 
 ### Programme II extensions to the primary claims
 
