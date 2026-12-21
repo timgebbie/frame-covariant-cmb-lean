@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through Sec. VII and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through Sec. VIII and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -294,7 +294,85 @@ SECTION_VII = {
     (133, 150, "Unresolved"): 1,
     (133, 0, "Relocated, removed or editorial"): 1,
 }
-CHECKS = {"Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
+SECTION_VIII = {
+    (134, 154, "Strengthened or revised"): 1,
+    (134, 155, "Strengthened or revised"): 1,
+    (134, 152, "Relocated, removed or editorial"): 1,
+    (135, 0, "Relocated, removed or editorial"): 1,
+    (135, 151, "Inherited"): 7,
+    (135, 151, "Remapped"): 12,
+    (135, 151, "Strengthened or revised"): 3,
+    (135, 152, "Remapped"): 4,
+    (135, 152, "Strengthened or revised"): 1,
+    (131, 153, "New"): 1,
+    (136, 151, "Remapped"): 3,
+    (136, 156, "Inherited"): 7,
+    (136, 156, "Unresolved"): 2,
+    (136, 151, "Unresolved"): 3,
+    (136, 156, "Strengthened or revised"): 1,
+    (137, 157, "Strengthened or revised"): 1,
+    (137, 157, "Relocated, removed or editorial"): 1,
+}
+DISCUSSION_LINKS = {
+    (135, 151, "Inherited"): {
+        "photon_direction_rate",
+        "brightness_liouville",
+        "finite_pstf_sky_screen_derivative",
+        "t03_angular_reductions",
+        "moving_screen_rate_shift",
+        "kinematic_screen_rate_shift",
+        "fixed_label_variation",
+    },
+    (135, 151, "Remapped"): {
+        "photon_boost_split",
+        "photon_brightness_boost",
+        "bolometric_temperature_boost",
+        "fixed_endpoint_arrival",
+        "fixed_endpoint_distribution",
+        "transported_brightness_multipoles",
+        "transported_temperature_multipoles",
+        "transported_receiver_hierarchy",
+        "threaded_momentum_eq",
+        "photon_label_composition",
+        "scalar_arrival_formula",
+        "sky_frame_variation",
+    },
+    (135, 151, "Strengthened or revised"): {
+        "finite_relabelling_test",
+        "common_label_higher_test",
+        "aligned_stencil_split",
+    },
+    (135, 152, "Remapped"): {
+        "conformal_streaming_split",
+        "conformal_transport_cancellation",
+        "curvature_potential_on_domain",
+        "born_screen_force",
+    },
+    (136, 151, "Remapped"): {
+        "sky_enhanced_classification",
+        "sky_screen_asymptotic",
+        "sky_low_emission_bound",
+    },
+    (136, 156, "Inherited"): {
+        "shear_tensor_transverse",
+        "hierarchy_coefficient_table",
+        "hierarchy_signed_limits",
+        "shear_double_hierarchy_row",
+        "shear_mixed_hierarchy_row",
+        "sky_shear_operator",
+        "sky_conformal_exclusion",
+    },
+    (136, 156, "Unresolved"): {
+        "infinite_pstf_sky_screen_derivative",
+        "aligned_stencil_width_limits",
+    },
+    (136, 151, "Unresolved"): {
+        "fixed_endpoint_arrival",
+        "transported_receiver_hierarchy",
+        "sky_frame_variation",
+    },
+}
+CHECKS = {"Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
 CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helmholtz", "Mode signs", "Scale",
@@ -326,11 +404,11 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-133"}
+    expected = {k for k in links if k[0] <= "V4-137"}
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -365,6 +443,10 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if "V4-134" <= a <= "V4-137":
+            target = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
+            require(name.split(".")[-1] in DISCUSSION_LINKS.get(target, set()),
+                    f"Misassigned discussion evidence {name}")
         if "V4-124" <= a <= "V4-133":
             short = name.split(".")[-1]
             if a == "V4-125":
@@ -425,7 +507,7 @@ def check(records):
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
     require(refs == expected and len({n for _, n in refs}) == 314, "Incomplete witnesses")
-    for v, end in [(4, 133), (5, 150)]:
+    for v, end in [(4, 137), (5, 157)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -1052,6 +1134,79 @@ def lens_maps():
     return count
 
 
+def discussion_projection():
+    # Z_m is the contraction of the axial rank-m PSTF tensor with n^m.
+    # Differentiate on the sphere before comparing the two output ranks.
+    def axis(m):
+        return {m-2*j: c for j, c in enumerate(zonal(m))}
+
+    count = 0
+    for m in range(1, 17):
+        for angular, modulation in [(-2, 0), (1, 0), (1, 4), (1, 1)]:
+            # Pitrou's quadratic Liouville term, angular relabelling,
+            # bolometric intensity and directional temperature respectively.
+            result = Counter()
+            for p, c in axis(m).items():
+                if p:
+                    result[p-1] += angular*p*c
+                result[p+1] -= (angular*p + modulation)*c
+            lo, hi = m-1, m+1
+            if angular == -2:
+                upper = -2*Q((lo+1)*(lo+2), 2*lo+3)
+                lower = 2*(hi-1)
+            else:
+                upper = Q((lo+1)*(lo+2-modulation), 2*lo+3)
+                lower = -(hi-1+modulation)
+            # Contracting the upper input with the axis gives m/(2m-1).
+            for rank, weight in [(lo, upper*Q(m, 2*m-1)), (hi, lower)]:
+                for p, c in axis(rank).items():
+                    result[p] -= c*weight
+            require(not any(result.values()), f"Angular or Doppler weight at input {m}")
+            count += 1
+    return count
+
+
+def discussion_endpoints():
+    # C13b temperature, using exact rational direction and Doppler products.
+    def sky(x):
+        return (1 + Q(3, 20000)*(3*x*x-1) + Q(1, 10000)*(5*x**3-3*x)
+                + Q(1, 80000)*(35*x**4-30*x*x+3))
+
+    count = 0
+    for v in (Q(1, 500), Q(-1, 500), Q(3, 5), Q(-3, 5)):
+        for i in range(-10, 11):
+            x = Q(i, 10)
+            y = (x-v)/(1-v*x)
+            z = (y+v)/(1+v*y)
+            factor = (1-v*x)*(1+v*y)/(1-v*v)
+            require(z == x and factor*sky(z) == sky(x), "Round trip of physical sky")
+            if 0 < i < 10:
+                require(sky(y) != sky(x), "Test must detect unmatched directions")
+            count += 1
+    return count
+
+
+def discussion_integral():
+    # Direct integral W(C0 K + C1 K' + C2 K'') on [1,2]. Write C1=B+F
+    # and G=F-C2'. Integrate the F and C2 terms by parts, retaining both ends.
+    def integral(p):
+        return Q(2**(p+1)-1, p+1)
+
+    count = 0
+    for w, k, a in product((1, 2), (2, 3, 5), (2, 3)):
+        # W=t^w, K=t^k, C0=t, B=t^2, F=a*t^2 and C2=t^4.
+        n = w+k
+        direct = (1+(1+a)*k)*integral(n+1) + k*(k-1)*integral(n+2)
+        sw = integral(n+1) - w*(a*integral(n+1)-4*integral(n+2))
+        doppler = k*integral(n+1) - w*k*integral(n+2)
+        integrated = -2*a*integral(n+1) + 12*integral(n+2)
+        boundary = a*(2**(n+2)-1)+(k-4)*(2**(n+3)-1)
+        require(boundary != 0 and direct == sw+doppler+integrated+boundary,
+                "Line-of-sight integral requires endpoint term")
+        count += 1
+    return count
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -1076,4 +1231,6 @@ if __name__ == "__main__":
           f"{adjacent_power()} adjacent-mode projections, {frame_modes()} frame projections, "
           f"{frame_quadrupole()} dipole substitutions and {frame_residuals()} signed residuals, "
           f"{gaussian_products()} Gaussian products, {gaussian_spectra()} spectral checks and "
-          f"{lens_maps()} phase and deformation cases.")
+          f"{lens_maps()} phase and deformation cases, {discussion_projection()} angular and "
+          f"boost projections, {discussion_endpoints()} inverse boosts and "
+          f"{discussion_integral()} endpoint integrals.")

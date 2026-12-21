@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.32 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.33 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.32 comparison](AUDIT.md#quartic-lensing-across-editions) traces how lensing redistributes angular power. For a centred deflection independent of the primary sky, the first correction is quartic in the potential. The leading $\ell^2$ terms cancel in the smooth squeezed limit. Independent remapping preserves the ensemble variance of a homogeneous sky even when individual multipoles change. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.33 comparison](AUDIT.md#conclusions-across-editions) follows the same photons through the Newtonian and CDM descriptions. With matched emission and reception, both give the same sky. The supplement reproduces this agreement for one linear solution. Independent nonlinear evolution in the two threadings remains open. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the opening through Sec. VII and App. J. The [next task](NEXT.md#future-situation) is to compare the conclusions, literature references and reproducibility statements in Sec. VIII and the end matter.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the opening through Sec. VIII, the end matter and App. J. The [next task](NEXT.md#future-situation) is to compare the conventions and trace counting in Apps. A and B.
 
 ### Programme II extensions to the primary claims
 

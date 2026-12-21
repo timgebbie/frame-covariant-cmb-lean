@@ -1,4 +1,4 @@
-# Programme II · v2.0.32 development
+# Programme II · v2.0.33 development
 
 ## Programme II source review
 
@@ -1255,6 +1255,53 @@ Both editions associate a singular Jacobian with multiple images. A qualificatio
 **Checks.** Of 32 comparisons, ten are inherited, nine remapped, three revised, three editorial or relocated and seven unresolved. The 115 additional links involve 84 distinct exports. The cumulative ledger contains 274 comparisons and 832 links to 314 distinct exports. The [checks](scripts/test-coverage.py) include 18 Gaussian moment cases, 12 integrated balances, 12 expansion checks, 36 phase and deformation cases and two maps with singular derivative. No Programme II certificate is assigned.
 
 **Reproduction at v2.0.32.** [Run 50820364132](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) at [a2c68643b89e776e0ebb905a202c77ed465ca651](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/a2c68643b89e776e0ebb905a202c77ed465ca651) restored 578 files. Independent reconstruction matched the source ZIP with SHA-256 `aaf9148a3c4c1eae7794166c6d34066334d4aecfb2723cfded983cca05854ba3`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. Separate local tests rejected deletion and duplication of each of the 908 rows and changes to any of the 832 evidence roles. For all 161 open or conditional rows the checker rejected unconditional transfer, omission of the missing argument and omission of the next test. It also rejected 502 selected exchanges of evidence between comparisons with unchanged totals. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132/artifacts/17444999998) has SHA-256 `5ca3a0cfe69620528341a16d223eb03fb698d6cd6e6f141de44ba7cb38cb13c9`.
+
+## Conclusions across editions
+
+**Sec. VIII and end matter.** The [comparison](evidence/programme-ii/coverage.csv) joins V4-134–137 to V5-151–157 and the earlier derivations. Neither closing section introduces a numbered display. The revised conclusion distinguishes three questions. Does a change of intermediate threading change a measured sky? Which distances enter its lensing? What can the resulting remapping tell us about power?
+
+**One physical sky.** A photon distribution evaluated on the same ray has the same terminal value when the emission data and transported source agree. With the receiver, its basis and the required moments fixed, the [receiver tests](CMBLean/FixedEndpoint.lean) give the same multipoles. The acceleration and shear contributions to the local hierarchy can differ. For an event-dependent change of photon label the streaming derivative also acts on that label. The angular relabelling in [Sec. VI](#frame-covariance-across-editions) retains the enhanced term at $O(\varepsilon^2\ell)$. The exact endpoint result does not follow from extrapolating that expansion. The detailed App. I comparison remains ahead.
+
+**Distance and power.** For $0<r<s<s_*$ the excess efficiency from assigning the last-scattering distance $s_*$ to a nearer source at $s$ is $r(1/s-1/s_*)$. For $s<r<s_*$ the assigned weight $1-r/s_*$ is entirely spurious. Neither error fixes the sign of the bias in a given multipole. Under independent sampling of a statistically homogeneous sky, conditioning on the sampling position preserves the first two moments. The [quartic gain and loss](#quartic-lensing-across-editions) can therefore redistribute power with zero integrated change under the stated integration hypotheses. Correlated sources require their own statistics.
+
+### Angular transport and the observer boost
+
+In [Pitrou, Eqs. (4.20), (4.24) and (4.26)](https://arxiv.org/pdf/0809.3036#page=29) the screen force per unit conformal time is $-S^{ij}\partial_j(\Phi+\Psi)$. With $\Phi=\Phi_A$ and $\Psi=-\Phi_H$, it includes both the acceleration and spatial connection. On the left of the transport equation the angular product carries a factor of two from the second-order Taylor convention. Dividing by two and keeping only the gradient of the combined potential gives the following weights on the two input ranks. The calculation used arXiv:0809.3036v4. The frozen bibliography specifies v2, which remains unchecked. The numbering here is that of the checked preprint.
+
+| Operation at target rank $\ell\geq2$ | Input $\ell-1$ | Input $\ell+1$ |
+|---|---:|---:|
+| Left-hand angular transport | $\ell-1$ | $-(\ell+1)(\ell+2)/(2\ell+3)$ |
+| Change of angular label | $-(\ell-1)$ | $(\ell+1)(\ell+2)/(2\ell+3)$ |
+| Bolometric modulation | $-4$ | $-4(\ell+1)/(2\ell+3)$ |
+| Full first-order intensity boost | $-(\ell+3)$ | $(\ell+1)(\ell-2)/(2\ell+3)$ |
+
+The last row adds the middle two and agrees with [Eq. (1.56)](https://arxiv.org/pdf/0809.3036#page=10). At $\ell=2$ the upper input cancels in the full intensity boost although it contributes to the angular term. Directional temperature has one Doppler power and brightness has four. This distinction prevents the use of a bolometric coefficient in the angular-only formula.
+
+In [Beneke and Fidler, Eqs. (82), (84) and (85)](https://arxiv.org/pdf/1003.1834#page=14), the angular factor $(aE/q)A-(q/aE)D$ becomes $A-D=\Phi_A-\Phi_H$ for photons. The spin-zero spherical harmonics project the same tangential derivative. [Sec. VI](https://arxiv.org/pdf/1003.1834#page=27) gives growth of order $\ell$ for lensing within a component and order one for time delay. This comparison excludes conversion between E and B. [Pettinari et al., Eq. (2.5) and Sec. 4.1](https://arxiv.org/pdf/1302.0832#page=8) include the differential couplings through recombination and omit the lensing and time-delay sources from their line-of-sight integral. The comparison concerns those calculations. It gives no general result about the capabilities of other solvers.
+
+### Reproducing the closing numerical claims
+
+The [cited supplement](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a712d250b949e4ffedaf91273fc418d7f152445/SUPPLEMENTARY-MATERIAL-v1.6.0.tex) is v1.6.0. The computational release is [v1.5.1](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82). The inputs below agree with the [release manifest](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82/FILE-MANIFEST-SHA256.txt). The spectra and mode residuals were read from the released arrays. The trajectories were not regenerated.
+
+| Check | Calculation repeated | Result and scope |
+|---|---|---|
+| [C13b](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82/tests/frame/c13_endpoint_and_late_support.py) | Apply the boost and inverse at $\beta=0.002$ on 20,001 directions for the specified $P_2,P_3,P_4$ temperature. Project the unmatched skies with 64 Gauss–Legendre nodes. | Maximum return error $4.44\times10^{-16}$ in mean-temperature units. The dipole and quadrupole shifts are $-0.00199952039$ and $3.17938\times10^{-6}$. |
+| [D44](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82/diagnostics/d44-line-of-sight-invariant-slots.csv) | For each background take the maximum absolute difference between the Newtonian and CDM three-slot spectra divided pointwise by the absolute Newtonian value, over 88 sampled ranks. | Einstein–de Sitter gives $2.309\times10^{-14}$ at $\ell=1125$, ΛCDM $4.949\times10^{-15}$ at 10 and Planck $5.470\times10^{-15}$ at 840. The quoted value rounds the largest of these. The frames use one linear solution per background. |
+| [D45](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82/diagnostics/d45-the-slots-sum-back-per-mode.csv) | Compare coarse and fine maxima of the normalised residual in each of the three bands with boundaries 2, 100, 400 and 1500. The 118 modes cover ΛCDM and Planck in both frames. | Differentiating the stored coefficient gives factors 3.999–4.004 to three decimals with the original weights. Reconstructing it by integration gives 3.995–4.603, with the larger factors in the highest Newtonian band. The decrease supports the quadrature interpretation. |
+
+For D45 write $C_1=B+F$ and $G=F-C_2'$. Integrating twice on a common interval gives
+
+$$
+\int W(C_0K+C_1K'+C_2K'') =
+[W(GK+C_2K')]_{\rm in}^{\rm out}
++\int\left[(WC_0-W'G)K+(WB-W'C_2)K'-WG'K\right].
+$$
+
+The boundary term matters even when the three interior contributions agree between frames. The [comparison tests](scripts/test-coverage.py) check this identity with nonzero boundary terms in 12 exact polynomial examples. They also differentiate axial PSTF polynomials before projection in 64 cases and test 84 exact inverse boosts. These finite checks do not require the companion repository.
+
+The [frozen manuscript script](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d567b09b00bc9d2f2dc2c863a7beb5bd02e60336/source/source-v1.2.5/scripts/independent_checks_v1.2.5.py) reproduced both recorded JSON results in full. The [standalone run](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d567b09b00bc9d2f2dc2c863a7beb5bd02e60336/source/source-v1.2.5/scripts/independent-results_v1.2.5.json) passed 87 checks. Supplying the v1.2.5 article added the [TikZ comparison](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d567b09b00bc9d2f2dc2c863a7beb5bd02e60336/source/source-v1.2.5/scripts/checked-with-tikz.json) for 88 passes. Both runs rejected all 11 deliberately altered cases. The convolution and variance calculations use prescribed spectra.
+
+**What remains open.** The 17 comparisons add 41 links to 38 previously encountered exports. They add no certificate. The growth of angular weights gives no truncation error bound. D44 does not evolve two nonlinear hierarchies independently. The tensor weights alone do not determine an amplitude, and polarised observables require polarisation evolution.
 
 ---
 
