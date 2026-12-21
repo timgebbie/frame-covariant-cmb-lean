@@ -1,13 +1,13 @@
-"""Step 4. Check the comparisons through Sec. VIII and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through App. B and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
 import re
 from collections import Counter
 from functools import lru_cache
-from itertools import product
+from itertools import combinations, combinations_with_replacement, product
 from fractions import Fraction as Q
-from math import exp, hypot, log, log10, prod
+from math import comb, exp, factorial, hypot, log, log10, prod
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -372,6 +372,165 @@ DISCUSSION_LINKS = {
         "sky_frame_variation",
     },
 }
+APPENDICES_AB = {
+    (138, 159, "Inherited"): 2,
+    (138, 159, "Remapped"): 4,
+    (139, 159, "Inherited"): 4,
+    (139, 159, "Remapped"): 2,
+    (139, 159, "Strengthened or revised"): 5,
+    (139, 159, "Relocated, removed or editorial"): 1,
+    (140, 158, "Relocated, removed or editorial"): 1,
+    (140, 160, "Inherited"): 2,
+    (140, 160, "Relocated, removed or editorial"): 2,
+    (141, 158, "Strengthened or revised"): 1,
+    (141, 160, "Remapped"): 5,
+    (141, 160, "Unresolved"): 1,
+    (142, 161, "Inherited"): 22,
+    (142, 161, "Remapped"): 6,
+    (142, 161, "Strengthened or revised"): 1,
+    (142, 162, "Remapped"): 2,
+    (143, 161, "Inherited"): 12,
+    (143, 160, "Remapped"): 1,
+    (144, 162, "Inherited"): 10,
+    (144, 162, "Remapped"): 15,
+    (144, 162, "Strengthened or revised"): 2,
+}
+CONVENTION_LINKS = {
+    (138, 159, "Inherited"): {
+        "photon_direction_split",
+        "photon_energy_rate",
+    },
+    (138, 159, "Remapped"): {
+        "tensor_pairing_eq_inner",
+        "tensor_pairing_basis_independent",
+        "rest_basis_inner",
+        "orthonormal_bilinear_contraction",
+    },
+    (139, 159, "Inherited"): {
+        "photon_threading_contraction",
+        "projected_threading_gradient",
+        "photon_rotation_rate_sign",
+        "rotation_orientation_sign",
+    },
+    (139, 159, "Remapped"): {
+        "gauss_pstf_reduction",
+        "gauss_shear_free",
+    },
+    (139, 159, "Strengthened or revised"): {
+        "curvature_hessian_kernel",
+        "curvature_potential_on_domain",
+        "curvature_potential_flat_mode",
+        "flat_profile_kernel",
+        "scalar_born_displacement",
+    },
+    (140, 160, "Inherited"): {
+        "flat_wave_hessian",
+        "flat_mode_symbol_ne_zero",
+    },
+    (140, 160, "Relocated, removed or editorial"): {
+        "aligned_newtonian_coefficient",
+        "aligned_cdm_coefficient",
+    },
+    (141, 158, "Strengthened or revised"): {
+        "aligned_lambda_recurrence",
+    },
+    (141, 160, "Remapped"): {
+        "flat_wave_hessian",
+        "angular_single_contraction",
+        "angular_raising",
+        "angular_pstf_pairing",
+        "tensor_pstf_contraction",
+    },
+    (142, 161, "Inherited"): {
+        "angular_norm_sq_factorial",
+        "angular_norm_sq_ratio_prev",
+        "angular_norm_sq_ratio_next",
+        "sphere_angular_orthogonality",
+        "tensor_pstf_trace",
+        "tensor_pstf_full_contraction",
+        "tensor_pstf_range_finrank",
+        "angular_norm_sq_diagonal",
+        "angular_norm_sq_zero",
+        "angular_norm_sq_one",
+        "angular_norm_sq_succ",
+        "angular_norm_sq_pos",
+        "sky_delta_zero",
+        "sky_delta_succ",
+        "sky_delta_pos",
+        "sphere_area_total",
+        "sphere_integral_angular_norm",
+        "sphere_integral_angular_norm_trace",
+        "sphere_stf_pairing_eq",
+        "sphere_angular_orthogonality_eq",
+        "sphere_angular_orthogonality_ne",
+        "tensor_pstf_trace_components",
+    },
+    (142, 161, "Remapped"): {
+        "angular_pstf_pairing",
+        "tensor_pstf_contraction",
+        "tensor_pstf_residual_orthogonal",
+        "tensor_pairing_test_covectors",
+        "tensor_pairing_curry_sum",
+        "tensor_pstf_in_basis_independent",
+    },
+    (142, 161, "Strengthened or revised"): {
+        "infinite_pstf_sky_screen_derivative",
+    },
+    (142, 162, "Remapped"): {
+        "single_trace_detrace",
+        "single_trace_detrace_of_double_trace_zero",
+    },
+    (143, 161, "Inherited"): {
+        "angular_single_contraction",
+        "angular_double_contraction",
+        "angular_raising",
+        "angular_raising_zero",
+        "angular_raising_slot",
+        "angular_raising_scalar",
+        "angular_metric_term_slot",
+        "angular_single_contraction_zero",
+        "angular_double_contraction_zero",
+        "pstf_curry_left_fixed",
+        "projected_metric_slot_pairing",
+        "acceleration_pstf_reduction",
+    },
+    (143, 160, "Remapped"): {
+        "aligned_lambda_recurrence",
+    },
+    (144, 162, "Inherited"): {
+        "trace_symmetrized_metric_insert_stf",
+        "single_trace_detrace",
+        "single_trace_detrace_low_rank",
+        "single_trace_detrace_of_double_trace_zero",
+        "symmetrized_metric_insert_polynomial",
+        "tensor_polynomial_coordinate_laplacian",
+        "tensor_formal_harmonic_iff_trace",
+        "coordinate_laplacian_degree_zero",
+        "coordinate_laplacian_degree_one",
+        "laplacian_radius_product",
+    },
+    (144, 162, "Remapped"): {
+        "tensor_metric_trace_symmetric",
+        "tensor_metric_trace_apply",
+        "tensor_metric_trace_add",
+        "tensor_metric_trace_smul",
+        "tensor_metric_trace_basis_independent",
+        "tensor_metric_insert_apply",
+        "tensor_metric_insert_components",
+        "tensor_symmetrize_symmetric",
+        "tensor_symmetrize_diagonal",
+        "tensor_symmetrized_metric_insert_tracefree_pairing",
+        "tensor_pstf_eq_of_metric_correction",
+        "tensor_pstf_in_fixed_iff",
+        "tensor_pstf_in_low_rank",
+        "tensor_pstf_unique",
+        "symmetric_tensor_diagonal_injective",
+    },
+    (144, 162, "Strengthened or revised"): {
+        "shear_tensor_mixed_contraction",
+        "shear_tensor_double_contraction",
+    },
+}
 CHECKS = {"Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
@@ -404,11 +563,11 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-137"}
+    expected = {k for k in links if k[0] <= "V4-144"}
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -443,6 +602,10 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if "V4-138" <= a <= "V4-144":
+            target = (int(a[-3:]), int(b[-3:]), k)
+            require(name.split(".")[-1] in CONVENTION_LINKS.get(target, set()),
+                    f"Misassigned convention evidence {name}")
         if "V4-134" <= a <= "V4-137":
             target = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
             require(name.split(".")[-1] in DISCUSSION_LINKS.get(target, set()),
@@ -506,8 +669,8 @@ def check(records):
             integrated = name.endswith(("integrated_change", "integral_zero", "zero_lag", "integrable"))
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
-    require(refs == expected and len({n for _, n in refs}) == 314, "Incomplete witnesses")
-    for v, end in [(4, 137), (5, 157)]:
+    require(refs == expected and len({n for _, n in refs}) == 357, "Incomplete witnesses")
+    for v, end in [(4, 144), (5, 162)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -1207,10 +1370,130 @@ def discussion_integral():
     return count
 
 
+def table_changes(old, new):
+    # Compare the inline table to the extracted table, with its provenance columns.
+    def entries(source):
+        pairs = re.findall(r"^(C\d\.\d) &(.*?)\\\\", source, re.M | re.S)
+        require(len(pairs) == len(dict(pairs)) == 32, "Tab. III row count")
+        return {key: " ".join(value.split()) for key, value in pairs}
+
+    before = (old / "FrameCovariantCMBR-v1.tex").read_text(encoding="utf-8")
+    after = (new / "FrameCovariantCMBR-v1.tex").read_text(encoding="utf-8")
+    a = entries(before)
+    b = entries((new / "tables/conventions.tex").read_text(encoding="utf-8"))
+    require(list(a) == list(b) and r"\input{tables/conventions.tex}" in after, "Tab. III order")
+    require({k for k in a if a[k] != b[k]} ==
+            {"C1.2", "C1.6", "C2.1", "C2.5", "C2.6", "C3.5", "C4.4", "C5.9"}, "Tab. III changes")
+    body = before.splitlines()[2693:2704]
+    require(len(body) == 11 and body == after.splitlines()[1854:1865], "App. B trace argument")
+    print("PASS: 32 convention rows, eight revised entries and unchanged App. B argument.")
+
+
+def phase_conversion():
+    # Store i^p times a rational as a pair, retaining signs throughout.
+    def rotate(x, p):
+        return ((x, 0), (0, x), (-x, 0), (0, -x))[p % 4]
+
+    count = 0
+    for n in range(3, 27):
+        for low, high in [(1, 0), (0, 1), (Q(-2, 7), Q(5, 3))]:
+            p, q = Q(n, 2*n-1), Q(n+1, 2*n+3)
+            real = p*low-q*high
+            # Scale out the common wave rate. Both Wilson terms carry -i.
+            left, right = rotate(p*low, -(n-1)), rotate(q*high, -(n+1))
+            x, y = (a+b for a, b in zip(left, right))
+            require((y, -x) == rotate(real, -n), "Wilson phase or relative sign")
+            # Divide the complete moment at each rank by its own multiplicity.
+            normalised = Q(n, 2*n+1)*Q(low, 2*n-1)-Q(n+1, 2*n+1)*Q(high, 2*n+3)
+            require(normalised == real/(2*n+1), "Changed rank normalisation")
+            count += 1
+    return count
+
+
+def constant_curvature():
+    # h_ij = a^2 delta_ij/(1+K r^2/4)^2 in stereographic coordinates.
+    # At the origin the connection vanishes. Differentiate it before tracing.
+    d = range(3)
+    count = 0
+    for a, K in product((Q(1, 2), 1, Q(5, 3)), (-1, 0, 1)):
+        def derivative(c, i, j, b):
+            return -Q(K, 2)*((i == j)*(b == c)+(i == b)*(j == c)-(j == b)*(i == c))
+
+        ric = {(b, j): sum(derivative(i, i, j, b)-derivative(j, i, i, b) for i in d)
+               for b, j in product(d, repeat=2)}
+        require(all(r == 2*K*(b == j) for (b, j), r in ric.items()), "Ricci sign")
+        require(sum(ric[i, i] for i in d)/a**2 == 6*K/a**2, "Spatial curvature")
+        count += 1
+    return count
+
+
+def full_sphere():
+    # Construct complete STF bases. Counts (x,y,z) denote repeated Cartesian
+    # slots. The trace equation determines components with at least two z's.
+    def labels(n):
+        return [(x, n-z-x, z) for z in range(n+1) for x in range(n-z+1)]
+
+    def move(v, i, k):
+        return tuple(a+k*(i == j) for j, a in enumerate(v))
+
+    def mult(v):
+        return factorial(sum(v)) // prod(factorial(i) for i in v)
+
+    @lru_cache(None)
+    def average(v):
+        if any(i % 2 for i in v):
+            return Q(0)
+        return Q(prod(prod(range(1, i, 2)) for i in v), prod(range(1, sum(v)+2, 2)))
+
+    basis = []
+    inserts = 0
+    for n in range(7):
+        free = [v for v in labels(n) if v[2] < 2]
+        require(len(free) == 2*n+1, "Trace-free dimension")
+        for seed in free:
+            t = {v: int(v == seed) for v in free}
+            for v in labels(n-2):
+                t[move(v, 2, 2)] = -t[move(v, 0, 2)]-t[move(v, 1, 2)]
+            basis.append((n, {v: x for v, x in t.items() if x}))
+            # Count all equal-index metric placements before tracing.
+            u = {v: Q(sum(comb(v[i], 2)*t[move(v, i, -2)] for i in range(3) if v[i] >= 2),
+                      comb(n+2, 2)) for v in labels(n+2)}
+            for v in labels(n):
+                trace = sum(u[move(v, i, 2)] for i in range(3))
+                require(trace == Q(2*n+3, comb(n+2, 2))*t[v], "Weighted trace")
+            inserts += 1
+    pairs = 0
+    for (n, t), (m, s) in combinations_with_replacement(basis, 2):
+        value = sum(mult(v)*mult(w)*x*y*average(tuple(a+b for a, b in zip(v, w)))
+                    for v, x in t.items() for w, y in s.items())
+        pairing = sum(mult(v)*x*s.get(v, 0) for v, x in t.items())
+        delta = Q(factorial(n), prod(range(1, 2*n+2, 2)))
+        require(value == (delta*pairing if n == m else 0), "Sphere pairing or normalisation")
+        pairs += 1
+    return pairs, inserts
+
+
+def shear_placements():
+    # Slot 0 is d, the others belong to the trace-free brightness tensor.
+    for n in range(1, 33):
+        slots = range(n+1)
+        first = [j for j in slots if j != 0]  # sigma contracted with h vanishes
+        second = [p for p in combinations(slots, 2) if 0 in p]  # internal trace vanishes
+        branch = Q(n+1, 2*n+3)*(Q(len(first), n+1)-Q(n, 2*n+1)*Q(len(second), comb(n+1, 2)))
+        require(branch + Q(n, 2*n+1) == Q(2*n, 2*n+3), "Middle shear coefficient")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
+    parser.add_argument("--source-v4", type=Path, help="Extracted v1.1.6 directory for comparison with --source")
     args = parser.parse_args()
+    if args.source_v4:
+        if not args.source:
+            parser.error("--source-v4 requires --source")
+        table_changes(args.source_v4, args.source)
+    shear_placements()
+    pairs, traces = full_sphere()
     if args.source:
         figures(args.source)
         frame_figure(args.source)
@@ -1222,7 +1505,7 @@ if __name__ == "__main__":
     projection()
     n, m = check(rows("coverage.csv"))
     q, nonzero = quadrupole()
-    print(f"PASS: {n} comparisons, {m} declaration links, 314 distinct exports, "
+    print(f"PASS: {n} comparisons, {m} declaration links, 357 distinct exports, "
           f"12 tilt cases, 12 transport cases, {controls()} source-plane cases, "
           f"24 projections, {divergence()} plane-wave checks, {q} quadrupole tests "
           f"({nonzero} nonzero), {spectral()} spectral integrals, {mean_rate()} mean rates, "
@@ -1233,4 +1516,6 @@ if __name__ == "__main__":
           f"{gaussian_products()} Gaussian products, {gaussian_spectra()} spectral checks and "
           f"{lens_maps()} phase and deformation cases, {discussion_projection()} angular and "
           f"boost projections, {discussion_endpoints()} inverse boosts and "
-          f"{discussion_integral()} endpoint integrals.")
+          f"{discussion_integral()} endpoint integrals, {phase_conversion()} streaming comparisons, "
+          f"{constant_curvature()} curvature checks, {pairs} sphere pairings, "
+          f"{traces} trace tests and 32 shear counts.")

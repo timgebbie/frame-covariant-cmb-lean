@@ -2,7 +2,7 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.33 · development.** [Step 4](CONTRACTS.md#independent-claim-reviews-and-comparison) covers the [opening](AUDIT.md#opening-claims-across-editions), [Sec. II](AUDIT.md#conventions-across-editions), [Sec. III](AUDIT.md#radiation-hierarchy-across-editions), [Sec. IV with App. J](AUDIT.md#weakly-nonlinear-transport-across-editions), [Sec. V](AUDIT.md#lensing-and-aberration-across-editions), [Sec. VI](AUDIT.md#frame-covariance-across-editions), [Sec. VII](AUDIT.md#quartic-lensing-across-editions) and [Sec. VIII with the end matter](AUDIT.md#conclusions-across-editions). The [ledger](evidence/programme-ii/coverage.csv) covers V4-001–137 and V5-001–157, plus V5-214–229 and selected supporting passages. The citation discrepancy at V5-064 remains recorded. The independent readings are intact. No Programme II certificate has been assigned.
+**Programme II · Lean v2.0.34 · development.** [Step 4](CONTRACTS.md#independent-claim-reviews-and-comparison) covers the [opening](AUDIT.md#opening-claims-across-editions), [Sec. II](AUDIT.md#conventions-across-editions), [Sec. III](AUDIT.md#radiation-hierarchy-across-editions), [Sec. IV with App. J](AUDIT.md#weakly-nonlinear-transport-across-editions), [Sec. V](AUDIT.md#lensing-and-aberration-across-editions), [Sec. VI](AUDIT.md#frame-covariance-across-editions), [Sec. VII](AUDIT.md#quartic-lensing-across-editions), [Sec. VIII with the end matter](AUDIT.md#conclusions-across-editions) and [Apps. A and B](AUDIT.md#harmonic-conventions-and-trace-counting-across-editions). The [ledger](evidence/programme-ii/coverage.csv) covers V4-001–144 and V5-001–162, plus V5-214–229 and selected supporting passages. The citation discrepancy at V5-064 remains recorded. The independent readings are intact. No Programme II certificate has been assigned.
 
 **Verified v2.0.33 Sec. VIII comparison.** [Run 50842892568](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) at [fcab117b5834cf89e83449e98039ccf8392fb373](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/fcab117b5834cf89e83449e98039ccf8392fb373) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed, including the [comparison checks](scripts/test-coverage.py). The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568/artifacts/17455584187) contains the source ZIP for that commit with SHA-256 `dbaa20939e91ad6604c4b63a0b3219a33fca9a537b586f008220a3375d4a7d02`. The verification update records the comparison of Pitrou v2 and v4 in the audit and the V5-154 ledger entry. The angular coefficients agree.
 
@@ -46,7 +46,7 @@ python3 scripts/test-reading.py
 python3 scripts/test-coverage.py
 python3 scripts/check-editions.py --extract ../paper1-intakes
 python3 scripts/test-reading.py --source ../paper1-intakes/v1.2.5
-python3 scripts/test-coverage.py --source ../paper1-intakes/v1.2.5
+python3 scripts/test-coverage.py --source ../paper1-intakes/v1.2.5 --source-v4 ../paper1-intakes/v1.1.6
 ```
 
 Expected results for the restored source
@@ -75,7 +75,7 @@ Expected results for the restored source
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
-| Comparison through Sec. VIII, end matter and App. J | 291 comparisons, 873 declaration links and 314 distinct exports. The new tests cover 64 angular and boost projections, 84 inverse boosts and 12 line-of-sight integrals. |
+| Comparison through App. B and App. J | 312 comparisons, 971 declaration links and 357 distinct exports. The new tests cover 72 streaming comparisons, nine curvature checks, 1,225 sphere pairings, 49 trace tests and 32 shear counts. |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
 
 For the optional companion check, run `python3 scripts/test-interpretation.py --companion ../companion` with a [v1.0.0 checkout](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/12796a19f7a920608a0538f90bf7fdb7ef72e727) in that directory, preserving file bytes. Expect 122 manifest entries and ten verified files.
@@ -84,7 +84,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · Apps. A and B.** Continue step 4 with [V4-138–144](evidence/programme-ii/v1.1.6-claims.csv) and [V5-158–162](evidence/programme-ii/v1.2.5-claims.csv). Compare the phase and normalisation conventions, Tab. III and the trace count. Track how the older convention rows split or move. Check the signs and low-rank cases independently. Reuse earlier comparisons without duplicating their links. Use the [equations](evidence/programme-ii/equations.csv) and [labels](evidence/programme-ii/labels.csv) as locators. Check definitions, premises, signs, domains, orders and conclusions against the printed types, including splits, mergers and omissions in both directions.
+**Next task · App. C.** Continue step 4 with [V4-145–148](evidence/programme-ii/v1.1.6-claims.csv) and [V5-163–171](evidence/programme-ii/v1.2.5-claims.csv). Compare the convolution variable, angular moments and leading cancellation. Check the new remainder estimates, numerical residuals, feature width and variance test against their hypotheses. Reuse the Sec. VII comparisons without duplicating links. Use the [equations](evidence/programme-ii/equations.csv) and [labels](evidence/programme-ii/labels.csv) as locators. Check definitions, premises, signs, domains, orders and conclusions against the printed types, including splits, mergers and omissions in both directions.
 
 Record each relation to groups and declarations in `evidence/programme-ii/coverage.csv` under [§9.1](VERSION_POLICY.md#91-intake-and-gap-analysis). For each unresolved relation specify the missing argument, affected conclusion and next test. Keep C9 and C10 provisional. At step 5, once the claim inventory and proof contracts are accepted, apply the [README transition](VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) even where proofs remain open. Preserve the released diagram pending separate review and approval.
 

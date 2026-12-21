@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.33 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.34 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.33 comparison](AUDIT.md#conclusions-across-editions) follows the same photons through the Newtonian and CDM descriptions. With matched emission and reception, both give the same sky. The supplement reproduces this agreement for one linear solution. Independent nonlinear evolution in the two threadings remains open. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.34 comparison](AUDIT.md#harmonic-conventions-and-trace-counting-across-editions) traces the opposite signs of the two free-streaming terms to the spatial gradient and divergence of flat scalar harmonics. Changing the harmonic phase leaves the physical sky unchanged. The single subtraction in Eq. (32) requires the first trace to be trace-free. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the opening through Sec. VIII, the end matter and App. J. The [next task](NEXT.md#future-situation) is to compare the conventions and trace counting in Apps. A and B.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the main text, end matter and Apps. A, B and J. The [next task](NEXT.md#future-situation) is to compare the convolution, spectral remainder and variance checks in App. C.
 
 ### Programme II extensions to the primary claims
 

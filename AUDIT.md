@@ -1,4 +1,4 @@
-# Programme II · v2.0.33 development
+# Programme II · v2.0.34 development
 
 ## Programme II source review
 
@@ -1306,6 +1306,54 @@ The [frozen manuscript script](https://github.com/timgebbie/frame-covariant-cmb-
 **What remains open.** The 17 comparisons add 41 links to 38 previously encountered exports. They add no certificate. The growth of angular weights gives no truncation error bound. D44 does not evolve two nonlinear hierarchies independently. The tensor weights alone do not determine an amplitude, and polarised observables require polarisation evolution.
 
 **Reproduction at v2.0.33.** [Run 50842892568](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) at [fcab117b5834cf89e83449e98039ccf8392fb373](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/fcab117b5834cf89e83449e98039ccf8392fb373) restored 578 files. Independent reconstruction matched the source ZIP with SHA-256 `dbaa20939e91ad6604c4b63a0b3219a33fca9a537b586f008220a3375d4a7d02`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. Separate local tests rejected deletion and duplication of each of the 958 rows and changes to any of the 873 evidence roles. For all 175 open or conditional rows the checker rejected unconditional transfer, omission of the missing argument and omission of the next test. It also rejected 306 exchanges of evidence between Sec. VIII comparisons with unchanged totals. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568/artifacts/17455584187) has SHA-256 `e582706a11c94ad304369ffb25c92ea3da6a76e4d4864c1c1abc19f524dfa59b`.
+
+## Harmonic conventions and trace counting across editions
+
+**Apps. A and B.** The [ledger](evidence/programme-ii/coverage.csv) compares V4-138–144 with V5-158–162. Tab. III moves from the main source to a separate input. All 32 rows keep their identifiers and order. Eight change wording. The phase comparison moves from a Sec. II footnote to App. A. The eleven lines of the App. B argument are identical.
+
+| Tab. III | Clarification in v1.2.5 | Physical consequence |
+|---|---|---|
+| C1.2, C1.6 | The metric is positive definite on the rest space and degenerate on spacetime. | It annihilates $u^a$. An orthonormal spatial contraction introduces no minus sign. |
+| C2.1 | Project the derivative and every free tensor index. | For spatial $X$, differentiating $u\cdot X=0$ gives $u\cdot\nabla_Y X=-X\cdot\nabla_Y u$. A time component can appear before projection. |
+| C2.5, C2.6 | The Hessian relations use the scalar reduction. The acceleration inference needs nonzero flat scalar modes or suitable boundary data. | A constant vector on a flat patch has zero gradient. The projected gradient alone cannot determine the acceleration. |
+| C3.5 | The minus sign in $X=-\sum_k X(k)Q$ defines the scalar amplitude. | One mode contributes $+kX(k)Q_a$ to the gradient and $-k^2X(k)Q_{ab}$ to the PSTF Hessian. |
+| C4.4 | Spatial lowering uses $K=0$. | The same weight in C6.1 comes from a contraction on the direction sphere. |
+| C5.9 | The trace of the symmetric tensor must itself be trace-free. | One subtraction suffices in Eq. (32) under this hypothesis. A second trace can survive from rank four onwards. |
+
+**Curvature.** At the origin of a stereographic chart with $h_{ij}=a^2\delta_{ij}/(1+Kr^2/4)^2$ the connection vanishes but its derivative contributes. Contracting in the order of C2.4 gives $R_{ij}=2K\delta_{ij}$ and spatial scalar curvature $6K/a^2$. The [shear-free Gauss reduction](CMBLean/CurvaturePotential.lean) in C2.7 is exact under the stated irrotational field relations. The approximate scalar identification in C2.5 requires further assumptions.
+
+### From spatial derivatives to streaming weights
+
+For a nonzero flat plane wave, raising gives $-k$. In the divergence the second derivative gives $-k^2$, the extra normalisation contributes $(-k)^{-1}$ and the axis contraction gives $(\ell+1)/(2\ell+1)$. The [angular theorem](CMBLean/AngularContractions.lean) establishes the contraction. The [plane-wave tests](scripts/test-coverage.py) check spatial signs through target rank 32. The all-rank spatial theorem and termwise differentiation of an infinite mode sum still require separate arguments.
+
+Changing the stripped basis factor from $(-k)^{-\ell}$ to $(ik)^{-\ell}$ multiplies the basis by $i^\ell$ and the amplitude by $(-i)^\ell$. [Gebbie and Ellis](https://arxiv.org/pdf/astro-ph/9804316#page=12) give the real factor in preprint Eq. (49), cited as published Eq. (48). [Pitrou](https://arxiv.org/pdf/0809.3036v2#page=46) gives the rank phase with a real normalisation in preprint Eq. (7.4). App. A cites published Eq. (8.4).
+
+For $\ell>2$, remove the common wave rate in each time variable and compare only free streaming. Put $A_\ell=\beta_\ell\tau_\ell$ in the real Legendre convention, with $\beta_\ell=\ell!/(2\ell-1)!!$. Write $p=\ell/(2\ell-1)$ and $q=(\ell+1)/(2\ell+3)$.
+
+| Amplitudes | Streaming contribution at rank $\ell$ | Source comparison |
+|---|---|---|
+| $A_\ell$ | $pA_{\ell-1}-qA_{\ell+1}$ | [Hu and Sugiyama, Eq. (6)](https://arxiv.org/pdf/astro-ph/9411008#page=4) at $K=0$ |
+| $B_\ell=(-i)^\ell A_\ell$ | $-i(pB_{\ell-1}+qB_{\ell+1})$ | [Wilson and Silk, Eq. (7)](https://adsabs.harvard.edu/pdf/1981ApJ...243...14W#page=2) and [Wilson, Eq. (8)](https://adsabs.harvard.edu/pdf/1983ApJ...273....2W#page=3) at $K=0$ |
+| $F_\ell=A_\ell/(2\ell+1)$ | $[\ell F_{\ell-1}-(\ell+1)F_{\ell+1}]/(2\ell+1)$ | [Ma and Bertschinger, Eqs. (63)–(64)](https://arxiv.org/pdf/astro-ph/9506072#page=22) and [Seljak and Zaldarriaga, Eq. (3d)](https://arxiv.org/pdf/astro-ph/9603033#page=5) |
+
+The [supplement](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a712d250b949e4ffedaf91273fc418d7f152445/SUPPLEMENTARY-MATERIAL-v1.6.0.tex) also distinguishes Ma and Bertschinger's photon equations from their collisionless neutrino equations. A rank-independent brightness or temperature factor cancels. Agreement of the streaming pairs gives no identification of the collision and gravitational sources.
+
+### The first trace and the shear coefficient
+
+In App. B the traced pair has weight three. Each of the $2(m-2)$ pairs sharing a traced slot has weight one. Disjoint pairs vanish for trace-free $t$. The sentence following Eq. (32) in both editions needs this distinction. There are $2m-3$ surviving pair **positions** with total **weight** $2m-1$. At $m=2$ one position contributes three. Dividing the weight by $\binom m2$ and taking the reciprocal gives the [single-trace subtraction](CMBLean/SingleTrace.lean).
+
+At ranks two and three the trace is a scalar or vector. At rank four take $T=h\odot h$ with unit-weight symmetrisation. Its trace is $5h/3$ and its double trace is five. One subtraction would leave $-3T/7$ with trace $-5h/7$. The [rank-four test](scripts/test-conventions.py) checks this failure directly.
+
+After Eq. (33) the shear kills the direct metric trace and the brightness tensor kills internal traces. There are $n$ allowed positions among $n+1$ in the first term and $n$ among $\binom{n+1}{2}$ in the second. Including the other branch gives
+
+$$
+\frac{n}{2n+1}+
+\frac{n+1}{2n+3}
+\left[\frac{n}{n+1}-\frac{n}{2n+1}\frac{n}{\binom{n+1}{2}}\right]
+=\frac{2n}{2n+3}.
+$$
+
+**Independent checks.** The [tests](scripts/test-coverage.py) construct complete Cartesian PSTF bases through rank six. At rank $n$, components with zero or one $z$ slot supply $2n+1$ free entries. Trace freedom determines the rest. Exact sphere averages for all 1,225 unordered pairs of the 49 basis elements, including the diagonal, give zero across ranks and $\beta_n/(2n+1)$ times the tensor pairing within a rank. The same bases test 49 metric insertions through rank eight. Further checks cover 32 shear counts, nine curvature examples and 72 streaming comparisons. The 21 comparisons add 98 links to 90 declarations. No Lean theorem or certification status changes.
 
 ---
 
