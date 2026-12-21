@@ -1254,6 +1254,8 @@ Both editions associate a singular Jacobian with multiple images. A qualificatio
 
 **Checks.** Of 32 comparisons, ten are inherited, nine remapped, three revised, three editorial or relocated and seven unresolved. The 115 additional links involve 84 distinct exports. The cumulative ledger contains 274 comparisons and 832 links to 314 distinct exports. The [checks](scripts/test-coverage.py) include 18 Gaussian moment cases, 12 integrated balances, 12 expansion checks, 36 phase and deformation cases and two maps with singular derivative. No Programme II certificate is assigned.
 
+**Reproduction at v2.0.32.** [Run 50820364132](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) at [a2c68643b89e776e0ebb905a202c77ed465ca651](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/a2c68643b89e776e0ebb905a202c77ed465ca651) restored 578 files. Independent reconstruction matched the source ZIP with SHA-256 `aaf9148a3c4c1eae7794166c6d34066334d4aecfb2723cfded983cca05854ba3`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. Separate local tests rejected deletion and duplication of each of the 908 rows and changes to any of the 832 evidence roles. For all 161 open or conditional rows the checker rejected unconditional transfer, omission of the missing argument and omission of the next test. It also rejected 502 selected exchanges of evidence between comparisons with unchanged totals. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132/artifacts/17444999998) has SHA-256 `5ca3a0cfe69620528341a16d223eb03fb698d6cd6e6f141de44ba7cb38cb13c9`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
