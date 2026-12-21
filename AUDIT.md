@@ -1451,6 +1451,8 @@ $$
 
 The coefficient of $s$ is Eq. (D5) for tilt direction $w$. At finite $s$ the exact value differs from the linear prediction in 848 of 1,152 rational examples. For $d=0$ the fixed-projector value vanishes while the moving result is $sH Pw/a$, nonzero in 192 cases. The examples include expansion, contraction and zero expansion. These controls supplement the [paired first variations](scripts/test-appendix-d.py). They give no general finite replacement for Eq. (D5).
 
+**Reproduction at v2.0.36.** [Run 50865586357](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) at [2206af38d63706dc0e8878e3d494edeb70d811d0](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/2206af38d63706dc0e8878e3d494edeb70d811d0) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357/artifacts/17466887034) contains the source ZIP for that commit with SHA-256 `3df567ee6911d6a58371be9685bc100f3b7793b3bf1dd31c57db8e844627f50e`. The independently reconstructed archive has the same digest. The evidence archive has SHA-256 `d8bba4db473311e003e1378ee2c98440184dbe1e7cc02f31b97dbce34de67bd4`. Local checks against both verified manuscripts passed. The checker rejected deletion and duplication of each of 1,138 rows, changes to each of 1,043 evidence roles and ten exchanges of evidence between the two parts of V4-151. For each of the 190 open or conditional rows, it rejected unconditional transfer and omission of either the missing argument or the next test.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
