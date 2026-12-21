@@ -1043,6 +1043,8 @@ In App. C, taking the reference multipole as one, the check evaluated the unexpa
 
 The [comparison tests](scripts/test-coverage.py) check both directions and distinguish the Doppler powers, a velocity from its gradient, and source-dependent remapping from common remapping. The reference checks for [angular weights, sampling and cancellation](scripts/test-opening.py) and [the introduction](scripts/test-introduction.py) remain in the build. Provenance is a textual comparison of the two versions. Historical and numerical claims from the cited literature remain external inputs.
 
+**Reproduction at v2.0.26.** [Run 50655934162](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) at [5b73f5e9ed20d2ca935391d9f0bcfdae5860e60b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5b73f5e9ed20d2ca935391d9f0bcfdae5860e60b) restored 578 files. An independent reconstruction matched the source ZIP with SHA-256 `ce652c2edea4aac8a7366bce64cfd8bef2ed937378436c1ef008d25005fc7897`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and 26 test scripts passed. Local checks rejected deletion and duplication of each of the 111 rows, changing any of the 102 evidence roles and assigning any of the 21 open or conditional rows unconditional coverage. They also rejected removal of either the missing argument or its next test from each of these rows. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162/artifacts/17379115476) has SHA-256 `f83e56492879173102816d23776f4f25fc7c7e1323b62ce18ea2c165f0c18c82`.
+
 ---
 
 # Programme I closing audit · v1.8.0 candidate
