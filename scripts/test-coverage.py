@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through Sec. VI and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through Sec. VII and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -7,7 +7,7 @@ from collections import Counter
 from functools import lru_cache
 from itertools import product
 from fractions import Fraction as Q
-from math import hypot, log, log10
+from math import exp, hypot, log, log10, prod
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -260,7 +260,42 @@ SECTION_VI = {
     (122, 138, "Strengthened or revised"): 1,
     (122, 215, "Relocated, removed or editorial"): 1,
 }
-CHECKS = {"Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
+SECTION_VII = {
+    (124, 140, "Inherited"): 5,
+    (124, 140, "Unresolved"): 1,
+    (124, 193, "Relocated, removed or editorial"): 1,
+    (125, 139, "Remapped"): 3,
+    (125, 141, "Inherited"): 3,
+    (125, 141, "Unresolved"): 1,
+    (126, 139, "Inherited"): 3,
+    (126, 142, "Strengthened or revised"): 2,
+    (126, 142, "Unresolved"): 1,
+    (127, 143, "Inherited"): 6,
+    (128, 144, "Inherited"): 14,
+    (128, 144, "Remapped"): 4,
+    (128, 139, "Relocated, removed or editorial"): 1,
+    (129, 145, "Inherited"): 9,
+    (129, 145, "Unresolved"): 1,
+    (129, 146, "Inherited"): 7,
+    (129, 146, "Remapped"): 7,
+    (129, 150, "Remapped"): 10,
+    (129, 150, "Unresolved"): 1,
+    (130, 147, "Inherited"): 3,
+    (131, 148, "Inherited"): 6,
+    (131, 148, "Remapped"): 2,
+    (131, 148, "Strengthened or revised"): 6,
+    (132, 149, "Inherited"): 4,
+    (132, 149, "Unresolved"): 5,
+    (132, 150, "Strengthened or revised"): 1,
+    (133, 140, "Remapped"): 6,
+    (133, 144, "Remapped"): 5,
+    (133, 146, "Remapped"): 1,
+    (133, 148, "Remapped"): 2,
+    (133, 150, "Unresolved"): 1,
+    (133, 0, "Relocated, removed or editorial"): 1,
+}
+CHECKS = {"Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
+          "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
 CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helmholtz", "Mode signs", "Scale",
                "Phase", "Norm", "Tilt law", "Moving screen", "Boost", "Receiver", "Transport", "Scalar choice",
@@ -291,11 +326,11 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-123"}
+    expected = {k for k in links if k[0] <= "V4-133"}
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -330,6 +365,28 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if "V4-124" <= a <= "V4-133":
+            short = name.split(".")[-1]
+            if a == "V4-125":
+                require(b == local(5, 139 if short.startswith("remap_power_") else 141), "Polynomial order")
+            if a == "V4-126":
+                require(b == local(5, 142 if short.endswith("_factor") else 139), "Correlated moments")
+            if a == "V4-128":
+                unique = short in {"sky_spectrum_iff", "sky_lens_spectrum_ae", "sky_lens_variable",
+                                   "sky_synthesis_unique"}
+                require((k == "Remapped") == unique, "Spectral representative")
+            if a == "V4-129":
+                polar = "polar" in short or short in {"sky_circle_shift", "sky_exact_mean_integrable"}
+                limit = "error" in short or "limit" in short or short.endswith("_bound") or short == "sky_mean_abs_le"
+                require((b == "V5-150") == limit and (b == "V5-146" and k == "Remapped") == polar,
+                        "Local expansion, polar form or limit")
+            if a == "V4-131":
+                category = ("Remapped" if "integrated_change" in short else "Inherited"
+                            if short.startswith(("sky_sample_", "sky_variance_")) else "Strengthened or revised")
+                require(k == category, "Sampling vs spectral integrability")
+            if a == "V4-132":
+                require((k == "Unresolved") == (r["group"] == "T10") and
+                        (b == "V5-150") == (short == "remap_local_coefficients"), "Forward ray vs Jacobian")
         if "V4-106" <= a <= "V4-122":
             short = name.split(".")[-1]
             # Keep the low-rank ingredients, transport and asymptotic results distinct.
@@ -367,8 +424,8 @@ def check(records):
             integrated = name.endswith(("integrated_change", "integral_zero", "zero_lag", "integrable"))
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
-    require(refs == expected and len({n for _, n in refs}) == 265, "Incomplete witnesses")
-    for v, end in [(4, 123), (5, 138)]:
+    require(refs == expected and len({n for _, n in refs}) == 314, "Incomplete witnesses")
+    for v, end in [(4, 133), (5, 150)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -893,6 +950,108 @@ def frame_figure(source):
     print(f"PASS: five rank offsets and {total} Fig. 3 ordinates including the positive inset.")
 
 
+def power_anchors():
+    pairs = {r["v4 equation"]: r for r in rows("equations.csv")}
+    claims = [{r["key"]: r for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
+    keys = [(124, 140, "eq:psi"), (125, 141, "eq:remap"), (127, 143, ""),
+            (128, 144, "eq:dCl"), (129, 146, "eq:remainder")]
+    for n, (a, b, label) in enumerate(keys, 87):
+        pair = pairs[str(n)]
+        require(pair["v5 equation"] == str(n-12) and pair["v4 labels"] == pair["v5 labels"] == label
+                and (a, b, "Inherited") in SECTION_VII, f"Sec. VII correspondence {n}")
+        for v, j, number in ((4, a, n), (5, b, n-12)):
+            claim = claims[v-4][local(v, j)]
+            require(str(number) in claim["equations"].split() and
+                    (label in claim["labels"].split() if label else not claim["labels"]),
+                    f"Incorrect spectral display {number}")
+
+
+def gaussian_products():
+    # Independent standard normals X, Y and A=m+rX+sY. Evaluate monomials
+    # by the one-dimensional moment recurrence, before any factorisation.
+    moments = [1, 0]
+    for i in range(2, 5):
+        moments.append((i-1)*moments[i-2])
+    count = 0
+    for m, r, s in product((-1, 0, 2), (0, Q(3, 5), -1), (1, Q(4, 5))):
+        terms = [(m, 0, 0), (r, 1, 0), (s, 0, 1)]
+        def mean(n, p):
+            return sum(prod(c for c, _, _ in items)*moments[n+sum(i for _, i, _ in items)]
+                       * moments[sum(j for _, _, j in items)] for items in product(terms, repeat=p))
+        require(mean(2, 1) == m, "Centring of the cubic moment")
+        require(mean(2, 2)-mean(2, 0)*mean(0, 2) == 2*r*r, "Correlated fourth moment")
+        count += 1
+    return count
+
+
+def gaussian_spectra():
+    # C(k)=exp(-a|k|²), P(L)=exp(-b|L|²), x=|k|². Complete the square
+    # using L=(a/w)k+u. After averaging over u, the gain is
+    # exp(-h*x)*(g0+g1*x+g2*x²)/(4πw), with h=ab/w.
+    count = 0
+    for a, b in product((Q(1, 4), Q(1), Q(3)), (Q(1, 3), Q(1), Q(2), Q(8))):
+        w = a+b
+        h = a*b/w
+        p = a*b/w**2
+        g0, g1, g2 = 2/w**2, -2*p/w+(b-a)**2/(2*w**3), p**2
+        # Integrate over π dx. The loss is x exp(-a*x)/(8π b²).
+        gain = (g0/h+g1/h**2+2*g2/h**3)/(4*w)
+        loss = 1/(8*a*a*b*b)
+        require(gain == loss > 0, "Integrated quartic balance")
+        # At x=0 the gain is positive. At the source scale compare
+        # the two finite contributions directly, away from zero rank.
+        x = 1/a
+        ratio = float(2*b*b*(g0+g1*x+g2*x*x)/(w*x))*exp(float((a-h)*x))
+        require(g0 > 0 and 0 < ratio < 1, "Mode redistribution")
+        count += 1
+    # At b→∞ use t=1/b. Multiply gain by 4π exp(a*x)/t².
+    # Its constant term cancels the scaled loss. Differentiate the four
+    # terms from the completed square and the remaining exponential at t=0.
+    for a, x in product((Q(1, 4), Q(1), Q(3)), (Q(1, 3), Q(1), Q(2), Q(5))):
+        leading = x/2
+        coefficient = 2-2*a*x + (-2*a-4*a)*x/2 + a*a*x*x + a*a*x*leading
+        slope, curvature = -2*a*x, 4*a*a*x*x-2*a*x
+        require(coefficient == 2*(1+Q(17, 16)*slope+Q(3, 16)*curvature), "Fifth moment")
+        count += 1
+    return count
+
+
+def lens_maps():
+    # Compare ranks at fixed shift, and hold phase small while the
+    # derivative of α(x)=a sin(kx) passes through a critical value.
+    count = 0
+    for l in (4, 16, 64, 256):
+        for phase in (Q(1, 100), Q(1), Q(4)):
+            shift = phase/l
+            # A rigid translation has exact unit power. Its quadratic
+            # phase polynomial has a fourth-degree error in the phase.
+            require((1-(l*shift)**2/2)**2+(l*shift)**2 == 1+phase**4/4, "Finite phase")
+            for scale in (Q(1, 100), Q(1), Q(2)):
+                k = scale/shift
+                # At x=π/k the derivative of θ+α is 1−a*k.
+                jacobian = 1-shift*k
+                require((jacobian == 0) == (scale == 1) and (jacobian < 0) == (scale > 1),
+                        "Phase and deformation")
+                count += 1
+    # For a=1/k the derivative 1+cos(kx) has isolated zeros only.
+    # Above this threshold the sign changes and the map folds.
+    # A second test uses two maps with the same singular derivative at
+    # zero. On a fixed grid the fold has pairs of images whereas the
+    # strictly increasing cubic has one. Neither sums the sampled values.
+    grid = [Q(j, 8) for j in range(-8, 9)]
+    for degree, size in ((2, 9), (3, 17)):
+        images = [x**degree for x in grid]
+        require(len(set(images)) == size, "Preimage count")
+        # Equal-weight fields 2±1 have common mean 2 and variance 1.
+        # Their labels may swap at a source position without changing this.
+        for y in set(images):
+            pair = [2+sign*(1 if y > 0 else -1) for sign in (-1, 1)]
+            require(sum((z-2)**2 for z in pair) == 2, "One-point sampling")
+            if images.count(y) == 2:
+                require(sum((2*z-4)**2 for z in pair) != 2, "Image sum changes variance")
+    return count
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -900,6 +1059,7 @@ if __name__ == "__main__":
     if args.source:
         figures(args.source)
         frame_figure(args.source)
+    power_anchors()
     frame_anchors()
     lensing_anchors()
     anchors()
@@ -907,11 +1067,13 @@ if __name__ == "__main__":
     projection()
     n, m = check(rows("coverage.csv"))
     q, nonzero = quadrupole()
-    print(f"PASS: {n} comparisons, {m} declaration links, 265 distinct exports, "
+    print(f"PASS: {n} comparisons, {m} declaration links, 314 distinct exports, "
           f"12 tilt cases, 12 transport cases, {controls()} source-plane cases, "
           f"24 projections, {divergence()} plane-wave checks, {q} quadrupole tests "
           f"({nonzero} nonzero), {spectral()} spectral integrals, {mean_rate()} mean rates, "
           f"{scattering()} scattering projections, {aligned_limits()} aligned pairs and "
           f"{growth()} growth derivatives, {lensing()} endpoint integrals and "
           f"{adjacent_power()} adjacent-mode projections, {frame_modes()} frame projections, "
-          f"{frame_quadrupole()} dipole substitutions and {frame_residuals()} signed residuals.")
+          f"{frame_quadrupole()} dipole substitutions and {frame_residuals()} signed residuals, "
+          f"{gaussian_products()} Gaussian products, {gaussian_spectra()} spectral checks and "
+          f"{lens_maps()} phase and deformation cases.")
