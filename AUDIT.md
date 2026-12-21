@@ -1,4 +1,4 @@
-# Programme II · v2.0.36 development
+# Programme II · v2.0.37 development
 
 ## Programme II source review
 
@@ -1452,6 +1452,55 @@ $$
 The coefficient of $s$ is Eq. (D5) for tilt direction $w$. At finite $s$ the exact value differs from the linear prediction in 848 of 1,152 rational examples. For $d=0$ the fixed-projector value vanishes while the moving result is $sH Pw/a$, nonzero in 192 cases. The examples include expansion, contraction and zero expansion. These controls supplement the [paired first variations](scripts/test-appendix-d.py). They give no general finite replacement for Eq. (D5).
 
 **Reproduction at v2.0.36.** [Run 50865586357](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) at [2206af38d63706dc0e8878e3d494edeb70d811d0](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/2206af38d63706dc0e8878e3d494edeb70d811d0) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357/artifacts/17466887034) contains the source ZIP for that commit with SHA-256 `3df567ee6911d6a58371be9685bc100f3b7793b3bf1dd31c57db8e844627f50e`. The independently reconstructed archive has the same digest. The evidence archive has SHA-256 `d8bba4db473311e003e1378ee2c98440184dbe1e7cc02f31b97dbce34de67bd4`. Local checks against both verified manuscripts passed. The checker rejected deletion and duplication of each of 1,138 rows, changes to each of 1,043 evidence roles and ten exchanges of evidence between the two parts of V4-151. For each of the 190 open or conditional rows, it rejected unconditional transfer and omission of either the missing argument or the next test.
+
+## Tensor shear and intrinsic curvature across editions
+
+**App. E.** The [ledger](evidence/programme-ii/coverage.csv) compares V4-154–156 with V5-178–183. The revised text separates the Weyl projections, transport, choice of normal, scalar obstruction, tensor Gauss relation and intensity restriction. Eq. (E1) is unchanged. Its parent equation moves from Eq. (66) to Eq. (55).
+
+### What carries over to tensor shear
+
+For a given PSTF shear, the screen derivative uses only the direction and the shear at the event. The [operator proof](CMBLean/SkyShear.lean) takes an input of rank $n=m+2$ with no scalar alignment. The [low-rank reductions](CMBLean/ShearLongitudinal.lean) treat the monopole and dipole separately. For target $\ell>3$, put $c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]$. The [brightness rows](CMBLean/ShearHierarchy.lean) give the following left-hand coefficients.
+
+| Input rank | Redshift | Angular derivative | Sum |
+|---|---:|---:|---:|
+| $\ell-2$ | $4$ | $\ell-2$ | $\ell+2$ |
+| $\ell$ | $8\ell/(2\ell+3)$ | $-3\ell/(2\ell+3)$ | $5\ell/(2\ell+3)$ |
+| $\ell+2$ | $4c_2$ | $-(\ell+3)c_2$ | $-(\ell-1)c_2$ |
+
+Moving the angular term alone to the source reverses the third column. The tensor contribution uses the existing transverse displacement coordinates. The frame result compares solutions on the same selected ray with common physical endpoints. Neither result determines the displacement amplitude.
+
+For a vorticity-free congruence the magnetic constraint gives $H_{ab}=(\mathrm{curl}\,\sigma)_{ab}$ in the orientation of [Ellis and van Elst, Eq. (34)](https://arxiv.org/pdf/gr-qc/9812046#page=10). At linear order on flat FLRW sections the symmetric curl annihilates a scalar PSTF Hessian. On the two transverse tensor polarisations it interchanges the polarisations up to phase, scale and sign. The statement that waves carry both Weyl projections allows nodes of either field. The [tensor evolution equations](https://arxiv.org/pdf/astro-ph/9906474#page=8) and the [polarisation hierarchy](https://arxiv.org/pdf/astro-ph/9911481#page=9) are separate physical inputs.
+
+### The scalar obstruction
+
+Commuting flat spatial derivatives gives
+
+$$
+D^aD_{\langle a}D_{b\rangle}S
+=D_bD^2S-\tfrac13D_bD^2S
+=\tfrac23D_bD^2S .
+$$
+
+At nonzero wavevector $k$ the divergence symbol is $-2i\,k_b |k|^2/3$. Transversality forces the scalar amplitude to vanish. The [flat Hessian results](CMBLean/CurvaturePotential.lean) establish the symbol and injectivity. Injectivity alone says nothing about the intersection of its image with the transverse subspace. On an unrestricted flat patch $S=x^2-y^2$ has constant trace-free Hessian $\mathrm{diag}(2,-2,0)$ with zero divergence. This polynomial lies outside the nonzero Fourier-mode argument. The directional contrast in T20 excludes a specified conformal representation by a different argument.
+
+### Shear and curvature on one slice
+
+Combining the [shear propagation equation](https://arxiv.org/pdf/gr-qc/9812046#page=10) with the [Gauss equation](https://arxiv.org/pdf/gr-qc/9812046#page=13) gives a shear coefficient $2\Theta/3-\Theta=-H$ and a stress coefficient $1-1/2=1/2$. T13 takes these field relations as premises. For a supplied linear sector projection and fixed $\Theta=3H$, the term quadratic in shear is retained separately. The linear term is
+
+$$
+{}^{(3)}R^T_{ab}=E^T_{ab}+\tfrac12\pi^T_{ab}-H\sigma^T_{ab}.
+$$
+
+**Qualification for both editions.** A nonzero tensor shear alone does not imply nonzero intrinsic tensor curvature at the same instant. For a check, choose unit lapse and zero shift with $h_{ij}=a^2[(1+2\epsilon\phi)\delta_{ij}+\epsilon q(t)T_{ij}]$, where $T$ is a transverse trace-free harmonic of comoving wavenumber $k\ne0$. In mixed components the first-order coefficients are
+
+$$
+\sigma^i{}_j{}^T=\tfrac12\dot q\,T^i{}_j,\qquad
+{}^{(3)}R^i{}_j{}^T=\frac{|k|^2}{2a^2}q\,T^i{}_j .
+$$
+
+The inverse metric cancels the expansion terms in the trace-free part of $h^{-1}\dot h/2$. A slice with $q=0$ and $\dot q\ne0$ has tensor shear but zero intrinsic tensor curvature. With zero stress, Eq. (E1) then gives $E^T=H\sigma^T$. A turning point with $q\ne0$ and $\dot q=0$ gives the converse. A general tensor metric requires a tensor connection perturbation. The scalar point-mass division into equal halves has no justification here.
+
+**Checks and open arguments.** The [comparison tests](scripts/test-coverage.py) check all ten independent symmetric third derivatives, 52 tensor modes at 26 wavevectors and 1,872 slice cases. Of these, 624 have shear alone and 624 have intrinsic tensor curvature alone. The [angular and Gauss checks](scripts/test-appendix-e.py) retain 140 sphere projections, 124 nonzero divergence tests and 72 projected Gauss cases. The ten comparisons add 26 links to 24 declarations. Four issues remain open for the proof inventory. They concern the magnetic constraint, shear of the perturbed normal, the spatial divergence argument and the inference from instantaneous shear to spatial geometry. The last requires the qualification above. No programme certificate changes.
 
 ---
 

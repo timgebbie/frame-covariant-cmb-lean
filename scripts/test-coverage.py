@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through App. D and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through App. E and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -618,6 +618,27 @@ APPENDIX_D = {key: len(names) for key, names in APPENDIX_D_LINKS.items()}
 APPENDIX_D[149, 172, "Relocated, removed or editorial"] = 1
 APPENDIX_D[152, 176, "Unresolved"] = 1
 
+APPENDIX_E_LINKS = {
+    (154, 179, "Inherited"): {
+        "sky_shear_operator", "sky_frame_variation", "pstf_sky_screen_derivative",
+        "t03_angular_reductions", "shear_tensor_transverse", "shear_longitudinal_reduction",
+        "shear_longitudinal_scalar", "shear_longitudinal_dipole", "shear_transverse_rank_one",
+        "shear_mixed_hierarchy_row", "brightness_shear_source_split", "moving_screen_rate_shift"},
+    (154, 180, "Inherited"): {
+        "shear_double_hierarchy_row", "shear_top_hierarchy_sign", "gauss_shear_free"},
+    (155, 181, "Inherited"): {
+        "flat_wave_hessian", "flat_mode_symbol_ne_zero", "flat_mode_hessian_injective",
+        "flat_profile_kernel", "sky_conformal_exclusion"},
+    (156, 182, "Inherited"): {
+        "gauss_tensor_expansion", "gauss_pstf_reduction", "sky_conformal_exclusion"},
+    (156, 182, "Remapped"): {
+        "gauss_shear_free", "curvature_potential_flat_mode", "conformal_connection_direction"},
+}
+APPENDIX_E = {key: len(names) for key, names in APPENDIX_E_LINKS.items()}
+for pair in ((154, 178), (154, 180), (155, 181), (156, 182)):
+    APPENDIX_E[(*pair, "Unresolved")] = 1
+APPENDIX_E[156, 183, "Relocated, removed or editorial"] = 1
+
 CHECKS = {"Ray derivative", "Finite tilt", "Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
@@ -634,6 +655,9 @@ CHECKS.update({"Monopole", "Thomson", "Density", "Alignment", "Factorisation", "
 
 
 CHECKS.update({"Volume", "Substitution", "Radius", "Subtraction", "Band powers", "Feature width", "Finite cutoff"})
+
+
+CHECKS.update({"Magnetic constraint", "Normal shear", "Spatial divergence", "Tensor Gauss", "Tensor connection"})
 
 
 def require(ok, message):
@@ -653,11 +677,11 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-153"}
+    expected = {k for k in links if k[0] <= "V4-156"}
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C | APPENDIX_D).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C | APPENDIX_D | APPENDIX_E).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -692,6 +716,10 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if "V4-154" <= a <= "V4-156":
+            target = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
+            require(name.split(".")[-1] in APPENDIX_E_LINKS.get(target, set()),
+                    f"Misassigned App. E evidence {name}")
         if "V4-149" <= a <= "V4-153":
             target = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
             require(name.split(".")[-1] in APPENDIX_D_LINKS.get(target, set()),
@@ -768,7 +796,7 @@ def check(records):
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
     require(refs == expected and len({n for _, n in refs}) == 357, "Incomplete witnesses")
-    for v, end in [(4, 153), (5, 177)]:
+    for v, end in [(4, 156), (5, 183)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -1781,6 +1809,145 @@ def finite_tilts():
     return total, nonlinear, omitted
 
 
+def appendix_e_anchors(old=None, new=None):
+    eqs = {r["v4 equation"]: r for r in rows("equations.csv")}
+    labels = {r["Label"]: r for r in rows("labels.csv")}
+    pairs = (("11", "11", "eq:weyl"), ("19", "19", "eq:K"), ("58", "47", "eq:conformalC"),
+             ("66", "55", "eq:gauss-tf"), ("67", "56", "eq:PhiCPhiH"), ("E1", "E1", "eq:gauss-tensor"))
+    displays = []
+    for v, version, ids, source in [(4, "1.1.6", (154, 155, 156), old),
+                                    (5, "1.2.5", tuple(range(178, 184)), new)]:
+        claims = {r["key"]: r for r in rows("v"+version+"-claims.csv")}
+        block = [claims[local(v, i)] for i in ids]
+        require(all(r["section"] == "App. E" for r in block), "App. E claim range")
+        start = int(labels["app:tensor"][f"v{v} label line"])
+        require(start == int(block[0]["lines"].split("-")[0])+1
+                and "app:tensor" in block[0]["labels"].split(), "App. E section anchor")
+        for i, j, label in pairs:
+            num = i if v == 4 else j
+            row = eqs[i]
+            require(row[f"v{v} equation"] == labels[label][f"v{v} ref"] == num
+                    and row[f"v{v} labels"] == label, f"Tensor reference {label}")
+        r = claims[local(v, 156 if v == 4 else 182)]
+        first, last = map(int, r["lines"].split("-"))
+        opening = int(eqs["E1"][f"v{v} opening line"])
+        mark = int(labels["eq:gauss-tensor"][f"v{v} label line"])
+        require(r["equations"] == "E1" and r["labels"] == "eq:gauss-tensor"
+                and first <= opening < mark < last, "Tensor Gauss anchor")
+        if source:
+            lines = (source / r["file"]).read_text(encoding="utf-8").splitlines()
+            require(lines[start-1] == r"\label{app:tensor}", "App. E label")
+            display = lines[opening-1:mark+1]
+            require(display[0] == r"\begin{equation}" and display[-1] == r"\end{equation}"
+                    and display[-2].strip() == r"\label{eq:gauss-tensor}"
+                    and r"+ \ts\frac12\pi^{T}_{ab} - H\,\sigma^{T}_{ab}" in display[2],
+                    "Tensor stress or expansion sign")
+            displays.append(display)
+    if old and new:
+        require(displays[0] == displays[1], "App. E comparison")
+
+
+def tensor_geometry():
+    """Local linear tests on flat slices. Spatial derivatives use a comoving wavevector."""
+    axes = range(3)
+
+    def mat(f):
+        return tuple(tuple(f(i, j) for j in axes) for i in axes)
+
+    def total(*terms):
+        return mat(lambda i, j: sum(c*A[i][j] for c, A in terms))
+
+    def outer(x, y):
+        return mat(lambda i, j: x[i]*y[j])
+
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y, strict=True))
+
+    def cross(x, y):
+        return tuple(x[i]*y[j]-x[j]*y[i] for i, j in ((1, 2), (2, 0), (0, 1)))
+
+    I = mat(lambda i, j: int(i == j))
+    zero = mat(lambda i, j: 0)
+
+    def stf(A):
+        return total((1, A), (-Q(sum(A[i][i] for i in axes), 3), I))
+
+    def div(k, A):
+        return tuple(dot(k, row) for row in A)
+
+    def curl(k, A):
+        # Symmetrise the curl in the two free slots, suppressing the Fourier i.
+        B = tuple(cross(k, row) for row in A)
+        return mat(lambda i, j: Q(B[i][j]+B[j][i], 2))
+
+    def ricci(k, h):
+        # Spatial Christoffel symbol without i. Two Fourier derivatives give -1.
+        def C(r, i, j):
+            return Q(k[i]*h[r][j]+k[j]*h[r][i]-k[r]*h[i][j], 2)
+        return mat(lambda i, j: sum(k[j]*C(r, i, r)-k[r]*C(r, i, j) for r in axes))
+
+    # All symmetric third derivatives in three flat dimensions.
+    triples = 0
+    for t in combinations_with_replacement(axes, 3):
+        def D(i, j, l):
+            return int(tuple(sorted((i, j, l))) == t)
+        grad = tuple(sum(D(j, r, r) for r in axes) for j in axes)
+        lhs = tuple(sum(D(i, i, j)-I[i][j]*Q(grad[i], 3) for i in axes) for j in axes)
+        require(lhs == tuple(Q(2, 3)*x for x in grad), "Flat Hessian divergence")
+        triples += 1
+    # The flat harmonic polynomial x^2-y^2 has a constant nonzero transverse Hessian.
+    B = mat(lambda i, j: (2, -2, 0)[i]*I[i][j])
+    require(stf(B) == B != zero and div((0, 0, 0), B) == (0, 0, 0), "Boundary control")
+
+    waves = slices = shear_only = geometry_only = 0
+    for k in product(range(-1, 2), repeat=3):
+        K = dot(k, k)
+        if not K:
+            continue
+        x = cross(k, (0, 0, 1) if k[0] or k[1] else (1, 0, 0))
+        y = cross(k, x)
+        plus = total((K, outer(x, x)), (-1, outer(y, y)))
+        other = total((1, outer(x, y)), (1, outer(y, x)))
+        scalar = stf(total((-1, outer(k, k))))
+        vector = total((1, outer(k, x)), (1, outer(x, k)))
+        require(curl(k, scalar) == zero and div(k, scalar) == tuple(-Q(2*K, 3)*u for u in k),
+                "Scalar symbol")
+        require(curl(k, vector) != zero and div(k, vector) != (0, 0, 0), "Vector control")
+        require(curl(k, plus) == total((K, other)) and curl(k, other) == total((-1, plus)),
+                "Oriented tensor curl")
+        require(stf(ricci(k, total((2, I)))) == total((-1, scalar)), "Conformal Ricci")
+        for T in (plus, other):
+            require(T == stf(T) != zero and div(k, T) == (0, 0, 0), "Transverse basis")
+            require(curl(k, curl(k, T)) == total((-K, T)), "Double curl without i")
+            R = ricci(k, T)
+            require(R == total((Q(K, 2), T)), "Spatial tensor Ricci")
+            waves += 1
+            for a, H, (q, dq) in product((1, 3), (Q(-1), Q(0), Q(2, 3)), ((0, 2), (1, 0), (-2, 3))):
+                # h=a^2[I+eps(2 phi I+q T)] with phi=1 and time derivative -2.
+                # Vary both factors of h^{-1} dot(h)/2 in proper time.
+                B = total((2, I), (q, T))
+                dB = total((-4, I), (dq, T))
+                dh = total((2*H*a*a, B), (a*a, dB))
+                S = stf(total((Q(1, 2*a*a), dh), (-H, B)))
+                require(S == total((Q(dq, 2), T)), "Shear of normal")
+                intrinsic = total((Q(q, a*a), R))
+                # For mixed components and a geodesic normal, use the independent
+                # spacetime Ricci and normal Riemann projections to recover E.
+                for stress in (0, 1):
+                    piT = total((stress, T))
+                    dS = total((1, piT), (-1, intrinsic), (-3*H, S))
+                    normal = total((-1, dS), (-2*H, S))
+                    electric = total((1, normal), (Q(1, 2), piT))
+                    require(total((1, electric), (Q(1, 2), piT), (-H, S)) == intrinsic,
+                            "Tensor Gauss sign")
+                    shear_only += intrinsic == zero and S != zero
+                    geometry_only += intrinsic != zero and S == zero
+                    slices += 1
+    require((triples, waves, slices, shear_only, geometry_only) == (10, 52, 1872, 624, 624),
+            "Tensor test domains")
+    return triples, waves, slices
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -1792,6 +1959,8 @@ if __name__ == "__main__":
         table_changes(args.source_v4, args.source)
     appendix_c_anchors()
     appendix_d_anchors(args.source_v4, args.source)
+    appendix_e_anchors(args.source_v4, args.source)
+    triples, waves, slices = tensor_geometry()
     tilts, nonlinear, missed = finite_tilts()
     delta = band_checks()
     shear_placements()
@@ -1822,4 +1991,5 @@ if __name__ == "__main__":
           f"{constant_curvature()} curvature checks, {pairs} sphere pairings, "
           f"{traces} trace tests and 32 shear counts, 25 band comparisons "
           f"(maximum change {delta:.3g}), two widths and two variance cutoffs, "
-          f"{tilts} finite tilts ({nonlinear} nonlinear corrections, {missed} fixed-projector omissions).")
+          f"{tilts} finite tilts ({nonlinear} nonlinear corrections, {missed} fixed-projector omissions), "
+          f"{triples} third derivatives, {waves} tensor modes and {slices} tensor slice tests.")
