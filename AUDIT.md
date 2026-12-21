@@ -1,4 +1,4 @@
-# Programme II · v2.0.35 development
+# Programme II · v2.0.36 development
 
 ## Programme II source review
 
@@ -1403,6 +1403,53 @@ Average this expression with weight $t^3W(t)$. The signed disc residual relative
 These are tests of prescribed spectra. The finite computations supply no new Programme II certificate.
 
 **Reproduction at v2.0.35.** [Run 50859053881](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) at [8386946de23fab7efa305eea67d534cbbe527eca](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/8386946de23fab7efa305eea67d534cbbe527eca) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. The restored source ZIP has SHA-256 `46a9a00d8489895e6d8cb6d25241682c96e76ecb03af4770839df5b55077863d`. The [comparison checker](scripts/test-coverage.py) also passed locally against both verified manuscripts. Local tests rejected deletion and duplication of each of the 1,108 rows, changes to all 1,015 evidence roles and 179 exchanges of witnesses across App. C comparisons. For each of the 189 open or conditional rows, the checker rejected unconditional transfer and omission of either the missing argument or the next test. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881/artifacts/17463108047) has SHA-256 `7b8f8225fd5e6ac04dcb911cd92e48831ed726e6d5bce3e9bce2d6ad00d6fe68`.
+
+## The moving projector across editions
+
+**App. D.** The [ledger](evidence/programme-ii/coverage.csv) matches V4-149–153 to V5-172–177. All five displays and the six lines deriving the second contribution to Eq. (D3) agree verbatim. The revised reading gives that contribution its own entry, V5-175. The reference after Eq. (D2) now points to the relabelling subsection. The revised introduction drops the claim that the two derivations share no step.
+
+**One photon.** Let $p=E(u+e)$, with $E>0$, $u^2=-1$, $u\cdot e=0$ and $e^2=1$. For a spatial tilt $v$ with $v^2<1$, the [finite boost](CMBLean/PhotonBoost.lean) gives $\tilde E/E=\gamma(1-v\cdot e)$. At rest the derivative of $\gamma$ vanishes. To first order, writing $c=v\cdot e$,
+
+$$
+\delta E=-Ec,\qquad \delta e=-v+c(u+e),\qquad
+u\cdot\delta e=-c,\qquad e\cdot\delta e=0.
+$$
+
+Even a longitudinal tilt changes the time component. The original rest projection gives $h\,\delta e=-Pv$ with $P=h-e\otimes e^\flat$.
+
+**Which derivative changes the rate?** Write a prime for $\nabla_p$ along an affine null geodesic and $\delta$ for the difference of first variations at a common FLRW member. Put $R=e'$. Differentiating $hR=-EK_\perp$ and comparing on the original screen gives
+
+$$
+-E P\delta K_\perp
+= P\delta R + (u\cdot R)Pv
+= -P\nabla_p v - EH Pv .
+$$
+
+The base rate vanishes, so its product with the energy variation drops out. The derivative of $c\,p/E$ is parallel to $p$. Hence $P\delta R=-P\nabla_p v$. This uses the same photon in both descriptions. If the photon varies with the family parameter, the common variation cancels when the two background gradients agree. In the projector term $P u=0$ kills the variation of the contracted slot. Varying the full screen gives the same result since $e\cdot R=0$ and $Pe=0$.
+
+For Eq. (D4), metric compatibility, $p'=0$ and $u\cdot u'=0$ imply
+
+$$
+u\cdot R=-e\cdot u'=\frac{E'}{E}
+=-E\left(\frac{\Theta}{3}+A\cdot e+\sigma_{ab}e^ae^b\right).
+$$
+
+Only $-EH$ multiplies the first-order tilt. Dividing by $-E$ gives the **positive** $H Pv$ in Eq. (D5). Differentiating at fixed projector retains only $P\nabla_p v/E$. The [kinematic derivation](CMBLean/MovingScreen.lean) recovers the same sign from the acceleration shift in Eq. (8). The trace part of the velocity gradient is longitudinal.
+
+**Scope of the proofs.** T00 proves the [energy derivative](CMBLean/PhotonEnergyRate.lean) and the [rest components of the direction law](CMBLean/PhotonDirectionRate.lean). Rest projection removes the temporal component. T08 proves the FLRW pairing and the rate difference for differentiable families satisfying Eq. (D3) near the base point. The exact intermediate equality $u\cdot R=E'/E$ for a general threading remains to be assembled in Lean. This gap in V5-176 leaves the FLRW first variation intact. The eight comparison entries link 28 pieces of evidence to 21 distinct declarations. No certificate changes.
+
+### A finite tilt check
+
+The [independent test](scripts/test-coverage.py) uses a parallel frame at one event with $u'=EH e$. Write $U=\gamma(u+s w)$ with $w$ spatial and unit at the event, $d=h\nabla_p w/E$, $a=1-s(w\cdot e)>0$ and constant parameter $s$. Differentiated orthogonality gives $w'/E=d+H(w\cdot e)u$. The test normalises $U$ before differentiating, including the derivative of $\gamma$ when $w\cdot d$ is nonzero.
+
+For $F=-U\cdot p$ and $\tilde e=p/F-U$, project the tilted rate back onto the original screen. Substitution of $F=\gamma E a$ cancels the two derivatives of $\gamma$ and gives the local identity
+
+$$
+P\tilde K_\perp
+=\frac{s}{a}P(d+Hw)+\frac{s^2}{a^2}(d\cdot e)Pw .
+$$
+
+The coefficient of $s$ is Eq. (D5) for tilt direction $w$. At finite $s$ the exact value differs from the linear prediction in 848 of 1,152 rational examples. For $d=0$ the fixed-projector value vanishes while the moving result is $sH Pw/a$, nonzero in 192 cases. The examples include expansion, contraction and zero expansion. These controls supplement the [paired first variations](scripts/test-appendix-d.py). They give no general finite replacement for Eq. (D5).
 
 ---
 

@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.35 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.36 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.35 comparison of App. C](AUDIT.md#quartic-remainder-across-editions) recovers the three coefficients of the squeezed remainder. At fixed lens bandwidth the relative error rises from 0.92% to 29.1% when the Gaussian feature narrows by a factor of ten. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.36 comparison of App. D](AUDIT.md#the-moving-projector-across-editions) traces the positive $H v_\perp^a$ in Eq. (D5) to the change of rest projector along the same ray. The FLRW pairing used in this first variation is proved. The general temporal contraction in Eq. (D4) remains open in Lean. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the main text, end matter and Apps. A, B and J. The [next task](NEXT.md#future-situation) is to compare the convolution, spectral remainder and variance checks in App. C.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the main text, end matter and Apps. A–D and J. The [next task](NEXT.md#future-situation) is to compare the tensor shear, divergence and curvature arguments in App. E.
 
 ### Programme II extensions to the primary claims
 

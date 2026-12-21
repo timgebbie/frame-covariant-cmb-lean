@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through App. C and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through App. D and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -598,7 +598,27 @@ APPENDIX_C_LINKS = {
         "sky_plane_squeezed_limit"},
 }
 
-CHECKS = {"Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
+APPENDIX_D_LINKS = {
+    (149, 172, "Inherited"): {"boosted_photon_energy", "photon_boost_first_variation",
+                              "boosted_observer_unit", "photon_boost_split", "photon_boost_energy_ray"},
+    (150, 173, "Inherited"): {"photon_boost_first_variation", "photon_boost_split",
+                              "photon_label_variation", "photon_screen_kernel"},
+    (151, 174, "Inherited"): {"photon_direction_rate", "projected_threading_gradient",
+                              "photon_deflection_radial", "moving_projector_derivative",
+                              "screened_rate_first_variation"},
+    (151, 175, "Remapped"): {"photon_screen_kernel", "projected_tilt_derivative"},
+    (152, 176, "Inherited"): {"photon_direction_split", "ray_metric_pairing_derivative",
+                              "photon_threading_contraction", "photon_energy_rate",
+                              "flrw_direction_pairing", "screened_rate_first_variation"},
+    (153, 177, "Inherited"): {"moving_screen_rate_shift", "kinematic_screen_rate_shift",
+                              "photon_screen_rest_components", "screened_rate_first_variation",
+                              "flrw_direction_pairing", "projected_tilt_derivative"},
+}
+APPENDIX_D = {key: len(names) for key, names in APPENDIX_D_LINKS.items()}
+APPENDIX_D[149, 172, "Relocated, removed or editorial"] = 1
+APPENDIX_D[152, 176, "Unresolved"] = 1
+
+CHECKS = {"Ray derivative", "Finite tilt", "Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
 CHECKS.update(["Metric", "Photon", "Projection", "Kinematics", "Ordering", "Helmholtz", "Mode signs", "Scale",
@@ -633,11 +653,11 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-148"}
+    expected = {k for k in links if k[0] <= "V4-153"}
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C | APPENDIX_D).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -672,6 +692,10 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if "V4-149" <= a <= "V4-153":
+            target = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
+            require(name.split(".")[-1] in APPENDIX_D_LINKS.get(target, set()),
+                    f"Misassigned App. D evidence {name}")
         if "V4-145" <= a <= "V4-148":
             target = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
             require(name.split(".")[-1] in APPENDIX_C_LINKS.get(target, set()),
@@ -744,7 +768,7 @@ def check(records):
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
     require(refs == expected and len({n for _, n in refs}) == 357, "Incomplete witnesses")
-    for v, end in [(4, 148), (5, 171)]:
+    for v, end in [(4, 153), (5, 177)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -1669,6 +1693,94 @@ def band_checks():
     return delta
 
 
+def appendix_d_anchors(old=None, new=None):
+    equations = {r["v4 equation"]: r for r in rows("equations.csv")}
+    labels = {r["Label"]: r for r in rows("labels.csv")}
+    displays = {}
+    for v, version, ids, source in [(4, "1.1.6", (149, 150, 151, 152, 153), old),
+                                    (5, "1.2.5", (172, 173, 174, 176, 177), new)]:
+        claims = {r["key"]: r for r in rows("v"+version+"-claims.csv")}
+        lines = (source / "FrameCovariantCMBR-v1.tex").read_text(encoding="utf-8").splitlines() if source else []
+        for i, (key, suffix) in enumerate(zip(ids, ("doppler", "aber", "tworates", "redshiftcoef", "dK-again")), 1):
+            label, number = "eq:"+suffix, f"D{i}"
+            row, claim = equations[number], claims[local(v, key)]
+            first, last = map(int, claim["lines"].split("-"))
+            start, mark = int(row[f"v{v} opening line"]), int(labels[label][f"v{v} label line"])
+            require(row[f"v{v} equation"] == labels[label][f"v{v} ref"] == claim["equations"] == number
+                    and row[f"v{v} labels"] == label and label in claim["labels"].split()
+                    and first <= start <= mark <= last, f"App. D anchor {v} {number}")
+            if source:
+                env = "align" if i == 4 else "equation"
+                display = lines[start-1:mark+1]
+                require(display[0] == r"\begin{" + env + "}" and display[-1] == r"\end{" + env + "}"
+                        and display[-2].strip() == r"\label{" + label + "}", f"App. D display {number}")
+                displays[v, i] = display
+        if source:
+            first, last = map(int, claims[local(v, 151 if v == 4 else 175)]["lines"].split("-"))
+            block = lines[first-1:last]
+            start = next(j for j, line in enumerate(block) if line.startswith("The second is "))
+            displays[v, 0] = block[start:start+6]
+            require(len(displays[v, 0]) == 6 and r"\D_c" in displays[v, 0][-1], "Ray derivative")
+    if old and new:
+        require(all(displays[4, i] == displays[5, i] for i in range(6)), "App. D source correspondence")
+
+
+def finite_tilts():
+    """Check the linear coefficient against finite tilted observers in a parallel frame."""
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y, strict=True))
+
+    def g(x, y):
+        return dot(x[1:], y[1:]) - x[0]*y[0]
+
+    def scale(k, x):
+        return tuple(k*a for a in x)
+
+    def add(*xs):
+        return tuple(map(sum, zip(*xs, strict=True)))
+
+    directions = ((1, 0, 0), (0, 1, 0), (Q(3, 5), 0, Q(-4, 5)), (Q(2, 3), Q(2, 3), Q(-1, 3)))
+    derivatives = ((0, 0, 0), (1, 2, -3), (-1, 0, 1))
+    boosts = [(sign*Q(a, b), Q(b, c)) for a, b, c in ((3, 5, 4), (5, 13, 12)) for sign in (-1, 1)]
+    total = nonlinear = omitted = 0
+    for E, H, n, w, d, (s, gamma) in product((Q(1), Q(7, 3)), (Q(-2), Q(0), Q(2, 3)),
+                                            directions, directions, derivatives, boosts):
+        def P(x):
+            return add(x, scale(-dot(n, x), n))
+
+        # w is unit at this event only. Its ray-time spatial derivative d is free.
+        # Orthogonality to the expanding u determines its temporal derivative.
+        c = dot(w, n)
+        p = scale(E, (1, *n))
+        B = (1, *scale(s, w))
+        dB = scale(E, (s*H*c, *add(scale(H, n), scale(s, d))))
+        U = scale(gamma, B)
+        dU = add(scale(gamma, dB), scale(gamma**3*g(B, dB), B))
+        F, dF = -g(U, p), -g(dU, p)
+        require(g(U, U) == -1 and g(U, dU) == 0 and F == E*gamma*(1-s*c) > 0, "Tilt normalisation")
+        e = add(scale(1/F, p), scale(-1, U))
+        R = add(scale(-dF/F**2, p), scale(-1, dU))
+        require(g(U, e) == 0 and g(e, e) == 1 and g(e, R) == 0, "Tilt direction")
+        require(g(U, R) == -g(e, dU) == dF/F, "Temporal contraction")
+        K = scale(-1/F, add(R, scale(g(U, R), U)))
+        require(g(U, K) == g(e, K) == 0, "Tilted screen")
+        fixed = scale(-1/F, P(R[1:]))
+        # The difference of the two projections is the time pairing times P(U).
+        require(add(P(K[1:]), scale(-1, fixed)) == scale(-dF/F**2, P(U[1:])), "Projector term")
+        linear = add(P(d), scale(H, P(w)))
+        a = 1-s*c
+        remainder = add(scale(c/a, linear), scale(dot(d, n)/a**2, P(w)))
+        exact = P(K[1:])
+        require(exact == add(scale(s, linear), scale(s*s, remainder)), "Finite rate expansion")
+        nonlinear += exact != scale(s, linear)
+        if not any(d):
+            require(fixed == (0, 0, 0) and exact == scale(s*H/a, P(w)), "Fixed projector control")
+            omitted += any(exact)
+        total += 1
+    require((total, nonlinear, omitted) == (1152, 848, 192), "Finite controls")
+    return total, nonlinear, omitted
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -1679,6 +1791,8 @@ if __name__ == "__main__":
             parser.error("--source-v4 requires --source")
         table_changes(args.source_v4, args.source)
     appendix_c_anchors()
+    appendix_d_anchors(args.source_v4, args.source)
+    tilts, nonlinear, missed = finite_tilts()
     delta = band_checks()
     shear_placements()
     pairs, traces = full_sphere()
@@ -1707,4 +1821,5 @@ if __name__ == "__main__":
           f"{discussion_integral()} endpoint integrals, {phase_conversion()} streaming comparisons, "
           f"{constant_curvature()} curvature checks, {pairs} sphere pairings, "
           f"{traces} trace tests and 32 shear counts, 25 band comparisons "
-          f"(maximum change {delta:.3g}), two widths and two variance cutoffs.")
+          f"(maximum change {delta:.3g}), two widths and two variance cutoffs, "
+          f"{tilts} finite tilts ({nonlinear} nonlinear corrections, {missed} fixed-projector omissions).")
