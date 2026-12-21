@@ -1,4 +1,4 @@
-# Programme II · v2.0.34 development
+# Programme II · v2.0.35 development
 
 ## Programme II source review
 
@@ -1356,6 +1356,51 @@ $$
 **Independent checks.** The [tests](scripts/test-coverage.py) construct complete Cartesian PSTF bases through rank six. At rank $n$, components with zero or one $z$ slot supply $2n+1$ free entries. Trace freedom determines the rest. Exact sphere averages for all 1,225 unordered pairs of the 49 basis elements, including the diagonal, give zero across ranks and $\beta_n/(2n+1)$ times the tensor pairing within a rank. The same bases test 49 metric insertions through rank eight. Further checks cover 32 shear counts, nine curvature examples and 72 streaming comparisons. The 21 comparisons add 98 links to 90 declarations. No Lean theorem or certification status changes.
 
 **Reproduction at v2.0.34.** [Run 50852365609](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) at [0a5e9c9fa29609532a89d745f8cc6357598e726b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/0a5e9c9fa29609532a89d745f8cc6357598e726b) restored 578 files. Independent reconstruction matched the source ZIP with SHA-256 `50e6e02728403cc0fc155bf97a4a736e64d2d2393a3eaafe63c67f55b5f95e3b`. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. Separate local tests rejected deletion and duplication of each of the 1,059 rows and changes to any of the 971 evidence roles. For all 185 open or conditional rows the checker rejected unconditional transfer, omission of the missing argument and omission of the next test. It also rejected 485 exchanges of evidence between comparisons in Apps. A and B with unchanged totals. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609/artifacts/17460288336) has SHA-256 `d5eae6a9a4ca3335334be1fa6bb139a590d16a62dff10dee44fd46ad9e3d269a`.
+
+## Quartic remainder across editions
+
+[App. C](evidence/programme-ii/coverage.csv) pairs V4-145–148 with V5-163–168. The three finite-band tests V5-169–171 are new. Of eleven comparisons, six are inherited within scope, one records an omission, one concerns a separate geometric estimate and three concern numerical evidence. The 44 links to C6/T18 bring the total to 1,015 for 323 comparisons. They refer to the same 357 distinct exports. The [Sec. VII analysis](#quartic-lensing-across-editions) supplies the field hypotheses and the distinction between the retained expansion and the full plane integral.
+
+**Eqs. (C1) and (C2).** The revised appendix omits the opening three-dimensional mode-volume convention. The planar measure is unchanged. Translation and reflection give $\boldsymbol L=\boldsymbol\ell-\boldsymbol\ell'$ with unit absolute Jacobian. The [explicit correction](CMBLean/SkySpectrum.lean) retains the loss and evaluates the source at $\boldsymbol\ell-\boldsymbol L$. Identification of another representing density is only almost everywhere. The mixed term in the square is $-2\ell L^3\mu$. At either zero vector the Cartesian formula still applies.
+
+**Eq. (C3).** For $\ell>0$, $0\le L\le\ell/2$ and $|\mu|\le1$, put $a=\ell-L\mu$ and $\rho=|\boldsymbol\ell-\boldsymbol L|$. The [direct argument](#fourier-substitution-and-angular-average) uses $\rho+a\ge\ell$ to bound the error in the radius by $L^3/\ell^2$ uniformly in angle. The [printed derivatives and error bound](CMBLean/SkyLocal.lean) apply to the composition with the spectrum under a common third-derivative bound. They yield an error at most $ML^3/2$ on the specified local interval. The separate norm estimate remains open as a Lean statement. Primes in the revision refer to $\ell$.
+
+**Eq. (C4).** V4-148 splits into the [circle moments](CMBLean/CircleMoments.lean), [leading subtraction](CMBLean/SkyRetained.lean) and coefficient calculation. The product of the mixed kernel term and the linear spectral shift contributes $2\langle\mu^2\rangle=1$ to the slope. Curvature of the radius adds $(\langle\mu^2\rangle-\langle\mu^4\rangle)/2=1/16$. The level and second derivative have weights $1$ and $3/16$. With measure $L\,dL/(2\pi)$, the quadratic term cancels $\ell^2 R C_\ell$ exactly. The bracket factors out of the fifth moment through the retained order. For the [full limit](CMBLean/SkyPlaneLimit.lean) the local smoothness and weighted tail conditions remain essential.
+
+### Finite lens band and Gaussian cutoffs
+
+Set $\ell_0=1$, $t=L/r$, $W(t)=(t-1/2)^2(1-t)^2$ on $[1/2,1]$ and $D=1+L^2-2L\mu$. For a local power law the residual is the $t^5 W(t)$ weighted mean of
+
+$$
+\frac{\langle(\mu-L)^2 D^{-n/2}\rangle-1/2}{L^2}.
+$$
+
+The [independent calculation](scripts/test-coverage.py) pairs opposite angles before subtraction. For $0<L<1$, writing $2L(\mu-L)=1-L^2-D$ and using $\langle D^{-1}\rangle=(1-L^2)^{-1}$ and $\langle D^{-2}\rangle=(1+L^2)/(1-L^2)^3$ gives exact controls $1,0,1/[2(1-L^2)]$ for $n=0,2,4$. Thus the zero at $n=2$ holds throughout this band. The other root $8/3$ of the leading bracket has no such implication. Only radii in $[0.6,1.4]$ are sampled. A singular power law at zero would require a bounded continuous extension before applying the global source bound.
+
+| $r$ | $n=0$ | $n=1$ | $n=2$ | $n=3$ | $n=4$ |
+|---|---:|---:|---:|---:|---:|
+| 0.025 | 1 | 0.312510 | 0 | 0.062510 | 0.500205 |
+| 0.4 | 1 | 0.315035 | 0 | 0.065110 | 0.558941 |
+
+For the five radii $0.025,0.05,0.1,0.2,0.4$, the maximum change over 25 cases between $80\times512$ and $160\times1024$ was $1.11\times10^{-16}$ locally. The [frozen calculation](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/scripts/independent-results_v1.2.5.json) records $2.62\times10^{-14}$. Both meet the reported threshold. Neither is an absolute quadrature error bound.
+
+For the Gaussian centred on unity the derivative prediction is $1-3/(16s^2)$. At $r=0.1$, dividing the absolute discrepancy by the magnitude of this prediction gives **0.91966%** for $s=0.6$ and **29.08380%** for $s=0.06$. The same lens band therefore spans very different fractions of the feature width. At a zero of the prediction an absolute comparison is required.
+
+For the integrable Gaussian $\exp(-\ell^2/2)$ at $r=0.4$, normalise gain and loss by their common all-plane value. To avoid subtracting nearly equal disc integrals, compute their exterior tails. Write $y=\ell_{\max}^2/2$, $z=L^2/2$, $p_k=y^k/k!$ and $S_k=\sum_{i=0}^k p_i$. The loss tail is $e^{-y}(1+y)$. Expanding $\exp(\ell L\mu)$ in the gain, taking angular moments and integrating the Gaussian monomials gives the gain tail at each lens radius,
+
+$$
+e^{-y-z}\sum_{k\ge0}\frac{z^k}{k!}
+\left[S_k+(2k+1)p_{k+1}-2k p_k\right].
+$$
+
+Average this expression with weight $t^3W(t)$. The signed disc residual relative to disc gain is the loss tail minus the gain tail, divided by one minus the gain tail. Expanding $e^{-z}$ as well permits exact rational band integrals. Since $e^{-y}S_k\le1$ and $z\le0.08$, the absolute contribution at total degree $j$ is bounded by $(2j+2)0.16^j/j!$ by the binomial sum. Degrees 24 and 32 agree to the digits shown.
+
+| Cutoff in units of $\ell_0$ | Tail calculation | Printed residual |
+|---|---:|---:|
+| 4 | $-1.4207331\times10^{-3}$ | $-1.42\times10^{-3}$ |
+| 8 | $-1.3765489\times10^{-12}$ | $-1.38\times10^{-12}$ |
+
+These are tests of prescribed spectra. The finite computations supply no new Programme II certificate.
 
 ---
 

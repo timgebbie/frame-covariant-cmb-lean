@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through App. B and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through App. C and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -8,6 +8,7 @@ from functools import lru_cache
 from itertools import combinations, combinations_with_replacement, product
 from fractions import Fraction as Q
 from math import comb, exp, factorial, hypot, log, log10, prod
+from math import atanh, cos, expm1, fsum, log1p, pi, sinh, sqrt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -531,6 +532,72 @@ CONVENTION_LINKS = {
         "shear_tensor_double_contraction",
     },
 }
+APPENDIX_C = {
+    (145, 0, "Relocated, removed or editorial"): 1,
+    (145, 163, "Inherited"): 9,
+    (146, 164, "Inherited"): 5,
+    (147, 165, "Inherited"): 6,
+    (147, 165, "Unresolved"): 1,
+    (148, 166, "Inherited"): 11,
+    (148, 167, "Inherited"): 4,
+    (148, 168, "Inherited"): 9,
+    (148, 169, "New"): 1,
+    (148, 170, "New"): 1,
+    (148, 171, "New"): 1,
+}
+APPENDIX_C_LINKS = {
+    (145, 163, "Inherited"): {
+        "sky_lens_variable",
+        "sky_lens_spectrum_ae",
+        "sky_component_sum",
+        "sky_correction_integrable",
+        "sky_spectrum_iff",
+        "sky_lens_polar",
+        "sky_correction_polar",
+        "sky_polar_integrable",
+        "sky_representative_polar_ae"},
+    (146, 164, "Inherited"): {
+        "kernel_eval_square",
+        "sky_lens_polar",
+        "sky_polar_angle",
+        "sky_circle_shift",
+        "sky_kernel_bound"},
+    (147, 165, "Inherited"): {
+        "sky_along_derivatives",
+        "sky_along_error",
+        "sky_local_mean_error",
+        "sky_kernel_bound",
+        "sky_plane_error_bound",
+        "sky_plane_squeezed_limit"},
+    (148, 166, "Inherited"): {
+        "circle_quadratic",
+        "circle_cubic",
+        "circle_quartic",
+        "circle_retained",
+        "circle_mean_const",
+        "circle_moment_step",
+        "circle_moment_odd",
+        "circle_moment_two",
+        "circle_moment_four",
+        "sky_full_taylor_mean",
+        "sky_polar_angle"},
+    (148, 167, "Inherited"): {
+        "sky_quadratic_integral",
+        "sky_retained_cancellation",
+        "sky_correction_polar",
+        "sky_radial_variance"},
+    (148, 168, "Inherited"): {
+        "quartic_coefficient",
+        "quartic_moment_substitution",
+        "sky_radial_error_identity",
+        "sky_local_mean_error",
+        "sky_tail_mean_error",
+        "sky_radial_error_bound",
+        "sky_exact_mean_integrable",
+        "sky_squeezed_limit",
+        "sky_plane_squeezed_limit"},
+}
+
 CHECKS = {"Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
@@ -544,6 +611,9 @@ CHECKS.update({"Scope", "Mean", "Streaming", "Collision", "Top shear", "Spectral
                "Curl"})
 CHECKS.update({"Monopole", "Thomson", "Density", "Alignment", "Factorisation", "Flux", "Growth",
                "Weak coupling"})
+
+
+CHECKS.update({"Volume", "Substitution", "Radius", "Subtraction", "Band powers", "Feature width", "Finite cutoff"})
 
 
 def require(ok, message):
@@ -563,11 +633,11 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-144"}
+    expected = {k for k in links if k[0] <= "V4-148"}
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -602,6 +672,10 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if "V4-145" <= a <= "V4-148":
+            target = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
+            require(name.split(".")[-1] in APPENDIX_C_LINKS.get(target, set()),
+                    f"Misassigned App. C evidence {name}")
         if "V4-138" <= a <= "V4-144":
             target = (int(a[-3:]), int(b[-3:]), k)
             require(name.split(".")[-1] in CONVENTION_LINKS.get(target, set()),
@@ -670,7 +744,7 @@ def check(records):
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
     require(refs == expected and len({n for _, n in refs}) == 357, "Incomplete witnesses")
-    for v, end in [(4, 144), (5, 162)]:
+    for v, end in [(4, 148), (5, 171)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -1483,6 +1557,118 @@ def shear_placements():
         require(branch + Q(n, 2*n+1) == Q(2*n, 2*n+3), "Middle shear coefficient")
 
 
+def appendix_c_anchors():
+    equations = {r["v4 equation"]: r for r in rows("equations.csv")}
+    labels = {r["Label"]: r for r in rows("labels.csv")}
+    for v, version, start in [(4, "1.1.6", 145), (5, "1.2.5", 163)]:
+        claims = {r["key"]: r for r in rows("v"+version+"-claims.csv")}
+        for i, label in enumerate(("eq:dCl-L", "eq:kern", "eq:argexp", "eq:angavg")):
+            number = f"C{i+1}"
+            row = equations[number]
+            claim = claims[local(v, start+i)]
+            first, last = map(int, claim["lines"].split("-"))
+            require(row[f"v{v} equation"] == labels[label][f"v{v} ref"] == claim["equations"] == number
+                    and row[f"v{v} labels"] == label and label in claim["labels"].split()
+                    and first <= int(row[f"v{v} opening line"]) <= int(labels[label][f"v{v} label line"]) <= last,
+                    f"App. C anchor {v} {number}")
+
+
+def band_nodes(n):
+    # Gauss-Legendre on t in [1/2,1]. The common Jacobian drops out.
+    for i in range(n // 2):
+        x = cos(pi * (i + .75)/(n + .5))
+        for _ in range(12):
+            p, q = 1., x
+            for j in range(2, n+1):
+                p, q = q, ((2*j-1)*x*q-(j-1)*p)/j
+            deriv = n*(p-x*q)/(1-x*x)
+            step = q/deriv
+            if abs(step) < 2e-16:
+                break
+            x -= step
+        require(abs(step) < 2e-16, "Legendre root")
+        for t in (.75-x/4, .75+x/4):
+            yield t, (t-.5)**2*(1-t)**2/((1-x*x)*deriv**2)
+
+
+def band_power(r, nodes, angles):
+    # Pair opposite directions before subtraction. No expansion in L.
+    def angular(q, mu):
+        u = 2*q*mu/(1+q*q)
+        a = -.5*log1p(q*q)-.25*log1p(-u*u)
+        b = .5*atanh(u)
+        for n in range(5):
+            even = expm1(n*a) + 2*exp(n*a)*sinh(n*b/2)**2
+            odd = exp(n*a)*sinh(n*b)
+            yield 1 + (1+(mu/q)**2)*even - 2*(mu/q)*odd
+
+    sums = [[] for _ in range(5)]
+    weights = []
+    for t, w in nodes:
+        weights.append(w*t**5)
+        terms = zip(*(angular(r*t, m) for m in angles))
+        for total, values in zip(sums, terms):
+            total.append(weights[-1]*fsum(values)/len(angles))
+    return [fsum(s)/fsum(weights) for s in sums]
+
+
+@lru_cache(None)
+def band_moment(j):
+    # Exact integral of t^j (t-1/2)^2 (1-t)^2 after x = 2t-1.
+    return sum(Q(2*comb(j, k), (k+3)*(k+4)*(k+5)) for k in range(j+1))/2**(j+5)
+
+
+def cutoff_ratio(m, terms):
+    # Integrate outside the disc first. y=m²/2 and z=L²/2.
+    y = Q(m*m, 2)
+    cumulative = [sum(y**j/factorial(j) for j in range(k+1)) for k in range(terms+2)]
+    # Coefficients of exp(-z) times the Gaussian tail polynomial series.
+    coeff = [(cumulative[k]+(2*k+1)*y**(k+1)/factorial(k+1)
+              -2*k*y**k/factorial(k))/factorial(k) for k in range(terms+1)]
+    tail = sum(sum(coeff[k]*Q((-1)**(j-k), factorial(j-k)) for k in range(j+1))
+               * Q(2, 25)**j*band_moment(3+2*j) for j in range(terms+1))/band_moment(3)
+    return exp(-y)*float(1+y-tail)/(1-exp(-y)*float(tail))
+
+
+def band_checks():
+    results = {}
+    for n in (80, 160):
+        nodes = list(band_nodes(n))
+        count = 512 if n == 80 else 1024
+        angles = [cos(2*pi*i/count) for i in range(count//2)]
+        results[n] = []
+        for r in (.025, .05, .1, .2, .4):
+            vals = band_power(r, nodes, angles)
+            results[n].extend(vals)
+            reference = fsum(w*t**5/(2*(1-(r*t)**2)) for t, w in nodes)/fsum(w*t**5 for t, w in nodes)
+            require(max(abs(vals[0]-1), abs(vals[2]), abs(vals[4]-reference)) < 3e-14,
+                    "Exact circle controls for slopes 0, 2 and 4")
+            require(vals[1] > vals[3] > 0, "Odd slopes")
+            if r == .025:
+                require(all(abs(v-x) < 5e-7 for v, x in zip(vals, (1, .312510, 0, .062510, .500205))),
+                        "Narrow lens band")
+            if r == .4:
+                require(abs(vals[4]-.558941) < 5e-7, "Broad lens band")
+    delta = max(abs(x-y) for x, y in zip(results[80], results[160]))
+    require(delta < 3e-14, "Paired grid refinement")
+
+    def feature(t, mu, s):
+        q = .1*t
+        shift = (q*q-2*q*mu)/(1+sqrt(1+q*q-2*q*mu))
+        return 1+((mu-q)/q)**2*expm1(-.5*(shift/s)**2)
+
+    for s, target, tol in ((.6, .92, .005), (.06, 29.1, .05)):
+        exact = fsum(w*t**5*fsum(feature(t, m, s)+feature(t, -m, s) for m in angles)
+                     for t, w in nodes)/(2*len(angles)*fsum(w*t**5 for t, w in nodes))
+        deviation = 100*abs(exact/(1-3/(16*s*s))-1)
+        require(abs(deviation-target) < tol, "Feature width")
+    for m, target, tol in ((4, -.00142, 5e-6), (8, -1.38e-12, 5e-15)):
+        value = cutoff_ratio(m, 24)
+        require(abs(value-target) < tol and abs(value-cutoff_ratio(m, 32)) < tol/1000,
+                "Gaussian variance at finite cutoff")
+    return delta
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -1492,6 +1678,8 @@ if __name__ == "__main__":
         if not args.source:
             parser.error("--source-v4 requires --source")
         table_changes(args.source_v4, args.source)
+    appendix_c_anchors()
+    delta = band_checks()
     shear_placements()
     pairs, traces = full_sphere()
     if args.source:
@@ -1518,4 +1706,5 @@ if __name__ == "__main__":
           f"boost projections, {discussion_endpoints()} inverse boosts and "
           f"{discussion_integral()} endpoint integrals, {phase_conversion()} streaming comparisons, "
           f"{constant_curvature()} curvature checks, {pairs} sphere pairings, "
-          f"{traces} trace tests and 32 shear counts.")
+          f"{traces} trace tests and 32 shear counts, 25 band comparisons "
+          f"(maximum change {delta:.3g}), two widths and two variance cutoffs.")

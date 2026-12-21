@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.34 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.35 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.34 comparison](AUDIT.md#harmonic-conventions-and-trace-counting-across-editions) traces the opposite signs of the two free-streaming terms to the spatial gradient and divergence of flat scalar harmonics. Changing the harmonic phase leaves the physical sky unchanged. The single subtraction in Eq. (32) requires the first trace to be trace-free. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.35 comparison of App. C](AUDIT.md#quartic-remainder-across-editions) recovers the three coefficients of the squeezed remainder. At fixed lens bandwidth the relative error rises from 0.92% to 29.1% when the Gaussian feature narrows by a factor of ten. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
