@@ -1,4 +1,4 @@
-# Programme II · v2.0.37 development
+# Programme II · v2.0.38 development
 
 ## Programme II source review
 
@@ -1503,6 +1503,70 @@ The inverse metric cancels the expansion terms in the trace-free part of $h^{-1}
 **Checks and open arguments.** The [comparison tests](scripts/test-coverage.py) check all ten independent symmetric third derivatives, 52 tensor modes at 26 wavevectors and 1,872 slice cases. Of these, 624 have shear alone and 624 have intrinsic tensor curvature alone. The [angular and Gauss checks](scripts/test-appendix-e.py) retain 140 sphere projections, 124 nonzero divergence tests and 72 projected Gauss cases. The ten comparisons add 26 links to 24 declarations. Four issues remain open for the proof inventory. They concern the magnetic constraint, shear of the perturbed normal, the spatial divergence argument and the inference from instantaneous shear to spatial geometry. The last requires the qualification above. No programme certificate changes.
 
 **Reproduction at v2.0.37.** [Run 50869857305](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) at [a924e8490a46e78e3e70d1e0f74ac07d47a401e6](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/a924e8490a46e78e3e70d1e0f74ac07d47a401e6) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305/artifacts/17468331667) contains the source ZIP for that commit with SHA-256 `16d0635c7e1bec0bf5121b597e781617aceb7940031ae33071eba999d9a75720`. The independently reconstructed archive has the same digest. The evidence archive has SHA-256 `4b666414efd844b008ce2cd1f1850ae2b174c93d9aad9f56ec1c37eddaa1d132`. Local checks against both verified manuscripts passed. The checker rejected deletion and duplication of each of the 1,169 rows, changes to each of the 1,069 evidence roles and 45 exchanges of evidence between App. E comparisons. For each of the 194 open or conditional rows it rejected unconditional transfer and omission of either the missing argument or the next test.
+
+## Signed bending and source displacement across editions
+
+**App. F.** The [ledger](evidence/programme-ii/coverage.csv) compares V4-157 with V5-184–186. The older text refers to the sign convention of Eq. (50), now Eq. (J10). The revised text fixes the impact direction and gives the two derivatives and their common primitive. The final argument from the unweighted bend to the aligned operator is unchanged.
+
+### Two signed contributions
+
+Take $c=1$, $m=GM$, $b>0$ and $R(z)=\sqrt{b^2+z^2}$. The positive transverse direction points from the mass towards the unperturbed ray. In the static scalar weak-field example $\Phi_A=-m/R$ and $\Phi_H=m/R$. Identifying $\Phi_C$ with $\Phi_H$ uses the [scalar curvature hypotheses](CMBLean/CurvaturePotential.lean) of Eq. (56) in v1.2.5. The opposite signs in Eqs. (41) and (51), previously (52) and (62), give
+
+$$
+-\partial_b\Phi_A=+\partial_b\Phi_H=-\frac{mb}{R^3},\qquad
+B(z)=-\frac{m}{b}\left(1+\frac{z}{R}\right).
+$$
+
+Here $B$ is the accumulated signed contribution of **one** term. At fixed $b$, $(z/R)'=b^2/R^3$. The incoming limit fixes the constant in $B$. For $m>0$ the single and total curves in Fig. 1 show $-B$ and $-2B$ in units of $m/b$.
+
+| Quantity | Incoming limit | Closest approach | Outgoing limit |
+|---|---:|---:|---:|
+| Either contribution | $0$ | $-m/b$ | $-2m/b$ |
+| Signed sum | $0$ | $-2m/b$ | $-4m/b$ |
+
+[T15](CMBLean/PointMass.lean) proves absolute integrability and the complete-ray result for either sign of $m$, given the opposite curvature gradient. The magnitude $4m/b$ requires $m\geq0$. The case $b=0$ is excluded. Two steps remain for the revised presentation. The first identifies the force by differentiating both potentials at fixed $z$. The second gives the signed integral from $-\infty$ to arbitrary finite $z$. The private derivative and limit lemmas in T15 support the latter. This is the same finite-interval obligation recorded for Fig. 1 at V4-081.
+
+### A ray with zero net bend and nonzero displacement
+
+Let $r$ increase from the receiver towards a source at $s>0$. For a continuous transverse force $F=\nabla_\perp(\Phi_A-\Phi_H)$ on the background ray, the [line-of-sight identities](CMBLean/LineOfSight.lean) distinguish
+
+$$
+d(s)=-\int_0^s F(r)\,dr,\qquad
+\delta x_\perp(s)=\int_0^s d(r)\,dr
+=-\int_0^s(s-r)F(r)\,dr .
+$$
+
+In Eqs. (43)–(45), formerly (54)–(56), the primary response is $X(\delta x_\perp)-B_E(d)$, where $X$ and $B_E$ are the position and intrinsic direction derivatives at emission. The angular displacement is $\delta x_\perp/s$. Splitting at $r_1$ requires propagation of the direction already accumulated. If each segment starts with zero local change, the full displacement is $\delta x_{01}+\delta x_{12}+(s-r_1)d_{01}$.
+
+For a point mass at distance $L$ with $U=s-L$, put $z=r-L$. The signed sum on this finite interval is $2[B(U)-B(-L)]$. Integrating the accumulated direction gives
+
+$$
+\delta x_\perp=-\frac{2m}{b}
+\left[R(U)-R(L)+\frac{sL}{R(L)}\right].
+$$
+
+Place two equal weak lenses on opposite transverse sides of the same straight ray. Use one fixed screen axis and superpose the first-order contributions. All entries in the last two columns are in units of $m/b$.
+
+| Lens | $L/b$ | $U/b$ | $d$ | $\delta x_\perp/s$ |
+|---|---:|---:|---:|---:|
+| Nearer receiver | $3/4$ | $4/3$ | $-14/5$ | $-8/5$ |
+| Nearer source | $4/3$ | $3/4$ | $+14/5$ | $+6/5$ |
+| Sum | | | $0$ | $-2/5$ |
+
+The intrinsic emission term vanishes. The nearer lens acts over a longer remaining distance, so the source position still changes. This example uses the Born approximation and omits lens coupling.
+
+### Aligned angular action
+
+On a common axis the [normalised section derivative](CMBLean/ConformalNormalisation.lean) and the acceleration term both use $(1-\mu^2)\partial_\mu$. The section term changes sign on transfer from the transport side. Thus the difference of the two gradient amplitudes multiplies the same [Legendre pair](CMBLean/AlignedBeta.lean). For $\ell\geq4$ the difference between the positive upper and lower weights is
+
+$$
+\frac{(\ell+1)(\ell+2)}{2\ell+3}-\frac{\ell(\ell-1)}{2\ell-1}
+=1+\frac{1}{(2\ell-1)(2\ell+3)}.
+$$
+
+Equal neighbours cancel the leading rank dependence and retain this residual. The derivative approximation for a varying sequence still needs control of the finite differences in Sec. VI C.
+
+**Checks.** The [comparison tests](scripts/test-coverage.py) cover 108 signed derivatives, 432 finite segments, 1,008 joins and 348 aligned combinations at ranks 4–32. These supplement the [original checks](scripts/test-appendix-f.py) of 36 signed cases, 192 finite rays and 273 angular projections. Seven comparisons add 20 links to 20 distinct declarations. No theorem or certificate changes.
 
 ---
 

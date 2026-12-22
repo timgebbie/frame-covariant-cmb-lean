@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through App. E and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through App. F and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -639,6 +639,23 @@ for pair in ((154, 178), (154, 180), (155, 181), (156, 182)):
     APPENDIX_E[(*pair, "Unresolved")] = 1
 APPENDIX_E[156, 183, "Relocated, removed or editorial"] = 1
 
+APPENDIX_F_LINKS = {
+    (157, 184, "Remapped"): {"curvature_potential_on_domain", "born_screen_force"},
+    (157, 185, "Inherited"): {"point_mass_integrable", "point_mass_half",
+                              "point_mass_signed_bending", "point_mass_magnitude"},
+    (157, 186, "Remapped"): {"source_displacement", "scalar_born_displacement",
+                             "source_angular_efficiency", "primary_emission_integral",
+                             "ray_deflection_rate", "ray_deflection_zero",
+                             "ray_emitter_term", "emission_direction_chain"},
+    (157, 186, "Inherited"): {"conformal_screen_first_order", "aligned_newtonian_mode",
+                              "aligned_newtonian_beta_coefficient", "aligned_stencil_split",
+                              "aligned_newtonian_residual", "aligned_residual_limits"},
+}
+APPENDIX_F = {key: len(names) for key, names in APPENDIX_F_LINKS.items()}
+APPENDIX_F[157, 184, "Relocated, removed or editorial"] = 1
+APPENDIX_F[157, 184, "Strengthened or revised"] = 1
+APPENDIX_F[157, 185, "Unresolved"] = 1
+
 CHECKS = {"Ray derivative", "Finite tilt", "Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
@@ -660,6 +677,9 @@ CHECKS.update({"Volume", "Substitution", "Radius", "Subtraction", "Band powers",
 CHECKS.update({"Magnetic constraint", "Normal shear", "Spatial divergence", "Tensor Gauss", "Tensor connection"})
 
 
+CHECKS.update({"Potential gradient", "Signed primitive", "Finite segment", "Aligned pair"})
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -677,11 +697,11 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-156"}
+    expected = {k for k in links if k[0] <= "V4-157"}
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
-    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C | APPENDIX_D | APPENDIX_E).items()}
+    targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C | APPENDIX_D | APPENDIX_E | APPENDIX_F).items()}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -716,6 +736,10 @@ def check(records):
                 deps[name]["module"] == r["module"] and len(r["type_scope"]) > 30, f"Evidence mismatch {name}")
         require((r["statement"], r["axioms"], r["dependencies"]) ==
                 ("exported-types.json", "axioms.json", "v1.1.6-dependencies.csv"), f"Wrong source for {name}")
+        if a == "V4-157":
+            target = (157, int(b[-3:]) if b != "-" else 0, k)
+            require(name.split(".")[-1] in APPENDIX_F_LINKS.get(target, set()),
+                    f"Misassigned App. F evidence {name}")
         if "V4-154" <= a <= "V4-156":
             target = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
             require(name.split(".")[-1] in APPENDIX_E_LINKS.get(target, set()),
@@ -796,7 +820,7 @@ def check(records):
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
     require(refs == expected and len({n for _, n in refs}) == 357, "Incomplete witnesses")
-    for v, end in [(4, 156), (5, 183)]:
+    for v, end in [(4, 157), (5, 186)]:
         require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
@@ -1948,6 +1972,149 @@ def tensor_geometry():
     return triples, waves, slices
 
 
+def appendix_f_anchors(old=None, new=None):
+    equations = {r["v4 equation"]: r for r in rows("equations.csv")}
+    labels = {r["Label"]: r for r in rows("labels.csv")}
+    for i, j, name in (("50", "J10", "shear-source"), ("52", "41", "bendK"),
+                       ("54", "43", "dtau"), ("55", "44", "Kint"), ("56", "45", "deltax"),
+                       ("62", "51", "bendH"), ("67", "56", "PhiCPhiH"), ("77", "66", "legendre"),
+                       ("79", "68", "alignN"), ("81", "70", "aligndiff"), ("83", "72", "resN")):
+        label = "eq:"+name
+        for v, n in ((4, i), (5, j)):
+            require(equations[i][f"v{v} labels"] == label and
+                    equations[i][f"v{v} equation"] == labels[label][f"v{v} ref"] == n,
+                    f"App. F reference {label}")
+    endings = []
+    for v, version, ids, source in [(4, "1.1.6", (157,), old), (5, "1.2.5", (184, 185, 186), new)]:
+        claims = {r["key"]: r for r in rows("v"+version+"-claims.csv")}
+        block = [claims[local(v, i)] for i in ids]
+        first = int(block[0]["lines"].split("-")[0])
+        last = int(block[-1]["lines"].split("-")[1])
+        require(all(r["section"] == "App. F" and not r["equations"] for r in block)
+                and block[0]["labels"] == "app:endpoints"
+                and int(labels["app:endpoints"][f"v{v} label line"]) == first+1,
+                "App. F unnumbered claims")
+        if source:
+            lines = (source / block[0]["file"]).read_text(encoding="utf-8").splitlines()
+            body = " ".join(" ".join(lines[first-1:last]).split())
+            require(r"\label{app:endpoints}" in body and r"\Phi_H=-\Phi_A" in body,
+                    "App. F scalar assumptions")
+            if v == 4:
+                require(r"\ref{eq:shear-source}" in body, "Original density reference")
+            else:
+                require(r"\ref{eq:shear-source}" not in body and r"\ref{fig:halves}" in body
+                        and r"$-\partial_b\Phi_A$ and $+\partial_b\Phi_H$" in body
+                        and r"$-GMb/(b^2+z^2)^{3/2}$" in body
+                        and r"-\frac{GM}{b}\left(1+\frac{z}{\sqrt{b^2+z^2}}\right)" in body,
+                        "App. F signed profile")
+            marker = "The unweighted $d$"
+            require(marker in body and r"\ref{eq:deltax}" in body and r"\ref{eq:legendre}" in body,
+                    "App. F endpoint and angular references")
+            endings.append(body.split(marker)[1])
+    if old and new:
+        require(endings[0] == endings[1], "App. F final argument")
+
+
+def point_mass_segments():
+    """Signed derivatives and finite segments, including endpoints on the same side."""
+    def segment(x, y, m, b):
+        lo, r0, B0 = x
+        hi, r1, B1 = y
+        d = 2*(B1-B0)
+        # First moment of the signed bending density and integral of accumulated direction.
+        moment = 2*m*b*(1/r1-1/r0)
+        dx = -2*m/b*(r1-r0-(hi-lo)*lo/r0)
+        require(dx == hi*d-moment, "Remaining distance, including lower boundary")
+        return d, dx
+
+    gradients = segments = joins = 0
+    for m, b in product((Q(-1), Q(0), Q(1, 100), Q(1, 50)), (Q(1, 2), Q(1), Q(7, 3))):
+        # Parameterise points on R^2-z^2=b^2. Differentiate at fixed z or b, never fixed t.
+        nodes = []
+        for i in range(-4, 5):
+            t = Q(i, 5)
+            z, R = 2*b*t/(1-t*t), b*(1+t*t)/(1-t*t)
+            require(R > 0 and R*R == b*b+z*z, "Ray radius")
+            dbR, dzR = b/R, z/R
+            dbA, dbH = m*dbR/R**2, -m*dbR/R**2
+            dzB = -m/b*(R-z*dzR)/R**2
+            require(-dbA == dbH == dzB == -m*b/R**3, "Signed transverse derivative")
+            # One contribution integrated from the incoming asymptote.
+            B = -m/b*(1+z/R)
+            require(B == -m/b*(1+t)**2/(1+t*t), "Incoming normalisation")
+            nodes.append((z, R, B))
+            gradients += 1
+        require(nodes[4][2] == -m/b and all(x[2]+y[2] == -2*m/b
+                for x, y in zip(nodes, reversed(nodes))), "Halfway value and reflection")
+
+        for x, y in combinations(nodes, 2):
+            d, dx = segment(x, y, m, b)
+            theta = dx/(y[0]-x[0])
+            if m:
+                require(0 < theta/d < 1 and (d < 0) == (m > 0), "Signed mean direction")
+            else:
+                require(d == dx == 0, "Zero mass")
+            segments += 1
+        for x, y, z in combinations(nodes, 3):
+            d1, dx1 = segment(x, y, m, b)
+            d2, dx2 = segment(y, z, m, b)
+            d, dx = segment(x, z, m, b)
+            carry = (z[0]-y[0])*d1
+            require(d == d1+d2 and dx == dx1+dx2+carry, "Propagation across intermediate plane")
+            require((dx == dx1+dx2) == (m == 0), "Omitted propagation control")
+            joins += 1
+
+    # Two identical lenses at mirrored distances on opposite sides of the same Born ray.
+    # In units b=1, GM=1/100. Reversing transverse side reverses both signed components.
+    m, b = Q(1, 100), Q(1)
+    def point(z, R):
+        require(R**2 == 1+z*z, "Mirror radius")
+        return z, R, -m*(1+z/R)
+    L, R = Q(3, 4), Q(4, 3)
+    a, x = segment(point(-L, Q(5, 4)), point(R, Q(5, 3)), m, b)
+    c, y = segment(point(-R, Q(5, 3)), point(L, Q(5, 4)), m, b)
+    require(a == c == -14*m/5 and (x-y)/(L+R) == -2*m/5, "Zero bend with nonzero displacement")
+    require((gradients, segments, joins) == (108, 432, 1008), "Point-mass cases")
+    return gradients, segments, joins
+
+
+def aligned_bending():
+    # Differentiate Legendre polynomials in the power basis and eliminate the highest
+    # degree successively. This avoids using the neighbour formula in the projection.
+    polynomials = []
+    for n in range(35):
+        p = zonal(n)
+        polynomials.append({n-2*j: x/sum(p) for j, x in enumerate(p)})
+    projected = {}
+    for n, poly in enumerate(polynomials[:-1]):
+        deriv = [Q(0)]*(n+2)
+        for j, c in poly.items():
+            if j:
+                deriv[j-1] += j*c
+                deriv[j+1] -= j*c
+        for l in range(n+1, -1, -1):
+            value = deriv[l]/polynomials[l][l]
+            projected[l, n] = value
+            for j, c in polynomials[l].items():
+                deriv[j] -= value*c
+        require(not any(deriv), "Aligned polynomial expansion")
+    count = 0
+    for l in range(4, 33):
+        plus, minus = Q((l+1)*(l+2), 2*l+3), Q(l*(l-1), 2*l-1)
+        for n in range(34):
+            target = {l-1: -minus, l+1: plus}.get(n, 0)
+            require(projected.get((l, n), 0) == target, "Aligned neighbours")
+        for A, C in ((1, -1), (1, 0), (1, 1), (-2, 3)):
+            # The section term enters on the transport side.
+            for left, right in ((1, 1), (-1, 1), (2, -3)):
+                f = left*projected[l, l-1]+right*projected[l, l+1]
+                residual = 1+Q(1, (2*l-1)*(2*l+3))
+                split = ((plus+minus)*(right-left)+residual*(right+left))/2
+                require(A*f-C*f == (A-C)*split, "Section sign and residual")
+                count += 1
+    return count
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -1960,6 +2127,8 @@ if __name__ == "__main__":
     appendix_c_anchors()
     appendix_d_anchors(args.source_v4, args.source)
     appendix_e_anchors(args.source_v4, args.source)
+    appendix_f_anchors(args.source_v4, args.source)
+    gradients, segments, joins = point_mass_segments()
     triples, waves, slices = tensor_geometry()
     tilts, nonlinear, missed = finite_tilts()
     delta = band_checks()
@@ -1992,4 +2161,6 @@ if __name__ == "__main__":
           f"{traces} trace tests and 32 shear counts, 25 band comparisons "
           f"(maximum change {delta:.3g}), two widths and two variance cutoffs, "
           f"{tilts} finite tilts ({nonlinear} nonlinear corrections, {missed} fixed-projector omissions), "
-          f"{triples} third derivatives, {waves} tensor modes and {slices} tensor slice tests.")
+          f"{triples} third derivatives, {waves} tensor modes and {slices} tensor slice tests, "
+          f"{gradients} signed derivatives, {segments} finite segments, {joins} ray joins "
+          f"and {aligned_bending()} aligned bending tests.")

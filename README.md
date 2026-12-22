@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.37 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.38 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.37 comparison of App. E](AUDIT.md#tensor-shear-and-intrinsic-curvature-across-editions) confirms that tensor shear enters the intensity hierarchy with the same angular weights as scalar shear. Eq. (E1) allows nonzero shear on a slice with zero intrinsic tensor curvature. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.38 comparison of App. F](AUDIT.md#signed-bending-and-source-displacement-across-editions) checks the two inward contributions to point-mass bending. Two equal lenses on opposite sides of a ray can cancel the net bend while leaving a nonzero displacement of the emission point. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the main text, end matter and Apps. A–E and J. The [next task](NEXT.md#future-situation) is to compare the signed point-mass bend, emission aberration and distance-weighted displacement in App. F.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the main text, end matter and Apps. A–F and J. The [next task](NEXT.md#future-situation) is to compare the emission and reception variables and their rank dependence in App. G.
 
 ### Programme II extensions to the primary claims
 
