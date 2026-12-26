@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through App. G and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through App. H and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -699,6 +699,50 @@ APPENDIX_G = {
         "born_screen_force", "sky_conformal_exclusion"}),
 }
 
+# Each entry specifies the test, supporting passages in each edition and the
+# exact earlier witnesses to cite. Zero marks a genuinely new comparison.
+APPENDIX_H = {
+    (89, 193, "Remapped"): ("Born kernel",
+        "89 124", "88 140 193",
+        "scalar_born_displacement source_angular_efficiency"),
+    (124, 193, "Remapped"): ("Born kernel",
+        "89 124", "88 140 193",
+        "lens_potential_direction lens_potential_weight"),
+    (124, 193, "Strengthened or revised"): ("Observer subtraction",
+        "89 124", "88 140 193 197",
+        "lens_potential_direction"),
+    (159, 194, "Remapped"): ("Source support",
+        "89 105 159", "88 188 193 194",
+        "source_angular_efficiency distributed_source_swap"),
+    (89, 194, "Strengthened or revised"): ("Source support",
+        "89 159", "88 193 194",
+        "source_angular_efficiency"),
+    (90, 195, "Unresolved"): ("Foreground ratio",
+        "89 90", "90 194 195",
+        "source_angular_efficiency"),
+    (90, 196, "Unresolved"): ("Foreground moments",
+        "89 90", "90 194 195 196",
+        "-"),
+    (0, 196, "New"): ("Foreground moments",
+        "89 90", "90 194 195 196",
+        "-"),
+    (0, 197, "New"): ("Potential split",
+        "89 90 105 124", "89 140 193 194 197",
+        "-"),
+    (90, 198, "Strengthened or revised"): ("Mode power",
+        "90 105 124", "90 196 197 198",
+        "-"),
+    (101, 199, "Remapped"): ("Triangle exchange",
+        "89 101 105", "107 194 199",
+        "distributed_source_swap"),
+    (105, 199, "New"): ("Distributed remapping",
+        "89 101 105 159", "11 89 194 199 200",
+        "distributed_source_swap"),
+    (105, 200, "Strengthened or revised"): ("Common support",
+        "89 105 159", "11 112 188 199 200",
+        "source_angular_efficiency"),
+}
+
 CHECKS = {"Ray derivative", "Finite tilt", "Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
@@ -726,6 +770,9 @@ CHECKS.update({"Potential gradient", "Signed primitive", "Finite segment", "Alig
 CHECKS.update(test for test, _ in APPENDIX_G.values())
 
 
+CHECKS.update(spec[0] for spec in APPENDIX_H.values())
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -750,11 +797,18 @@ def check(records):
     targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C | APPENDIX_D | APPENDIX_E | APPENDIX_F).items()}
     targets.update({(local(4, i), local(5, j), k): len(names)
                     for (i, j, k), (_, names) in APPENDIX_G.items()})
+    appendix_h = {(local(4, i), local(5, j), k): spec for (i, j, k), spec in APPENDIX_H.items()}
+    targets.update({key: len(spec[3].split()) for key, spec in appendix_h.items()})
+    # Read earlier records in either order. The original link must still pass all
+    # the checks below, independently of any subsequent cross-reference.
+    originals = {(r["v4"], r["declaration"]): r for r in records
+                 if r["declaration"] != "-" and not r["role"].startswith("reference/")}
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
         a, b, k, name = (r[key] for key in ("v4", "v5", "classification", "declaration"))
-        require(a in old and (b in new or (b == "-" and k == "Relocated, removed or editorial")),
+        h = appendix_h.get((a, b, k))
+        require((a in old or (h and a == "-" and k == "New")) and (b in new or (b == "-" and k == "Relocated, removed or editorial")),
                 f"Unknown source pair {a}, {b}")
         for v, keys in (("v4", old), ("v5", new)):
             require(set(r[v + "_derivation"].split()) <= keys, f"Unknown supporting passage {a}, {b}")
@@ -769,6 +823,21 @@ def check(records):
             else:
                 require(r[field] == "-", f"Unclassified gap at {a}, {b}")
         require(len(r["comparison"]) > 30, f"Missing comparison at {a}, {b}")
+        if h:
+            test, earlier, revised, names = h
+            require(r["independent_check"] == test and name.split(".")[-1] in names.split(),
+                    f"App. H comparison at {a}, {b}")
+            for v, passage in ((4, earlier), (5, revised)):
+                require(r[f"v{v}_derivation"].split() == [local(v, int(x)) for x in passage.split()],
+                        f"App. H source chain at {a}, {b}")
+            if name != "-":
+                prior = originals.get((a, name))
+                require(prior and prior["v5"] in r["v5_derivation"].split()
+                        and r["role"] == "reference/"+prior["role"]
+                        and all(r[f] == prior[f] for f in ("module", "claim", "group", "type_scope",
+                                                           "statement", "axioms", "dependencies")),
+                        f"App. H reference to {a}, {name}")
+                continue
         if "V4-158" <= a <= "V4-164":
             key = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
             test, names = APPENDIX_G.get(key, (None, set()))
@@ -874,8 +943,8 @@ def check(records):
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
     require(refs == expected and len({n for _, n in refs}) == 357, "Incomplete witnesses")
-    require({a for a, _, _ in groups} == old, "Missing v1.1.6 observation")
-    require({local(5, i) for i in range(1, 193)} <= {b for _, b, _ in groups}, "Missing v1.2.5 observation")
+    require({a for a, _, _ in groups if a != "-"} == old, "Missing v1.1.6 observation")
+    require({local(5, i) for i in range(1, 201)} <= {b for _, b, _ in groups}, "Missing v1.2.5 observation")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
 
@@ -2363,6 +2432,159 @@ def screen_curl():
     return scalar, tensor
 
 
+def appendix_h_anchors(old=None, new=None):
+    equations = {r["v5 equation"]: r for r in rows("equations.csv")}
+    labels = {r["Label"]: r for r in rows("labels.csv")}
+    claims = {r["key"]: r for r in rows("v1.2.5-claims.csv")}
+    for n, i, suffix in [(1, 193, "potential"), (2, 194, "efficiency"), (3, 195, "ratio"),
+                         (4, 197, "difference"), (5, 199, "order")]:
+        ref, label = f"H{n}", "eq:sd-"+suffix
+        eq, obs = equations[ref], claims[local(5, i)]
+        a, b = map(int, obs["lines"].split("-"))
+        require(not eq["v4 equation"] and eq["v5 labels"] == label and label in obs["labels"].split()
+                and obs["equations"] == labels[label]["v5 ref"] == ref
+                and a <= int(eq["v5 opening line"]) < int(labels[label]["v5 label line"]) <= b, label)
+    require(equations["75"]["v4 equation"] == "87" and labels["eq:psi"]["v5 ref"] == "75"
+            and labels["app:source-distance"]["v5 ref"] == "H", "Potential antecedent")
+    if old:
+        lines = (old / "FrameCovariantCMBR-v1.tex").read_text(encoding="utf-8").splitlines()
+        for i, j, term in [(1565, 1580, r"\label{eq:deltax}"), (1581, 1604, r"2-\chi_s/\chi_*"),
+                           (1803, 1822, r"\label{eq:swap}"), (1901, 1918, "separate efficiency"),
+                           (2323, 2344, r"\label{eq:psi}"), (2980, 2990, "each with its own efficiency")]:
+            require(term in " ".join(lines[i-1:j]).lower(), f"App. H antecedent at {i}")
+    if not new:
+        return
+    lines = (new / "FrameCovariantCMBR-v1.tex").read_text(encoding="utf-8").splitlines()
+    for i, terms in enumerate([
+            (r"-\int_0^{\chi_s}", r"\frac1\chi-\frac1{\chi_s}", r"\Phi_A-\Phi_H"),
+            (r"1-\chi/\chi_s", r"0\leq\chi\leq\chi_s", r"0,&\chi>\chi_s"),
+            (r"0\leq\chi<\chi_s", r"\frac{\chi_s(\chi_*-\chi)}{\chi_*(\chi_s-\chi)}"),
+            (r"\chi=\chi_s/2", r"\footnote", r"\dd\chi}=2-x", r"\dd\chi}=3-2x",
+             r"\chiW(\chi;\chi_*)", r"\chiW(\chi;\chi_s)", "Neitherratio"),
+            (r"-\left(\frac1{\chi_s}-\frac1{\chi_*}\right)\int_0^{\chi_s}F",
+             r"-\int_{\chi_s}^{\chi_*}\left(\frac1\chi-\frac1{\chi_*}\right)F"),
+            ("neednotbeconstant", "correlationswiththesecondary"),
+            (r"\mathcalR_{\chi_s}S", r"\neq\mathcalR_{\chi_*}\int", r"+\bm\alpha"),
+            ("thinlast-scattering", "neednothold")], 193):
+        obs = claims[local(5, i)]
+        a, b = map(int, obs["lines"].split("-"))
+        body = "".join("".join(lines[a-1:b]).split())
+        require(obs["section"] == "App. H" and all(t in body for t in terms)
+                and all(r"\label{"+x+"}" in body for x in obs["labels"].split()), f"Source V5-{i}")
+
+
+def foreground():
+    def weight(r, s):
+        return (s-r)/s if 0 <= r <= s else Q(0)
+
+    def ratio(r, s, b):
+        require(0 <= r < s <= b, "Outside common foreground")
+        return weight(r, b)/weight(r, s)
+
+    def integral(s, t, p):
+        # Simpson is exact for the two polynomial moments on [0,s].
+        def f(r):
+            return r**p*weight(r, t)
+        return s*(f(Q(0))+4*f(s/2)+f(s))/6
+
+    count = 0
+    for b, x in product((Q(1, 3), Q(1), Q(8)), (Q(1, 20), Q(1, 5), Q(1, 2), Q(4, 5), Q(99, 100), Q(1))):
+        s = x*b
+        require(weight(0, s) == 1 and weight(s, s) == weight(s+b, s) == 0, "Endpoints")
+        require(weight((s+b)/2, s) == 0 and (weight((s+b)/2, b) > 0) == (s < b), "Tail")
+        try:
+            ratio(s, s, b)
+        except ValueError:
+            pass
+        else:
+            raise ValueError("Ratio on the diagonal")
+        for k in range(16):
+            r = s*(1-Q(1, 2**k))
+            q = ratio(r, s, b)
+            require(q == s*(b-r)/(b*(s-r)) == x+(1-x)*2**k, "Approach to the source")
+            require(s/4-r*weight(r, s) == (r-s/2)**2/s, "Peak")
+            if r:
+                require(r*(1/r-1/s) == weight(r, s), "Angular derivative")
+            count += 1
+        require(integral(s, s, 0) == s/2 and integral(s, s, 1) == s*s/6 and
+                integral(s, b, 0)/integral(s, s, 0) == ratio(s/2, s, b) == 2-x and
+                integral(s, b, 1)/integral(s, s, 1) == 3-2*x, "Foreground moments")
+    return count
+
+
+def potential_split():
+    # Signed monomials F = c r^p. Integrate the unsplit expression at a common cutoff.
+    def primitive(t, r, p):
+        return (r**p/p if p else log(r))-r**(p+1)/(t*(p+1))
+
+    count = 0
+    for b, x, c, p in product((Q(1), Q(7, 2)), (Q(1, 5), Q(1, 2), Q(4, 5), Q(1)),
+                              (Q(-2), Q(3)), range(6)):
+        s = x*b
+        delta = 1/s-1/b
+        tail = -c*(primitive(b, b, p)-primitive(b, s, p))
+        limit = -c*delta*s**(p+1)/(p+1)+tail
+        exact = -c*((b**p-s**p)/(p*(p+1)) if p else log(b/s))
+        require(abs(limit-exact) < 1e-13 and (limit == 0) == (s == b), "Split sign and support")
+        for k in (1, 4, 12, 30):
+            eps = s/2**k
+            def psi(t):
+                return -c*(primitive(t, t, p)-primitive(t, eps, p))
+            error = psi(b)-psi(s)-limit
+            expected = c*delta*eps**(p+1)/(p+1)
+            require(error == expected if p else abs(error-expected) < 1e-13, "Common cutoff")
+            count += 1
+    return count
+
+
+def source_triangle():
+    # w(s)=s^q, F(s,r)=r^p. Compare the iterated polynomial primitives.
+    count = 0
+    for b, p, q in product((Q(1, 2), Q(1), Q(3)), range(5), range(1, 5)):
+        def moment(n):
+            return b**(n+1)/(n+1)
+        inner_first = moment(p+q+1)/((p+1)*(p+2))
+        outer_first = ((b**(q+1)*moment(p)-moment(p+q+1))/(q+1)
+                       -(b**q*moment(p+1)-moment(p+q+1))/q)
+        require(inner_first == outer_first, "Triangle exchange")
+        replaced = moment(p+q+1)/(p+1)-moment(p+q+2)/(b*(p+2))
+        require(replaced > inner_first, "Common distance changes even the foreground")
+        count += 1
+    return count
+
+
+def source_remapping():
+    # F=u r² θ²/2. Compute the gradient by a symmetric difference, exact for a quadratic.
+    count = 0
+    for u, theta, b in product(map(Q, (-2, 0, 1, 3)), map(Q, (-3, 0, 2)), (Q(1, 2), Q(1), Q(3))):
+        def psi(t, y):
+            # r² K_t vanishes at both endpoints and Simpson is exact.
+            return -t*4*(1/(t/2)-1/t)*u*(t/2)**2*y*y/12
+
+        def alpha(t):
+            return (psi(t, theta+1)-psi(t, theta-1))/2
+        require(alpha(b) == -u*b*b*theta/6, "Deflection sign")
+        common = b*(theta+alpha(b))
+        individual = b*(theta+4*(theta+alpha(b/2))+theta+alpha(b))/6
+        require(individual-common == u*theta*b**3/9 and
+                (individual == common) == (u*theta == 0), "Order of operations")
+        for x in (Q(1, 5), Q(1, 2), Q(4, 5), Q(1)):
+            s = x*b
+            # An atom at s and another at b, followed by a uniform slab on [s,b].
+            first = 2*(theta+alpha(s))-(theta+alpha(b))
+            require(first-(theta+alpha(b)) == u*theta*(b*b-s*s)/3, "Two planes")
+            mean = (alpha(s)+4*alpha((s+b)/2)+alpha(b))/6
+            require(abs(mean-alpha(b)) <= abs(u*theta)*b*(b-s)/3, "Finite width")
+            count += 1
+    # F=u r θ gives α_t=−ut/2. Compare squared Fourier amplitudes for a fixed lens.
+    for u, B in product((0, 1, 2), (-2, -1, 0, 1, 2)):
+        z = lambda t: complex(cos(u*t/2), -sin(u*t/2))
+        excess = abs((1+B)*z(2))**2-abs(z(1)+B*z(2))**2
+        require(abs(excess-2*B*(1-cos(u/2))) < 1e-13 and
+                ((abs(excess) < 1e-13) if u*B == 0 else excess*B > 0), "Power sign")
+    return count
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -2377,6 +2599,7 @@ if __name__ == "__main__":
     appendix_e_anchors(args.source_v4, args.source)
     appendix_f_anchors(args.source_v4, args.source)
     appendix_g_anchors(args.source_v4, args.source)
+    appendix_h_anchors(args.source_v4, args.source)
     backgrounds, maps = map_orders()
     spectra, cutoffs = spectral_response()
     scalar, tensor = screen_curl()
@@ -2418,4 +2641,6 @@ if __name__ == "__main__":
           f"and {aligned_bending()} aligned bending tests, "
           f"{maps} map variations, {backgrounds} background paths, {spectra} spectra, "
           f"{cutoffs} energy cutoffs, {receiver_labels()} receiver boosts and "
-          f"{scalar} scalar and {tensor} tensor curl tests.")
+          f"{scalar} scalar and {tensor} tensor curl tests, "
+          f"{foreground()} foreground cases, {potential_split()} cutoff comparisons, "
+          f"{source_triangle()} triangle integrals, {source_remapping()} plane and slab tests and 15 Fourier power comparisons.")

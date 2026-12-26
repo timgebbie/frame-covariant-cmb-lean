@@ -1,8 +1,127 @@
-# Programme II · v2.0.39 development
+# Programme II · v2.0.40 development
 
 ## Programme II source review
 
-[Latest comparison](#emission-and-observer-maps-across-editions) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest comparison](#source-distance-and-remapping-across-editions) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+
+## Source distance and remapping across editions
+
+**v2.0.40 · App. H, Eqs. (H1)–(H5) and Fig. 2.** The [eight observations V5-193–200](evidence/programme-ii/v1.2.5-claims.csv) cover lines 2165–2246, including the unnumbered footnote. The [earlier reading](evidence/programme-ii/v1.1.6-claims.csv) gives the displacement at V4-089, the two ratios in the caption at V4-090, the integral exchange at V4-101, the qualification about secondaries at V4-105, the primary potential at V4-124 and the two transverse coordinates at V4-159. [Eqs. (54), (56), (69) and (87)](evidence/programme-ii/equations.csv) become (43), (45), (58) and (75). The primary formula survives in Sec. VII. App. H extends the comparison to separate source distances.
+
+### The observer in Eq. (H1)
+
+Write r for lens distance, s for source distance and $b=\chi_\ast$ for last scattering, with $0<s\le b$. On the flat scalar Born ray put $`F(r,\theta)=(\Phi_A-\Phi_H)(r\theta,\eta_0-r)`$. The [scalar connection and normalisation](CONTRACTS.md#t11--conformal-spatial-connection) supply the transverse difference on the T13 domain. [T14](CMBLean/LineOfSight.lean) integrates the displacement with weight −(s−r). Dividing by s and differentiating the potential along the angular ray give the same sign. At positive r,
+
+```math
+K_s(r)=\frac1r-\frac1s,\qquad
+-\nabla_\theta(K_s F)=-K_s r\,\nabla_\perp F
+=-\left(1-\frac rs\right)\nabla_\perp F .
+```
+
+Here the transverse derivative acts on the spatial field before evaluation. The printed `lens_potential_direction` gives this chain rule at fixed r. The point-mass check in [App. F](#signed-bending-and-source-displacement-across-editions) tests normalisation away from the mass. Neither step justifies differentiating a divergent integral.
+
+A nonzero constant C gives $`-C[\log(s/\epsilon)-1+\epsilon/s]`$ with a lower cutoff ε. Its deflection vanishes even though its absolute potential has no finite limit. One sufficient prescription is to choose a fixed direction θ₀ and use
+
+```math
+\widehat\psi_s(\theta)=-\int_0^s K_s(r)
+       [F(r,\theta)-F(r,\theta_0)]\,dr .
+```
+
+Assume measurability in r and continuous spatial differentiability on the rays through a convex angular neighbourhood containing both directions. Let the transverse gradient there be bounded by an integrable function M of r on (0,b). The mean value bound on the difference is $`r M(r)|\theta-\theta_0|`$. Multiplication by the kernel leaves at most $`M(r)|\theta-\theta_0|`$. The angular derivative of the weighted difference is bounded by M. Dominated convergence now gives the deflection, independent of the fixed reference. This defines angular differences for each screen. The unsubtracted integral requires separate convergence, for example absolute integrability of F/r near zero.
+
+### Foreground, peak and first moment
+
+Eq. (H2) sets $`W_s(r)=1-r/s`$ on [0,s] and zero for r > s. Its values at the observer and source are one and zero. The zero extension in `distributed_source_swap` excludes r = 0, which is immaterial to integration. It does not determine the point value there. Eq. (H3) compares the same lens on both screens. With $x=s/b$ and $0\le r<s$,
+
+```math
+\frac{W_b(r)}{W_s(r)}
+=\frac{s(b-r)}{b(s-r)}=x+\frac{1-x}{1-r/s}.
+```
+
+The ratio starts at one. For s < b it diverges as r approaches s from below. For coincident sources it is one throughout the open foreground. Division at the source is undefined in both cases. Between s and b only the farther screen receives a contribution.
+
+The Fig. 2 inset integrates both kernels to s. The footnote at lines 2197–2209 introduces the first moment on that same interval.
+
+| Integrand on [0,s] | Own screen | Last scattering | Far divided by own | At s = b/2 |
+|---|---:|---:|---:|---:|
+| Efficiency | $s/2$ | $s(1-x/2)$ | $2-x$ | 3/2 |
+| Distance times efficiency | $s^2/6$ | $s^2(1/2-x/3)$ | $3-2x$ | 2 |
+
+Completing the square gives $`rW_s(r)=s/4-(r-s/2)^2/s`$. Evaluating Eq. (H3) at this nearer peak gives 2−x again. Integrating the distance-weighted curves gives the second row. Fig. 2 shows x = 0.2, 0.5, 0.8 and 1, and its inset uses the first row. No source statistics enter these ratios.
+
+### Subtraction at fixed angle
+
+Use the same ε on both rays before subtracting. The inverse lens distances cancel on [ε,s]. Provided F is integrable on [0,b] at the chosen angle, taking the limit gives Eq. (H4) even when the two separate potentials diverge.
+
+```math
+\begin{aligned}
+\lim_{\epsilon\downarrow0}
+  (\psi_b^\epsilon-\psi_s^\epsilon)
+&=-\left(\frac1s-\frac1b\right)\int_0^s F\,dr\\
+&\quad-\int_s^b\left(\frac1r-\frac1b\right)F\,dr .
+\end{aligned}
+```
+
+For a constant C this is $-C\log(b/s)$. For $`F=c(\theta)r^p`$ with p > 0 it is $`-c(\theta)(b^p-s^p)/[p(p+1)]`$. The first coefficient in Eq. (H4) is constant along the ray, but the foreground integral can vary across the sky. Both terms vanish at s = b. Subtracting the fixed reference direction instead gives the right side at θ minus the same expression at θ₀. Confusing these conventions loses an angle-independent offset.
+
+**Power at fixed geometry.** Take one flat angular coordinate and $`F=u r\theta`$. The shift for distance t is −ut/2. For a unit Fourier mode on two planes with real coherent amplitudes A and B, the common-screen power minus the individually shifted power is
+
+```math
+|(A+B)e^{-iub/2}|^2-
+|Ae^{-ius/2}+Be^{-iub/2}|^2
+=2AB\left[1-\cos\left(\frac{u(b-s)}{2}\right)\right].
+```
+
+Reversing B reverses every nonzero difference with the same lens. A common random phase leaves this example unchanged. Equal phases after transport or a vanishing cross term give zero. This mode calculation rules out a sign inference from geometry alone. A prediction for the CMB spectrum requires the joint statistics of the sources and lenses.
+
+### When the two operations agree
+
+In Eq. (H5) fix the observed direction. If both evaluations are integrable and the angular maps agree for almost every contributing distance with respect to the source measure, the integrands agree there. This covers a primary shell represented by a point mass at b. For a finite shell the absolute difference is bounded by the integral of $`L(s)|\alpha_s-\alpha_b|`$ when the angular source has Lipschitz bound L along the two evaluations. A narrow shell needs control of that bound and of the deflection variation.
+
+For the [continuous test](CONTRACTS.md#sequential-lean-work-after-reconciliation) take $`F=u r^2\theta^2/2`$ and $`S(s,\theta)=\theta`$. Direct integration of Eq. (H1) gives $`\psi_s=-u s^2\theta^2/12`$ and $`\alpha_s=-u s^2\theta/6`$. With the individually remapped integral first,
+
+```math
+\int_0^b(\theta+\alpha_s)\,ds-b(\theta+\alpha_b)
+=-\frac{u\theta b^3}{18}+\frac{u\theta b^3}{6}
+=\frac{u\theta b^3}{9}.
+```
+
+This vanishes for zero field or at θ = 0 and otherwise differs from zero for b > 0. For two atoms of weights 2 and −1 at s and b the difference is $`u\theta(b^2-s^2)/3`$. For a uniform probability density on [s,b] its magnitude is bounded by $`|u\theta|b(b-s)/3`$. The thin-shell limit therefore follows directly in this example. Fubini in T14 exchanges the order of two integrations while preserving the source-dependent kernel. Replacing that kernel by a common remapping changes what is integrated.
+
+### App. H evidence and open obligations
+
+The [ledger](evidence/programme-ii/coverage.csv) adds 13 comparisons in 16 rows. Four comparisons reuse T14 results within their hypotheses, four require further conditions and five remain open. The 12 roles beginning with `reference/` cite existing links with the original role and printed scope. They add zero links to the 1,127 already reviewed. A dash in the earlier key marks the new peak and moment comparison or the split potential formula. Earlier supporting passages remain indexed. Rows without a declaration carry no claim of formal coverage.
+
+The [tests](scripts/test-coverage.py) check 288 foreground cases, 384 common cutoffs, 60 triangular integrals, 144 two-plane and finite-width cases and 15 Fourier power differences. They include the 36 continuous remapping cases and the zero-field control. The comparison still requires Lean statements for the observer prescription, pointwise support at zero, the ratios and first moments, the common-cutoff split, the power counterexample and the two directions of the remapping comparison. The [earlier inset checks](scripts/test-efficiency.py) remain separate. C10 is provisional.
+
+**Negative tests.** An initial test accepted a change to the old Tab. IV qualification because it checked only the presence of secondaries. The revised check requires the statement that each has its own efficiency. It rejected all 13 changes to the two source copies, including the footnote ratios, behind-source support and the sign in Eq. (H4). The ledger check accepted reversed row order and rejected 203 changes to rows or their antecedents, including lost source keys, missing original witnesses and unsupported changes in scope.
+
+## Programme II audit index
+
+Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
+
+The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 378 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 210 conditional or open evidence rows record the missing argument and next test.
+
+| Build | Review | Within scope | Conditional | Open | Context | Links |
+|---|---|---:|---:|---:|---:|---:|
+| v2.0.40 | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
+| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
+| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
+| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
+| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
+| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
+| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
+| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
+| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
+| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
+| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
+| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
+| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
+| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
+| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
+| **Total** | **Through App. H** | **213** | **40** | **92** | **33** | **1,127** |
+
+At v2.0.40 the section reviews cover V4-001–164, V5-001–200 and V5-214–229. Every declaration link from the earlier reading has been compared once. Only App. I (V5-201–213) remains for a dedicated comparison. V5-201 and V5-202 also support earlier comparisons. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Emission and observer maps across editions
 
@@ -91,32 +210,6 @@ A constant perturbation gives zero. A wave with unequal endpoint values can ther
 **Independent checks.** For the cross wave take a cosine profile with angular frequencies 0, 0.2, 1, 3 and 5, phases 0, 0.2, 1.4 and π/2 and distances 0.1, 0.8, 1, 1.5 and 3. Integrate the linearised geodesic acceleration on the unperturbed ray, including the observer tetrad. A 96-point Gauss–Legendre rule and fourth-order centred angular differences with step 0.0001 reproduced the endpoint curl in all 100 cases to within 10⁻¹¹. Direct quadrature of both spectral moments on [0,64], with the same rule on panels of width 1/n for n = 1, 2, 4, 8, 16, 32, 64 and 128, agreed with the half-line values to within 10⁻¹³. These numerical checks supplement the polynomial and moment tests.
 
 **Reproduction at v2.0.39.** [Run 51907561058](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) at [68ef4926](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/68ef4926f7c8c1b17fa4086a2f9bc1fa76494697) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058/artifacts/17896667880) contains the source ZIP for that commit with SHA-256 `afd2b8698243384488995857cdc88790a28a5f4a4ac59015b384088e60d30883`. The independently reconstructed ZIP has the same digest. The evidence archive has SHA-256 `0c3fb3e722c624560db0a16c67c7dd7d9b263515a6f1a16154c0978824140202`. The compiled reference digest is `c5d9933e28e26e743b13e0279bc42b738649ae1d130fb782a9ca6ae9134f5926`. Both pinned editions passed the source checks against all three manifests. GitHub displayed all 1,373 mathematical expressions on the tested revision, including 89 displays across the two programmes.
-
-## Programme II audit index
-
-Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
-
-The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 365 comparisons. The 1,127 links refer to 357 distinct declarations. A comparison can have several links or none. The 201 conditional or open evidence rows record the missing argument and next test.
-
-| Build | Review | Within scope | Conditional | Open | Context | Links |
-|---|---|---:|---:|---:|---:|---:|
-| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
-| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
-| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
-| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
-| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
-| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
-| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
-| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
-| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
-| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
-| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
-| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
-| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
-| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
-| **Total** | **Through App. G** | **209** | **36** | **87** | **33** | **1,127** |
-
-At v2.0.39 the section reviews cover V4-001–164, V5-001–192 and V5-214–229. Every declaration link from the earlier reading has been compared once. The references to V5-193, 198, 201 and 202 support earlier comparisons. The dedicated reviews of Apps. H and I (V5-193–213) remain open. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Signed bending and source displacement across editions
 

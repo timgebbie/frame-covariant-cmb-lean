@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.39 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.40 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.39 comparison of App. G](AUDIT.md#emission-and-observer-maps-across-editions) traces the six rows of Tab. IV to nine emission and reception coordinates. Under the stated bounds, only transverse displacement and observer aberration can differentiate the fine angular pattern at high rank. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.40 comparison of App. H](AUDIT.md#source-distance-and-remapping-across-editions) shows why each source distance has its own lensing efficiency. Applying the last-scattering deflection to the integrated sky can change the result. Geometry alone leaves the sign of the power correction undetermined. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the main text, end matter and Apps. A–G and J. The [next task](NEXT.md#future-situation) is to compare the source-distance weights and the order of remapping and integration in App. H.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the main text, end matter and Apps. A–H and J. The [next task](NEXT.md#future-situation) is to compare the two descriptions of collisionless transport in App. I.
 
 ### Programme II extensions to the primary claims
 
