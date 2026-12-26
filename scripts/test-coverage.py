@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through App. F and App. J in both directions and test their limits."""
+"""Step 4. Check the comparisons through App. G and App. J in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -8,7 +8,7 @@ from functools import lru_cache
 from itertools import combinations, combinations_with_replacement, product
 from fractions import Fraction as Q
 from math import comb, exp, factorial, hypot, log, log10, prod
-from math import atanh, cos, expm1, fsum, log1p, pi, sinh, sqrt
+from math import atanh, cos, expm1, fsum, log1p, pi, sin, sinh, sqrt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -656,6 +656,49 @@ APPENDIX_F[157, 184, "Relocated, removed or editorial"] = 1
 APPENDIX_F[157, 184, "Strengthened or revised"] = 1
 APPENDIX_F[157, 185, "Unresolved"] = 1
 
+APPENDIX_G = {
+    (158, 187, "Inherited"): ("Endpoint chart", {
+        "sky_nine_slots", "fixed_endpoint_arrival",
+        "fixed_endpoint_distribution", "sky_frame_variation"}),
+    (158, 187, "Relocated, removed or editorial"): ("Endpoint chart", {"-"}),
+    (158, 188, "Remapped"): ("Endpoint chart", {
+        "sky_retained_map"}),
+    (159, 188, "Remapped"): ("Source screens", {
+        "source_displacement", "source_angular_efficiency",
+        "distributed_source_swap", "lens_potential_weight",
+        "lens_potential_direction", "sky_nine_slots",
+        "sky_enhanced_classification"}),
+    (160, 189, "Inherited"): ("Radial scaling", {
+        "sky_enhanced_classification", "sky_nine_slots",
+        "sky_screen_asymptotic"}),
+    (160, 189, "Unresolved"): ("Radial scaling", {"-"}),
+    (160, 188, "Relocated, removed or editorial"): ("Radial scaling", {"-"}),
+    (161, 190, "Inherited"): ("Intrinsic slope", {
+        "sky_low_emission_bound", "sky_enhanced_classification",
+        "sky_screen_asymptotic"}),
+    (161, 188, "Remapped"): ("Intrinsic slope", {
+        "emission_direction_chain", "primary_emission_integral"}),
+    (162, 188, "Inherited"): ("Endpoint chart", {
+        "sky_nine_slots", "sky_enhanced_classification",
+        "sky_screen_asymptotic"}),
+    (162, 188, "Strengthened or revised"): ("Spectral response", {"-"}),
+    (162, 190, "Remapped"): ("Receiver labels", {
+        "photon_boost_first_variation", "photon_label_variation",
+        "fixed_label_variation", "fixed_receiver_temperature"}),
+    (163, 191, "Inherited"): ("Time and energy", {
+        "sky_background_energy"}),
+    (163, 191, "Strengthened or revised"): ("Time and energy", {
+        "sky_retained_map"}),
+    (164, 187, "Remapped"): ("Endpoint chart", {
+        "sky_shear_operator", "sky_frame_variation",
+        "photon_direction_rate", "photon_rotation_rate_sign",
+        "t03_angular_reductions"}),
+    (164, 192, "Inherited"): ("Order separation", {
+        "sky_nine_slots", "sky_retained_map"}),
+    (164, 192, "Unresolved"): ("Screen curl", {
+        "born_screen_force", "sky_conformal_exclusion"}),
+}
+
 CHECKS = {"Ray derivative", "Finite tilt", "Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
@@ -680,6 +723,9 @@ CHECKS.update({"Magnetic constraint", "Normal shear", "Spatial divergence", "Ten
 CHECKS.update({"Potential gradient", "Signed primitive", "Finite segment", "Aligned pair"})
 
 
+CHECKS.update(test for test, _ in APPENDIX_G.values())
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -697,11 +743,13 @@ def local(v, i):
 def check(records):
     old, new = [{r["key"] for r in rows(v + "-claims.csv")} for v in ("v1.1.6", "v1.2.5")]
     links = {(r["key"], r["declaration"]): r for r in rows("v1.1.6-links.csv")}
-    expected = {k for k in links if k[0] <= "V4-157"}
+    expected = set(links)
     types = json.loads((BASE / "exported-types.json").read_bytes())
     axioms = json.loads((BASE / "axioms.json").read_bytes())
     deps = {r["declaration"]: r for r in rows("v1.1.6-dependencies.csv")}
     targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C | APPENDIX_D | APPENDIX_E | APPENDIX_F).items()}
+    targets.update({(local(4, i), local(5, j), k): len(names)
+                    for (i, j, k), (_, names) in APPENDIX_G.items()})
     groups, refs, seen, tests = Counter(), set(), set(), set()
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
@@ -721,6 +769,12 @@ def check(records):
             else:
                 require(r[field] == "-", f"Unclassified gap at {a}, {b}")
         require(len(r["comparison"]) > 30, f"Missing comparison at {a}, {b}")
+        if "V4-158" <= a <= "V4-164":
+            key = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
+            test, names = APPENDIX_G.get(key, (None, set()))
+            require(name.split(".")[-1] in names and r["independent_check"] == test
+                    and a in r["v4_derivation"].split() and b in r["v5_derivation"].split(),
+                    f"Misassigned App. G comparison at {a}, {b}")
         if name == "-":
             require(r["status"] != "within scope" and
                     all(r[x] == "-" for x in ("claim", "group", "role", "module", "type_scope",
@@ -820,8 +874,8 @@ def check(records):
             require(b == ("V5-148" if integrated else "V5-005"), "Mixed sampling and spectra")
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
     require(refs == expected and len({n for _, n in refs}) == 357, "Incomplete witnesses")
-    for v, end in [(4, 157), (5, 186)]:
-        require({local(v, i) for i in range(1, end+1)} <= {g[v-4] for g in groups}, "Missing direction")
+    require({a for a, _, _ in groups} == old, "Missing v1.1.6 observation")
+    require({local(5, i) for i in range(1, 193)} <= {b for _, b, _ in groups}, "Missing v1.2.5 observation")
     require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
     return len(groups), len(refs)
 
@@ -2115,6 +2169,200 @@ def aligned_bending():
     return count
 
 
+def appendix_g_anchors(old=None, new=None):
+    labels = {r["Label"]: r for r in rows("labels.csv")}
+    equations = {r["v4 equation"]: r for r in rows("equations.csv")}
+    for i, j, name in (("18", "18", "de"), ("19", "19", "K"), ("20", "20", "liouville"),
+                       ("36", "36", "master"), ("54", "43", "dtau"), ("55", "44", "Kint"),
+                       ("56", "45", "deltax"), ("69", "58", "swap"), ("73", "62", "slot"),
+                       ("75", "64", "relabel"), ("D1", "D1", "doppler"), ("D2", "D2", "aber")):
+        label = "eq:"+name
+        for v, n in ((4, i), (5, j)):
+            require(equations[i][f"v{v} labels"] == label and
+                    equations[i][f"v{v} equation"] == labels[label][f"v{v} ref"] == n,
+                    f"App. G reference {label}")
+    for v, ver, start, end, source in ((4, "1.1.6", 158, 164, old), (5, "1.2.5", 187, 192, new)):
+        claims = {r["key"]: r for r in rows("v"+ver+"-claims.csv")}
+        block = [claims[local(v, i)] for i in range(start, end+1)]
+        first, last = int(block[0]["lines"].split("-")[0]), int(block[-1]["lines"].split("-")[1])
+        require(all(r["section"] == "App. G" and not r["equations"] for r in block),
+                "App. G is unnumbered")
+        for label, ref, index in (("app:enumeration", "G", 0), ("tab:enumeration", "IV", v-4)):
+            a, b = map(int, block[index]["lines"].split("-"))
+            require(label in block[index]["labels"].split() and labels[label][f"v{v} ref"] == ref
+                    and a <= int(labels[label][f"v{v} label line"]) <= b, label)
+        if not source:
+            continue
+        lines = (source / block[0]["file"]).read_text(encoding="utf-8").splitlines()
+        body = " ".join(" ".join(lines[first-1:last]).split())
+        require(all(r"\label{"+name+"}" in body for name in ("app:enumeration", "tab:enumeration"))
+                and r"\ref{eq:deltax}" in body and "nearly transverse" in body and
+                "tight coupling" in body and "Born order" in body, "App. G scope")
+        # Match the old 7 action rows and 3 qualifications to the new 6 rows and prose.
+        if v == 4:
+            table = body.split(r"\end{tabular}")[0]
+            require(r"\ref{eq:master}" in body and "only its energy dependence survives" in body,
+                    "Original background restriction")
+        else:
+            inc = block[1]["included_source"]
+            require(inc == "tables/enumeration.tex" and r"\input{"+inc+"}" in body and
+                    r"\bar f(x,E)" in body and r"\bar\tau=0" in body and
+                    "energy and emission-time shifts need not" in body and
+                    "separately ordered Thomson terms" in body and
+                    r"acting on $\tau^{(1)}$ is $O(\ep^3)$" in body, "Revised map scope")
+            table = (source / inc).read_text(encoding="utf-8")
+        entries = table.split(r"\colrule")
+        require(len(entries) == 3, "Tab. IV separators")
+        actions = entries[1]+entries[2] if v == 4 else entries[1]
+        items = [[col.strip() for col in row.split("&")]
+                 for row in actions.split(r"\\") if row.strip()]
+        names = [r"\delta x_\perp", r"\delta x_\parallel", r"\delta e_\perp|_E",
+                 r"\delta E/E", r"v_{R\perp}", r"v_R\!\cdot\!e"]
+        orders = [r"$\ep^2\ell$" if i in (0, 4) else r"$\ep^2\ell^0$" for i in range(6)]
+        if v == 4:
+            require(len(items) == 10 and all(len(row) == 5 for row in items)
+                    and "secondaries" in items[1][1] and r"\chi'" in items[1][3]
+                    and [row[0] for row in items[7:]] ==
+                    ["any of the nine", "the source of $K^a$", r"three $O(\ep)$ factors"],
+                    "Original Tab. IV")
+            counts = ("2", "again", "1", "2", "1", "2", "1")
+            earlier = [f"${n}$"+r" \ ("+c+")" for n, c in zip(names[:1]+names, counts, strict=True)]
+            require([row[0] for row in items[:7]] == earlier and
+                    [row[2] for row in items[:7]] == orders[:1]+orders and
+                    [row[4] for row in items] == ["C2.5", "C2.5", "C1.5", "C2.2, C6.1", "C2.2",
+                                                 "C1.5, C6.1", "C1.5", "C5.1", "C2.2", "C0.1"],
+                    "Original counts, orders and convention references")
+        else:
+            operands = [r"$\nabla_{\!\perp}\tau$ at the source", r"$\partial\tau_E/\partial\chi$",
+                        r"$\partial_e\tau_E$", r"$E\partial f^{(1)}/\partial E$ before energy integration",
+                        r"$\partial_e\tau$ at $R$", r"$\tau$ at $R$"]
+            expected = [[f"${n}$", str(c), a, o]
+                        for n, c, a, o in zip(names, (2, 1, 2, 1, 2, 1), operands, orders, strict=True)]
+            require(items == expected and r"\textbf{Total} & \textbf{9}" in table, "Revised Tab. IV")
+
+
+def map_orders():
+    # Extract coefficients by symmetric interpolation through degree five.
+    def quadratic(f):
+        return Q(16*(f(1)+f(-1)-2*f(0))-(f(2)+f(-2)-2*f(0)), 24)
+
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y, strict=True))
+
+    backgrounds = maps = 0
+    for a, b, c, d in product((-1, 0, 2), repeat=4):
+        # Background at (time, energy) = (1, 3), first shift (a,b), second (c,d).
+        def signal(t):
+            u, e = 1+t*a+t*t*c, 3+t*b+t*t*d
+            return u*u+3*u*e+2*e*e
+        require(quadratic(signal) == 11*c+15*d+a*a+3*a*b+2*b*b, "Background Hessian")
+        backgrounds += 1
+
+    # A polynomial chart with two possible screen cancellations. Distinct source
+    # distances use the same two indices. A second path shift drops out at order two.
+    for m, s, r, b, d in product((2, 4, 8, 16), (2, 4), (0, 1, 2, 3, 4, 5), (-2, 2), (-2, 2)):
+        n = m*m
+        eff = Q(max(s-r, 0), s)
+        v = (-eff, 2*eff, 1, -1, 2, 1, 1, -2, -1)
+        slope = b+2*d  # local great-circle sine terms at the origin
+        require(abs(slope) <= 6 and (abs(slope) == 6) == (b == d), "Intrinsic bound")
+        # A slope m is sublinear in n but exceeds every fixed bound eventually.
+        require(Q(m, n) == Q(1, m) < 1 and m > 1, "Radial control")
+        for radial in (1, m, n):
+            g = (n, -n, radial, slope, -slope, -4, n, -n, 2)
+            for w in ((0,)*9, (2, 1, 3, -4, 0, 2, -1, 1, -2)):
+                def signal(t):
+                    x = tuple(t*y+t*t*z for y, z in zip(v, w, strict=True))
+                    return t*(dot(g, x)+x[0]*x[8])+7*t*t
+                screen = 3*n*min(Q(r, s), 1)
+                rest = quadratic(signal)-7-screen
+                require(rest == radial-3*slope-6, "Nine-axis split")
+                require(abs(rest) <= radial+3*6+4+2, "Five-axis bound")
+                require((screen == 0) == (r == 0), "Opposite screen terms")
+                maps += 1
+    return backgrounds, maps
+
+
+def spectral_response():
+    # f_n(E) = exp(-E) sin(n(E-1)). Compare moments of its two derivative
+    # terms separately to the integrated result. At E=1 the slope is n/e.
+    oscillatory = cutoffs = 0
+    for n in (1, 2, 4, 8, 16, 32, 64, 128):
+        def moment(p):
+            return factorial(p)*complex(cos(n), -sin(n))/(1-1j*n)**(p+1)
+        j = moment(4)
+        require(abs(n*j.real-j.imag+4*moment(3).imag) < 1e-13, "Energy integration sign")
+        require(abs(moment(3)) <= 6/n**4 and n*exp(-1) > n/3, "Spectral vs integrated slope")
+        oscillatory += 1
+    # Finite cutoffs, f(E)=E^p. Dropping the surface term gives a wrong answer.
+    for p, lo, hi in product(range(5), (0, 1), (2, 3, 4)):
+        surface = hi**(p+4)-lo**(p+4)
+        brightness = Q(surface, p+4)
+        require(p*brightness == surface-4*brightness != -4*brightness, "Finite energy boundary")
+        cutoffs += 1
+    return oscillatory, cutoffs
+
+
+def receiver_labels():
+    # Exact inverse boost at fixed new direction (0,0,1). The old sky is
+    # 1+τ=2+n(x-2y). Include variation of the reference scale separately.
+    cases = 0
+    values = (-1, 0, 1)
+    for a, b, d, rho, rank in product(values, values, values, values, (1, 16)):
+        def sample(t):
+            gamma = (1-t*t*(a*a+b*b+d*d))**(-0.5)
+            denominator = gamma*(1+t*d)
+            u = t*(gamma+gamma*gamma*t*d/(1+gamma))/denominator
+            return (1+rho*t)*(2+rank*(a-2*b)*u)/denominator
+        step = 1e-12j
+        derivative = sample(step).imag/step.imag
+        require(abs(derivative-(2*(rho-d)+rank*(a-2*b))) < 1e-11, "Fixed label sign")
+        cases += 1
+    return cases
+
+
+def screen_curl():
+    # Signed angular curl on the (y,z) screen about +x. Evaluate the full
+    # projected Born displacement before differentiating. See Dai (2014),
+    # Eq. (5), and the explicit source and direction conventions in AUDIT.md.
+    scalar = tensor = 0
+    for s, p, amplitude in product((1, 2, 3), range(6), (-1, 1)):
+        def deflection(u, v, wave):
+            x = (1-u*u-v*v)**0.5
+            # h_xy = H(time-z), H(q) = amplitude*q^p. Include the local tetrad.
+            obs = amplitude if wave and p == 0 else 0
+            ax, ay, az = obs*u/2, obs*x/2, 0
+            # Boole quadrature is exact through degree five in radius.
+            for j, w in enumerate((7, 32, 12, 32, 7)):
+                r, weight = j*s/4, w/90
+                if wave:
+                    q = -r*(1+v)
+                    h = amplitude*q**p
+                    dh = amplitude*p*q**(p-1) if p else 0
+                    ax -= weight*h*u
+                    ay -= weight*h*x
+                    az -= weight*(s-r)*x*u*dh
+                else:
+                    # Scalar potential amplitude*(y z + x y + z²) times a radial window.
+                    scale = -weight*(s-r)*amplitude*r*(1+p*r*r)
+                    ax += scale*u
+                    ay += scale*(v+x)
+                    az += scale*(u+2*v)
+            along = ax*x+ay*u+az*v
+            return ay-u*along, az-v*along
+
+        def curl(wave):
+            t = 1e-15j
+            return (deflection(t, 0, wave)[1]-deflection(0, t, wave)[0]).imag/t.imag
+
+        require(abs(curl(False)) < 1e-11, "Scalar Born curl")
+        expected = amplitude*((-s)**p-0**p)
+        require(abs(curl(True)-expected) < 1e-10, "Tensor Born curl")
+        scalar += 1
+        tensor += 1
+    return scalar, tensor
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -2128,6 +2376,10 @@ if __name__ == "__main__":
     appendix_d_anchors(args.source_v4, args.source)
     appendix_e_anchors(args.source_v4, args.source)
     appendix_f_anchors(args.source_v4, args.source)
+    appendix_g_anchors(args.source_v4, args.source)
+    backgrounds, maps = map_orders()
+    spectra, cutoffs = spectral_response()
+    scalar, tensor = screen_curl()
     gradients, segments, joins = point_mass_segments()
     triples, waves, slices = tensor_geometry()
     tilts, nonlinear, missed = finite_tilts()
@@ -2163,4 +2415,7 @@ if __name__ == "__main__":
           f"{tilts} finite tilts ({nonlinear} nonlinear corrections, {missed} fixed-projector omissions), "
           f"{triples} third derivatives, {waves} tensor modes and {slices} tensor slice tests, "
           f"{gradients} signed derivatives, {segments} finite segments, {joins} ray joins "
-          f"and {aligned_bending()} aligned bending tests.")
+          f"and {aligned_bending()} aligned bending tests, "
+          f"{maps} map variations, {backgrounds} background paths, {spectra} spectra, "
+          f"{cutoffs} energy cutoffs, {receiver_labels()} receiver boosts and "
+          f"{scalar} scalar and {tensor} tensor curl tests.")
