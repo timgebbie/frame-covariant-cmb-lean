@@ -1,41 +1,53 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 · proposed for review.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#proof-order-across-editions) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.43 documentation.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+
+**Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
 ## Claim inventory
 
-Retain the eight claims in their [released form](claim-coverage.csv). The second column below reproduces the [26 links](evidence/programme-ii/v1.1.6-groups.csv), including their restricted uses. The third column gives the proposed change in scope for v1.2.5. Only the evidence within the old hypotheses transfers. Every extension in this table remains open.
+Retain the eight claims in their [released form](claim-coverage.csv). The second column below reproduces the [26 links](evidence/programme-ii/v1.1.6-groups.csv), including their restricted uses. The third column gives the agreed change in scope for v1.2.5. Only the evidence within the old hypotheses transfers. The [README](README.md#programme-ii--primary-claims) distinguishes the proved parts from the remaining obligations.
 
-| Claim | Released groups | Revised question and boundary |
+| Claim | v4 released groups | v5 question and boundary |
 |---|---|---|
 | C1 | T00 T01 T02 T03 T04 T05 T16 | Eqs. (15)–(22), (36)–(40), Tab. I and App. J. Extend the finite hierarchy to the two velocity products and conditional scattering projections. Keep the common-axis estimates separate from the general projection. |
-| C2 | T06 T07 T08 T09 T10 T16 | Sec. VI and App. D. Match the selected characteristic and physical endpoint data. T16 compares aligned coefficients only. The operator statement belongs to the first candidate below. |
+| C2 | T06 T07 T08 T09 T10 T16 | Sec. VI and App. D. Match the selected characteristic and physical endpoint data. T16 compares aligned coefficients only. The operator statement belongs to C9 below. |
 | C3 | T11 T12 T13 T15 | Eq. (50), Tab. III and App. F. Recover both scalar gradients using the same kernel restriction and field inputs. Check the signed finite path separately. |
-| C4 | T14 T15 | Sec. V and App. H. Retain efficiency at a specified distance. T15 fixes normalisation only. Moving the remapping through a source integral is the second candidate below. |
+| C4 | T14 T15 | Sec. V and App. H. Retain efficiency at a specified distance. T15 fixes normalisation only. Moving the remapping through a source integral is C10 below. |
 | C5 | T20 | App. G. Extend the background to time and energy. Require uniform bounds for all five residual components and baryon-frame tight coupling. |
 | C6 | T17 T18 | Sec. VII and App. C. Keep independent fields, spectral identification almost everywhere and fixed-rank concentration. Isolate the weaker cubic symmetry statement. |
 | C7 | T19 | Sec. VII. Keep common moments and independent sampling. Require absolute integrability for the integrated power identity. |
 | C8 | T03 T10 T20 | Tab. II and App. E. T20 reuses T03 through sky_shear_operator and T10 through sky_frame_variation. Test the nonzero-mode obstruction to scalar representation. No tensor amplitude follows. |
 
-Propose two distinct additions. Both labels remain provisional. The scattering and aligned estimates refine C1. Extending the domain of the background refines C5. None needs a separate primary claim at present.
+The two additional primary claims are C9 and C10. Both are OPEN. The scattering and aligned estimates refine C1. Extending the domain of the background refines C5. None needs a separate primary claim at present.
 
 * **C9, collisionless transport** (V5-201–213, App. I). Derive the operator identities on the common shell for arbitrary fields. Deduce equality for common incoming data at fixed physical endpoints. At first order compare the lifts and the retained multipoles at fixed rank. Agreement on one solution in C2 alone cannot determine an operator on test fields.
 * **C10, source-distance bias** (V5-193–200, App. H). Determine the signed difference of potentials, evaluate the geometrical ratios and decide when a common remapping is valid. A continuous counterexample and the coherent cross term distinguish this from C4 and from the independent primary power in C6.
+
+### What remains to prove for C9 and C10
+
+Each T identifies a group of results. The following five proof obligations separate the new conclusions from the existing ingredients. The module names refer to the ordered tables below. The grouping is proposed for review. It assigns no new T numbers and confers no certification.
+
+* **C9 · Common flow and incoming data, v5 Eqs. (I1)–(I2).** Derive the change of affine spray and the inverse energy factor on arbitrary fields, then obtain the fixed-receiver result for common incoming data. ShellCharts, NormalisedFlow and IncomingSky extend the use of T00, T06 and T10. Test a nonzero residual, since an equality between zero residuals hides the factor.
+* **C9 · Brightness transport, v5 Eqs. (I3)–(I4).** EnergyRatio and TransportMoment use the two redshift rates, energy domination and the vanishing boundary term. T07 gives the D⁴ brightness transformation. Prove the D³ factor on its transported value and test a constant nonunit Doppler factor.
+* **C9 · First variation and projection, v5 Eqs. (I5)–(I10).** TiltDerivative, HorizontalLift, LiftCancellation and BoostProjection use the fixed-rank tests shared with C1 and C2. Derive the streaming compensation, then project with the Newtonian inputs. Require one cancellation of the vertical shift and exhibit a cutoff that loses a neighbouring mode. No uniform rank limit follows.
+* **C10 · Distance dependence, v5 Eqs. (H1)–(H4).** ObserverKernel, ForegroundWeights and PotentialSplit start with the T14 weight from C4. Prove the observer prescription, foreground ratios and signed difference. Recover zero difference at equal distances, without dividing by a weight at its zero.
+* **C10 · Distributed sources, v5 Eq. (H5) and adjoining text.** DistributedSky and CoherentPower separate a sufficient equality condition on source support from a continuous counterexample. Retain the cross term in the mode power. T14 allows an integral exchange and T17 supplies a power expansion. Neither fixes the sign of a correlated correction.
 
 ## Reading the order
 
 The [routing table](evidence/programme-ii/gap-routing.csv) gives one row per open or conditional comparison. Join on v4, v5 and classification in [coverage.csv](evidence/programme-ii/coverage.csv). The records column lists one-based CSV records including the header. The join retains **every** witness, printed statement, premise, gap and next test. Follow each key into the [earlier](evidence/programme-ii/v1.1.6-claims.csv) and [revised](evidence/programme-ii/v1.2.5-claims.csv) readings for domains, exclusions and line references. A dash means no item in that column. A row may need several kinds of work.
 
-* **proofs** names the proposed modules below. **input** specifies physical data or analytical assumptions that must be supplied independently.
+* **proofs** names the planned modules below. **input** specifies physical data or analytical assumptions that must be supplied independently.
 * **limit** records what the proposed proof leaves outside its scope. **source** specifies an attribution, convention, figure or numerical check. Neither closes a proof. Where proofs is empty the substantive issue stays in the comparison ledger.
 
-Read down the tables. Each name abbreviates a proposed flat file under CMBLean with extension .lean. Needs lists direct predecessors. Reuse lists existing groups to consult with the hypotheses in the linked contracts and ledger. These are proposed dependencies, separate from compiled imports. The last column gives a falsification test. A failed test stops the affected inference. Passing a test leaves the proof open.
+Read down the tables. Each name abbreviates a planned flat file under CMBLean with extension .lean. Needs lists direct predecessors. Reuse lists existing groups to consult with the hypotheses in the linked contracts and ledger. The agreed order records mathematical prerequisites. Compiled imports will be checked independently. The last column gives a falsification test. A failed test stops the affected inference. Passing a test leaves the proof open.
 
 ## v2.1 · Finite hierarchy and scattering
 
 | Proposed module | Needs | Reuse | Statement and hypotheses | Test and failure |
 |---|---|---|---|---|
-| FiniteVelocity | - | T01 T02 T04 T09 | For a finite PSTF sky in three dimensions with common orthonormal basis, project multiplication and screened differentiation together at ℓ ≥ 2. Use the weights derived in the audit and prove the Eq. (40) deficit and limit for ℓ > 3. | Upper 5/11 at four. Reject leakage from any non-neighbour. |
+| FiniteVelocity | - | T01 T02 T04 T09 | For a finite PSTF sky in three dimensions with common orthonormal basis, project multiplication and screened differentiation together at ℓ ≥ 2. Use the weights derived in the audit and prove the v5 Eq. (40) deficit and limit for ℓ > 3. | Upper 5/11 at four. Reject leakage from any non-neighbour. |
 | LowVelocity | FiniteVelocity | T04 T09 | Separate the monopole product into rank one and the vanishing angular derivative. Include the rank-two input to the dipole and project the velocity square to its trace-free part. | Angular weight 6/5 at one. Reject loss of the dipole shift at two. |
 | SkyTails | - | T01 T02 | For finite partial sums converging with summable uniform bounds on first derivatives in transported frames, commute projection with differentiation and passage to the limit. | A mode of amplitude 1/n and frequency n defeats an amplitude-only derivative bound. |
 | BrightnessMean | SkyTails | T00 T01 T07 | For positive mean bounded away from zero, integrable energy moments and a bounded second variation, expand the fourth root to first order. With zero linear collision monopole derive the mean and subtract it in Eq. (37). | Require positive one-third dipole divergence after subtraction. Reject a linear identity at quadratic order. |

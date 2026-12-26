@@ -60,6 +60,14 @@ Suggested release titles, independent of the final tag numbers:
 
 A package version, commit message, successful workflow, acceptance decision, tag and published release are distinct records. None is inferred solely from another. A version string does not establish acceptance or publication.
 
+### Paper 1 references
+
+**Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. Lean package versions identify builds independently.
+
+In a single-edition section, state the edition once in the heading, opening sentence or column heading. It governs all following references within that block. In a comparison, identify each side explicitly, including sections, tables, figures and appendices. Use **v4 Eq. (40)** and **v5 Eq. (40)** even though the number is unchanged. For relocated material write **v4 Eqs. (41)–(51)** and **v5 Eqs. (J1)–(J11)**. Cite other publications by author or identifier, with their own numbering.
+
+Check the [equation correspondence](evidence/programme-ii/equations.csv) and [label index](evidence/programme-ii/labels.csv) against the statement, hypotheses and conventions. V4- and V5- prefixes identify observations. Keep the full manuscript version, source identity and original anchors in formal evidence. Claim C1 and v5 Eq. (C1) refer to different things.
+
 ## 4. Immutable manuscript baselines
 
 The manuscript sources are maintained independently in the [reproducibility repository, `source/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source). Neither the Lean project nor a later manuscript edition may overwrite an earlier frozen source or its original evidence.
@@ -67,7 +75,7 @@ The manuscript sources are maintained independently in the [reproducibility repo
 | Programme | Manuscript | Reference source |
 |---|---|---|
 | I | v1.1.6 / [arXiv v4](https://arxiv.org/abs/astro-ph/9912072v4) | [`source/source-v1.1.6/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.1.6) |
-| II | v1.2.5 / [arXiv](https://arxiv.org/abs/astro-ph/9912072) · v5 manuscript | [`source/source-v1.2.5/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5) |
+| II | v1.2.5 / [arXiv v5](https://arxiv.org/abs/astro-ph/9912072v5) | [`source/source-v1.2.5/`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5) |
 
 Programme I remains governed by the original Lean intake in [`SOURCE-RECOVERY.md`](SOURCE-RECOVERY.md). It records the archive `TG-FrameCovariantCMBR-v1.1.6-arxiv-overleaf.zip`, SHA-256 `bf58004fc640f9c55f4eb2853f2124f01f300d24fe6efaf15fcabf76b929635f`, and the manuscript member digest `84a05e1d8a0485abc99f9fec0a6b5a4bc312376c7a95c6e9f79cccad8c5182d3`.
 
@@ -276,16 +284,16 @@ The README connects physical questions and mathematical statements to their form
 
 ### Programme II in the README
 
-The maintainer approved this sequence on 16 December 2026. During the independent readings, report progress under **Current situation** and keep candidate questions under **Future situation**. C9 and C10 are provisional. Read v1.2.5 independently of those suggestions.
+The maintainer approved the presentation sequence on 16 December 2026. The independent readings preceded the allocation of C9 and C10. The accepted [Step 5 inventory](PROOF-ORDER.md#claim-inventory) adds C9 for collisionless transport and C10 for source-distance bias. Both conclusions enter as OPEN. C1–C8 retain their released v4 scope.
 
-Acceptance of the reconciled claim inventory and proof contracts in [step 5](CONTRACTS.md#independent-claim-reviews-and-comparison) determines when the claims enter the README. At that point, expected towards the close of v2.0.x, update the four sections together. Include open obligations from the outset.
+At v2.0.43 the README records the [accepted proof contracts](CONTRACTS.md#accepted-step-5-scope). Maintain these four sections together, including open obligations.
 
 - **Current situation.** Add **Programme II — Primary claims** immediately below the unchanged Programme I table. Use the same columns and give each claim's status in **Current evidence**.
 - **Future situation.** Retain prospective extensions, unresolved questions and the next objectives. Move accepted claims to the current table and update the navigation links.
 - **From the physics to the formal proofs.** After C8 and before **Verification**, give each accepted new or revised question, mathematical statement, hypotheses, v1.2.5 anchors and contract. Link available Lean declarations and evidence and identify any missing implication. Refer extensions back to the original claim without changing its entry.
-- **Full certificate-group map.** After the complete Programme I table and evidence paragraph, before **Scientific boundary**, add **Programme II · manuscript v1.2.5.** Retain the columns **Group**, **Claims**, **Equations / tables** and **Current status**. Use the revised manuscript anchors and link the edition-specific coverage records. Preserve both editions' mappings under §10.
+- **Full certificate-group map.** After the complete Programme I table and evidence paragraph, before **Scientific boundary**, add **Programme II · manuscript v1.2.5.** Retain **Group**, **Claims** and **Current status**. Label the reference columns **v4 Equations / tables** and **v5 Equations / tables** respectively. Use the revised manuscript anchors and link the edition-specific coverage records. Preserve both editions' mappings under §10.
 
-Identify inherited and remapped results by their existing groups. State any change of hypothesis or conclusion and the proof needed to justify it. Allocate identifiers from C9 or T21 only for distinct primary claims or groups warranted by the reconciliation. A new proof may extend an existing claim.
+Identify inherited and remapped results by their existing groups. State any change of hypothesis or conclusion and the proof needed to justify it. Allocate new T identifiers from T21 only for distinct agreed group contracts. A new proof may extend an existing claim.
 
 ### Evidence and presentation
 

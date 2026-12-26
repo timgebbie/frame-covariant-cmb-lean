@@ -2,6 +2,8 @@
 
 ## Public manuscript intakes
 
+**Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. Use the edition directory to distinguish the two main files, which have the same name. [Equation correspondence](evidence/programme-ii/equations.csv) · [Section, figure and table labels](evidence/programme-ii/labels.csv)
+
 The [pinned reproducibility tree](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/tree/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source) contains both editions. The [source record](evidence/programme-ii/sources.json) gives the commit, three manifest hashes, archive paths and hashes for every member. From the Lean checkout use Git and Python 3.10 or newer.
 
 ```bash

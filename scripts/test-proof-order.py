@@ -1,4 +1,4 @@
-"""Reconcile the proposed order with both readings and test its first projection."""
+"""Reconcile the accepted order with both readings and test its first projection."""
 import csv
 import json
 import re
@@ -90,7 +90,7 @@ def plan(doc, routes, coverage):
     check({"CollisionRanks", "FiniteVelocity"} <= route("V5-077")
           and {"FiniteVelocity", "BoostProjection"} <= route("V5-213")
           and "DistributedSky" in route("V5-199")
-          and "NormalisedFlow" in route("V5-203"), "candidate routes")
+          and "NormalisedFlow" in route("V5-203"), "extension routes")
     return sum(len(d) for d in graph.values())
 
 
@@ -157,11 +157,84 @@ def angular():
     return count
 
 
+def equation_numbers(field):
+    """Read the numbered anchors in either edition's certificate table."""
+    result = set()
+    for item in re.split(r"[,;] ?", field):
+        m = re.fullmatch(r"([A-Z]?)(\d+)(?:–([A-Z]?)(\d+))?", item)
+        if m:
+            prefix, first, end_prefix, last = m.groups()
+            check(last is None or end_prefix == prefix and int(first) <= int(last), item)
+            result.update(prefix + str(i) for i in range(int(first), int(last or first)+1))
+    return result
+
+
+def references(readme, audit):
+    """Keep the two principal-anchor maps distinct, including unlabelled rows."""
+    eqs = read(DATA / "equations.csv")
+    pairs = {x["v4 equation"]: x["v5 equation"] for x in eqs if x["v4 equation"]}
+    added = {x["v5 equation"] for x in eqs if not x["v4 equation"]}
+    check(len(pairs) == 101 and len(eqs) == len(set(pairs.values()) | added) == 116,
+          "edition inventories")
+    check(added == {p + str(n) for p, end in (("H", 5), ("I", 10))
+                    for n in range(1, end+1)}, "new v5 equations")
+    labels = {x["Label"]: (x["v4 ref"], x["v5 ref"]) for x in read(DATA / "labels.csv")}
+    check(labels["sec:residue"] == ("V H", "V G") and
+          labels["eq:curvop"] == ("61", "50") and pairs["50"] == "J10", "moved anchors")
+    for version, manuscript in (("v4", "1.1.6"), ("v5", "1.2.5")):
+        check(f"arXiv {version} (manuscript v{manuscript})" in readme
+              and f"9912072{version}]" in readme, "edition key")
+    check("v4 Eq. (40)" in readme and "v5 Eq. (40)" in readme and
+          "v4 Eq. (50) is v5 Eq. (J10)" in audit and
+          "v4 Eq. (61), now v5 Eq. (50)" in audit, "cross-edition examples")
+    body = readme.split("## Full certificate-group map\n")[-1].split("## Scientific boundary")[0]
+    maps = body.split("### Programme II — Certificate groups\n")
+    check(len(maps) == 2, "expected both certificate tables")
+    groups = {x["group"]: x["claims"].split() for x in read(ROOT / "certificate-groups.csv")}
+    for version, block in zip(("v4", "v5"), maps):
+        check(f"| Group | Claims | {version} Equations / tables |" in block, version)
+    def indexed(block):
+        result = {}
+        for name, claims, field, _ in table(block, 4):
+            if name.startswith("T"):
+                check(name in groups and name not in result, name)
+                result[name] = (claims.split(), field)
+        check(result.keys() == groups.keys(), "missing group")
+        return result
+    v4, v5 = map(indexed, maps)
+    for name, claims in groups.items():
+        check(v4[name][0] == claims and set(claims) <= set(v5[name][0]), name + " claims")
+        old = equation_numbers(v4[name][1])
+        new = equation_numbers(v5[name][1])
+        check(old <= pairs.keys() and {pairs[k] for k in old} <= new <= set(pairs.values()) | added,
+              name + " equation correspondence")
+    check("§V H" in v4["T20"][1] and "Sec. V G" in v5["T20"][1], "residual section")
+    for name, signature in (("T04", "40"), ("T09", "I10"), ("T14", "H1–H5"),
+                            ("T16", "J1–J12")):
+        check(equation_numbers(signature) <= equation_numbers(v5[name][1]), name + " extension")
+    check("Tab. III" in v5["T01"][1] and "Tab. I" in v5["T04"][1]
+          and "Tabs. II and IV" in v5["T20"][1], "table anchors")
+    summary = readme.split("### Programme II — Primary claims\n")[-1].split("## Future situation")[0]
+    rows = list(table(summary, 4))
+    check(len(rows) == 10, "ten v5 claims")
+    for number, (link, _, names, status) in enumerate(rows, 1):
+        claim = f"C{number}"
+        check(link == f"[{claim}](#v5-c{number})", claim)
+        detail = readme.split(f"#### v5 {claim}\n")
+        check(len(detail) == 2 and detail[1].lstrip().startswith(status.split()[0].rstrip("*")),
+              claim + " status")
+        check(words(names) == {g for g, (ids, _) in v5.items() if claim in ids},
+              claim + " reverse map")
+    print("PASS: 101 v4 and 116 v5 rows, 21 paired group entries and 10 v5 claim links.")
+
+
 if __name__ == "__main__":
+    references((ROOT / "README.md").read_text(encoding="utf-8"),
+               (ROOT / "AUDIT.md").read_text(encoding="utf-8"))
     doc = (ROOT / "PROOF-ORDER.md").read_text(encoding="utf-8")
     routes = read(DATA / "gap-routing.csv")
     coverage = read(DATA / "coverage.csv")
     edges = plan(doc, routes, coverage)
     witnesses()
-    print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 proposed modules, "
+    print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
           f"{edges} dependencies, {angular()} exact angular projections")

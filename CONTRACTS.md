@@ -1,6 +1,6 @@
 # CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.7.1
 
-See [Programme II requirements](#programme-ii-requirements) for the v2.0.0 review and proof sequence. The following specifications and historical notes concern Programme I.
+The definitions, T00–T20 and historical notes below use **Programme I · Paper 1 v4 · manuscript v1.1.6**. The [Programme II requirements](#programme-ii-requirements) use **Paper 1 v5 · manuscript v1.2.5**. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
 Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T20 are certified under their stated hypotheses. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
@@ -220,7 +220,7 @@ Apply extension independence to the symmetric tensor diagonal to obtain the intr
 
 ## Programme II requirements
 
-Lean v2.0.0 opens the review of manuscript v1.2.5. The [v1.8.0 contracts](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f/CONTRACTS.md) remain the reference for v1.1.6. The new programme concerns the same Paper 1. The requirements below specify what to test. Only the source recovery and indexing steps are complete at opening.
+The [released contracts](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f/CONTRACTS.md) remain the reference for Paper 1 v4 (v1.1.6). The five review steps below established the [accepted scope](#accepted-step-5-scope) for Paper 1 v5 (v1.2.5). [Equation correspondence](evidence/programme-ii/equations.csv) · [Section, figure and table labels](evidence/programme-ii/labels.csv)
 
 ### Independent claim reviews and comparison
 
@@ -238,20 +238,20 @@ Work in the following order. Use the [two verified manuscripts](SOURCE-RECOVERY.
 
 **Evidence records.** Link the two local keys, original claim and group where applicable, qualified declaration, module, statement and axiom evidence, dependencies, independent test, classification, justification, missing implication, status and next obligation. Use multiple rows for multiple supporting results. Explain empty fields, especially a claim without a counterpart or a theorem without a primary claim. Check both directions for missing keys, duplicate relations and unsupported certification. A numerical test can expose a sign error. It cannot discharge a quantified statement.
 
-**First comparison in v1.1.6.** Start with Eq. (1) at line 243, Eqs. (16)–(22) starting at lines 631–718 and Tab. I at lines 915–940. Read the shear-sign footnote and the lower-rank exceptions. Separate the local geodesic split and energy integration from the collision input, angular derivative, rank projection and large-rank limit. Check the energy boundary term, the factor −4 and the sign of the screened derivative in (20). Track the raised shear coefficient on the left of (16) and after moving it to the right. Compare the six projections in Tab. I at target rank at least four with the separately proved low ranks. Record where the passage from a finite sum to an infinite sky needs convergence. Read [T00](#t00--photon-rates-and-brightness-liouville) through T05 and T16 against the printed types only after writing the source statements. Continue through the rest of v1.1.6 before comparing editions.
+**First comparison · Paper 1 v4 (v1.1.6).** Start with Eq. (1) at line 243, Eqs. (16)–(22) starting at lines 631–718 and Tab. I at lines 915–940. Read the shear-sign footnote and the lower-rank exceptions. Separate the local geodesic split and energy integration from the collision input, angular derivative, rank projection and large-rank limit. Check the energy boundary term, the factor −4 and the sign of the screened derivative in (20). Track the raised shear coefficient on the left of (16) and after moving it to the right. Compare the six projections in Tab. I at target rank at least four with the separately proved low ranks. Record where the passage from a finite sum to an infinite sky needs convergence. Read [T00](#t00--photon-rates-and-brightness-liouville) through T05 and T16 against the printed types only after writing the source statements. Continue through the rest of v1.1.6 before comparing editions.
 
-### Step 5 proposal
+### Accepted Step 5 scope
 
-Review the [claim inventory and ordered contracts](PROOF-ORDER.md) against the [full comparison](evidence/programme-ii/coverage.csv) and [routing table](evidence/programme-ii/gap-routing.csv). The [audit](AUDIT.md#proof-order-across-editions) derives the first proposed statement from the existing mode tests. All module names below and in the order describe proposed work where the proof remains open. The two additional primary claims await acceptance.
+The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](evidence/programme-ii/v1.1.6-groups.csv) and specify the v5 extensions, including C9 and C10. The [full comparison](evidence/programme-ii/coverage.csv) and [outstanding implications](evidence/programme-ii/gap-routing.csv) separate inherited statements from missing proofs. The [first derivation](AUDIT.md#first-finite-projection) uses three existing mode tests. The additional conclusions remain to be proved.
 
 ### Sequential Lean work after reconciliation
 
-The following work is conditional on that comparison. The version families indicate order of work. Reuse a matching declaration by supplying the missing evidence link. Where the implication fails, first isolate the weakest sufficient additional lemma and its physical assumptions.
+**Programme II · Paper 1 v5 · manuscript v1.2.5.** References in the following contracts use v5 numbering unless v4 is explicit. The version families indicate the order of work. Reuse a matching declaration by supplying the missing evidence link. Where the implication fails, first isolate the weakest sufficient additional lemma and its physical assumptions.
 
 #### v2.1.x — Hierarchy and scattering
 
-1. **Finite angular test.** Reuse [the two acceleration mode tests](CMBLean/AccelerationHierarchy.lean) with raised index $m=\ell-2$ and contracted index $m=\ell$. For weights $a$ on multiplication by $v\cdot e$ and $d$ on its screened derivative, derive the two coefficients $a-d(\ell-1)$ and $(a+d(\ell+2))(\ell+1)/(2\ell+3)$ at one target rank. Retain the PSTF, dimension and rank hypotheses. Test $(a,d)=(1,0)$ first. For Eq. (40), $\ell>3$, obtain $1$ and $(\ell+1)/(2\ell+3)$, prove the deficit from $1/2$ is $1/(4\ell+6)$ and deduce boundedness and the limit. At rank four the upper coefficient must be $5/11$. A finite angular test alone establishes no scattering law.
-2. **Scattering input.** Trace Eqs. (15), (16) and (36)–(40) to the brightness and first-order temperature conventions. Identify the supplied unpolarised kernel or prove its projections. Recover dipole relaxation, quadrupole gain $1/10$ and damping $9/10$ in (38). Check the v1.1.6 gain term separately. Expand the electron density about its mean and isolate the velocity part of the Ostriker–Vishniac source exactly once. Record the remaining modulation, the low ranks and the terms lost on linearising the brightness conversion.
+1. **Finite angular test.** Reuse [the two acceleration mode tests](CMBLean/AccelerationHierarchy.lean) with raised index $m=\ell-2$ and contracted index $m=\ell$. For weights $a$ on multiplication by $v\cdot e$ and $d$ on its screened derivative, derive the two coefficients $a-d(\ell-1)$ and $(a+d(\ell+2))(\ell+1)/(2\ell+3)$ at one target rank. Retain the PSTF, dimension and rank hypotheses. Test $(a,d)=(1,0)$ first. For v5 Eq. (40), $\ell>3$, obtain $1$ and $(\ell+1)/(2\ell+3)$, prove the deficit from $1/2$ is $1/(4\ell+6)$ and deduce boundedness and the limit. At rank four the upper coefficient must be $5/11$. A finite angular test alone establishes no scattering law.
+2. **Scattering input.** Trace v5 Eqs. (15), (16) and (36)–(40) to the brightness and first-order temperature conventions. Identify the supplied unpolarised kernel or prove its projections. Recover dipole relaxation, quadrupole gain $1/10$ and damping $9/10$ in v5 Eq. (38). Check the gain in v4 Eq. (38) separately. Expand the electron density about its mean and isolate the velocity part of the Ostriker–Vishniac source exactly once. Record the remaining modulation, the low ranks and the terms lost on linearising the brightness conversion.
 3. **Order of approximation.** Connect the finite coefficients to the displayed high-rank collision terms and compare the signed gravitational terms with T03–T05. Give a uniform bound before claiming suppression relative to rank. Keep scalar shear-free and CDM assumptions local to the relevant specialisations. Exclude a full quadratic temperature collision law and polarisation. Transfer the conditional classification in C5 only after the observation-map check.
 
 #### v2.2.x — Emission, reception and source distance
@@ -270,7 +270,7 @@ The following work is conditional on that comparison. The version families indic
 
 #### v2.4.x — Aligned estimates
 
-Compare J1–J12 with v1.1.6 Eqs. (41)–(51) and (86), including the prose surrounding the relocated displays.
+Compare v5 Eqs. (J1)–(J12) with v4 Eqs. (41)–(51) and (86), including the prose surrounding the relocated displays.
 
 1. Use T01 and T16 for the two angular contractions, normalisation, signed coefficients and finite residuals. For J1–J6 separate a common-axis calculation from a radial amplitude integral. Do not infer a general three-dimensional convolution.
 2. For J7–J8 state the asymptotic parameter, integration region and an integrable remainder bound before using a leading term under an integral. Keep Bessel asymptotics explicit wherever supplied.
@@ -279,7 +279,7 @@ Compare J1–J12 with v1.1.6 Eqs. (41)–(51) and (86), including the prose surr
 
 #### v2.5.x — Joint review
 
-- Compare the scalar connection in Eq. (50), Tab. III and T11–T15 including the injectivity, flat harmonic and trace assumptions. For Tab. II and App. E check whether the nonzero-mode divergence argument requires a separate lemma. Keep T03 and T20 general shear distinct from scalar conformal bending. Exclude a tensor amplitude or evolution prediction.
+- Compare the scalar connection in v5 Eq. (50), v5 Tab. III and T11–T15 including the injectivity, flat harmonic and trace assumptions. For Tab. II and App. E check whether the nonzero-mode divergence argument requires a separate lemma. Keep T03 and T20 general shear distinct from scalar conformal bending. Exclude a tensor amplitude or evolution prediction.
 - Recheck T17–T19 against the revised primary calculation. Separate the independent centred case from a cubic cancellation by joint sign symmetry and integrability. Record any fourth-order correlations left open. Retain almost-everywhere spectral identification, fixed-rank smoothness and concentration for (79), and the separate moment assumptions for integrated cancellation. Test the variance statement on a constant remapping. Do not apply it to a correlated line-of-sight source without evidence.
 - Reconcile both editions, each agreed primary claim and its full group dependencies. A missing implication leaves the affected claim partial. Close the programme only after independent recovery, a clean pinned build, the fidelity review and the [release requirements](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging).
 
