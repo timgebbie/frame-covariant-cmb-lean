@@ -1,0 +1,27 @@
+{
+  "CMBLean.velocity_upper_deficit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.velocity_upper_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.velocity_upper_four": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.finite_velocity_projection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.finite_velocity_product": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

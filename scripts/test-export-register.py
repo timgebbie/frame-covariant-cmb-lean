@@ -1,6 +1,6 @@
 """Exercise an isolated extra row without adding any Lean declaration to the project."""
 import json
-from export_register import DATA, baseline, extensions, inputs, reports, require
+from export_register import ROOT, DATA, baseline, extensions, inputs, reports, require
 
 
 def reject(fn, *args):
@@ -43,7 +43,24 @@ def main():
                        ("equation_number", "41"), ("paper_sha256", "0"*64)):
         reject(extensions, {**trial, name: dict(row, **{key: value})}, *args)
     types, ax = baseline()
-    fixture = {**prior, name: row}
+    folder = ROOT / "evidence/finite-velocity"
+    verified = json.loads((folder / "verification.json").read_bytes())
+    fresh = json.loads((folder / "exported-types.json").read_bytes())
+    fresh_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(fresh) == 5 and fresh.keys() == fresh_ax.keys() == set(verified["new_exports"])
+            and not fresh.keys() & prior.keys() and fresh.keys() <= active.keys(),
+            "Missing or altered finite-velocity evidence")
+    require(all(active[n]["module"] == "CMBLean.FiniteVelocity"
+                and active[n]["build_log"] == verified["run_url"]
+                and active[n]["paper_label"] == "eq:thomson-high"
+                and active[n]["equation_number"] == "40"
+                and active[n]["claim_id"] == "C1"
+                and active[n]["proof_status"].startswith("LEAN BUILD PASS")
+                and active[n]["axiom_report"] == "evidence/finite-velocity/axioms.json"
+                for n in fresh), "Finite-velocity records disagree with the inspected build")
+    types.update(fresh)
+    ax.update(fresh_ax)
+    fixture = {**prior, **{n: active[n] for n in fresh}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
     reports(fixture, t, a)
@@ -51,7 +68,10 @@ def main():
     reject(reports, fixture, t, {**a, first: [] if a[first] else ["propext"]})
     reject(reports, fixture, t, {**a, name: ["sorryAx"]})
     reject(reports, fixture, types, a)
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 16 rejections.")
+    changed = "CMBLean.finite_velocity_projection"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 18 rejections.")
 
 
 if __name__ == "__main__":

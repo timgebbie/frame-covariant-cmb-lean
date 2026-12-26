@@ -248,11 +248,13 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21 is PARTIAL. T22–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
-**Finite velocity projection · OPEN.** Combine the two neighbouring inputs for a finite PSTF sky and handle the dipole separately. Use a common orthonormal basis in three dimensions and arbitrary real weights. Require 5/11 at rank four for multiplication. The angular upper coefficient at rank two is 12/7 and the bolometric one vanishes. The modules are `FiniteVelocity`, `LowVelocity`.
+**Finite velocity projection · PARTIAL.** Combine the two neighbouring inputs for a finite PSTF sky and handle the dipole separately. Use a common orthonormal basis in three dimensions and arbitrary real weights. Require 5/11 at rank four for multiplication. The angular upper coefficient at rank two is 12/7 and the bolometric one vanishes. The modules are `FiniteVelocity`, `LowVelocity`.
+
+[FiniteVelocity](CMBLean/FiniteVelocity.lean) establishes the finite sum for ℓ ≥ 2 and the radial product in v5 Eq. (40) for ℓ ≥ 4. The [five statements](evidence/finite-velocity/exported-types.json) include the exact deficit, limit and rank-four value. LowVelocity still has to isolate the two dipole inputs, test the 6/5 angular coefficient and project the velocity square. The collision law belongs to T22. [Evidence](evidence/finite-velocity/verification.json) · [Audit](AUDIT.md#finite-velocity-projection)
 
 #### T22
 

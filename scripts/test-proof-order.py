@@ -157,6 +157,31 @@ def angular():
     return count
 
 
+def sparse_velocity():
+    """Exercise the four membership patterns independently of the Lean proof."""
+    count = 0
+    for j in range(2, 14):
+        for m in range(min(4, j-1)+1):
+            for lower in (False, True):
+                for upper in (False, True):
+                    sky = {n: Q((-1)**n * (n+3), n+1) for n in range(m, j+4)
+                           if (n != j-1 or lower) and (n != j+1 or upper)}
+                    for a, d in [(1, 0), (0, 1), (-4, 1), (Q(2, 3), Q(-5, 7))]:
+                        result = project(m, sky, a, d)[j]
+                        lo = Q(j-m, 2*j-1) * sky.get(j-1, 0)
+                        hi = Q(j+1+m, j+1) * sky.get(j+1, 0)
+                        check(result == (a-d*(j-1))*lo + (a+d*(j+2))*Q(j+1, 2*j+3)*hi,
+                              ("sparse sky", m, j, lower, upper, a, d))
+                        count += 1
+    for j in (0, 1, 2, 3, 4, 5, 100, 10**6):
+        weight = Q(j+1, 2*j+3)
+        check(0 < weight < Q(1, 2) and Q(1, 2) - weight == Q(1, 4*j+6), j)
+    check(project(0, {0: Q(7, 4)}, 0, 1) == {0: 0, 1: 0}, "monopole derivative")
+    check(project(0, {0: Q(7, 4)}, 1, 0) == {0: 0, 1: Q(7, 4)}, "monopole product")
+    check(project(0, {5: 1}, 1, 0)[4] == Q(5, 11) != Q(1, 2), "v5 Eq. (40)")
+    return count
+
+
 def equation_numbers(field):
     """Read the numbered anchors in either edition's certificate table."""
     result = set()
@@ -224,10 +249,11 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
+        status = "PARTIAL" if g == "T21" else "OPEN"
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
-                         f"**OPEN** · {title}"])
-        check(row["status"] == "OPEN" and
-              f"#### {g}\n\n**{title} · OPEN.** " + row["obligation"] in contracts, g + " contract")
+                         f"**{status}** · {title}"])
+        check(row["status"] == status and
+              f"#### {g}\n\n**{title} · {status}.** " + row["obligation"] in contracts, g + " contract")
         other = {s.split(". ")[1] for s in refs.split(", ") if ". " in s}
         check({labels[k][1] for k in words(row["labels"])} == equation_numbers(refs) | other,
               g + " v5 anchors")
@@ -259,7 +285,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**OPEN**") and
                   detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 8 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 1 partial and 7 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -271,5 +297,6 @@ if __name__ == "__main__":
     coverage = read(DATA / "coverage.csv")
     edges = plan(doc, routes, coverage)
     witnesses()
+    print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
           f"{edges} dependencies, {angular()} exact angular projections")

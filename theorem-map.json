@@ -9582,8 +9582,8 @@
     "explicit_hypotheses": "Natural rank",
     "definition_restrictions": "Scalar coefficient only",
     "normalisation_bridge": "velocityUpperWeight l = (l+1)/(2l+3)",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485",
     "axiom_report": "evidence/finite-velocity/axioms.json",
     "coverage_limits": "No inference about the full collision term, infinite skies or polarisation."
   },
@@ -9599,8 +9599,8 @@
     "explicit_hypotheses": "Natural rank tending to infinity",
     "definition_restrictions": "Scalar coefficient only",
     "normalisation_bridge": "velocityUpperWeight l = (l+1)/(2l+3)",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485",
     "axiom_report": "evidence/finite-velocity/axioms.json",
     "coverage_limits": "No inference about the full collision term, infinite skies or polarisation."
   },
@@ -9616,8 +9616,8 @@
     "explicit_hypotheses": "Rank four",
     "definition_restrictions": "Scalar coefficient only",
     "normalisation_bridge": "velocityUpperWeight l = (l+1)/(2l+3)",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485",
     "axiom_report": "evidence/finite-velocity/axioms.json",
     "coverage_limits": "No inference about the full collision term, infinite skies or polarisation."
   },
@@ -9633,8 +9633,8 @@
     "explicit_hypotheses": "Common real 3D orthonormal basis, finite set of PSTF inputs, arbitrary monopole, v and weights, PSTF test of rank at least two",
     "definition_restrictions": "Index i represents rank i+1. Only indices in the finite set contribute.",
     "normalisation_bridge": "skyModeTest divides the sphere integral by skyDelta. Raised and contracted pairings use the same basis.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485",
     "axiom_report": "evidence/finite-velocity/axioms.json",
     "coverage_limits": "No inference about the full collision term, infinite skies or polarisation."
   },
@@ -9650,8 +9650,8 @@
     "explicit_hypotheses": "Common real 3D orthonormal basis, finite set of PSTF inputs, arbitrary monopole and v, PSTF test of rank at least four",
     "definition_restrictions": "Index i represents rank i+1. Only indices in the finite set contribute.",
     "normalisation_bridge": "skyModeTest divides the sphere integral by skyDelta. Raised and contracted pairings use the same basis.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485",
     "axiom_report": "evidence/finite-velocity/axioms.json",
     "coverage_limits": "No inference about the full collision term, infinite skies or polarisation."
   }
