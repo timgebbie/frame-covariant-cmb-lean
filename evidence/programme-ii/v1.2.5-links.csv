@@ -1,1 +1,6 @@
 declaration,group,claim
+CMBLean.velocity_upper_deficit,T21,C1
+CMBLean.velocity_upper_limit,T21,C1
+CMBLean.velocity_upper_four,T21,C1
+CMBLean.finite_velocity_projection,T21,C1
+CMBLean.finite_velocity_product,T21,C1

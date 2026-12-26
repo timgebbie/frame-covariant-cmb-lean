@@ -2,7 +2,9 @@
 
 ## Current situation
 
-**Programme II · Lean v2.0.44 · development.** The [register](README.md#programme-ii--certificate-groups) preserves the released C1–C8, T00–T20 and 26 links. C9 and C10 are OPEN. [T21–T28](CONTRACTS.md#programme-ii-certificate-groups) cover 24 of 40 planned modules. The [232 outstanding records](evidence/programme-ii/gap-routing.csv) remain in scope. There are 563 active declarations and no new Lean export.
+**Programme II · Lean v2.1.0 · pinned build pending.** T21 has five proposed exports in [FiniteVelocity](CMBLean/FiniteVelocity.lean). Review the printed types and axiom sets before accepting any new result.
+
+**Accepted v2.0.44 baseline.** The [register](README.md#programme-ii--certificate-groups) preserves the released C1–C8, T00–T20 and 26 links. C9 and C10 are OPEN. [T21–T28](CONTRACTS.md#programme-ii-certificate-groups) cover 24 of 40 planned modules. The [232 outstanding records](evidence/programme-ii/gap-routing.csv) remain in scope. There are 563 active declarations and no new Lean export.
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. [Reference convention](VERSION_POLICY.md#paper-1-references) · [Audit](AUDIT.md#reuse-and-new-certificate-groups)
 

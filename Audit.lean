@@ -1587,3 +1587,18 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_frame_variation
 #print axioms CMBLean.sky_frame_variation
+
+#print CMBLean.velocity_upper_deficit
+#print axioms CMBLean.velocity_upper_deficit
+
+#print CMBLean.velocity_upper_limit
+#print axioms CMBLean.velocity_upper_limit
+
+#print CMBLean.velocity_upper_four
+#print axioms CMBLean.velocity_upper_four
+
+#print CMBLean.finite_velocity_projection
+#print axioms CMBLean.finite_velocity_projection
+
+#print CMBLean.finite_velocity_product
+#print axioms CMBLean.finite_velocity_product
