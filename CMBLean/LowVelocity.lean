@@ -65,6 +65,7 @@ private theorem dipole_sum_test (b : OrthonormalBasis (Fin 3) ℝ V)
   simp only [f, skyModeTest, Finset.sum_mul]
   rw [integral_finset_sum s hi, Finset.sum_div]
 
+omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] in
 /-- The derivative kills the monopole pointwise, independently of its size. -/
 theorem velocity_monopole_derivative (c : ℝ) (v e : V) :
     fderiv ℝ (fun _ : V => c) e (screen e v) = 0 := by
@@ -108,6 +109,7 @@ theorem velocity_angular_dipole (b : OrthonormalBasis (Fin 3) ℝ V)
 def velocityDipole (v : V) : RestSpaceForm V 1 :=
   productTensor (n := 1) (fun _ => innerSL ℝ v)
 
+omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] in
 /-- Split the squared radial velocity on the unit sphere, without normalising v.
 The raised tensor is the PSTF projection of the symmetrised product. -/
 theorem velocity_square_split (b : OrthonormalBasis (Fin 3) ℝ V) (v e : V)
@@ -129,7 +131,8 @@ theorem velocity_square_split (b : OrthonormalBasis (Fin 3) ℝ V) (v e : V)
     rw [ContinuousMultilinearMap.curryLeft_apply]
     apply congrArg (velocityDipole v)
     funext i
-    fin_cases i <;> rfl
+    fin_cases i
+    rfl
   rw [angular_pstf_pairing b _ hT, angular_pstf_pairing b _ hQ,
     angular_pstf_pairing b _ (pstf_curry_left_fixed b _ hT v), hv, hc] at h
   rw [pow_two, h]
@@ -146,7 +149,12 @@ theorem velocity_square_test (b : OrthonormalBasis (Fin 3) ℝ V) (v : V)
   have hv (x : V) : diagonal (velocityDipole v) x = inner (𝕜 := ℝ) v x := by
     rw [velocityDipole, product_tensor_diagonal]
     simp
-  simpa only [accelerationSkyTerm, hv, zero_mul, add_zero, sub_zero, one_mul, pow_two] using h
+  have point : accelerationSkyTerm v (velocityDipole v) 1 0 =
+      fun e => (inner (𝕜 := ℝ) v e)^2 := by
+    funext e
+    simp only [accelerationSkyTerm, hv, zero_mul, add_zero, one_mul, pow_two]
+  rw [point] at h
+  simpa only [zero_mul, sub_zero, one_mul] using h
 
 /-- v5 Eq. (64) and the qualification following (I10). Changing the input
 dipole by minus v adds the positive PSTF square to the angular quadrupole. -/
