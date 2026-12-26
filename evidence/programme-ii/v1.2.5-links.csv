@@ -4,3 +4,10 @@ CMBLean.velocity_upper_limit,T21,C1
 CMBLean.velocity_upper_four,T21,C1
 CMBLean.finite_velocity_projection,T21,C1
 CMBLean.finite_velocity_product,T21,C1
+CMBLean.velocity_monopole_derivative,T21,C2
+CMBLean.finite_velocity_dipole,T21,C2
+CMBLean.velocity_angular_dipole,T21,C2
+CMBLean.velocity_square_split,T21,C2
+CMBLean.velocity_square_test,T21,C2
+CMBLean.velocity_dipole_shift,T21,C2
+CMBLean.velocity_quadrupole_weights,T21,C2

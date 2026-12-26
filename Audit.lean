@@ -1602,3 +1602,24 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.finite_velocity_product
 #print axioms CMBLean.finite_velocity_product
+
+#print CMBLean.velocity_monopole_derivative
+#print axioms CMBLean.velocity_monopole_derivative
+
+#print CMBLean.finite_velocity_dipole
+#print axioms CMBLean.finite_velocity_dipole
+
+#print CMBLean.velocity_angular_dipole
+#print axioms CMBLean.velocity_angular_dipole
+
+#print CMBLean.velocity_square_split
+#print axioms CMBLean.velocity_square_split
+
+#print CMBLean.velocity_square_test
+#print axioms CMBLean.velocity_square_test
+
+#print CMBLean.velocity_dipole_shift
+#print axioms CMBLean.velocity_dipole_shift
+
+#print CMBLean.velocity_quadrupole_weights
+#print axioms CMBLean.velocity_quadrupole_weights

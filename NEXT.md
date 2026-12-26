@@ -2,7 +2,9 @@
 
 ## Current situation
 
-**Programme II · Lean v2.1.0 · development.** [T21](CONTRACTS.md#t21) is PARTIAL. [FiniteVelocity](CMBLean/FiniteVelocity.lean) proves the joint projection at target rank at least two and its product specialisation for v5 Eq. (40) at rank at least four. Five new statements bring the total to 568. The [register](README.md#programme-ii--certificate-groups) preserves the released C1–C8, T00–T20 and all 26 links. T22–T28, C9 and C10 remain OPEN.
+**Programme II · Lean v2.1.1 · pinned build pending.** Seven proposed exports in [LowVelocity](CMBLean/LowVelocity.lean) address the remaining T21 tests. Inspect their printed types and axioms before changing the group status.
+
+**Accepted v2.1.0 baseline.** [T21](CONTRACTS.md#t21) is PARTIAL. [FiniteVelocity](CMBLean/FiniteVelocity.lean) proves the joint projection at target rank at least two and its product specialisation for v5 Eq. (40) at rank at least four. Five new statements bring the total to 568. The [register](README.md#programme-ii--certificate-groups) preserves the released C1–C8, T00–T20 and all 26 links. T22–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 51973190485](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) at [aa1f73ad](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/aa1f73ad6b4a7760815c3d38f1a175fd04bcc205) restored 586 tracked files. [Evidence](evidence/finite-velocity/verification.json) · [Printed types](evidence/finite-velocity/exported-types.json) · [Axioms](evidence/finite-velocity/axioms.json). The follow-up adds evidence, regression checks and documentation with identical Lean inputs. Use the run for the exact checkout when citing its ZIP digest.
 
