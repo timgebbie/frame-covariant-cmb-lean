@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.1.0 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.1.1 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -24,7 +24,7 @@
 
 ## Current situation
 
-**Programme II** now has five [Lean results](CMBLean/FiniteVelocity.lean) for the angular projection in Paper 1 v5 Eq. (40). The [build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) checks 568 exports, including all 563 from Programme I. [T21 is partial](AUDIT.md#finite-velocity-projection). The dipole and the velocity square remain open. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+**Programme II** has certified [T21](CONTRACTS.md#t21) for a finite sky. Five [projection results](CMBLean/FiniteVelocity.lean) and seven [low-rank results](CMBLean/LowVelocity.lean) bring the [checked total](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) to 575 exports, including all 563 from Programme I. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -125,8 +125,8 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 now covers the finite sum at ℓ ≥ 2. Low ranks, T22 scattering and aligned bounds remain open. |
-| [C2](#v5-c2) | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | **CERTIFIED** under the original hypotheses. T21 and T28 address low ranks and the lift. See C9 for transport. |
+| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 covers the finite angular projection, including the dipole. T22 scattering and aligned bounds remain open. |
+| [C2](#v5-c2) | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | **CERTIFIED** under the original hypotheses. T21 fixes the sign of the quadrupole correction. T28 and the transport claim C9 remain open. |
 | [C3](#v5-c3) | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | **CERTIFIED** under the original hypotheses. The finite-path primitive and field inputs require separate checks. |
 | [C4](#v5-c4) | Source-distance efficiency | T14 T15 | **CERTIFIED** under the original hypotheses. T24 and T25 address the distance comparison in C10. |
 | [C5](#v5-c5) | Conditional exhaustion of angularly enhanced terms | T20 | **CERTIFIED** under the original hypotheses. T23 addresses a background depending on time and energy. |
@@ -138,7 +138,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The next [T21 calculation](CONTRACTS.md#t21) isolates the monopole and quadrupole inputs to the dipole, then separates the trace and quadrupole of the velocity square. The [proof order](PROOF-ORDER.md) separates this projection from the physical input for Thomson scattering. The [export checks](NEXT.md#future-situation) verify the released subset and the full active set separately.
+The next [T22 calculation](CONTRACTS.md#t22) asks when the derivative of a sky can be recovered from its finite sums. The [proof order](PROOF-ORDER.md) separates this limit from the physical input for Thomson scattering. The [export checks](NEXT.md#future-situation) verify the released subset and the full active set separately.
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the treatment of extended sources and the effect of truncation on a change of threading. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -383,13 +383,13 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 ### Programme II — Physics and proofs
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. Of the [new groups](CONTRACTS.md#programme-ii-certificate-groups), T21 is PARTIAL and T22–T28 are OPEN.
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. Of the [new groups](CONTRACTS.md#programme-ii-certificate-groups), T21 is CERTIFIED and T22–T28 are OPEN.
 
 #### v5 C1
 
 **CERTIFIED within the original scope.**
 
-**T21 · PARTIAL · Which terms grow with rank?** At target rank ℓ > 3 the two explicit velocity products illustrate why the edition matters. **v4 Eq. (40)** uses the limiting upper weight 1/2. **v5 Eq. (40)** retains $(\ell+1)/(2\ell+3)$, which is 5/11 at rank four. The deficit from 1/2 is $1/(4\ell+6)$. Both velocity weights are bounded.
+**T21 · CERTIFIED · Which terms grow with rank?** At target rank ℓ > 3 the two explicit velocity products illustrate why the edition matters. **v4 Eq. (40)** uses the limiting upper weight 1/2. **v5 Eq. (40)** retains $(\ell+1)/(2\ell+3)$, which is 5/11 at rank four. The deficit from 1/2 is $1/(4\ell+6)$. Both velocity weights are bounded.
 
 For any finite three-dimensional PSTF sky, the [joint projection](CMBLean/FiniteVelocity.lean#L93) combines multiplication by the radial velocity and differentiation along its screen projection. At ℓ ≥ 2 only inputs of ranks ℓ−1 and ℓ+1 survive. Either can be absent. The [product theorem](CMBLean/FiniteVelocity.lean#L128) specialises this result to ℓ ≥ 4. [Printed statements](evidence/finite-velocity/exported-types.json) · [Axioms](evidence/finite-velocity/axioms.json) · [Checks and limits](AUDIT.md#finite-velocity-projection)
 
@@ -399,7 +399,11 @@ The remaining scattering calculation needs the supplied unpolarised Thomson kern
 
 **CERTIFIED within the original scope.**
 
-**Further v5 work · What does a fixed receiver measure?** For common emission data, a prescribed scalar source and the same selected null ray, the [arrival value](CMBLean/FixedEndpoint.lean) is independent of intermediate observers. The [finite relabelling](CMBLean/MultipoleRelabelling.lean) applies at retained order. In v5 Eqs. (62)–(65) and App. D, compare the moving screen and keep the Newtonian input dipole. Replacing it with the CDM dipole changes the quadratic quadrupole. The operator question is [C9](#v5-c9). [Contract](PROOF-ORDER.md#v23--transport-and-change-of-threading)
+**T21 · CERTIFIED · Which dipole enters the quadrupole?** Paper 1 **v5 Eq. (64)** uses the Newtonian input dipole. The text following **v4 Eq. (75)** allows either threading at the retained order. At rank two the choice matters if the quadratic correction is kept. For a finite PSTF sky the [angular dipole](CMBLean/LowVelocity.lean#L98) receives 6/5 times the contraction of the quadrupole with the velocity. The monopole has zero angular derivative. The Doppler dipole in v5 Eq. (63) is added separately.
+
+Replacing the input dipole D by D−v [adds the positive trace-free part](CMBLean/LowVelocity.lean#L161) of the velocity square to the angular quadrupole. The isotropic part of the squared radial velocity is |v|²/3. As v5 App. I explains after Eq. (I10), the full second-order boost requires further terms. [Printed statements](evidence/low-velocity/exported-types.json) · [Axioms](evidence/low-velocity/axioms.json) · [Checks and limits](AUDIT.md#dipole-and-velocity-square)
+
+**Further v5 work · What does a fixed receiver measure?** For common emission data, a prescribed scalar source and the same selected null ray, the [arrival value](CMBLean/FixedEndpoint.lean) is independent of intermediate observers. The [finite relabelling](CMBLean/MultipoleRelabelling.lean) applies at retained order. Comparing the moving screens in v5 Eqs. (62)–(65) and App. D leads to the operator question in [C9](#v5-c9). [Contract](PROOF-ORDER.md#v23--transport-and-change-of-threading)
 
 #### v5 C3
 
@@ -513,7 +517,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 
 | Group | Related claims | v5 Equations / tables | Current status |
 |---|---|---|---|
-| [T21](CONTRACTS.md#t21) | C1 C2 C9 | 16, 40, 64, I10 | **PARTIAL** · Finite velocity projection |
+| [T21](CONTRACTS.md#t21) | C1 C2 C9 | 16, 40, 64, I10 | **CERTIFIED** · Finite velocity projection |
 | [T22](CONTRACTS.md#t22) | C1 | 15–16, 36–40 | **OPEN** · Thomson scattering |
 | [T23](CONTRACTS.md#t23) | C5 | App. G, Tab. IV | **OPEN** · Time and energy at observation |
 | [T24](CONTRACTS.md#t24) | C4 C10 | H1–H4 | **OPEN** · Distance-dependent potential |
@@ -522,7 +526,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | [T27](CONTRACTS.md#t27) | C9 | I3–I4 | **OPEN** · Brightness transport |
 | [T28](CONTRACTS.md#t28) | C2 C9 | I5–I10 | **OPEN** · Tilt and angular projection |
 
-[T21 evidence](evidence/finite-velocity/verification.json) · [Programme II declarations](evidence/programme-ii/v1.2.5-links.csv)
+[T21 finite projection](evidence/finite-velocity/verification.json) · [T21 low ranks](evidence/low-velocity/verification.json) · [Programme II declarations](evidence/programme-ii/v1.2.5-links.csv)
 
 The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. Further groups can be allocated once their contracts are agreed.
 

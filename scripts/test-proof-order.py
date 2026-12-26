@@ -182,6 +182,83 @@ def sparse_velocity():
     return count
 
 
+def low_velocity():
+    """Independent degree-four cubature for the dipole and the signed shift.
+
+    Each direction is u / sqrt(k). Only even products enter the sums.
+    Axes have weight 1/30 each, edge midpoints 1/15 each.
+    """
+    from itertools import product
+    def dot(a, b):
+        return sum(x*y for x, y in zip(a, b))
+    def apply(A, w):
+        return tuple(dot(row, w) for row in A)
+    def stf(a, b, c, d, e):
+        return ((a, c, d), (c, b, e), (d, e, -a-b))
+    nodes = [(u, dot(u, u), Q(dot(u, u), 30))
+             for u in product((-1, 0, 1), repeat=3) if dot(u, u) in (1, 2)]
+    check(len(nodes) == 18 and sum(p for _, _, p in nodes) == 1, "cubature mass")
+    for i in range(3):
+        for j in range(3):
+            check(sum(p*u[i]**2*u[j]**2/k**2 for u, k, p in nodes) ==
+                  (Q(1, 5) if i == j else Q(1, 15)), "fourth moment")
+    tensors = [stf(*row) for row in [(0,)*5, *[tuple(int(i == j) for j in range(5))
+                                                   for i in range(5)], (1, -2, 3, -4, 5)]]
+    vectors = [(0, 0, 0), (1, 0, 0), (1, -2, 3), (-3, 4, 1), (Q(2, 3), 1, -1)]
+    weight_pairs = [(1, 0), (0, 1), (-4, 1), (Q(-2, 3), Q(5, 7))]
+    dipoles = shifts = nonzero = 0
+    for v, A, t in product(vectors, tensors, vectors):
+        # t tests rank one and supplies an arbitrary original dipole at rank two.
+        monopole = radial = angular = trace = square = change = 0
+        for u, k, p in nodes:
+            w, y = dot(v, u), dot(t, u)
+            Au = apply(A, u)
+            q = Q(dot(u, Au), k)
+            monopole += 3*p*y*w/k
+            radial += 3*p*y*w*q/k
+            angular += 6*p*y*(dot(v, Au)-w*q)/k
+            trace += p*w*w/k
+            square += Q(15, 2)*p*q*w*w/k
+            def derivative(D):
+                return dot(D, v) - Q(dot(D, u)*w, k)
+            shifted = tuple(x-z for x, z in zip(t, v))
+            change += Q(15, 2)*p*q*(derivative(shifted)-derivative(t))
+        check(3*trace == dot(v, v), "trace")
+        check(change == square == dot(v, apply(A, v)), "quadrupole shift")
+        shifts += 1
+        nonzero += int(change != 0)
+        for c, (a, d) in product((0, Q(-7, 4)), weight_pairs):
+            expected = a*c*dot(t, v) + (a+3*d)*Q(2, 5)*dot(t, apply(A, v))
+            check(a*(c*monopole+radial)+d*angular == expected, "dipole")
+            dipoles += 1
+    check(nonzero > 0, "sign control")
+    for m in range(3):
+        check(project(m, {3: 1}, 0, 1)[2] == Q(12, 7)*Q(3+m, 3)
+              and project(m, {3: 1}, -4, 1)[2] == 0, "rank-two upper weight")
+    print(f"PASS: {dipoles} dipoles, {shifts} quadrupole shifts ({nonzero} nonzero), "
+          "three octupole orders.")
+
+
+def figure():
+    from xml.etree import ElementTree
+    released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
+    edges = set(re.findall(r"    (C[1-8]) --> (C[1-8])", released))
+    svg = ElementTree.parse(ROOT / "figures/claims.svg")
+    paths = {p.get("id"): p.get("d") for p in svg.iterfind(".//{*}path[@id]")}
+    check(len(edges) == 9 and set(paths) == {a+"-"+b for a, b in edges} | {"C2-C9", "C4-C10"},
+          "Cumulative figure connections")
+    check(paths["C2-C9"] == "M634.5 196 V401.5", "Vertical transport arrow")
+    for i in range(1, 11):
+        node = svg.find(f".//{{*}}g[@id='C{i}']")
+        box = node.find("{*}rect")
+        check(box.get("rx") is None and box.get("ry") is None, "Square claim corners")
+        if i <= 8:
+            check(box.get("stroke") == "#18713c" and box.get("stroke-dasharray") is None,
+                  "Certified claim")
+        else:
+            check(box.get("stroke-dasharray") == "2 1.5", "Open claim")
+
+
 def equation_numbers(field):
     """Read the numbered anchors in either edition's certificate table."""
     result = set()
@@ -249,7 +326,7 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
-        status = "PARTIAL" if g == "T21" else "OPEN"
+        status = "CERTIFIED" if g == "T21" else "OPEN"
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
                          f"**{status}** · {title}"])
         check(row["status"] == status and
@@ -285,7 +362,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**OPEN**") and
                   detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 1 partial and 7 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 1 new certified and 7 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -297,6 +374,8 @@ if __name__ == "__main__":
     coverage = read(DATA / "coverage.csv")
     edges = plan(doc, routes, coverage)
     witnesses()
+    low_velocity()
+    figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
           f"{edges} dependencies, {angular()} exact angular projections")

@@ -60,7 +60,28 @@ def main():
                 for n in fresh), "Finite-velocity records disagree with the inspected build")
     types.update(fresh)
     ax.update(fresh_ax)
-    fixture = {**prior, **{n: active[n] for n in fresh}, name: row}
+    folder = ROOT / "evidence/low-velocity"
+    reviewed = json.loads((folder / "verification.json").read_bytes())
+    low = json.loads((folder / "exported-types.json").read_bytes())
+    low_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(low) == 7 and low.keys() == low_ax.keys() == set(reviewed["new_exports"])
+            and not low.keys() & types.keys() and low.keys() <= active.keys()
+            and reviewed["group_status"] == "CERTIFIED"
+            and set(reviewed["group_exports"]) == fresh.keys() | low.keys(),
+            "Missing or altered low-velocity evidence")
+    for n in low:
+        both = n in ("CMBLean.velocity_dipole_shift", "CMBLean.velocity_quadrupole_weights")
+        r = active[n]
+        require(r["module"] == "CMBLean.LowVelocity" and r["build_log"] == reviewed["run_url"]
+                and r["paper_label"] == ("eq:relabel eq:thread-pstf" if both else "eq:relabel")
+                and r["equation_number"] == ("64; I10" if both else "64")
+                and r["claim_id"] == "C2" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/low-velocity/axioms.json"
+                and dict(declaration=n, group="T21", claim="C2") in links,
+                "Low-velocity record disagrees with the inspected build " + n)
+    types.update(low)
+    ax.update(low_ax)
+    fixture = {**prior, **{n: active[n] for n in fresh.keys() | low.keys()}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
     reports(fixture, t, a)
@@ -71,7 +92,10 @@ def main():
     changed = "CMBLean.finite_velocity_projection"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 18 rejections.")
+    changed = "CMBLean.velocity_dipole_shift"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 20 rejections.")
 
 
 if __name__ == "__main__":

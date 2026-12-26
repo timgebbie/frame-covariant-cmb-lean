@@ -1,0 +1,37 @@
+{
+  "CMBLean.velocity_monopole_derivative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.finite_velocity_dipole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.velocity_angular_dipole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.velocity_square_split": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.velocity_square_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.velocity_dipole_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.velocity_quadrupole_weights": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

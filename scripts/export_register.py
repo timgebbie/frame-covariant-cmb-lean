@@ -52,13 +52,14 @@ def reports(active, types, axioms):
     for name in previous:
         require(previous[name].split() == types[name].split(), "Changed type " + name)
         require(prior_axioms[name] == sorted(axioms[name]), "Changed axioms " + name)
-    # Compare the first v5 exports with their own inspected evidence as well.
-    folder = ROOT / "evidence/finite-velocity"
-    accepted = json.loads((folder / "exported-types.json").read_bytes())
-    used = json.loads((folder / "axioms.json").read_bytes())
-    for name in accepted:
-        require(name in types and accepted[name].split() == types[name].split()
-                and sorted(axioms[name]) == used[name], "Changed finite projection " + name)
+    # Compare each accepted v5 module with its own inspected evidence.
+    for module in ("finite-velocity", "low-velocity"):
+        folder = ROOT / "evidence" / module
+        accepted = json.loads((folder / "exported-types.json").read_bytes())
+        used = json.loads((folder / "axioms.json").read_bytes())
+        for name in accepted:
+            require(name in types and accepted[name].split() == types[name].split()
+                    and sorted(axioms[name]) == used[name], "Changed finite projection " + name)
     for name in types:
         require(re.match(r"theorem " + re.escape(name) + r"(?:\.|\s|:)", types[name])
                 and set(axioms[name]) <= {"Classical.choice", "Quot.sound", "propext"},

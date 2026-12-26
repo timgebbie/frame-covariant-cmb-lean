@@ -9667,8 +9667,8 @@
     "explicit_hypotheses": "Real rest space, Arbitrary constant, velocity and direction",
     "definition_restrictions": "Pointwise derivative only",
     "normalisation_bridge": "Pointwise identity",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008",
     "axiom_report": "evidence/low-velocity/axioms.json",
     "coverage_limits": "Angular ingredients for the discussion adjacent to v5 Eq. (64). No full second-order boost, collision law or transport conclusion."
   },
@@ -9684,8 +9684,8 @@
     "explicit_hypotheses": "Common real 3D orthonormal basis, Finite positive-rank PSTF inputs, arbitrary monopole, velocity, rank-one test and common weights a and d",
     "definition_restrictions": "Index 1 is the quadrupole, with weight 2(a+3d)/5",
     "normalisation_bridge": "skyModeTest uses the normalised sphere integral and tensor pairing in the same basis",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008",
     "axiom_report": "evidence/low-velocity/axioms.json",
     "coverage_limits": "Angular ingredients for the discussion adjacent to v5 Eq. (64). No full second-order boost, collision law or transport conclusion."
   },
@@ -9701,8 +9701,8 @@
     "explicit_hypotheses": "Common real 3D orthonormal basis, Finite positive-rank PSTF inputs, arbitrary monopole, velocity and rank-one test",
     "definition_restrictions": "No monopole derivative. Angular contraction has weight 6/5",
     "normalisation_bridge": "skyModeTest uses the normalised sphere integral and tensor pairing in the same basis",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008",
     "axiom_report": "evidence/low-velocity/axioms.json",
     "coverage_limits": "Angular ingredients for the discussion adjacent to v5 Eq. (64). No full second-order boost, collision law or transport conclusion."
   },
@@ -9718,8 +9718,8 @@
     "explicit_hypotheses": "Common real 3D orthonormal basis, Unit direction and arbitrary velocity",
     "definition_restrictions": "Trace term is the squared speed divided by three",
     "normalisation_bridge": "Pointwise identity",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008",
     "axiom_report": "evidence/low-velocity/axioms.json",
     "coverage_limits": "Angular ingredients for the discussion adjacent to v5 Eq. (64). No full second-order boost, collision law or transport conclusion."
   },
@@ -9735,8 +9735,8 @@
     "explicit_hypotheses": "Common real 3D orthonormal basis, Arbitrary velocity and PSTF rank-two test",
     "definition_restrictions": "Independent of the trace part",
     "normalisation_bridge": "skyModeTest uses the normalised sphere integral and tensor pairing in the same basis",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008",
     "axiom_report": "evidence/low-velocity/axioms.json",
     "coverage_limits": "Angular ingredients for the discussion adjacent to v5 Eq. (64). No full second-order boost, collision law or transport conclusion."
   },
@@ -9752,8 +9752,8 @@
     "explicit_hypotheses": "Common real 3D orthonormal basis, Arbitrary rank-one input, velocity and PSTF rank-two test",
     "definition_restrictions": "Only the angular shift at fixed rank",
     "normalisation_bridge": "skyModeTest uses the normalised sphere integral and tensor pairing in the same basis",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008",
     "axiom_report": "evidence/low-velocity/axioms.json",
     "coverage_limits": "Angular ingredients for the discussion adjacent to v5 Eq. (64). No full second-order boost, collision law or transport conclusion."
   },
@@ -9769,8 +9769,8 @@
     "explicit_hypotheses": "Common real 3D orthonormal basis, PSTF rank-three input, arbitrary velocity and PSTF rank-two test",
     "definition_restrictions": "Unnormalised bolometric weight includes modulation",
     "normalisation_bridge": "skyModeTest uses the normalised sphere integral and tensor pairing in the same basis",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008",
     "axiom_report": "evidence/low-velocity/axioms.json",
     "coverage_limits": "Angular ingredients for the discussion adjacent to v5 Eq. (64). No full second-order boost, collision law or transport conclusion."
   }
