@@ -1,4 +1,4 @@
-"""Step 4. Check the comparisons through App. H and App. J in both directions and test their limits."""
+"""Step 4. Compare the complete inventories in both directions and test their limits."""
 import argparse
 import csv
 import json
@@ -743,6 +743,87 @@ APPENDIX_H = {
         "source_angular_efficiency"),
 }
 
+APPENDIX_I = {
+    (103, 201, "Remapped"): ("Shell coordinates",
+        "22 103 112 149", "124 126 172 201",
+        "observer_read_write through_observers_momentum threaded_momentum_eq"),
+    (149, 201, "Strengthened or revised"): ("Shell coordinates",
+        "22 103 149 150", "124 172 173 201",
+        "photon_boost_split photon_boost_energy_ray"),
+    (113, 202, "Remapped"): ("Incoming data",
+        "22 85 103 113", "126 201 202",
+        "fixed_endpoint_distribution fixed_receiver_brightness fixed_receiver_multipoles transported_brightness_multipoles"),
+    (103, 202, "Strengthened or revised"): ("Incoming data",
+        "22 85 103 113", "126 201 202",
+        "scalar_trace_derivative scalar_arrival_formula fixed_endpoint_arrival"),
+    (149, 203, "Remapped"): ("Positive energy",
+        "35 149", "43 172 201 203",
+        "boosted_observer_unit boosted_photon_energy photon_boost_energy_ray"),
+    (0, 203, "New"): ("Positive energy",
+        "22 35 112 149", "43 124 172 201 203",
+        "-"),
+    (35, 204, "Remapped"): ("Logarithmic rate",
+        "35 152", "43 176 204",
+        "photon_energy_rate photon_threading_contraction"),
+    (152, 204, "Strengthened or revised"): ("Logarithmic rate",
+        "35 149 152", "43 172 176 203 204",
+        "photon_energy_rate ray_metric_pairing_derivative"),
+    (112, 205, "Remapped"): ("Moment scaling",
+        "37 112 149", "45 124 172 205",
+        "bolometric_moment_boost photon_brightness_boost"),
+    (37, 205, "Remapped"): ("Moment scaling",
+        "35 37 112", "43 45 124 205",
+        "bolometric_energy_Ioi brightness_liouville"),
+    (0, 205, "New"): ("Brightness transport",
+        "22 35 37 112", "43 45 124 201 203 204 205",
+        "-"),
+    (109, 206, "Remapped"): ("Inverse label",
+        "109 111 149 150", "119 122 172 173 206",
+        "photon_boost_first_variation fixed_label_variation"),
+    (0, 206, "New"): ("Commutator",
+        "85 109 112", "119 124 205 206",
+        "-"),
+    (149, 207, "Remapped"): ("Ray tangent",
+        "35 149", "43 172 201 203 207",
+        "photon_boost_split boosted_photon_energy"),
+    (36, 207, "Strengthened or revised"): ("Ray tangent",
+        "36 85 151", "44 63 127 174 207",
+        "photon_direction_rate projected_threading_gradient"),
+    (151, 208, "Remapped"): ("Projector term",
+        "85 150 151 152", "127 173 174 175 176 208",
+        "moving_projector_derivative projected_tilt_derivative screened_rate_first_variation"),
+    (153, 208, "Strengthened or revised"): ("Projector term",
+        "85 151 152 153", "127 174 176 177 207 208",
+        "projected_tilt_derivative flrw_direction_pairing"),
+    (0, 209, "New"): ("Lift split",
+        "85 150 151 153", "127 173 177 207 208 209",
+        "-"),
+    (153, 210, "Remapped"): ("Rate difference",
+        "22 85 153", "23 127 177 209 210",
+        "moving_screen_rate_shift kinematic_screen_rate_shift photon_screen_rest_components"),
+    (85, 210, "Strengthened or revised"): ("Lift compensation",
+        "22 36 85 153", "23 44 127 177 207 209 210",
+        "moving_screen_rate_shift kinematic_screen_rate_shift"),
+    (152, 211, "Strengthened or revised"): ("Redshift shift",
+        "35 149 152 153", "43 172 176 177 204 211",
+        "photon_energy_rate flrw_direction_pairing"),
+    (111, 212, "Remapped"): ("Angular neighbours",
+        "43 109 111", "3 54 119 122 212",
+        "finite_relabelling_test acceleration_raised_mode_test acceleration_contracted_mode_test"),
+    (110, 212, "Remapped"): ("Dipole input",
+        "109 110 111", "119 121 122 212",
+        "common_label_dipole_test common_label_higher_test"),
+    (111, 212, "Strengthened or revised"): ("Dipole input",
+        "109 110 111", "119 121 122 123 212",
+        "finite_relabelling_dipole"),
+    (43, 213, "Strengthened or revised"): ("Bolometric weights",
+        "37 43 111 112", "45 54 122 124 212 213",
+        "acceleration_pstf_reduction"),
+    (0, 213, "New"): ("Rank cutoff",
+        "38 42 111 112", "46 52 122 124 205 212 213",
+        "-"),
+}
+
 CHECKS = {"Ray derivative", "Finite tilt", "Scalar transport", "Bolometric projection", "Supplement", "Quartic", "Taylor", "Slope", "Translation", "Caustics", "Correlations",
           "Figure 3", "Rank three", "Stencil", "Signed residual", "Endpoint", "Ensemble", "Profile", "Ratio", "Linearisation", "Angular weights", "Receiver", "Tilt", "Transport", "Distance",
           "Moments", "Squeezed", "Sampling", "Gauge", "Redshift", "Provenance", "Radial"}
@@ -770,7 +851,7 @@ CHECKS.update({"Potential gradient", "Signed primitive", "Finite segment", "Alig
 CHECKS.update(test for test, _ in APPENDIX_G.values())
 
 
-CHECKS.update(spec[0] for spec in APPENDIX_H.values())
+CHECKS.update(spec[0] for spec in (APPENDIX_H | APPENDIX_I).values())
 
 
 def require(ok, message):
@@ -797,8 +878,8 @@ def check(records):
     targets = {(local(4, i), local(5, j), k): n for (i, j, k), n in (OPENING | SECTION_II | SECTION_III | SECTION_IV | SECTION_V | SECTION_VI | SECTION_VII | SECTION_VIII | APPENDICES_AB | APPENDIX_C | APPENDIX_D | APPENDIX_E | APPENDIX_F).items()}
     targets.update({(local(4, i), local(5, j), k): len(names)
                     for (i, j, k), (_, names) in APPENDIX_G.items()})
-    appendix_h = {(local(4, i), local(5, j), k): spec for (i, j, k), spec in APPENDIX_H.items()}
-    targets.update({key: len(spec[3].split()) for key, spec in appendix_h.items()})
+    cross_refs = {(local(4, i), local(5, j), k): spec for (i, j, k), spec in (APPENDIX_H | APPENDIX_I).items()}
+    targets.update({key: len(spec[3].split()) for key, spec in cross_refs.items()})
     # Read earlier records in either order. The original link must still pass all
     # the checks below, independently of any subsequent cross-reference.
     originals = {(r["v4"], r["declaration"]): r for r in records
@@ -807,8 +888,8 @@ def check(records):
     for r in records:
         require(None not in r and all(x and x.strip() for x in r.values()), "Empty coverage field")
         a, b, k, name = (r[key] for key in ("v4", "v5", "classification", "declaration"))
-        h = appendix_h.get((a, b, k))
-        require((a in old or (h and a == "-" and k == "New")) and (b in new or (b == "-" and k == "Relocated, removed or editorial")),
+        spec = cross_refs.get((a, b, k))
+        require((a in old or (spec and a == "-" and k == "New")) and (b in new or (b == "-" and k == "Relocated, removed or editorial")),
                 f"Unknown source pair {a}, {b}")
         for v, keys in (("v4", old), ("v5", new)):
             require(set(r[v + "_derivation"].split()) <= keys, f"Unknown supporting passage {a}, {b}")
@@ -823,20 +904,20 @@ def check(records):
             else:
                 require(r[field] == "-", f"Unclassified gap at {a}, {b}")
         require(len(r["comparison"]) > 30, f"Missing comparison at {a}, {b}")
-        if h:
-            test, earlier, revised, names = h
+        if spec:
+            test, earlier, revised, names = spec
             require(r["independent_check"] == test and name.split(".")[-1] in names.split(),
-                    f"App. H comparison at {a}, {b}")
+                    f"Cross-reference comparison at {a}, {b}")
             for v, passage in ((4, earlier), (5, revised)):
                 require(r[f"v{v}_derivation"].split() == [local(v, int(x)) for x in passage.split()],
-                        f"App. H source chain at {a}, {b}")
+                        f"Cross-reference source chain at {a}, {b}")
             if name != "-":
                 prior = originals.get((a, name))
                 require(prior and prior["v5"] in r["v5_derivation"].split()
                         and r["role"] == "reference/"+prior["role"]
                         and all(r[f] == prior[f] for f in ("module", "claim", "group", "type_scope",
                                                            "statement", "axioms", "dependencies")),
-                        f"App. H reference to {a}, {name}")
+                        f"Invalid reference to {a}, {name}")
                 continue
         if "V4-158" <= a <= "V4-164":
             key = (int(a[-3:]), int(b[-3:]) if b != "-" else 0, k)
@@ -944,8 +1025,11 @@ def check(records):
     require(groups == targets and tests == CHECKS, "Missing or misclassified comparison")
     require(refs == expected and len({n for _, n in refs}) == 357, "Incomplete witnesses")
     require({a for a, _, _ in groups if a != "-"} == old, "Missing v1.1.6 observation")
-    require({local(5, i) for i in range(1, 201)} <= {b for _, b, _ in groups}, "Missing v1.2.5 observation")
-    require({local(5, i) for i in range(214, 230)} <= {y for _, y, _ in groups}, "Missing App. J")
+    require({b for _, b, _ in groups if b != "-"} == new, "Missing v1.2.5 observation")
+    require(old == {local(4, i) for i in range(1, 165)} and
+            new == {local(5, i) for i in range(1, 230)}, "Incomplete edition register")
+    require(len(originals) == len(refs) == 1127, "Original declaration count")
+    require(sum(r["role"].startswith("reference/") for r in records) == 60, "Cross-reference count")
     return len(groups), len(refs)
 
 
@@ -2585,6 +2669,224 @@ def source_remapping():
     return count
 
 
+def appendix_i_anchors(old=None, new=None):
+    labels = {r["Label"]: r for r in rows("labels.csv")}
+    equations = {r["v5 equation"]: r for r in rows("equations.csv")}
+    claims = {r["key"]: r for r in rows("v1.2.5-claims.csv")}
+    require(labels["app:threading-equivalence"]["v5 ref"] == "I", "Missing App. I")
+    for j, suffix in enumerate(("affine", "normalised", "doppler-rate", "bolometric", "commutator",
+                                "horizontal-screen", "horizontal", "direction-transport", "redshift", "pstf")):
+        ref, label = f"I{j+1}", "eq:thread-"+suffix
+        eq = equations[ref]
+        obs = claims[local(5, (201, 203, 204, 205, 206, 208, 209, 210, 211, 212)[j])]
+        a, b = map(int, obs["lines"].split("-"))
+        require(not eq["v4 equation"] and eq["v5 labels"] == label and label in obs["labels"].split()
+                and obs["equations"] == labels[label]["v5 ref"] == ref
+                and a <= int(eq["v5 opening line"]) < int(labels[label]["v5 label line"]) <= b, label)
+    for v4, v5, name in (("9", "9", "dK"), ("10", "10", "twoframes"), ("17", "17", "dE"),
+                         ("20", "20", "liouville"), ("26", "26", "abersplit"), ("73", "62", "slot"),
+                         ("74", "63", "slotmult"), ("75", "64", "relabel"), ("D5", "D5", "dK-again")):
+        eq = equations[v5]
+        require(eq["v4 equation"] == v4 and eq["v4 labels"] == eq["v5 labels"] == "eq:"+name, name)
+    if old:
+        lines = (old / "FrameCovariantCMBR-v1.tex").read_text(encoding="utf-8").splitlines()
+        for a, b, term in [(414, 428, "one equation"), (1471, 1507, "chain rule"),
+                           (2070, 2089, "either threading"), (2090, 2104, "measure"),
+                           (2104, 2118, "fixed physical"), (2818, 2828, r"-EH"),
+                           (2829, 2845, "difference between the two projectors")]:
+            require(term in " ".join(" ".join(lines[a-1:b]).split()), f"App. I antecedent {a}")
+    if not new:
+        return
+    lines = (new / "FrameCovariantCMBR-v1.tex").read_text(encoding="utf-8").splitlines()
+    for i, terms in enumerate([
+            (r"(q_N^{-1}\circq_C)^*", r"\mathcalX_C\mathcalU_{CN}=\mathcalU_{CN}\mathcalX_N"),
+            ("transversetothecharacteristics", "samephysicalobserver", "distinctobservers"),
+            (r"\mathcalD^{-1}\mathcalU_{CN}\mathcalL_N", r"E_{\!_C}/E_{\!_N}"),
+            (r"-\mathcalZ_C+\mathcalD^{-1}\mathcalU_0\mathcalZ_N", "energy-independent"),
+            (r"E^4f", r"\mathcalD^4\mathcalU_0\Pi_N", r"=\mathcalD^3\mathcalU_0"),
+            (r"AB-BA", r"[g-4w,\mathcalH_N]+w\mathcalH_N"),
+            (r"\mathcalS_i-K_", r"(\mathcalF^{-1})^*", r"X_N^a=\mathcalDX_C^a"),
+            (r"\nabla_Xe^a=Hu^a", r"\nabla_XX^a=HX^a", r"-P^a{}_b\nabla_Xv^b-Hv_\perp^a"),
+            (r"\mathcalD\mathcalS_C-\DeltaK_", r"+Hv_\perp^a"),
+            (r"\mathcalF_*\mathcalT_N=\mathcalD\mathcalT_C", r"O(\ep^2)"),
+            (r"=\ddw/\ddt+Hw", "atfixedrank", "lowranks"),
+            (r"=-(\ell-1)", r"\frac{(\ell+1)(\ell+2)}{2\ell+3}", "Newtonianinput"),
+            (r"-(\ell+3)", r"(\ell+1)(\ell-2)/(2\ell+3)", "directionalmean", "truncated")], 201):
+        obs = claims[local(5, i)]
+        a, b = map(int, obs["lines"].split("-"))
+        body = "".join("".join(lines[a-1:b]).split())
+        require(obs["section"] == "App. I" and all(t in body for t in terms)
+                and all(r"\label{"+x+"}" in body for x in obs["labels"].split()), f"Source V5-{i}")
+    require("evaluated in the Newtonian threading" in " ".join(lines[1436:1452]), "Dipole input")
+
+
+def shell_transport():
+    # Minkowski rays along x with direction cosine mu. q is exp(rapidity).
+    # Keep the rapidity derivatives independent of its value at the event.
+    count = 0
+    for q, mu, energy, (bt, bx) in product((Q(1, 2), Q(1), Q(3, 2), Q(3)),
+            (Q(-1), Q(-2, 3), Q(0), Q(3, 5), Q(1)), (Q(1, 3), Q(2)),
+            ((0, 0), (1, 0), (0, -2), (2, 3))):
+        c, s = (q+1/q)/2, (q-1/q)/2
+        D, a = c-mu*s, bt+mu*bx
+        y, E = (mu*c-s)/D, D*energy
+        B = c+y*s
+        require(D > 0 and E*B == energy and (y*c+s)/B == mu, "Positive shell inverse")
+        # Differentiate the inverse chart along the C ray, per unit N time.
+        dy, dE = -(1-y*y)*a, -y*a*E
+        dB = (s+y*c)*a+s*dy
+        dn = (c+y*s)*a+c*dy
+        dmu = (dn-mu*dB)/B
+        den = dE*B+E*dB
+        require(dmu == den == 0, "Constant momentum on the ray")
+        # Test f=t+2x+mu²+E³, and the collisionless invariant x-mu*t.
+        lhs = energy*(1+2*mu+2*mu*dmu+3*energy**2*den)
+        rhs = energy*(1+2*mu)
+        require(lhs == rhs != 0 and lhs/E == (rhs/energy)/D, "Affine and normalised residual")
+        require((lhs/E == rhs/energy) == (D == 1), "Missing normalisation")
+        for t in (Q(-1), Q(0), Q(2)):
+            x = Q(3, 5)+mu*t
+            require(x-t*(y*c+s)/B == Q(3, 5) and mu-(mu+t*dmu) == 0, "Incoming plane")
+            require(x-t*mu+1 != Q(3, 5), "Unequal incoming data remain unequal")
+        # A ray x=3/5+mu*t hits t=x exactly once except at mu=1.
+        if mu == 1:
+            require(all(t != Q(3, 5)+mu*t for t in (-1, 0, 1)), "Parallel ray")
+        else:
+            hit = Q(3, 5)/(1-mu)
+            require(hit == Q(3, 5)+mu*hit, "Transverse intersection")
+        Z = -dE/(D*E)
+        dD = (s-mu*c)*a
+        require(dD/D**2 == -Z, "Log rate in C time")
+        # Moment of f=A exp(-E_N) with A=3+t+2x+mu² at t=x=0.
+        A, dA = 3+mu**2, 1+2*mu+2*mu*dmu
+        moment = 6*A/B**4
+        derivative = 6*(dA/B**4-4*A*dB/B**5)/D
+        residual = derivative+4*Z*moment
+        require(moment == D**4*6*A and residual == D**3*6*(1+2*mu), "Bolometric transport")
+        require((residual == D**4*6*(1+2*mu)) == (D == 1), "Power control")
+        count += 1
+    return count
+
+
+def commutator_variation():
+    # At fixed C label y, evaluate H_C on a local jet f with derivatives ft, fx, fy.
+    count = reverse = omitted = 0
+    for y, v, vt, vx in product((-.8, -.3, 0., .4, .9), (-1., 0., .75), (0., 1.), (-2., 0., 1.)):
+        f, ft, fx, fy = 2+y*y, 1., 3., 2*y
+        def operator(t):
+            c, s = (exp(t*v)+exp(-t*v))/2, (exp(t*v)-exp(-t*v))/2
+            B = c+y*s
+            mu = (y*c+s)/B
+            a = t*(vt+mu*vx)
+            return B*(ft+mu*fx-a*(1-y*y)*fy+4*y*a*f)
+        h = .0005
+        actual = (operator(-2*h)-8*operator(-h)+8*operator(h)-operator(2*h))/(12*h)
+        # [g-4w,H_N]f computed by composing both operators before subtraction.
+        a = vt+y*vx
+        left = v*(1-y*y)*fx-4*v*y*(ft+y*fx)
+        right = a*((1-y*y)*fy-4*y*f)-4*v*y*(ft+y*fx)
+        comm, normal = left-right, v*y*(ft+y*fx)
+        require(abs(actual-comm-normal) < 1e-9, "Commutator variation")
+        reverse += abs(actual+comm-normal) > 1e-7
+        omitted += abs(actual-comm) > 1e-7
+        count += 1
+    require(reverse and omitted, "Insensitive commutator checks")
+    return count, reverse, omitted
+
+
+def lift_variation():
+    # Minkowski components in an orthonormal frame at the event. X=(1,1,0,0).
+    # The horizontal base data are FLRW. dv is the spatial part of ∇_X v.
+    def dot(x, y):
+        return -x[0]*y[0]+sum(a*b for a, b in zip(x[1:], y[1:]))
+    def add(*terms):
+        return tuple(sum(a*x[i] for a, x in terms) for i in range(4))
+    X = (1, 1, 0, 0)
+    count = missed = 0
+    for H, v, dv, k in product((0., .5, 2.), ((0, 0, 0), (1, 0, 0), (0, 1, -1), (1, -1, 2)),
+            ((0, 0, 0), (1, 0, 0), (0, 2, -1), (-2, 1, 3)), ((0, 0), (1, -2))):
+        def values(t):
+            raw = (1, *(t*x for x in v))
+            gamma = (-dot(raw, raw))**(-.5)
+            U = add((gamma, raw))
+            d_raw = (t*H*v[0], H+t*dv[0], t*dv[1], t*dv[2])
+            dU = add((gamma, d_raw), (gamma**3*dot(raw, d_raw), raw))
+            D = -dot(X, U)
+            # ∇_X X=HX. First lift horizontally, then add the pushed vertical tangent.
+            def lift(dX):
+                dD = -dot(dX, U)-dot(X, dU)
+                de = add((1/D, dX), (-dD/D**2, X), (-1, dU))
+                return add((1, de), (dot(U, de), U))
+            horizontal = lift(add((H, X)))
+            full = lift((H, H, -t*k[0], -t*k[1]))
+            Z = dot(X, dU)/D**2
+            return horizontal[2:]+full[2:]+(Z,)
+        h = 1e-5
+        actual = [(x-y)/(2*h) for x, y in zip(values(h), values(-h))]
+        shift = [dv[i]+H*v[i] for i in (1, 2)]
+        target = [-a for a in shift]+[-a-b for a, b in zip(shift, k)]+[dv[0]+H*v[0]]
+        require(max(abs(a-b) for a, b in zip(actual, target)) < 2e-8, "Lift and redshift signs")
+        missed += any(abs(actual[i]+dv[i+1]) > 1e-7 for i in range(2))
+        count += 1
+    require(missed == 32, "Fixed projector control")
+    return count
+
+
+def neighbouring_modes():
+    # Monic zonal PSTF polynomials. Decompose by descending polynomial degree.
+    p = [[Q(1)], [Q(0), Q(1)]]
+    for m in range(1, 17):
+        p.append([x-Q(m*m, 4*m*m-1)*y for x, y in
+                  zip([Q(0)]+p[m], p[m-1]+[Q(0), Q(0)])])
+    count = 0
+    for a, d in ((1, 0), (0, 1), (-4, 1)):
+        for m in range(17):
+            result = [Q(0)]*(m+2)
+            for j, c in enumerate(p[m]):
+                result[j+1] += (a-d*j)*c
+                if j:
+                    result[j-1] += d*j*c
+            for l in range(m+1, -1, -1):
+                coeff = result[l]
+                # Contraction of the zonal rank m tensor carries m/(2m-1).
+                expect = (a-d*(l-1) if m == l-1 else
+                          Q((a+d*(l+2))*(l+1), 2*l+3)*Q(m, 2*m-1) if m == l+1 else 0)
+                require(coeff == expect, f"Neighbour {m} to {l}")
+                if m == 3 and l == 2:
+                    require((coeff == 0) == (a == -4), "Upper quadrupole cancellation")
+                if d and m == 4 and l == 3:
+                    require(coeff != 0, "Cutoff loses the upper mode")
+                if m == 1 and l == 2 and a == 0:
+                    require(-coeff == 1 and p[2] == [Q(-1, 3), 0, 1], "Input dipole shift")
+                for j, c in enumerate(p[l]):
+                    result[j] -= coeff*c
+                count += 1
+    return count
+
+
+def comparison_totals(records):
+    # A revised observation can have both reused evidence and a missing implication.
+    by_key = {local(5, n): set() for n in range(1, 230)}
+    groups = {(r["v4"], r["v5"], r["classification"]): r["status"] for r in records}
+    for (_, b, _), status in groups.items():
+        if b != "-":
+            by_key[b].add(status)
+    pending = {b for b, states in by_key.items() if states & {"open", "conditional"}}
+    context = {b for b, states in by_key.items() if states == {"context"}}
+    supported = {b for b, states in by_key.items() if "within scope" in states and b not in pending}
+    require(pending | context | supported == set(by_key), "Unclassified observation")
+    require(Counter(groups.values()) == {"within scope": 225, "conditional": 49, "open": 97, "context": 33}
+            and (len(pending), len(supported), len(context)) == (127, 100, 2), "Audit totals")
+    require(sum(r["status"] in ("conditional", "open") for r in records) == 232,
+            "Missing open or conditional evidence")
+    originals = {(r["v4"], r["declaration"]) for r in records if r["declaration"] != "-"
+                 and not r["role"].startswith("reference/")}
+    groups = rows("v1.1.6-groups.csv")
+    require(len(groups) == 26 and all((r["key"], r["witness"]) in originals for r in groups),
+            "Missing representative of a claim-group relation")
+    return len(supported), len(pending), len(context)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Extracted v1.2.5 manuscript directory")
@@ -2600,6 +2902,8 @@ if __name__ == "__main__":
     appendix_f_anchors(args.source_v4, args.source)
     appendix_g_anchors(args.source_v4, args.source)
     appendix_h_anchors(args.source_v4, args.source)
+    appendix_i_anchors(args.source_v4, args.source)
+    variations, reversed_sign, omitted_term = commutator_variation()
     backgrounds, maps = map_orders()
     spectra, cutoffs = spectral_response()
     scalar, tensor = screen_curl()
@@ -2618,7 +2922,11 @@ if __name__ == "__main__":
     anchors()
     weak_anchors()
     projection()
-    n, m = check(rows("coverage.csv"))
+    ledger = rows("coverage.csv")
+    n, m = check(ledger)
+    supported, pending, context = comparison_totals(ledger)
+    print(f"PASS: 164 old and 229 revised observations ({supported} with scoped evidence only or with context, "
+          f"{pending} with gaps, {context} context only).")
     q, nonzero = quadrupole()
     print(f"PASS: {n} comparisons, {m} declaration links, 357 distinct exports, "
           f"12 tilt cases, 12 transport cases, {controls()} source-plane cases, "
@@ -2643,4 +2951,7 @@ if __name__ == "__main__":
           f"{cutoffs} energy cutoffs, {receiver_labels()} receiver boosts and "
           f"{scalar} scalar and {tensor} tensor curl tests, "
           f"{foreground()} foreground cases, {potential_split()} cutoff comparisons, "
-          f"{source_triangle()} triangle integrals, {source_remapping()} plane and slab tests and 15 Fourier power comparisons.")
+          f"{source_triangle()} triangle integrals, {source_remapping()} plane and slab tests and 15 Fourier power comparisons, "
+          f"{shell_transport()} shell and brightness cases, {variations} commutators "
+          f"({reversed_sign} reversed signs, {omitted_term} omitted normalisations detected), "
+          f"{lift_variation()} lift tests and {neighbouring_modes()} angular coefficients.")

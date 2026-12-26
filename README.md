@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.40 · Development** · v5 manuscript
+> [arXiv:astro-ph/9912072](https://arxiv.org/abs/astro-ph/9912072) · **Lean v2.0.41 · Development** · v5 manuscript
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -22,7 +22,7 @@
 
 ## Current situation
 
-**Programme II** opened at v2.0.0. The [v2.0.40 comparison of App. H](AUDIT.md#source-distance-and-remapping-across-editions) shows why each source distance has its own lensing efficiency. Applying the last-scattering deflection to the integrated sky can change the result. Geometry alone leaves the sign of the power correction undetermined. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
+**Programme II** opened at v2.0.0. The [v2.0.41 comparison of App. I](AUDIT.md#collisionless-transport-across-editions) completes the review of both manuscripts. At fixed physical endpoints the two threadings describe the same collisionless sky. The full transport identity still requires a Lean proof. The table summarises the [completed v1.1.6 review](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
 | Observations | Physical target | Claims | Current evidence |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ## Future situation
 
-The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers the main text, end matter and Apps. A–H and J. The [next task](NEXT.md#future-situation) is to compare the two descriptions of collisionless transport in App. I.
+The [comparison of the two readings](evidence/programme-ii/coverage.csv) covers all 164 earlier and 229 revised observations. The [next task](NEXT.md#future-situation) is to specify the missing proofs and their order of dependence.
 
 ### Programme II extensions to the primary claims
 

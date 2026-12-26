@@ -1,8 +1,140 @@
-# Programme II · v2.0.40 development
+# Programme II · v2.0.41 development
 
 ## Programme II source review
 
-[Latest comparison](#source-distance-and-remapping-across-editions) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest comparison](#collisionless-transport-across-editions) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+
+## Collisionless transport across editions
+
+**v2.0.41 · App. I and completion of Step 4.** The [revised reading](evidence/programme-ii/v1.2.5-claims.csv) covers V5-201–213 at lines 2248–2376. The [earlier reading](evidence/programme-ii/v1.1.6-claims.csv) gives the phase-space argument after Eq. (9), Secs. V C and VI B, and App. D. All ten [App. I displays](evidence/programme-ii/equations.csv) are new as numbered rows. Eq. (I10) repeats the angular operator of Eq. (75), now (64), with a restriction on the input. The comparison retains the three earlier relations at V5-201 and two at V5-202.
+
+### One shell and a common receiver
+
+**Eqs. (I1)–(I2), V5-201–203.** Work on an overlap of smooth local descriptions of the future null shell with zero momentum removed. For a unit future timelike field u, the inverse of $`p=E(u+e)`$ is $`E=-p\cdot u>0`$ and $e=p/E-u$. The null condition gives a unit spatial direction. The [photon split](CMBLean/PhotonBoost.lean) and [reconstruction](CMBLean/FixedEndpoint.lean) supply the eventwise algebra. Smooth changes of direction charts and the lifted spray remain to be formalised.
+
+Let $`\phi=q_N^{-1}\circ q_C`$, $`Uf=f\circ\phi`$ and $`D=E_C/(U E_N)`$. Differentiate $`q_N\circ\phi=q_C`$ along the pulled-back affine spray. Invertibility of the tangent map gives
+
+```math
+d\phi\,\mathcal X_C=\mathcal X_N\circ\phi,\qquad
+\mathcal X_C(Uf)=U(\mathcal X_N f),\qquad
+\mathcal L_C(Uf)=D^{-1}U(\mathcal L_N f).
+```
+
+The last equality divides by the CDM energy. Even a perfect match of homogeneous solutions cannot distinguish this factor from one. A nonzero residual can.
+
+For collisionless solutions the difference along a common characteristic has zero derivative. It vanishes at emission if the physical incoming values agree. Restrict the domain to rays of a unique flow with a specified transverse incoming intersection. A tangential initial surface need not determine a solution. Multiple paths to a spatial point require their momentum labels. [T10](CMBLean/FixedEndpoint.lean) compares supplied traces on selected rays. With finite energy moments and the same physical receiver basis, equality extends to brightness and well-defined multipole tests. Existence of the flow and the intersection rule remain inputs. Changing the receiver changes the question.
+
+### The two Doppler powers
+
+**Eqs. (I3)–(I4), V5-204–205.** By the [energy rate](CMBLean/PhotonEnergyRate.lean), the affine log-energy derivative is −EZ in each description. Subtract the two and divide by the CDM energy. D depends on position and direction alone, so its vertical energy derivative vanishes. Writing U₀ for the directional pullback gives
+
+```math
+\mathcal T_C\log D=-Z_C+D^{-1}U_0 Z_N,\qquad
+\mathcal T_C(U_0 P)=D^{-1}U_0(\mathcal T_N P).
+```
+
+The second relation uses (I2) on energy-independent tests P. The third moment gains three powers from the energy and one from the measure. For transport, integrate the redshift derivative by parts with vanishing $`E^4 f`$ at both ends, finite moments and domination for the streaming derivative. This yields $`\mathcal H_i=\mathcal T_i+4Z_i`$. The product rule then gives
+
+```math
+\begin{aligned}
+\mathcal H_C(D^4 U_0 P)
+&=D^4\{\mathcal T_C(U_0P)+4(\mathcal T_C\log D+Z_C)U_0P\}\\
+&=D^3 U_0(\mathcal H_N P).
+\end{aligned}
+```
+
+[Energy integration](CMBLean/BolometricEnergy.lean) and the [brightness equation](CMBLean/BrightnessLiouville.lean) supply separate ingredients. The [event boost](CONTRACTS.md#t07--fourth-power-brightness-boost) alone supplies no streaming identity.
+
+### Variation of the streaming operator
+
+**Eq. (I5), V5-206.** At fixed direction labels the inverse angular map gives +g. Scale the tilt by a parameter about zero. The first derivatives of the two weighted pullbacks in (I4) are $A=g-4w$ and $A+w$. Thus $`\delta\mathcal H+\mathcal H_N A=(A+w)\mathcal H_N`$, or
+
+```math
+\delta\mathcal H=[g-4w,\mathcal H_N]+w\mathcal H_N,\qquad [A,B]=AB-BA .
+```
+
+Velocity varies along the ray. The commutator differentiates its coefficients. The last term comes from energy normalisation and survives on general tests.
+
+**Eqs. (I6)–(I8), V5-207–210.** The horizontal lift transports e with vanishing projected derivative, including the spatial connection. At the FLRW member, $`X=u+e`$, $`\nabla_Xu=He`$ and orthogonality gives $`\nabla_Xe=Hu`$, hence $`\nabla_XX=HX`$. The direction variation is −v+wX. Its derivative contributes $`-P\nabla_Xv`$ on the original screen P. The variation of the rest projector acting on Hu contributes $`-HPv`$ since the timelike norm is −1. This is the [moving-projector term](CMBLean/MovingScreen.lean) of Eqs. (D3)–(D5) per unit Newtonian energy.
+
+Put $`\Delta K=P(\nabla_X v+Hv)`$. The same momentum gives $`X_N=D X_C`$. The base and screen components therefore give the following pushforwards through first order, with the two screens identified at background order.
+
+```math
+\begin{aligned}
+\mathcal F_*\mathcal S_N &=D\mathcal S_C-\Delta K\cdot\partial_{e_C},\\
+\mathcal F_*\mathcal T_N &=D\mathcal S_C-(\Delta K+K_{N\perp})\cdot\partial_{e_C}
+=D\mathcal T_C .
+\end{aligned}
+```
+
+The Jacobian correction on the Newtonian vertical rate and the correction from D multiplying the CDM rate are products of first-order quantities. Adding the expansion term twice spoils the equality. T08 proves the rate variation for supplied families. Constructing the horizontal family and controlling the pushforward remainder are separate obligations.
+
+**Eq. (I9), V5-211.** Substitute $D=1-w$ to first order in (I3) with background redshift H. This gives $`\Delta Z=X(w)+Hw`$. The background derivative of e pairs to zero with v, leaving the temporal derivative contracted with e and the spatial gradient contracted twice with e. A constant longitudinal tilt still contributes Hw. A first derivative alone yields a little-o remainder. A uniform local bound on the second variation suffices for a quadratic coefficient error at fixed rank. No rank-uniform estimate or complete second-order low-rank evolution follows.
+
+### Adjacent multipoles and the rank cutoff
+
+**Eq. (I10) and lines 2368–2376, V5-212–213.** For finite three-dimensional PSTF expansions use the [raised and contracted tests](CMBLean/AccelerationHierarchy.lean) at indices ℓ−2 and ℓ. For multiplication by aw and angular differentiation dg the weights at target rank ℓ ≥ 2 are
+
+```math
+a-d(\ell-1),\qquad
+\frac{(\ell+1)[a+d(\ell+2)]}{2\ell+3}.
+```
+
+| Action | Lower input | Upper input | Upper at rank two |
+|---|---:|---:|---:|
+| Angular, (0,1) | $-(\ell-1)$ | $`(\ell+1)(\ell+2)/(2\ell+3)`$ | 12/7 |
+| Brightness, (−4,1) | $-(\ell+3)$ | $`(\ell+1)(\ell-2)/(2\ell+3)`$ | 0 |
+
+The [finite relabelling proof](CMBLean/MultipoleRelabelling.lean) uses the angular row. The common-label temperature dipole shifts by −v and the angular quadrupole contraction at target rank one carries 6/5. Keep the Newtonian inputs in (I10). Substituting the CDM dipole at rank two adds $`v_{\langle a}v_{b\rangle}`$, consistent with the revised qualification after Eq. (64). The earlier permission to use either threading at lines 2070–2089 cannot be extended to the full quadratic quadrupole. The brightness row concerns the unnormalised moment. A temperature contrast requires the directional mean and reference variation.
+
+For a cutoff at three, take a pure rank-four input with nonzero velocity contraction. Projecting first removes it. Boosting first leaves a rank-three coefficient of 20/9 for the angular part and 4/9 for brightness. The rank-two zero therefore gives no general closure. Infinite expansions also need convergence of the differentiated series.
+
+### Step 4 reconciliation
+
+The [ledger](evidence/programme-ii/coverage.csv) adds 26 comparisons in 53 rows. Twelve are remapped within scope, nine are conditional and five are new. The 48 references reuse 39 declarations across T00, T03, T04 and T06–T10. Five new relations have no earlier key. None of the earlier links is counted again.
+
+All 164 earlier and 229 revised observations occur as primary keys in their respective editions. The 404 comparisons comprise 135 inherited, 90 remapped, 49 strengthened or revised, 16 new, 81 unresolved and 33 contextual relations. Split and merged statements account for multiple comparisons at one observation. The 1,303 rows include 1,127 original links, 60 references and 116 rows without a declaration. All 26 [claim-to-group witnesses](evidence/programme-ii/v1.1.6-groups.csv) remain traceable, including the four indirect relations in the [export review](#reconciliation-of-exports-and-claim-links).
+
+| Revised observations counted once | Count |
+|---|---:|
+| Evidence within scope and no conditional or open relation | 100 |
+| Both evidence within scope and a conditional or open relation | 68 |
+| Conditional or open relation without evidence within scope | 59 |
+| Context only, V5-030 and V5-183 | 2 |
+
+The 127 observations with outstanding questions include all thirteen in App. I. These counts describe relations to the existing evidence. Several gaps can share one proof obligation. Step 5 must first separate missing mathematics from physical inputs, scope restrictions and citation issues, then specify the weakest additional statements and their dependencies. C9 and C10 remain provisional.
+
+**Checks.** The [comparison tests](scripts/test-coverage.py) ran 160 positive-energy chart and brightness cases. For a boost of rapidity β along one axis use the direction cosine μ and $`D=\cosh\beta-\mu\sinh\beta`$. The invariant x−μt tests common data. The field $`t+2x+\mu^2+E^3`$ detects an incorrect normalisation, and an exponential energy profile tests the two moment powers. Of 90 operator variations, 80 detected a reversed commutator and 48 detected omission of the normalisation term. The 96 lift variations include 32 cases sensitive to freezing the projector. Descending polynomial decomposition checked 510 angular coefficients through input rank 16. These finite tests do not certify the operator statements.
+
+**Negative tests.** The first source-mutation pass stopped on a search phrase spanning a line break. After shortening the phrase, all six changes to the earlier copy and fifteen to the revised copy were rejected. The ledger accepted reversed order and rejected 682 targeted changes. A separate pass rejected each deletion and duplication, 1,187 role changes and three mutations per conditional or open row, 4,489 checks in all. These include cases already in the targeted pass.
+
+## Programme II audit index
+
+Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
+
+The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test.
+
+| Build | Review | Within scope | Conditional | Open | Context | Links |
+|---|---|---:|---:|---:|---:|---:|
+| v2.0.41 | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
+| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
+| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
+| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
+| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
+| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
+| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
+| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
+| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
+| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
+| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
+| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
+| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
+| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
+| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
+| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
+| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
+
+At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Source distance and remapping across editions
 
@@ -103,33 +235,6 @@ A separate pass over all 1,250 rows rejected every single deletion and duplicati
 For the power check, sample two real cosines on 1,024 equally spaced angles in [0,2π) at distances 1 and 2. Take amplitudes 2 and 2B with B in {−2, −1, 0, 1, 2}, common phase in {0, 0.5, π/2}, frequency n in {1, 3, 7, 31} and u in {0, 1, 2}. Normalise the discrete Fourier transform by the sample count. The excess of common over individual power at positive frequency n agreed with $`2B[1-\cos(nu/2)]`$ within 10⁻¹³ in all 180 cases.
 
 **Reproduction at v2.0.40.** [Run 51919331383](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) at [3d905e83](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/3d905e8305449d7a8c508d9ac4cd2a437c509c06) restored 578 files. All 563 printed types and transitive axiom sets agree with Programme I. The compiled references and all 26 test scripts passed. The [build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383/artifacts/17901222711) contains the source ZIP for that commit with SHA-256 `39ea97c72938208c1532196ddd4aea7f1da362ae59545c3cfec425c001bb6ba8`. An independent reconstruction gave the same checksum. The evidence archive has SHA-256 `7f2c427dc98fc9b484d8617cddbf018dc1d673f6f6a5f498d2f16ac6f96c3383`. The compiled reference digest is `c5d9933e28e26e743b13e0279bc42b738649ae1d130fb782a9ca6ae9134f5926`. The source checks covered both frozen editions and all three manifests. The GitHub preview rendered all 1,406 expressions, including 95 displays, through the last equation of Programme I. The four expressions in the independent checks above bring the total to 1,410 in the documentation commit. The Lean sources and tests are unchanged.
-
-## Programme II audit index
-
-Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
-
-The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 378 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 210 conditional or open evidence rows record the missing argument and next test.
-
-| Build | Review | Within scope | Conditional | Open | Context | Links |
-|---|---|---:|---:|---:|---:|---:|
-| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
-| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
-| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
-| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
-| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
-| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
-| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
-| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
-| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
-| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
-| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
-| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
-| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
-| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
-| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
-| **Total** | **Through App. H** | **213** | **40** | **92** | **33** | **1,127** |
-
-At v2.0.40 the section reviews cover V4-001–164, V5-001–200 and V5-214–229. Every declaration link from the earlier reading has been compared once. Only App. I (V5-201–213) remains for a dedicated comparison. V5-201 and V5-202 also support earlier comparisons. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Emission and observer maps across editions
 
