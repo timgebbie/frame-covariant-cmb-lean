@@ -317,9 +317,11 @@ Verified reuse can justify PARTIAL or CERTIFIED at first appearance. At each acc
 
 ### Diagram review
 
-Preserve the [released Programme I diagram and caption](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/v1.8.0/README.md#L99-L122) and C1–C8 entries. The preferred [cumulative layout](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/f3e2595924d2f6bcb24427d739ea39a8bb7cc04f/VERSION_POLICY.md#11-scientific-documentation-and-visual-structure) retains Programme I intact within a wider diagram. Review the extension separately after reconciliation, towards the close of v2.0.x or the opening of v2.1.x. Arrows connect physical questions. Justify each new connection scientifically and keep formal dependencies in the contracts.
+The [released Programme I diagram and caption](https://github.com/timgebbie/frame-covariant-cmb-lean/blob/v1.8.0/README.md#L99-L122) remain fixed. Keep the [original Mermaid source](history/Programme-I-figure.md), its caption and the C1–C8 descriptions. Arrows connect physical questions. Record formal dependencies in the contracts.
 
-Before integration, compare the GitHub rendering with the release. Preserve the orientation, relative node positions, shapes, internal arrows, colours, line weights and caption. Keep any new legend separate from the original caption. A Mermaid subgraph alone cannot guarantee the arrangement. If the comparison fails, retain the released block and consider a separate representation. The extension requires explicit maintainer approval. Its review does not delay the tables or claim descriptions.
+The approved [cumulative figure](figures/claims.svg) at v2.1.0 uses the fixed coordinates of revision 3. Retain the eight square-cornered nodes and nine original connections. The approved spacing moves C3–C7 west together and C8 east so C2 connects directly down to C9. C4 connects to C10 to the left of C7. The fine solid and long-dashed frames identify Programmes I and II respectively. Only node outlines encode claim status. Keep the programme labels on the right and the additional legend separate from the released caption.
+
+Check the GitHub rendering, legibility and correspondence with the claim register after any change. Maintain the agreed status convention as evidence changes. Obtain explicit maintainer approval before changing the layout or adding further branches.
 
 ## 12. Reproducibility, release integrity and tagging
 

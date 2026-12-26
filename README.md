@@ -140,40 +140,23 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 The next [T21 calculation](CONTRACTS.md#t21) isolates the monopole and quadrupole inputs to the dipole, then separates the trace and quadrupole of the velocity square. The [proof order](PROOF-ORDER.md) separates this projection from the physical input for Thomson scattering. The [export checks](NEXT.md#future-situation) verify the released subset and the full active set separately.
 
-The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the treatment of extended sources and the effect of truncation on a change of threading. A diagram extension awaits [separate review](VERSION_POLICY.md#diagram-review).
+The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the treatment of extended sources and the effect of truncation on a change of threading. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
 The [release policy](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging) requires maintainer acceptance of the exact source revision and separate authorisation to tag and publish.
 
 ## From the physics to the formal proofs
 
-The diagram and C1–C8 below describe **Programme I · Paper 1 v4 · manuscript v1.1.6**. Their references follow the [v4 equation inventory](numbered-equations.json). The [Programme II entries](#programme-ii--physics-and-proofs) follow the [v5 reading](evidence/programme-ii/v1.2.5-claims.csv).
+The inner frame and C1–C8 below describe **Programme I · Paper 1 v4 · manuscript v1.1.6**. Their references follow the [v4 equation inventory](numbered-equations.json). The outer frame adds C9 and C10. The [Programme II entries](#programme-ii--physics-and-proofs) use **Paper 1 v5 · manuscript v1.2.5** and follow the [v5 reading](evidence/programme-ii/v1.2.5-claims.csv).
 
 The [current proof status](#current-situation) gives the checked export count. **Certified** means the group contract holds under its recorded hypotheses, or that all mapped groups cover the claim in its stated domain. [Verification](evidence/sky-observation/verification.json) · [Certificate groups](#full-certificate-group-map)
 
-```mermaid
-flowchart TD
-    C1["C1 · Angular operator"]
-    C2["C2 · Frame covariance"]
-    C3["C3 · Scalar bending"]
-    C4["C4 · Source efficiency"]
-    C5["C5 · Enhanced terms"]
-    C6["C6 · Quartic power"]
-    C7["C7 · Ensemble variance"]
-    C8["C8 · Tensor shear"]
-    C1 --> C2
-    C1 --> C3
-    C3 --> C4
-    C2 --> C5
-    C4 --> C5
-    C4 --> C6
-    C4 --> C7
-    C1 --> C8
-    C2 --> C8
-    classDef certified stroke:#18713c,stroke-width:4px
-    class C1,C2,C3,C4,C5,C6,C7,C8 certified
-```
+![Programme I contains the eight certified claims. Programme II adds the two open claims C9, collisionless transport, from C2 and C10, source-distance bias, from C4.](figures/claims.svg)
 
 *Arrows connect physical questions. Heavy solid outlines mark all eight claims as certified within their stated hypotheses. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
+
+*Programme II includes Programme I. The solid inner and long-dashed outer frames mark the two programmes. Dashed grey boxes denote open claims, thin blue boxes partial claims and heavy green boxes certified claims within their stated hypotheses.*
+
+[Cumulative figure](figures/claims.svg) · [Original Programme I diagram](history/Programme-I-figure.md)
 
 ### C1 — One angular operator, multiple rank couplings · CERTIFIED
 

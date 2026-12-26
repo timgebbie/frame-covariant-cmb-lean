@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1328" height="960" viewBox="186 21 664 480" role="img" aria-labelledby="title desc">
+<title id="title">Frame-covariant CMBR lensing · Programmes I and II</title>
+<desc id="desc">The inner solid frame encloses eight certified claims. The outer dashed frame includes them and two open claims. A single vertical arrow connects C2, frame covariance, to C9, collisionless transport. C4, source efficiency, connects to C10, source-distance bias, around the left of C7.</desc>
+<defs><marker id="tip" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="7" refX="5.2" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 0 7 Z" fill="#ced2d6"/></marker></defs>
+<rect x="186" y="21" width="664" height="480" fill="#0d1117"/>
+<g fill="none" stroke="#8796a8" stroke-width="0.85" stroke-linejoin="miter">
+<rect id="programme-II" x="202" y="37" width="607" height="448" stroke-dasharray="7 5"/>
+<rect id="programme-I" x="222" y="57" width="543" height="301"/>
+</g>
+<g font-family="Arial, Liberation Sans, sans-serif" font-size="11.8" letter-spacing="1" fill="#c9d1d9" text-anchor="middle">
+<text transform="translate(780 207.5) rotate(90)">Programme I</text>
+<text transform="translate(824 261) rotate(90)">Programme II</text>
+</g>
+<g fill="none" stroke="#bfc3c7" stroke-width="0.68" marker-end="url(#tip)">
+<path id="C1-C2" d="M634.5 129 V148"/>
+<path id="C1-C3" d="M614.5 129 V135 Q614.5 140 609.5 140 H462 Q457 140 457 145 V148"/>
+<path id="C1-C8" d="M654.5 129 V135 Q654.5 140 659.5 140 H705 Q710 140 710 145 V215"/>
+<path id="C3-C4" d="M457 196 V215"/>
+<path id="C2-C5" d="M614.5 196 V202 Q614.5 207 609.5 207 H590 Q585 207 585 212 V282"/>
+<path id="C2-C8" d="M654.5 196 V202 Q654.5 207 659.5 207 H679 Q684 207 684 212 V215"/>
+<path id="C4-C5" d="M477 263 V269 Q477 274 482 274 H554 Q559 274 559 279 V282"/>
+<path id="C4-C6" d="M457 263 V282"/>
+<path id="C4-C7" d="M437 263 V269 Q437 274 432 274 H346.5 Q341.5 274 341.5 279 V282"/>
+<path id="C4-C10" d="M411 240.5 H284 Q279 240.5 279 245.5 V401.5"/>
+<path id="C2-C9" d="M634.5 196 V401.5"/>
+</g>
+<g font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" fill="#f0f2f5" font-size="9.5">
+<g id="C1" transform="translate(634.5 106.5)">
+<title>C1 · Angular operator · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
+<text y="-4">C1 · Angular</text><text y="10">operator</text>
+</g>
+<g id="C2" transform="translate(634.5 173.5)">
+<title>C2 · Frame covariance · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
+<text y="-4">C2 · Frame</text><text y="10">covariance</text>
+</g>
+<g id="C3" transform="translate(457 173.5)">
+<title>C3 · Scalar bending · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
+<text y="-4">C3 · Scalar</text><text y="10">bending</text>
+</g>
+<g id="C4" transform="translate(457 240.5)">
+<title>C4 · Source efficiency · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
+<text y="-4">C4 · Source</text><text y="10">efficiency</text>
+</g>
+<g id="C5" transform="translate(572 307.5)">
+<title>C5 · Enhanced terms · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
+<text y="-4">C5 · Enhanced</text><text y="10">terms</text>
+</g>
+<g id="C6" transform="translate(457 307.5)">
+<title>C6 · Quartic power · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
+<text y="-4">C6 · Quartic</text><text y="10">power</text>
+</g>
+<g id="C7" transform="translate(341.5 307.5)">
+<title>C7 · Ensemble variance · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
+<text y="-4">C7 · Ensemble</text><text y="10">variance</text>
+</g>
+<g id="C8" transform="translate(697 240.5)">
+<title>C8 · Tensor shear · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
+<text y="-4">C8 · Tensor</text><text y="10">shear</text>
+</g>
+<g id="C9" transform="translate(634.5 427)">
+<title>C9 · Collisionless transport · open</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#888888" stroke-width="0.95" stroke-dasharray="2 1.5"/>
+<text y="-4">C9 · Collisionless</text><text y="10">transport</text>
+</g>
+<g id="C10" transform="translate(279 427)">
+<title>C10 · Source-distance bias · open</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#888888" stroke-width="0.95" stroke-dasharray="2 1.5"/>
+<text y="-4">C10 · Source-</text><text y="10">distance bias</text>
+</g>
+</g>
+</svg>
