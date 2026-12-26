@@ -1,8 +1,8 @@
-# CMB Lean theorem contracts — specifications frozen at v1.1.1; status updated v1.7.1
+# CMB Lean theorem contracts for Paper 1
 
 The definitions, T00–T20 and historical notes below use **Programme I · Paper 1 v4 · manuscript v1.1.6**. The [Programme II requirements](#programme-ii-requirements) use **Paper 1 v5 · manuscript v1.2.5**. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
-Baseline: TG-FrameCovariantCMBR-v1.1.6-arxiv, unchanged. The specifications below are linked to compiled evidence as each group is certified. T00–T20 are certified under their stated hypotheses. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
+Programme I specifications were frozen at Lean v1.1.1 and updated through v1.7.1 for TG-FrameCovariantCMBR-v1.1.6-arxiv. The specifications below are linked to compiled evidence as each group is certified. T00–T20 are certified under their stated hypotheses. See the [current handoff](NEXT.md) and the [group index](certificate-groups.csv) for manuscript labels, source lines and evidence. Dated progress notes record the state at their own checkpoints.
 
 ## Definitions shared by the contracts
 
@@ -274,7 +274,7 @@ Compare v5 Eqs. (J1)–(J12) with v4 Eqs. (41)–(51) and (86), including the pr
 
 1. Use T01 and T16 for the two angular contractions, normalisation, signed coefficients and finite residuals. For J1–J6 separate a common-axis calculation from a radial amplitude integral. Do not infer a general three-dimensional convolution.
 2. For J7–J8 state the asymptotic parameter, integration region and an integrable remainder bound before using a leading term under an integral. Keep Bessel asymptotics explicit wherever supplied.
-3. For J9–J11 isolate the matter-era shear assumption and prove the change of variable $a\sigma\,d\eta=-\Delta\,dD$ with the correct orientation. In Einstein–de Sitter with $0<a_*<1/2$ and nonzero total weight, test the low-redshift fraction $1/[2(1-a_*)]$. Obtain one half only in the limit $a_*\to0$.
+3. For v5 Eqs. (J9)–(J11) isolate the matter-era shear assumption and prove the change of variable $a\sigma\,d\eta=-\Delta\,dD$ with the correct orientation. In Einstein–de Sitter with $`0<a_{\ast}<1/2`$ and nonzero total weight, test the low-redshift fraction $`1/[2(1-a_{\ast})]`$. Obtain one half only in the limit $`a_{\ast}\to0`$.
 4. For J12 prove each weight divided by $\sqrt{\ell}$ tends to one. Bound the source and damping changes between the two sample times before inferring cancellation. Test unequal source values to expose any unsupported use of slow variation.
 
 #### v2.5.x — Joint review

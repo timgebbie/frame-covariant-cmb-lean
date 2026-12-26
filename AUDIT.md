@@ -21,6 +21,8 @@
 
 **Checks and next obligation.** The correspondence spans all 101 v4 and 116 v5 numbered rows. Equal numbers do not guarantee equal statements. The cross-edition check reads the published tables against both inventories and the 26 original claim links. It rejected 61 changes in a separate trial, including each omitted group row in either edition, each broken claim link and nine changes to edition or anchor information. The [v2.0.42 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51965984561) preserves the 563 declarations. This checkpoint changes documentation and its checks only. The [next task](NEXT.md#future-situation) is to validate the retained subset and active theorem register before the first new export.
 
+**Reproduction and rendering.** The [v2.0.43 edition check](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) at [8c1504e8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/8c1504e8bf9107e29a9f80b2a6bf9c622af188b1) uses 581 files. The independently reconstructed source ZIP has SHA-256 `7f95acfa32ac869329a7b3a3bf2f0bc35c8ae1487036c6f570d643d1ed0b251b`. All 29 local checks passed after extraction, including the checks against both frozen manuscripts. GitHub rendered 192 mathematical expressions in the README and 1,065 in this audit, including all 103 displays through the final Programme I review. In the v5 contract for Eqs. (J9)–(J11), Markdown treated two subscript stars as emphasis. The documentation follow-up protects the three occurrences of the emission scale factor. It changes only CONTRACTS.md, AUDIT.md and NEXT.md. The source ZIP for the follow-up has its own commit identity and digest.
+
 ## Programme II audit index
 
 Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
@@ -29,7 +31,7 @@ The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of 
 
 | Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
 |---|---|---:|---:|---:|---:|---:|
-| v2.0.43 | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
+| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
 | [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
 | [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
 | [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
