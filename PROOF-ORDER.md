@@ -1,0 +1,103 @@
+# Programme II proof order
+
+**Step 5 · v2.0.42 · proposed for review.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#proof-order-across-editions) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+
+## Claim inventory
+
+Retain the eight claims in their [released form](claim-coverage.csv). The second column below reproduces the [26 links](evidence/programme-ii/v1.1.6-groups.csv), including their restricted uses. The third column gives the proposed change in scope for v1.2.5. Only the evidence within the old hypotheses transfers. Every extension in this table remains open.
+
+| Claim | Released groups | Revised question and boundary |
+|---|---|---|
+| C1 | T00 T01 T02 T03 T04 T05 T16 | Eqs. (15)–(22), (36)–(40), Tab. I and App. J. Extend the finite hierarchy to the two velocity products and conditional scattering projections. Keep the common-axis estimates separate from the general projection. |
+| C2 | T06 T07 T08 T09 T10 T16 | Sec. VI and App. D. Match the selected characteristic and physical endpoint data. T16 compares aligned coefficients only. The operator statement belongs to the first candidate below. |
+| C3 | T11 T12 T13 T15 | Eq. (50), Tab. III and App. F. Recover both scalar gradients using the same kernel restriction and field inputs. Check the signed finite path separately. |
+| C4 | T14 T15 | Sec. V and App. H. Retain efficiency at a specified distance. T15 fixes normalisation only. Moving the remapping through a source integral is the second candidate below. |
+| C5 | T20 | App. G. Extend the background to time and energy. Require uniform bounds for all five residual components and baryon-frame tight coupling. |
+| C6 | T17 T18 | Sec. VII and App. C. Keep independent fields, spectral identification almost everywhere and fixed-rank concentration. Isolate the weaker cubic symmetry statement. |
+| C7 | T19 | Sec. VII. Keep common moments and independent sampling. Require absolute integrability for the integrated power identity. |
+| C8 | T03 T10 T20 | Tab. II and App. E. T20 reuses T03 through sky_shear_operator and T10 through sky_frame_variation. Test the nonzero-mode obstruction to scalar representation. No tensor amplitude follows. |
+
+Propose two distinct additions. Both labels remain provisional. The scattering and aligned estimates refine C1. Extending the domain of the background refines C5. None needs a separate primary claim at present.
+
+* **C9, collisionless transport** (V5-201–213, App. I). Derive the operator identities on the common shell for arbitrary fields. Deduce equality for common incoming data at fixed physical endpoints. At first order compare the lifts and the retained multipoles at fixed rank. Agreement on one solution in C2 alone cannot determine an operator on test fields.
+* **C10, source-distance bias** (V5-193–200, App. H). Determine the signed difference of potentials, evaluate the geometrical ratios and decide when a common remapping is valid. A continuous counterexample and the coherent cross term distinguish this from C4 and from the independent primary power in C6.
+
+## Reading the order
+
+The [routing table](evidence/programme-ii/gap-routing.csv) gives one row per open or conditional comparison. Join on v4, v5 and classification in [coverage.csv](evidence/programme-ii/coverage.csv). The records column lists one-based CSV records including the header. The join retains **every** witness, printed statement, premise, gap and next test. Follow each key into the [earlier](evidence/programme-ii/v1.1.6-claims.csv) and [revised](evidence/programme-ii/v1.2.5-claims.csv) readings for domains, exclusions and line references. A dash means no item in that column. A row may need several kinds of work.
+
+* **proofs** names the proposed modules below. **input** specifies physical data or analytical assumptions that must be supplied independently.
+* **limit** records what the proposed proof leaves outside its scope. **source** specifies an attribution, convention, figure or numerical check. Neither closes a proof. Where proofs is empty the substantive issue stays in the comparison ledger.
+
+Read down the tables. Each name abbreviates a proposed flat file under CMBLean with extension .lean. Needs lists direct predecessors. Reuse lists existing groups to consult with the hypotheses in the linked contracts and ledger. These are proposed dependencies, separate from compiled imports. The last column gives a falsification test. A failed test stops the affected inference. Passing a test leaves the proof open.
+
+## v2.1 · Finite hierarchy and scattering
+
+| Proposed module | Needs | Reuse | Statement and hypotheses | Test and failure |
+|---|---|---|---|---|
+| FiniteVelocity | - | T01 T02 T04 T09 | For a finite PSTF sky in three dimensions with common orthonormal basis, project multiplication and screened differentiation together at ℓ ≥ 2. Use the weights derived in the audit and prove the Eq. (40) deficit and limit for ℓ > 3. | Upper 5/11 at four. Reject leakage from any non-neighbour. |
+| LowVelocity | FiniteVelocity | T04 T09 | Separate the monopole product into rank one and the vanishing angular derivative. Include the rank-two input to the dipole and project the velocity square to its trace-free part. | Angular weight 6/5 at one. Reject loss of the dipole shift at two. |
+| SkyTails | - | T01 T02 | For finite partial sums converging with summable uniform bounds on first derivatives in transported frames, commute projection with differentiation and passage to the limit. | A mode of amplitude 1/n and frequency n defeats an amplitude-only derivative bound. |
+| BrightnessMean | SkyTails | T00 T01 T07 | For positive mean bounded away from zero, integrable energy moments and a bounded second variation, expand the fourth root to first order. With zero linear collision monopole derive the mean and subtract it in Eq. (37). | Require positive one-third dipole divergence after subtraction. Reject a linear identity at quadratic order. |
+| ThomsonGain | LowVelocity | T01 T04 T07 | Project the supplied normalised rest kernel 3(1+μ²)/4 and subtract loss. With the first-order baryon boost obtain dipole relaxation and quadrupole damping. | Gains 1, 0, 1/10. Reject damping 1 at rank two. |
+| DensitySource | ThomsonGain BrightnessMean | T00 | Expand the rate once in the fractional density and separate the velocity-density source from the remaining modulation at retained order. | Zero perturbation recovers the mean rate. Reject a doubled velocity-density term. |
+| CollisionRanks | DensitySource FiniteVelocity | T03 T04 T05 | Under the supplied boosted intensity law derive the two high-rank velocity products. Bound each weight uniformly and compare with signed Tab. I terms for bounded inputs at the stated order. | Linearisation about isotropy removes both products. Reject an angular derivative on the monopole or a uniform estimate for unbounded inputs. |
+| TracePairs | - | T01 T03 | Count surviving labelled contractions against a symmetric trace-free test, including the multiplicities for the two shear slots. | Enumerate the first admissible ranks. Reject any internal trace. |
+
+## v2.2 · Observation and distance
+
+| Proposed module | Needs | Reuse | Statement and hypotheses | Test and failure |
+|---|---|---|---|---|
+| TimeEnergy | - | T07 T20 | For a twice differentiable isotropic background B(t,E) on a compact neighbourhood obtain the two first variations, zero angular derivative and mixed Taylor term. | B=tE detects a missing mixed term. Time-independent B must recover T20. |
+| ObservationBounds | TimeEnergy CollisionRanks | T10 T20 | Decompose the nine first-order components at fixed endpoints. Bound the five outside the transverse pairs by a rank-independent sum under the App. G response, radial and tight-coupling bounds. | A bounded sine with radial frequency ℓ violates a derivative estimate from amplitude alone. |
+| FiniteLens | - | T11 T12 T15 | For positive impact parameter differentiate the specified scalar profile and integrate each signed transverse force from the incoming limit to finite radius. | At closest approach require half the full-line bend. Reject the reversed incoming sign. |
+| ObserverKernel | - | T11 T12 T13 T14 | Extend the efficiency by zero from the source onwards and by one at the observer. Prove differentiation of the reference-subtracted potential with an integrable majorant on a common angular neighbourhood. | A constant observer value can give a divergent absolute integral. Reject division by zero. |
+| ForegroundWeights | ObserverKernel | T14 | For 0 < s < b, compare weights on 0 ≤ r < s, the maximum of rW(r;s), the areas and the first moments. Derive the left limit of the ratio at s. | At s=b/2 require 3/2 at the nearer peak and 2 for first moments. Reject a finite endpoint ratio. |
+| PotentialSplit | ObserverKernel | T14 | Under a common subtraction and integrability, split the nearer minus distant potential integral at s with the signs in H4. | Coincident planes give zero. A profile confined behind s tests the far term alone. |
+| DistributedSky | PotentialSplit | T14 | For integrable remapped sources prove equality when the shifts agree almost everywhere on source support. Bound the difference by the integral of the local Lipschitz bound times shift mismatch and prove the H5 example. | For S=θ and F=u r²θ²/2 require uθb³/9. Reject universal equality, check u=0. |
+| CoherentPower | DistributedSky ForegroundWeights | T17 | Expand the squared modulus of a mode plus its remapping error. Retain twice the real cross product. | Opposite small real errors on a unit mode reverse the sign. Reject a sign fixed by geometry. |
+
+## v2.3 · Transport and change of threading
+
+| Proposed module | Needs | Reuse | Statement and hypotheses | Test and failure |
+|---|---|---|---|---|
+| SpatialSlots | - | T00 T08 | Differentiate orthogonality to a varying unit observer, project all free spatial slots and contract the normalised photon derivative with the observer using metric compatibility. | Vary the observer with a fixed derivative direction. Reject a surviving temporal output in the spatial projection. |
+| ShellCharts | - | T00 T06 | On overlapping differentiable charts of one future null shell, reconstruct the same momentum and push the affine spray through the transition by the chain rule. | Use a field varying in position and energy. Agreement on constants alone fails to test the lift. |
+| NormalisedFlow | ShellCharts | T00 T06 | Divide each spray by its positive energy. Prove I1–I2 on arbitrary test fields and the corresponding source scaling for a supplied right-hand side. | A nonzero residual at D ≠ 1 detects omission of 1/D. |
+| IncomingSky | NormalisedFlow | T10 | Given unique transverse incoming intersections along the common flow, integrate the collisionless derivative and evaluate common data at the same emitter and receiver. | A ray missing the incoming surface or a changed receiver invalidates the inference. |
+| EnergyRatio | NormalisedFlow SpatialSlots | T00 T07 | Differentiate log D along the normalised ray, with D positive and independent of photon energy, to obtain I3. | Zero tilt gives zero. Reject a missing inverse energy ratio for unequal rates. |
+| TransportMoment | EnergyRatio | T00 T07 | With integrable derivatives and vanishing energy boundary apply the product rule to D⁴ times the pulled-back brightness on arbitrary inputs and derive I4. | At constant nonunit D test a nonzero residual. Require D³ on the transported value. |
+| TiltDerivative | TransportMoment | T06 T07 T09 | Differentiate the identity at zero tilt at fixed rank with bounded second variation for a quadratic remainder. Use AB−BA for the bracket. | Noncommuting operators test the sign. A nonzero residual tests the extra wH term. |
+| HorizontalLift | SpatialSlots NormalisedFlow | T00 T08 | Construct horizontal transport from a metric connection, derive the FLRW rates and differentiate the moving projector in I6–I7. | With expansion and transverse tilt retain −Hv perpendicular to the ray. Reject freezing the projector. |
+| LiftCancellation | HorizontalLift EnergyRatio TiltDerivative | T08 | Identify the base and fibre differentials, add the vertical rate to the transformed lift once and derive the redshift shift X(w)+Hw in I8–I9. | Vary the tilt along the ray. Constant longitudinal tilt still tests Hw. Reject double counting. |
+| BoostProjection | LiftCancellation IncomingSky LowVelocity | T03 T04 T09 T10 | Apply I10 to the Newtonian input for angular and bolometric weights separately. Exhibit a finite cutoff that fails to commute with the boost. | Upper bolometric weight zero at two. Cutting at three loses 4/9 from rank four. |
+
+## v2.4 · Aligned estimates
+
+| Proposed module | Needs | Reuse | Statement and hypotheses | Test and failure |
+|---|---|---|---|---|
+| SmallRanks | - | T03 T04 T16 | Assemble low-rank CDM rows directly, including the dipole at three, separately projecting the monopole at two. | Compare inputs 1, 3, 5 at three. Reject extrapolation below the combined theorem's domain. |
+| AxisProducts | SmallRanks TracePairs | T01 T16 | On a common unit axis recover J1–J6 and the diagonal shear term, keeping the radial amplitude measure explicit. | Upper weights divided by rank tend to 1/4 and 1/16. Perpendicular modes refute radial replacement in general. |
+| StencilBounds | AxisProducts | T16 | For smooth rank interpolation bound the centred differences on the four-step interval by derivative suprema. | Linear data give zero second difference. Alternating samples invalidate an unqualified smooth limit. |
+| IntegratedAxis | StencilBounds | T16 | Given an integrable envelope for the scaled amplitude and remainder with pointwise decay of the latter, pass J7–J8 through the indicated time and radial integrals. | Concentration of height n on width 1/n defeats pointwise decay alone. |
+| MatterFlux | - | T00 | In the linear energy frame solve the two-fluid flux balance for positive matter density. Bound the velocity discrepancy by the radiation fraction times the radiation velocity bound. | Removing radiation gives zero. Reject exact coincidence at nonzero flux. |
+| GrowthWeight | MatterFlux | T16 | With the stated shear, Poisson, growth and no-slip inputs at fixed comoving label, derive aσ dη=−Δ dD and the finite emission fraction in J9–J11. | At emission scale factor 1/4 require 2/3 for nonzero total weight. Reject reversed limits. |
+| SampleWeights | IntegratedAxis | T16 | Derive the J12 limits after division by √ℓ. Bound the residual by coefficient errors, differences of damped source samples and the supplied Bessel tail error. | Limits 1 for acceleration and 1/2 for the two-step shear pair. Halving one sample defeats cancellation. |
+
+## v2.5 · Joint review
+
+| Proposed module | Needs | Reuse | Statement and hypotheses | Test and failure |
+|---|---|---|---|---|
+| ScalarModes | SpatialSlots SkyTails | T01 T02 T11 | Under commuting flat spatial derivatives and the FLRW time commutator derive the normalised nonzero scalar mode recurrence, divergence and transported time factor for fixed comoving label. | Check sine and cosine phases and the sign of the upper streaming mode. Reject a zero wave number. |
+| ScalarKernel | ScalarModes | T11 T12 T13 | Given the scalar curvature and field identities restrict the trace-free Hessian kernel on the stated domain, then recover the two bending gradients with the specified signs. | A uniform gradient defeats unrestricted uniqueness. Test the signed sum on the restricted modes. |
+| TensorExclusion | ScalarModes | T03 T20 | Compute the divergence symbol of a trace-free scalar Hessian in three flat dimensions and prove its image has trivial transverse intersection at nonzero wave number. | A harmonic trace-free quadratic violates an unrestricted local extension. |
+| ScalarCurl | ScalarKernel ObserverKernel | T11 T12 | With commuting screen derivatives and dominated second derivatives prove zero curl for the scalar Born displacement. | Mixed derivatives of a quadratic cancel. Reject a conclusion about a general tensor or post-Born curl. |
+| TaylorSky | - | T17 T18 | Away from the origin bound the radial norm remainder uniformly on a small displacement ball. For a smooth sky bound the quadratic Taylor error by a third derivative bound times displacement cubed divided by six. | A cubic tests the constant. Reject a uniform radial expansion through the origin. |
+| OddMoments | - | T17 | Under joint sign symmetry and absolute third moments prove the odd products integrate to zero. Separate this from the product rule for independent fourth moments. | A shared symmetric sign has nonzero cross moment and zero cubic. A shifted law can give a nonzero cubic. |
+| TranslatedPower | TaylorSky OddMoments | T17 T18 T19 | For a constant shift prove unit Fourier phase modulus and recover the independent common-moment variance result. Keep the fixed-rank concentration and absolute integral hypotheses for the two spectral cancellations separate. | Exact translation leaves each power unchanged. Reject treating a random correlated sampling location as independent. |
+
+## Before the first export
+
+First implement the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Freeze the 563-name Programme I register with its statements, axiom sets and edition anchors. Validate that subset and independently check the entire active set against the root imports, both print commands, theorem maps, group and claim maps and edition keys. Test deletion, changed type, changed axiom set, an unlisted export and a false edition anchor against a temporary extension. Replay a clean restored build and the compiled dependency check. The present planning test checks the order and the existing witnesses. The production extension to the export checks remains a prerequisite.
+
+Then implement FiniteVelocity and review its printed type and axioms before moving to LowVelocity. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.

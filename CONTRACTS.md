@@ -240,6 +240,10 @@ Work in the following order. Use the [two verified manuscripts](SOURCE-RECOVERY.
 
 **First comparison in v1.1.6.** Start with Eq. (1) at line 243, Eqs. (16)–(22) starting at lines 631–718 and Tab. I at lines 915–940. Read the shear-sign footnote and the lower-rank exceptions. Separate the local geodesic split and energy integration from the collision input, angular derivative, rank projection and large-rank limit. Check the energy boundary term, the factor −4 and the sign of the screened derivative in (20). Track the raised shear coefficient on the left of (16) and after moving it to the right. Compare the six projections in Tab. I at target rank at least four with the separately proved low ranks. Record where the passage from a finite sum to an infinite sky needs convergence. Read [T00](#t00--photon-rates-and-brightness-liouville) through T05 and T16 against the printed types only after writing the source statements. Continue through the rest of v1.1.6 before comparing editions.
 
+### Step 5 proposal
+
+Review the [claim inventory and ordered contracts](PROOF-ORDER.md) against the [full comparison](evidence/programme-ii/coverage.csv) and [routing table](evidence/programme-ii/gap-routing.csv). The [audit](AUDIT.md#proof-order-across-editions) derives the first proposed statement from the existing mode tests. All module names below and in the order describe proposed work where the proof remains open. The two additional primary claims await acceptance.
+
 ### Sequential Lean work after reconciliation
 
 The following work is conditional on that comparison. The version families indicate order of work. Reuse a matching declaration by supplying the missing evidence link. Where the implication fails, first isolate the weakest sufficient additional lemma and its physical assumptions.

@@ -1,0 +1,147 @@
+v4,v5,classification,records,independent_check,proofs,input,limit,source
+V4-001,V5-007,Unresolved,9,Linearisation,-,-,No non-recovery or closure theorem for coupled infinite solutions,-
+V4-003,V5-003,New,35,Transport,ShellCharts NormalisedFlow,Overlapping differentiable charts of the common future shell and positive energies,-,-
+V4-003,V5-003,Strengthened or revised,36,Transport,HorizontalLift LiftCancellation,-,-,-
+V4-005,V5-004,Strengthened or revised,48 49 50 51 52 53 54,Moments,OddMoments TranslatedPower,Uniform derivative and spectral moment bounds with the stated covariance law,-,-
+V4-007,V5-008,Unresolved,70,Gauge,-,Fixed physical congruence and a differentiable gauge family including path and endpoints,Gauge invariance of the integrated sky requires a separate pullback calculation,-
+V4-008,V5-010,Unresolved,71 72,Redshift,-,Growth history and scale-dependent Poisson and line-of-sight bounds,No numerical threshold or predicted amplitude from local scaling,-
+V4-009,V5-112,Strengthened or revised,77 78 79 80 81 82 83,Radial,ObservationBounds,"Separate uniform control of the radial gradient, delay and longitudinal response",-,-
+V4-105,V5-011,New,109,Distance,DistributedSky CoherentPower,-,No power sign or magnitude without the source and lens cross statistics,-
+V4-013,V5-012,Strengthened or revised,120,Projection,SpatialSlots,"Smooth metric, observer field and compatible connection with specified background rates",-,-
+V4-014,V5-015,Strengthened or revised,129,Ordering,CollisionRanks,Specified order counting and uniform bounds on discarded products,No uniform interchange of rank and perturbation limits,-
+V4-015,V5-016,Unresolved,130 131 132 133 134 135,Helmholtz,ScalarModes,"Flat scalar eigenbasis, time commutator and summable differentiated tails",-,-
+V4-016,V5-017,Unresolved,136 137 138 139 140 141 142 143 144 145,Helmholtz,ScalarModes,"Flat scalar eigenbasis, time commutator and summable differentiated tails",-,-
+V4-017,V5-018,Unresolved,156,Mode signs,SkyTails ScalarModes,"Flat scalar eigenbasis, time commutator and summable differentiated tails",-,-
+V4-017,V5-019,Unresolved,157,Scale,ScalarModes,"Flat scalar eigenbasis, time commutator and summable differentiated tails",-,-
+V4-021,V5-022,Unresolved,172 173 174 175 176 177 178 179,Tilt law,HorizontalLift LiftCancellation,"Smooth metric, observer field and compatible connection with specified background rates",No derivation of arbitrary spatial tilt gradients from an event boost,-
+V4-022,V5-201,New,203,Transport,ShellCharts NormalisedFlow,Overlapping differentiable charts of the common future shell and positive energies,-,-
+V4-023,V5-024,Strengthened or revised,212 213,Kernel,ScalarKernel,"Scalar constraints, boundary data removing kernel modes and curl-free acceleration",-,-
+V4-023,V5-025,Unresolved,214,Scale,-,Growth history and scale-dependent Poisson and line-of-sight bounds,No numerical threshold or predicted amplitude from local scaling,-
+V4-024,V5-026,Unresolved,215,Weyl,-,"Weyl symmetries, projections and the relevant Einstein and Gauss equations","No derivation of general field equations, observer Weyl law or tidal signal",-
+V4-024,V5-027,Strengthened or revised,221 222 223,Curvature,-,"Weyl symmetries, projections and the relevant Einstein and Gauss equations","No derivation of general field equations, observer Weyl law or tidal signal",-
+V4-024,V5-028,Unresolved,224,Weyl,-,"Weyl symmetries, projections and the relevant Einstein and Gauss equations","No derivation of general field equations, observer Weyl law or tidal signal",-
+V4-025,V5-029,Unresolved,225,Weyl,-,"Weyl symmetries, projections and the relevant Einstein and Gauss equations","No derivation of general field equations, observer Weyl law or tidal signal",-
+V4-026,V5-181,Unresolved,244 245 246,Tensor,TensorExclusion,-,"No tensor evolution, amplitude or general curl prediction",-
+V4-027,V5-032,Unresolved,250,Scope,-,-,No non-recovery or closure theorem for coupled infinite solutions. No complete quadratic temperature or polarisation law,-
+V4-028,V5-033,Unresolved,256,Moments,SkyTails,"Integrable energy and angular derivatives, invariant measure and positive bolometric reference",No derivation of completeness or the invariant mass-shell measure,-
+V4-029,V5-034,Unresolved,257,Moments,-,"Integrable energy and angular derivatives, invariant measure and positive bolometric reference",No derivation of completeness or the invariant mass-shell measure,-
+V4-030,V5-036,Unresolved,261,Mean,BrightnessMean,"Integrable energy and angular derivatives, invariant measure and positive bolometric reference",-,-
+V4-031,V5-037,Unresolved,262 263,Mean,BrightnessMean,"Integrable energy and angular derivatives, invariant measure and positive bolometric reference",-,-
+V4-031,V5-038,Unresolved,264,Mean,BrightnessMean,"Integrable energy and angular derivatives, invariant measure and positive bolometric reference",-,-
+V4-032,V5-039,Unresolved,265 266,Streaming,SkyTails ScalarModes,"Flat scalar eigenbasis, time commutator and summable differentiated tails",-,-
+V4-033,V5-041,Unresolved,267 268 269,Collision,ThomsonGain CollisionRanks,"Unpolarised Thomson kernel, baryon velocity and frame convention",No complete quadratic temperature or polarisation law,-
+V4-034,V5-064,Unresolved,272,Spectral,-,-,-,"Translate spectral measure, integration boundary and acceleration coefficients in the cited equation"
+V4-039,V5-048,Unresolved,294,Limits,-,-,No individual power conservation or general stability from signs,-
+V4-053,V5-064,Unresolved,362,Spectral,-,-,-,"Retain V5-064 footnote discrepancy against Eq. (71) on p. 14, leave both frozen editions intact"
+V4-058,V5-065,Unresolved,380,Quadrupole,ThomsonGain,"Unpolarised Thomson kernel, baryon velocity and frame convention",No complete quadratic temperature or polarisation law,Check the full external quadrupole and collision terms separately
+V4-078,V5-067,Unresolved,399,Collision,DensitySource,"Unpolarised Thomson kernel, baryon velocity and frame convention",No complete quadratic temperature or polarisation law,-
+V4-079,V5-068,Strengthened or revised,403 404 405,Bending,ScalarKernel,"Scalar constraints, boundary data removing kernel modes and curl-free acceleration",-,-
+V4-079,V5-068,Unresolved,406 407 408,Tensor,-,"Weyl symmetries, projections and the relevant Einstein and Gauss equations. Transverse metric perturbation and its independent normal derivative","No tensor evolution, amplitude or general curl prediction",-
+V4-079,V5-069,Unresolved,409,Curl,ScalarCurl,-,"No tensor evolution, amplitude or general curl prediction",-
+V4-061,V5-070,Strengthened or revised,413,Linearisation,ThomsonGain CollisionRanks,Specified order counting and uniform bounds on discarded products,-,-
+V4-063,V5-073,Unresolved,421,Streaming,BrightnessMean CollisionRanks,Specified order counting and uniform bounds on discarded products,No complete quadratic temperature or polarisation law,-
+V4-064,V5-072,Strengthened or revised,424,Mean,SkyTails BrightnessMean,"Integrable energy and angular derivatives, invariant measure and positive bolometric reference",-,-
+V4-064,V5-073,Unresolved,425,Mean,BrightnessMean,"Integrable energy and angular derivatives, invariant measure and positive bolometric reference",No complete quadratic temperature or polarisation law,-
+V4-065,V5-074,Strengthened or revised,426,Thomson,ThomsonGain,"Unpolarised Thomson kernel, baryon velocity and frame convention",No complete quadratic temperature or polarisation law,-
+V4-066,V5-075,Strengthened or revised,427,Density,DensitySource,"Unpolarised Thomson kernel, baryon velocity and frame convention",-,-
+V4-068,V5-077,Strengthened or revised,433 434,Thomson,FiniteVelocity BrightnessMean ThomsonGain CollisionRanks,"Unpolarised Thomson kernel, baryon velocity and frame convention",No complete quadratic temperature or polarisation law,-
+V4-070,V5-214,Unresolved,446,Alignment,AxisProducts,"Common axis, radial measure and integrable bounds on the shifted amplitudes",No full three-dimensional convolution or prediction at reception,-
+V4-072,V5-221,Unresolved,457,Factorisation,IntegratedAxis,"Common axis, radial measure and integrable bounds on the shifted amplitudes",-,-
+V4-073,V5-222,Unresolved,458,Growth,AxisProducts IntegratedAxis,"Common axis, radial measure and integrable bounds on the shifted amplitudes",No full three-dimensional convolution or prediction at reception,-
+V4-074,V5-223,Unresolved,459,Flux,MatterFlux,-,No exact identification of CDM and energy frames,-
+V4-074,V5-224,Unresolved,460,Growth,MatterFlux GrowthWeight,"Matter era, controlled flux gradients, fixed comoving mode, no slip and prescribed growth",No exact identification of CDM and energy frames,-
+V4-075,V5-224,Unresolved,461,Growth,GrowthWeight,"Matter era, controlled flux gradients, fixed comoving mode, no slip and prescribed growth",-,-
+V4-076,V5-225,Unresolved,462,Growth,GrowthWeight,"Matter era, controlled flux gradients, fixed comoving mode, no slip and prescribed growth",-,-
+V4-076,V5-226,Unresolved,463,Growth,GrowthWeight,"Matter era, controlled flux gradients, fixed comoving mode, no slip and prescribed growth",No full three-dimensional convolution or prediction at reception,-
+V4-123,V5-227,Unresolved,464,Weak coupling,IntegratedAxis SampleWeights,Bessel tail bound and modulus of continuity for both source and damping,No estimate for uncontrolled oscillatory tails or unequal samples,-
+V4-123,V5-229,Strengthened or revised,467,Weak coupling,SampleWeights,Bessel tail bound and modulus of continuity for both source and damping,No estimate for uncontrolled oscillatory tails or unequal samples,-
+V4-080,V5-079,Unresolved,471 472 473,Redshift,-,Emission and scattering histories and a controlled lapse along the ray,No integrated redshift prediction from the local shift,-
+V4-080,V5-080,Unresolved,475,Ordering,ObservationBounds,"Separate uniform control of the radial gradient, delay and longitudinal response",No integrated redshift prediction from the local shift,-
+V4-081,V5-082,Unresolved,480,Profile,FiniteLens,-,-,Compare both signed finite-path curves with their plotted ordinates
+V4-082,V5-083,Strengthened or revised,486,Ensemble,OddMoments,Independent signs or stated cross moments conditional on velocity,No individual power conservation or general stability from signs,-
+V4-084,V5-114,Unresolved,511,Gauge,-,Fixed physical congruence and a differentiable gauge family including path and endpoints,Gauge invariance of the integrated sky requires a separate pullback calculation,-
+V4-085,V5-201,Unresolved,529,Transport,NormalisedFlow TransportMoment,Overlapping differentiable charts of the common future shell and positive energies,Collision source must transform independently of the collisionless identity,-
+V4-090,V5-090,Unresolved,554,Ratio,ForegroundWeights CoherentPower,-,No power sign or magnitude without the source and lens cross statistics,Verify inset normalisation against the figure
+V4-093,V5-095,Unresolved,578,Limits,SkyTails,-,-,-
+V4-095,V5-098,Unresolved,588 589 590,Curvature,ScalarKernel,"Scalar constraints, boundary data removing kernel modes and curl-free acceleration","No derivation of general field equations, observer Weyl law or tidal signal",-
+V4-096,V5-099,Unresolved,591 592 593 594,Weyl,ScalarKernel,"Scalar constraints, boundary data removing kernel modes and curl-free acceleration","No derivation of general field equations, observer Weyl law or tidal signal",-
+V4-097,V5-100,Unresolved,595,Curvature,ScalarKernel,"Scalar constraints, boundary data removing kernel modes and curl-free acceleration","No derivation of general field equations, observer Weyl law or tidal signal",-
+V4-098,V5-103,Strengthened or revised,605 606,Kernel,ScalarKernel,"Scalar constraints, boundary data removing kernel modes and curl-free acceleration",No classification of all smooth kernel modes or vector potentials,-
+V4-101,V5-108,Unresolved,628,Scale,ObservationBounds,"Separate uniform control of the radial gradient, delay and longitudinal response",-,-
+V4-102,V5-111,Unresolved,644,Metric,-,"Smooth metric, observer field and compatible connection with specified background rates",No general lapse and shift reconstruction,-
+V4-104,V5-112,Strengthened or revised,666,Radial,ObservationBounds,"Separate uniform control of the radial gradient, delay and longitudinal response",-,-
+V4-105,V5-198,Unresolved,671,Ratio,CoherentPower,-,No power sign or magnitude without the source and lens cross statistics,-
+V4-106,V5-113,Unresolved,682 683,Rank three,SmallRanks,-,-,Compare the plotted rank-three point to the directly assembled row
+V4-107,V5-114,New,685,Weyl,-,"Weyl symmetries, projections and the relevant Einstein and Gauss equations","No derivation of general field equations, observer Weyl law or tidal signal",-
+V4-107,V5-115,Unresolved,686,Redshift,LiftCancellation,Emission and scattering histories and a controlled lapse along the ray,No integrated redshift prediction from the local shift,-
+V4-108,V5-118,Unresolved,704,Scale,-,Uniform bound on the trace-free velocity gradient,No numerical threshold or predicted amplitude from local scaling,-
+V4-110,V5-121,Unresolved,715,Transport,TiltDerivative LiftCancellation,Second variation bounds on the chosen fixed-rank domain,-,-
+V4-111,V5-123,Strengthened or revised,720,Quadrupole,LowVelocity BoostProjection,-,No complete quadratic temperature or polarisation law,-
+V4-112,V5-201,Unresolved,729,Transport,ShellCharts NormalisedFlow,Overlapping differentiable charts of the common future shell and positive energies,-,-
+V4-113,V5-125,Strengthened or revised,730,Ensemble,OddMoments,Independent signs or stated cross moments conditional on velocity,No individual power conservation or general stability from signs,-
+V4-114,V5-127,Unresolved,755,Projection,HorizontalLift,"Smooth metric, observer field and compatible connection with specified background rates",-,-
+V4-118,V5-131,Unresolved,770,Rank three,SmallRanks AxisProducts,-,-,-
+V4-120,V5-133,Unresolved,777,Stencil,StencilBounds,-,-,-
+V4-122,V5-138,Strengthened or revised,785,Scope,IncomingSky,"Matched physical data and a common incoming domain with transverse, unique hits",No inference of physical sky equality from the aligned calculation alone,-
+V4-124,V5-140,Unresolved,792,Endpoint,ObserverKernel,Integrable angular derivative majorant after a common observer subtraction,No absolute observer potential without endpoint integrability,-
+V4-125,V5-141,Unresolved,800,Taylor,TaylorSky,Bounds on sky derivatives over the displaced segment,-,-
+V4-126,V5-142,Strengthened or revised,804 805,Correlations,OddMoments,Absolute moments and joint sign symmetry for cubic cancellation,No correlated fourth-order spectrum or general bispectrum,-
+V4-126,V5-142,Unresolved,806,Correlations,OddMoments,Absolute moments and joint sign symmetry for cubic cancellation,No correlated fourth-order spectrum or general bispectrum,-
+V4-129,V5-145,Unresolved,841,Translation,TranslatedPower,-,-,-
+V4-129,V5-150,Unresolved,866,Limits,-,Control of the spectral tail and concentration at fixed rank,No uniform interchange of rank and perturbation limits,-
+V4-131,V5-148,Strengthened or revised,878 879 880 881 882 883,Quartic,TranslatedPower,Uniform derivative and spectral moment bounds with the stated covariance law,-,-
+V4-132,V5-149,Unresolved,888 889 890 891 892,Caustics,-,-,No inference of multiple imaging or inverse regularity from singularity alone,-
+V4-132,V5-150,Strengthened or revised,893,Phase,TranslatedPower,-,No general finite-phase or spatial Jacobian control,-
+V4-133,V5-150,Unresolved,908,Scale,-,-,No numerical threshold or predicted amplitude from local scaling,-
+V4-134,V5-154,Strengthened or revised,910,Scalar transport,ScalarModes,"Explicit dictionary for phase, normalisation, time and velocity conventions",-,Translate all external basis components and isolate same-rank terms
+V4-134,V5-155,Strengthened or revised,911,Bolometric projection,ScalarModes,"Explicit dictionary for phase, normalisation, time and velocity conventions",No complete quadratic temperature or polarisation law,Translate all external basis components and isolate same-rank terms
+V4-135,V5-151,Strengthened or revised,933 934 935,Transport,TiltDerivative LiftCancellation BoostProjection,Second variation bounds on the chosen fixed-rank domain,No uniform interchange of rank and perturbation limits,-
+V4-135,V5-152,Strengthened or revised,940,Distance,PotentialSplit DistributedSky,Physical source support and integrable shift and source profiles,No power sign or magnitude without the source and lens cross statistics,-
+V4-131,V5-153,New,941,Sampling,CoherentPower TranslatedPower,-,No power sign or magnitude without the source and lens cross statistics. No correlated fourth-order spectrum or general bispectrum,-
+V4-136,V5-156,Unresolved,952 953,Scope,-,-,No non-recovery or closure theorem for coupled infinite solutions,-
+V4-136,V5-151,Unresolved,954 955 956,Receiver,IncomingSky,"Matched physical data and a common incoming domain with transverse, unique hits",No two independently evolved nonlinear solutions,-
+V4-136,V5-156,Strengthened or revised,957,Tensor,-,-,"No tensor evolution, amplitude or general curl prediction. No complete quadratic temperature or polarisation law",-
+V4-137,V5-157,Strengthened or revised,958,Supplement,-,-,No certification of numerical solver error or finite-band accuracy,"Replay solver, grids and tolerances independently of stored outputs"
+V4-139,V5-159,Strengthened or revised,972 973 974 975 976,Helmholtz,ScalarKernel,"Scalar constraints, boundary data removing kernel modes and curl-free acceleration",No classification of all smooth kernel modes or vector potentials,-
+V4-141,V5-158,Strengthened or revised,983,Phase,ScalarModes,"Explicit dictionary for phase, normalisation, time and velocity conventions",-,Translate all external basis components and isolate same-rank terms
+V4-141,V5-160,Unresolved,989,Streaming,ScalarModes,"Flat scalar eigenbasis, time commutator and summable differentiated tails",-,-
+V4-142,V5-161,Strengthened or revised,1018,Scope,SkyTails,"Flat scalar eigenbasis, time commutator and summable differentiated tails",-,-
+V4-144,V5-162,Strengthened or revised,1059 1060,Shear,TracePairs,-,-,-
+V4-147,V5-165,Unresolved,1082,Radius,TaylorSky,Bounds on sky derivatives over the displaced segment,-,-
+V4-148,V5-169,New,1107,Band powers,-,-,No certification of numerical solver error or finite-band accuracy,"Check both finite grids, narrow features, signed tails and numerical error"
+V4-148,V5-170,New,1108,Feature width,-,Control of the spectral tail and concentration at fixed rank,No certification of numerical solver error or finite-band accuracy,"Check both finite grids, narrow features, signed tails and numerical error"
+V4-148,V5-171,New,1109,Finite cutoff,-,Control of the spectral tail and concentration at fixed rank,No certification of numerical solver error or finite-band accuracy,"Check both finite grids, narrow features, signed tails and numerical error"
+V4-152,V5-176,Unresolved,1133,Ray derivative,SpatialSlots,"Smooth metric, observer field and compatible connection with specified background rates",-,-
+V4-154,V5-178,Unresolved,1140,Magnetic constraint,-,"Weyl symmetries, projections and the relevant Einstein and Gauss equations","No derivation of general field equations, observer Weyl law or tidal signal. No tensor evolution, amplitude or general curl prediction",-
+V4-154,V5-180,Unresolved,1156,Normal shear,-,Transverse metric perturbation and its independent normal derivative,"No tensor evolution, amplitude or general curl prediction",-
+V4-155,V5-181,Unresolved,1162,Spatial divergence,TensorExclusion,-,-,-
+V4-156,V5-182,Unresolved,1169,Tensor connection,-,"Weyl symmetries, projections and the relevant Einstein and Gauss equations. Transverse metric perturbation and its independent normal derivative","No tensor evolution, amplitude or general curl prediction",-
+V4-157,V5-184,Strengthened or revised,1174,Potential gradient,FiniteLens,-,-,-
+V4-157,V5-185,Unresolved,1179,Signed primitive,FiniteLens,-,-,-
+V4-160,V5-189,Unresolved,1210,Radial scaling,ObservationBounds,"Separate uniform control of the radial gradient, delay and longitudinal response",-,-
+V4-162,V5-188,Strengthened or revised,1220,Spectral response,TimeEnergy ObservationBounds,Baryon-frame tight coupling and separate spectral response bounds,-,-
+V4-163,V5-191,Strengthened or revised,1226,Time and energy,TimeEnergy ObservationBounds,"Integrable energy and angular derivatives, invariant measure and positive bolometric reference",-,-
+V4-164,V5-192,Unresolved,1234 1235,Screen curl,ScalarCurl,-,"No tensor evolution, amplitude or general curl prediction",-
+V4-124,V5-193,Strengthened or revised,1240,Observer subtraction,ObserverKernel,Integrable angular derivative majorant after a common observer subtraction,No absolute observer potential without endpoint integrability,-
+V4-089,V5-194,Strengthened or revised,1243,Source support,ObserverKernel,-,-,-
+V4-090,V5-195,Unresolved,1244,Foreground ratio,ForegroundWeights,-,-,-
+V4-090,V5-196,Unresolved,1245,Foreground moments,ForegroundWeights,-,-,-
+-,V5-196,New,1246,Foreground moments,ForegroundWeights,-,-,-
+-,V5-197,New,1247,Potential split,PotentialSplit,Integrable angular derivative majorant after a common observer subtraction,No absolute observer potential without endpoint integrability,-
+V4-090,V5-198,Strengthened or revised,1248,Mode power,CoherentPower,-,No power sign or magnitude without the source and lens cross statistics,-
+V4-105,V5-199,New,1250,Distributed remapping,DistributedSky,Physical source support and integrable shift and source profiles,-,-
+V4-105,V5-200,Strengthened or revised,1251,Common support,DistributedSky,Physical source support and integrable shift and source profiles,-,-
+V4-149,V5-201,Strengthened or revised,1255 1256,Shell coordinates,ShellCharts NormalisedFlow,Overlapping differentiable charts of the common future shell and positive energies,-,-
+V4-103,V5-202,Strengthened or revised,1261 1262 1263,Incoming data,IncomingSky,"Matched physical data and a common incoming domain with transverse, unique hits",-,-
+-,V5-203,New,1267,Positive energy,NormalisedFlow,Overlapping differentiable charts of the common future shell and positive energies,-,-
+V4-152,V5-204,Strengthened or revised,1270 1271,Logarithmic rate,EnergyRatio,Overlapping differentiable charts of the common future shell and positive energies,-,-
+-,V5-205,New,1276,Brightness transport,TransportMoment,Energy derivative domination and vanishing fourth-power boundary term,-,-
+-,V5-206,New,1279,Commutator,TiltDerivative,Second variation bounds on the chosen fixed-rank domain,No uniform interchange of rank and perturbation limits,-
+V4-036,V5-207,Strengthened or revised,1282 1283,Ray tangent,SpatialSlots HorizontalLift,"Smooth metric, observer field and compatible connection with specified background rates",-,-
+V4-153,V5-208,Strengthened or revised,1287 1288,Projector term,HorizontalLift,"Smooth metric, observer field and compatible connection with specified background rates",-,-
+-,V5-209,New,1289,Lift split,HorizontalLift LiftCancellation,Second variation bounds on the chosen fixed-rank domain,-,-
+V4-085,V5-210,Strengthened or revised,1293 1294,Lift compensation,LiftCancellation,Second variation bounds on the chosen fixed-rank domain,No uniform interchange of rank and perturbation limits,-
+V4-152,V5-211,Strengthened or revised,1295 1296,Redshift shift,EnergyRatio LiftCancellation,Second variation bounds on the chosen fixed-rank domain,-,-
+V4-111,V5-212,Strengthened or revised,1302,Dipole input,LowVelocity BoostProjection,-,No complete quadratic temperature or polarisation law,-
+V4-043,V5-213,Strengthened or revised,1303,Bolometric weights,FiniteVelocity LowVelocity BoostProjection,-,-,-
+-,V5-213,New,1304,Rank cutoff,BoostProjection,-,No non-recovery or closure theorem for coupled infinite solutions,-
