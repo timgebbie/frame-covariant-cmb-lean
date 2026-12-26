@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import runpy
+from export_register import released
 from collections import Counter, deque
 from pathlib import Path
 
@@ -137,7 +138,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiled", type=Path, help="compare with the freshly compiled project")
     args = parser.parse_args()
-    exports = index(read(ROOT / "theorem-map.csv"), "theorem_name")
+    exports = released(index(read(ROOT / "theorem-map.csv"), "theorem_name"))
     links = read(DATA / (PREFIX + "links.csv"))
     records = index(read(DATA / (PREFIX + "exports.csv")), "declaration")
     groups = index(read(DATA / (PREFIX + "groups.csv")), "claim", "group")

@@ -1,4 +1,4 @@
-"""Validate the Programme I maps and reproduce a release candidate from Git."""
+"""Validate released and active exports and reproduce a checkpoint from Git."""
 import argparse
 import csv
 import hashlib
@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+from export_register import extensions, inputs
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = Path("evidence/sky-observation")
@@ -75,22 +76,8 @@ def check():
                 and len(old) == evidence["exports"] and set(old) <= set(axioms)
                 and re.fullmatch("[0-9a-f]{40}", evidence["tested_commit"]),
                 f"Inconsistent evidence for {g}")
-    records = rows("theorem-map.csv")
-    require(records == read_json("theorem-map.json"), "Theorem maps differ")
-    mapped = index(records, "theorem_name")
-    require(len(mapped) == 563 and mapped.keys() == types.keys() == axioms.keys(),
-            "Programme I export set changed")
-    sources = {}
-    for path in Path("CMBLean").glob("*.lean"):
-        for short in re.findall(r"^theorem\s+(\w+)", path.read_text(encoding="utf-8"), re.M):
-            name = "CMBLean." + short
-            require(name not in sources, f"Duplicate declaration {name}")
-            sources[name] = "CMBLean." + path.stem
-    require(sources.keys() == mapped.keys(), "Unmapped declarations")
-    audit = Path("Audit.lean").read_text(encoding="utf-8")
-    for command in ("#print ", "#print axioms "):
-        require(sorted(re.findall("^" + command + r"(CMBLean\.\w+)$", audit, re.M))
-                == sorted(mapped), f"Missing or duplicate {command}entries")
+    active, sources, links, imports, audit = inputs()
+    mapped = extensions(active, sources, links, imports, audit)
     reports = {}
     for name, r in mapped.items():
         require(all(r.values()) and sources[name] == r["module"] and r["claim_id"] in claims
@@ -119,7 +106,7 @@ def check():
         require(Path(log).is_file() or re.fullmatch(
             r"https://github\.com/timgebbie/frame-covariant-cmb-lean/actions/runs/\d+", log),
             f"Check build reference for {name}")
-    print(f"PASS: {len(records)} exports, {len(reports)} historical axiom reports, "
+    print(f"PASS: {len(mapped)} released exports, {len(active)} active, {len(reports)} historical axiom reports, "
           f"{len(claims)} claims, {len(groups)} groups, {len(left)} links.", flush=True)
 
 

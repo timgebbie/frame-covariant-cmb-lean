@@ -278,6 +278,14 @@ If a revised manuscript requires a changed theorem, preserve the original theore
 
 Keep C1–C8 and T00–T20 stable as Programme I identifiers. Additional claims and groups may use new identifiers (e.g. C9 onward or T21 onward) if the reconciled scientific scope warrants them. Do not allocate placeholder identifiers as though their contracts were already accepted. Preserve both manuscript editions' maps, with explicit edition identifiers and shared proof links where appropriate. Do not overwrite or reinterpret the original release's maps and evidence.
 
+### Universal claim and certificate identifiers
+
+**One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
+
+The [released C1–C8](claim-coverage.csv), [T00–T20](certificate-groups.csv) and their 26 links remain fixed. Use a separate record for a later application of a result. Verify that the application supplies the original hypotheses. Record an open application separately from the status of its input. An extra lemma proving the same contract can belong to the existing group. A new implication gets a new group. Once assigned, identifiers are never recycled.
+
+For example, T14 supplies the individual source weight in v4 Eqs. (54)–(56) and v5 Eqs. (43)–(45). T24 and T25 cover the new implications in v5 App. H. C4 retains its original content. C10 asks a different question about using a common remapping.
+
 ## 11. Scientific documentation and visual structure
 
 The README connects physical questions and mathematical statements to their formal proofs. Keep the two programme citations above **Current situation**. The historical ledger remains here and [NEXT.md](NEXT.md) records the live handoff.
@@ -286,14 +294,14 @@ The README connects physical questions and mathematical statements to their form
 
 The maintainer approved the presentation sequence on 16 December 2026. The independent readings preceded the allocation of C9 and C10. The accepted [Step 5 inventory](PROOF-ORDER.md#claim-inventory) adds C9 for collisionless transport and C10 for source-distance bias. Both conclusions enter as OPEN. C1–C8 retain their released v4 scope.
 
-At v2.0.43 the README records the [accepted proof contracts](CONTRACTS.md#accepted-step-5-scope). Maintain these four sections together, including open obligations.
+The v2.0.43 README transition records the [accepted proof contracts](CONTRACTS.md#accepted-step-5-scope). Maintain these four sections together, including open obligations.
 
 - **Current situation.** Add **Programme II — Primary claims** immediately below the unchanged Programme I table. Use the same columns and give each claim's status in **Current evidence**.
 - **Future situation.** Retain prospective extensions, unresolved questions and the next objectives. Move accepted claims to the current table and update the navigation links.
 - **From the physics to the formal proofs.** After C8 and before **Verification**, give each accepted new or revised question, mathematical statement, hypotheses, v1.2.5 anchors and contract. Link available Lean declarations and evidence and identify any missing implication. Refer extensions back to the original claim without changing its entry.
 - **Full certificate-group map.** After the complete Programme I table and evidence paragraph, before **Scientific boundary**, add **Programme II · manuscript v1.2.5.** Retain **Group**, **Claims** and **Current status**. Label the reference columns **v4 Equations / tables** and **v5 Equations / tables** respectively. Use the revised manuscript anchors and link the edition-specific coverage records. Preserve both editions' mappings under §10.
 
-Identify inherited and remapped results by their existing groups. State any change of hypothesis or conclusion and the proof needed to justify it. Allocate new T identifiers from T21 only for distinct agreed group contracts. A new proof may extend an existing claim.
+Identify inherited and remapped results by their existing groups. Use [separate rows](evidence/programme-ii/v1.2.5-groups.csv) for T21–T28 and later extensions. Record supporting relationships without altering the original claim or its certification.
 
 ### Evidence and presentation
 

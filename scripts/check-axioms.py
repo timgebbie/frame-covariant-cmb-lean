@@ -2,6 +2,7 @@
 from pathlib import Path
 import re,json
 import csv
+from export_register import reports, inputs
 names=[n for p in Path('CMBLean').glob('*.lean')
        for n in re.findall(r'^theorem\s+(\w+)',p.read_text(),re.M)]
 exports={'CMBLean.'+n for n in names}
@@ -55,6 +56,7 @@ changed_ax = [n for n in old_ax if old_ax[n] != report.get(n)]
 print('Baseline:', baseline, 'previous:', len(old), 'current:', len(printed))
 if changed or changed_ax:
     raise SystemExit(f'Changed types: {changed}. Changed axiom sets: {changed_ax}')
+reports(inputs()[0], printed, report)
 print('PASS: all earlier printed types and axiom sets agree.')
 for n in printed:
     if n not in old:

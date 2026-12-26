@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.0.43 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.0.44 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -119,24 +119,24 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ### Programme II — Primary claims
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [accepted scope](PROOF-ORDER.md#claim-inventory) extends C1–C8 and adds C9 and C10. The Groups column lists existing inputs. The [five new obligations for C9 and C10](PROOF-ORDER.md#what-remains-to-prove-for-c9-and-c10) await group allocation. The status in this table concerns the v5 question. **PARTIAL** identifies a proved part and a missing implication. **OPEN** marks a new conclusion for which the earlier results supply ingredients only. [Proof details](#programme-ii--physics-and-proofs) · [Group map](#programme-ii--certificate-groups)
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certificate-identifiers). C1–C8 and their groups retain precisely their released statements and hypotheses. The **Current evidence** column distinguishes each certified result from further v5 work. C9 and C10 are new claims. [Proof details](#programme-ii--physics-and-proofs) · [Group map](#programme-ii--certificate-groups)
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| [C1](#v5-c1) | Hierarchy and scattering | T00 T01 T02 T03 T04 T05 T16 | **PARTIAL** · The angular projections are proved. The velocity sum, collision law at retained order and aligned estimates remain. |
-| [C2](#v5-c2) | Fixed endpoints and relabelling | T06 T07 T08 T09 T10 T16 | **PARTIAL** · Common-ray agreement is proved. The revised low-rank input and lift require further work. |
-| [C3](#v5-c3) | Two scalar bending terms | T11 T12 T13 T15 | **PARTIAL** · Restricted scalar identification is proved. The field inputs and signed finite-path calculation remain. |
-| [C4](#v5-c4) | Efficiency at a given distance | T14 T15 | **PARTIAL** · The source weight is proved. Its endpoint extension and the improper potential integral require separate checks. |
-| [C5](#v5-c5) | Angular enhancement | T20 | **PARTIAL** · The energy-only case is proved. Time dependence and the uniform response estimates remain. |
-| [C6](#v5-c6) | Quartic power and cancellation | T17 T18 | **PARTIAL** · The independent case and fixed-rank limit are proved. The weaker symmetry argument and remainder bounds remain. |
-| [C7](#v5-c7) | Ensemble variance | T19 | **PARTIAL** · Independent sampling preserves variance. The revised spectral argument needs its absolute integrability conditions checked. |
-| [C8](#v5-c8) | Tensor shear | T03 T10 T20 | **PARTIAL** · General shear weights are proved. The nonzero-mode divergence argument remains. |
-| [C9](#v5-c9) | Covariance of collisionless transport | T00 T03 T04 T06 T07 T08 T09 T10 | **OPEN** · Derive the operator identities for arbitrary fields in two threadings. |
-| [C10](#v5-c10) | Source-distance bias | T14 T17 | **OPEN** · Establish the signed potential difference and the conditions for a common remapping. |
+| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 and T22 address the finite sum and the Thomson terms. The aligned estimates also need bounds. |
+| [C2](#v5-c2) | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | **CERTIFIED** under the original hypotheses. T21 and T28 address low ranks and the lift. See C9 for transport. |
+| [C3](#v5-c3) | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | **CERTIFIED** under the original hypotheses. The finite-path primitive and field inputs require separate checks. |
+| [C4](#v5-c4) | Source-distance efficiency | T14 T15 | **CERTIFIED** under the original hypotheses. T24 and T25 address the distance comparison in C10. |
+| [C5](#v5-c5) | Conditional exhaustion of angularly enhanced terms | T20 | **CERTIFIED** under the original hypotheses. T23 addresses a background depending on time and energy. |
+| [C6](#v5-c6) | Quartic power and squeezed cancellation | T17 T18 | **CERTIFIED** under the original hypotheses. Joint sign symmetry and Taylor bounds require further proofs. |
+| [C7](#v5-c7) | Independent homogeneous-remapping ensemble variance | T19 | **CERTIFIED** under the original hypotheses. Check integrability for the v5 spectral application. |
+| [C8](#v5-c8) | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | **CERTIFIED** under the original hypotheses. The nonzero-mode divergence argument remains open. |
+| [C9](#v5-c9) | Covariance of collisionless transport | T26 T27 T28 | **OPEN** · Derive the operator identities for arbitrary fields in two threadings. |
+| [C10](#v5-c10) | Source-distance bias | T24 T25 | **OPEN** · Establish the signed potential difference and the conditions for a common remapping. |
 
 ## Future situation
 
-The first Programme II Lean result will combine the neighbouring multipoles in v5 Eq. (40) at one fixed rank. The [proof order](PROOF-ORDER.md) separates this projection from the physical input for Thomson scattering. Before adding a theorem, [extend the checks](NEXT.md#future-situation) to verify the released declarations and the full active set independently.
+The first Programme II Lean result in T21 will combine the neighbouring multipoles in v5 Eq. (40) at one fixed rank. The [proof order](PROOF-ORDER.md) separates this projection from the physical input for Thomson scattering. The [export checks](NEXT.md#future-situation) verify the released subset and the full active set separately.
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the treatment of extended sources and the effect of truncation on a change of threading. A diagram extension awaits [separate review](VERSION_POLICY.md#diagram-review).
 
@@ -398,49 +398,65 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 ### Programme II — Physics and proofs
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links the two readings to the printed Lean statements. Each entry below gives the v5 problem, the part supported by the linked proofs and the remaining obligation. The [contracts](PROOF-ORDER.md) specify tests and failure conditions.
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. The [new contracts](CONTRACTS.md#programme-ii-certificate-groups) are OPEN.
 
 #### v5 C1
 
-**PARTIAL · Which terms grow with rank?** At target rank ℓ > 3 the two explicit velocity products illustrate why the edition matters. **v4 Eq. (40)** uses the limiting upper weight 1/2. **v5 Eq. (40)** retains $(\ell+1)/(2\ell+3)$, which is 5/11 at rank four. The deficit from 1/2 is $1/(4\ell+6)$. Both velocity weights are bounded.
+**CERTIFIED within the original scope.**
+
+**Further v5 work · Which terms grow with rank?** At target rank ℓ > 3 the two explicit velocity products illustrate why the edition matters. **v4 Eq. (40)** uses the limiting upper weight 1/2. **v5 Eq. (40)** retains $(\ell+1)/(2\ell+3)$, which is 5/11 at rank four. The deficit from 1/2 is $1/(4\ell+6)$. Both velocity weights are bounded.
 
 The [single-mode tests](CMBLean/AccelerationHierarchy.lean) apply to PSTF inputs in three dimensions. Sum them at fixed rank, then project the supplied unpolarised Thomson kernel with the first-order temperature convention of v5 Eqs. (15)–(16) and (36)–(40). Keep the density perturbation separate. The common-axis calculation in v4 Eqs. (41)–(51) and (86) moves to v5 Eqs. (J1)–(J12), where the source and damping require bounds. [Hierarchy contract](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering) · [Aligned estimates](PROOF-ORDER.md#v24--aligned-estimates)
 
 #### v5 C2
 
-**PARTIAL · What does a fixed receiver measure?** For common emission data, a prescribed scalar source and the same selected null ray, the [arrival value](CMBLean/FixedEndpoint.lean) is independent of intermediate observers. The [finite relabelling](CMBLean/MultipoleRelabelling.lean) applies at retained order. In v5 Eqs. (62)–(65) and App. D, compare the moving screen and keep the Newtonian input dipole. Replacing it with the CDM dipole changes the quadratic quadrupole. The operator question is [C9](#v5-c9). [Contract](PROOF-ORDER.md#v23--transport-and-change-of-threading)
+**CERTIFIED within the original scope.**
+
+**Further v5 work · What does a fixed receiver measure?** For common emission data, a prescribed scalar source and the same selected null ray, the [arrival value](CMBLean/FixedEndpoint.lean) is independent of intermediate observers. The [finite relabelling](CMBLean/MultipoleRelabelling.lean) applies at retained order. In v5 Eqs. (62)–(65) and App. D, compare the moving screen and keep the Newtonian input dipole. Replacing it with the CDM dipole changes the quadratic quadrupole. The operator question is [C9](#v5-c9). [Contract](PROOF-ORDER.md#v23--transport-and-change-of-threading)
 
 #### v5 C3
 
-**PARTIAL · When do the bending contributions add equally?** The [scalar connection](CMBLean/ConformalConnection.lean) of v4 Eq. (61) appears in v5 Eq. (50). With the stated field relations, [injectivity](CMBLean/CurvaturePotential.lean) on the restricted scalar domain and $\Phi_H=-\Phi_A$, the two gradients give equal inward bends. Check the kernel restriction in v5 Eqs. (52)–(56) and Tab. III, then derive the signed finite-path primitive in v5 App. F from the gradient. The [whole-line result](CMBLean/PointMass.lean) fixes the normalisation. [Contract](PROOF-ORDER.md#v25--joint-review)
+**CERTIFIED within the original scope.**
+
+**Further v5 work · When do the bending contributions add equally?** The [scalar connection](CMBLean/ConformalConnection.lean) of v4 Eq. (61) appears in v5 Eq. (50). With the stated field relations, [injectivity](CMBLean/CurvaturePotential.lean) on the restricted scalar domain and $\Phi_H=-\Phi_A$, the two gradients give equal inward bends. Check the kernel restriction in v5 Eqs. (52)–(56) and Tab. III, then derive the signed finite-path primitive in v5 App. F from the gradient. The [whole-line result](CMBLean/PointMass.lean) fixes the normalisation. [Contract](PROOF-ORDER.md#v25--joint-review)
 
 #### v5 C4
 
-**PARTIAL · How much does a foreground lens contribute?** For a source at distance s > 0 the [line-of-sight proof](CMBLean/LineOfSight.lean) gives the weight $(s-r)/s$ for a deflection at r in front of the source. Compare v4 Eqs. (54)–(56) with v5 Eqs. (43)–(45). In v5 Eqs. (H1)–(H2) extend the efficiency by zero behind the source and justify angular differentiation at the observer using a common reference direction and an integrable bound. [Contract](PROOF-ORDER.md#v22--observation-and-distance)
+**CERTIFIED within the original scope.**
+
+**Further v5 work · How much does a foreground lens contribute?** For a source at distance s > 0 the [line-of-sight proof](CMBLean/LineOfSight.lean) gives the weight $(s-r)/s$ for a deflection at r in front of the source. Compare v4 Eqs. (54)–(56) with v5 Eqs. (43)–(45). In v5 Eqs. (H1)–(H2) extend the efficiency by zero behind the source and justify angular differentiation at the observer using a common reference direction and an integrable bound. [Contract](PROOF-ORDER.md#v22--observation-and-distance)
 
 #### v5 C5
 
-**PARTIAL · Which four components can carry a factor of rank?** In v5 Tab. IV and App. G the two transverse displacements and two receiver aberrations are the candidates. The [nine-component result](CMBLean/SkyObservation.lean) treats an isotropic background depending on energy. For a background $B(t,E)$ include both time and energy variations. Bound the other five components uniformly at fixed shifts, including the longitudinal gradients and the baryon-frame tight-coupling assumption. [Contract](PROOF-ORDER.md#v22--observation-and-distance)
+**CERTIFIED within the original scope.**
+
+**Further v5 work · Which four components can carry a factor of rank?** In v5 Tab. IV and App. G the two transverse displacements and two receiver aberrations are the candidates. The [nine-component result](CMBLean/SkyObservation.lean) treats an isotropic background depending on energy. For a background $B(t,E)$ include both time and energy variations. Bound the other five components uniformly at fixed shifts, including the longitudinal gradients and the baryon-frame tight-coupling assumption. [Contract](PROOF-ORDER.md#v22--observation-and-distance)
 
 #### v5 C6
 
-**PARTIAL · When does the cubic contribution vanish?** The [independent centred case](CMBLean/RemapPower.lean) and [fixed-rank concentration limit](CMBLean/SkyPlaneLimit.lean) apply under their stated moment and smoothness assumptions. For v5 Eqs. (76)–(79) and App. C, isolate cubic cancellation by joint sign symmetry and integrability. Fourth moments need separate hypotheses. Bound the Taylor remainder and retain almost-everywhere spectral identification. [Contract](PROOF-ORDER.md#v25--joint-review)
+**CERTIFIED within the original scope.**
+
+**Further v5 work · When does the cubic contribution vanish?** The [independent centred case](CMBLean/RemapPower.lean) and [fixed-rank concentration limit](CMBLean/SkyPlaneLimit.lean) apply under their stated moment and smoothness assumptions. For v5 Eqs. (76)–(79) and App. C, isolate cubic cancellation by joint sign symmetry and integrability. Fourth moments need separate hypotheses. Bound the Taylor remainder and retain almost-everywhere spectral identification. [Contract](PROOF-ORDER.md#v25--joint-review)
 
 #### v5 C7
 
-**PARTIAL · Which variance is conserved?** For independent sampling of a jointly measurable field with common finite first and second moments, the [ensemble proof](CMBLean/SkyEnsemble.lean) permits even a constant sampling map. To recover [integrated cancellation](CMBLean/SkyIntegratedPower.lean) in v5 Sec. VII, v5 Eqs. (77)–(78), check absolute integrability before exchanging the plane integrals. A correlated source or a single observed sky needs a different argument. [Contract](PROOF-ORDER.md#v25--joint-review)
+**CERTIFIED within the original scope.**
+
+**Further v5 work · Which variance is conserved?** For independent sampling of a jointly measurable field with common finite first and second moments, the [ensemble proof](CMBLean/SkyEnsemble.lean) permits even a constant sampling map. To recover [integrated cancellation](CMBLean/SkyIntegratedPower.lean) in v5 Sec. VII, v5 Eqs. (77)–(78), check absolute integrability before exchanging the plane integrals. A correlated source or a single observed sky needs a different argument. [Contract](PROOF-ORDER.md#v25--joint-review)
 
 #### v5 C8
 
-**PARTIAL · What transfers to tensor shear?** The [general shear operator](CMBLean/SkyShear.lean) has the same angular weights for an arbitrary spatial STF shear. In v5 Tab. II and App. E show that a trace-free scalar Hessian cannot supply a nonzero transverse mode at nonzero flat wave number. This requires the divergence identity. No tensor amplitude or evolution follows. [Contract](PROOF-ORDER.md#v25--joint-review)
+**CERTIFIED within the original scope.**
+
+**Further v5 work · What transfers to tensor shear?** The [general shear operator](CMBLean/SkyShear.lean) has the same angular weights for an arbitrary spatial STF shear. In v5 Tab. II and App. E show that a trace-free scalar Hessian cannot supply a nonzero transverse mode at nonzero flat wave number. This requires the divergence identity. No tensor amplitude or evolution follows. [Contract](PROOF-ORDER.md#v25--joint-review)
 
 #### v5 C9
 
-**OPEN · Are the transport equations equivalent before solving them?** In v5 App. I, Eqs. (I1)–(I10), use differentiable charts of one future null shell. With pullback U and positive energy ratio D, prove the normalised identity $`\mathcal L_C U=D^{-1}U\mathcal L_N`$ on arbitrary test fields. The [event boost](CMBLean/PhotonBoost.lean) and [brightness law](CMBLean/BrightnessBoost.lean) supply the pointwise factors. Derive the transported factor D³, compare the lifts at fixed rank and impose unique transverse incoming data for the fixed-receiver consequence. A zero residual alone cannot test the inverse factor. [Contract](PROOF-ORDER.md#v23--transport-and-change-of-threading) · [Audit](AUDIT.md#collisionless-transport-across-editions)
+**OPEN · T26–T28 · Are the transport equations equivalent before solving them?** In v5 App. I, Eqs. (I1)–(I10), use differentiable charts of one future null shell. With pullback U and positive energy ratio D, prove the normalised identity $`\mathcal L_C U=D^{-1}U\mathcal L_N`$ on arbitrary test fields. The [event boost](CMBLean/PhotonBoost.lean) and [brightness law](CMBLean/BrightnessBoost.lean) supply the pointwise factors. Derive the transported factor D³, compare the lifts at fixed rank and impose unique transverse incoming data for the fixed-receiver consequence. A zero residual alone cannot test the inverse factor. [Contract](PROOF-ORDER.md#v23--transport-and-change-of-threading) · [Audit](AUDIT.md#collisionless-transport-across-editions)
 
 #### v5 C10
 
-**OPEN · Can one remap every source at last scattering?** In v5 App. H, Eqs. (H1)–(H5), compare a source at s with one at b for $`0<s<b`$. Split the potential difference at s with a common observer prescription. Equal shifts on source support suffice for equality. Exhibit a continuous example where integrating the individually remapped sources gives a different result. [Exchanging the integrals](CMBLean/LineOfSight.lean) alone leaves this question open. The cross term in the power can have either sign. [Contract](PROOF-ORDER.md#v22--observation-and-distance) · [Audit](AUDIT.md#source-distance-and-remapping-across-editions)
+**OPEN · T24–T25 · Can one remap every source at last scattering?** In v5 App. H, Eqs. (H1)–(H5), compare a source at s with one at b for $`0<s<b`$. Split the potential difference at s with a common observer prescription. Equal shifts on source support suffice for equality. Exhibit a continuous example where integrating the individually remapped sources gives a different result. [Exchanging the integrals](CMBLean/LineOfSight.lean) alone leaves this question open. The cross term in the power can have either sign. [Contract](PROOF-ORDER.md#v22--observation-and-distance) · [Audit](AUDIT.md#source-distance-and-remapping-across-editions)
 
 ---
 
@@ -480,36 +496,46 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 
 ### Programme II — Certificate groups
 
-**Programme II · manuscript v1.2.5.** All anchors in this table refer to Paper 1, arXiv v5. Each T number denotes a certificate group, which can contain several Lean theorems. The T numbers identify [existing groups](certificate-groups.csv) used in the [v5 comparison](evidence/programme-ii/coverage.csv). Status describes their contribution to the **extended** question. A partial contribution leaves the original v4 certification intact. The final rows identify the additional [open contracts](PROOF-ORDER.md) by subject pending formal group allocation.
+**Programme II · manuscript v1.2.5.** The following table places the unchanged T00–T20 beside their v5 anchors. Each link points to the original contract. The certification applies under exactly those hypotheses. The [comparison ledger](evidence/programme-ii/coverage.csv) records where an application still needs justification.
 
 | Group | Claims | v5 Equations / tables | Current status |
 |---|---|---|---|
-| T00 | C1 C9 | 1, 17–20, I1–I4 | PARTIAL · Local rates proved. Derive the two-chart operator law. |
-| T01 | C1 | 6–7, 23–24, 32, Tab. III | PARTIAL · PSTF normalisation proved. Check the spatial mode conventions. |
-| T02 | C1 | 25–26 | PARTIAL · Angular differentiation proved. Control differentiated tails in the revised application. |
-| T03 | C1 C8 C9 | 27–30, I10 | PARTIAL · Angular reductions proved. Combine both actions at one target rank. |
-| T04 | C1 C9 | 16, 40, Tab. I, I10 | PARTIAL · Six local projections proved. Sum the velocity modes. |
-| T05 | C1 | 16, 22, Tab. I | PARTIAL · The upper shear sign is fixed. Compare the retained collision terms. |
-| T06 | C2 C9 | D1–D2, I1 | PARTIAL · Event reconstruction proved. Derive the chart transition. |
-| T07 | C2 C9 | 14, I3–I4 | PARTIAL · Brightness transforms with D⁴. Derive the transported factor. |
-| T08 | C2 C9 | 8–9, 65, D3–D5, I6–I9 | PARTIAL · Screen shift proved. Construct the horizontal family. |
-| T09 | C2 C9 | 42, 62–64, I10 | PARTIAL · Finite angular relabelling proved. Check the bolometric and dipole inputs. |
-| T10 | C2 C8 C9 | Sec. VI B, App. I | PARTIAL · Selected-ray agreement proved. Specify the incoming domain. |
-| T11 | C3 | 46–50 | PARTIAL · Scalar connection proved. Check the mode and gradient hypotheses. |
-| T12 | C3 | 59 | PARTIAL · Normalisation cancellation proved. Check the metric rate inputs. |
-| T13 | C3 | 52–56, E1 | PARTIAL · Restricted identification proved. Verify the scalar kernel conditions. |
-| T14 | C4 C10 | 43–45, 57–58, 75, H1–H5 | PARTIAL · Individual weights proved. Check the observer endpoint and distributed remapping. |
-| T15 | C3 C4 | 41, 51, App. F | PARTIAL · Total bending fixes normalisation. Derive both finite-path terms. |
-| T16 | C1 C2 | 67–74, J1–J12 | PARTIAL · Common-axis coefficients proved. Bound the integrated remainders. |
-| T17 | C6 C10 | 76, Sec. VII | PARTIAL · Independent power expansion proved. Keep the coherent cross term for C10. |
-| T18 | C6 | 78–79, C1–C4 | PARTIAL · Fixed-rank limit proved. Verify regularity and Taylor bounds. |
-| T19 | C7 | 77–78, Sec. VII | PARTIAL · Independent variance theorem proved. Check the spectral moment conditions. |
-| T20 | C5 C8 | Tabs. II and IV, Sec. V G, Apps. E and G | PARTIAL · Energy-only and general shear results proved. Extend the background and check the tensor restriction. |
-| [Hierarchy](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering) | C1 | 15–16, 36–40 | OPEN · Finite velocity sum and conditional Thomson projection. |
-| [Observation](PROOF-ORDER.md#v22--observation-and-distance) | C3 C4 C5 C10 | Apps. F–H, Tab. IV | OPEN · Endpoint estimates, signed potentials and the common-remapping test. |
-| [Transport](PROOF-ORDER.md#v23--transport-and-change-of-threading) | C2 C9 | I1–I10 | OPEN · Exact normalised flow and fixed-rank variation. |
-| [Aligned estimates](PROOF-ORDER.md#v24--aligned-estimates) | C1 C2 | 67–74, J1–J12 | OPEN · Low ranks, integrated weights and damping. |
-| [Joint review](PROOF-ORDER.md#v25--joint-review) | C3 C6 C7 C8 | 50, 76–79, Tabs. II–III, Apps. C and E | OPEN · Scalar restrictions, tensor exclusion and statistical hypotheses. |
+| T00 | C1 | 1, 17–20 | **CERTIFIED** · [Local brightness transport](CONTRACTS.md#t00--photon-rates-and-brightness-liouville) |
+| T01 | C1 | 6–7, 23–24, 32, Tab. III | **CERTIFIED** · [PSTF basis and normalisation](CONTRACTS.md#t01--pstfpolynomial-equivalence) |
+| T02 | C1 | 25–26 | **CERTIFIED** · [Angular differentiation](CONTRACTS.md#t02--angular-derivative-and-rank) |
+| T03 | C1 C8 | 27–30 | **CERTIFIED** · [Four angular reductions](CONTRACTS.md#t03--acceleration-shear-and-rotation-reductions) |
+| T04 | C1 | 16, Tab. I | **CERTIFIED** · [Six high-rank projections](CONTRACTS.md#t04--hierarchy-coefficient-table) |
+| T05 | C1 | 16, 22, Tab. I | **CERTIFIED** · [Upper shear sign](CONTRACTS.md#t05--top-rank-shear-sign) |
+| T06 | C2 | Sec. VI B, D1–D2 | **CERTIFIED** · [Event boost](CONTRACTS.md#t06--exact-photon-frame-map) |
+| T07 | C2 | Sec. VI B, 14 | **CERTIFIED** · [Directional brightness and temperature](CONTRACTS.md#t07--fourth-power-brightness-boost) |
+| T08 | C2 | 8–9, 65, D3–D5 | **CERTIFIED** · [First-order screen rate](CONTRACTS.md#t08--moving-screen-rate-shift) |
+| T09 | C2 | 42, 62–64 | **CERTIFIED** · [Finite angular relabelling](CONTRACTS.md#t09--multipole-relabelling) |
+| T10 | C2 C8 | Sec. VI B | **CERTIFIED** · [Selected-ray agreement](CONTRACTS.md#t10--fixed-endpoint-frame-covariance) |
+| T11 | C3 | 46–50 | **CERTIFIED** · [Scalar conformal connection](CONTRACTS.md#t11--conformal-spatial-connection) |
+| T12 | C3 | 59 | **CERTIFIED** · [Longitudinal cancellation](CONTRACTS.md#t12--conformal-normalisation-cancellation) |
+| T13 | C3 | 52–56, E1 | **CERTIFIED** · [Restricted scalar potential identification](CONTRACTS.md#t13--scalar-curvature-potential) |
+| T14 | C4 | 43–45, 57–58, 75 | **CERTIFIED** · [Individual source efficiency](CONTRACTS.md#t14--line-of-sight-efficiency) |
+| T15 | C3 C4 | 41, 51, App. F | **CERTIFIED** · [Whole-line point-mass normalisation](CONTRACTS.md#t15--point-mass-normalisation) |
+| T16 | C1 C2 | 67–74 | **CERTIFIED** · [Aligned finite-rank coefficients](CONTRACTS.md#t16--aligned-coefficients-and-residual) |
+| T17 | C6 | 76, Sec. VII | **CERTIFIED** · [Independent centred remapping](CONTRACTS.md#t17--cubic-cancellation-and-quartic-scaling) |
+| T18 | C6 | 78–79, C1–C4 | **CERTIFIED** · [Fixed-rank squeezed limit](CONTRACTS.md#t18--quartic-kernel-and-remainder) |
+| T19 | C7 | 77–78, Sec. VII | **CERTIFIED** · [Independent ensemble variance](CONTRACTS.md#t19--ensemble-variance) |
+| T20 | C5 C8 | Tabs. II and IV, Sec. V G, Apps. E and G | **CERTIFIED** · [Energy-only observation map and general shear](CONTRACTS.md#t20--conditional-enhanced-term-classification) |
+
+**New certificate groups · v5.** Each group can contain several Lean theorems. A related claim identifies where the result is used. C1–C8 keep their original certification. C9 requires T26–T28, with T21 supporting T28. C10 requires T24 and T25.
+
+| Group | Related claims | v5 Equations / tables | Current status |
+|---|---|---|---|
+| [T21](CONTRACTS.md#t21) | C1 C2 C9 | 16, 40, 64, I10 | **OPEN** · Finite velocity projection |
+| [T22](CONTRACTS.md#t22) | C1 | 15–16, 36–40 | **OPEN** · Thomson scattering |
+| [T23](CONTRACTS.md#t23) | C5 | App. G, Tab. IV | **OPEN** · Time and energy at observation |
+| [T24](CONTRACTS.md#t24) | C4 C10 | H1–H4 | **OPEN** · Distance-dependent potential |
+| [T25](CONTRACTS.md#t25) | C10 | H5, Sec. VII | **OPEN** · Distributed remapping |
+| [T26](CONTRACTS.md#t26) | C2 C9 | I1–I2 | **OPEN** · Common null flow |
+| [T27](CONTRACTS.md#t27) | C9 | I3–I4 | **OPEN** · Brightness transport |
+| [T28](CONTRACTS.md#t28) | C2 C9 | I5–I10 | **OPEN** · Tilt and angular projection |
+
+The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. Further groups can be allocated once their contracts are agreed.
 
 In the equations column, C1–C4 refer to v5 App. C. In the claims column they identify physical claims. [Edition correspondence](evidence/programme-ii/equations.csv) · [Remaining implications](evidence/programme-ii/gap-routing.csv)
 
@@ -525,8 +551,8 @@ A kernel-checked theorem certifies its formal statement under its recorded hypot
 |---|---|
 | `CMBLean/` | Rest-space angular calculus, arbitrary-rank PSTF tensors and equation reductions |
 | `Audit.lean` | Printed types and transitive axioms for every exported theorem |
-| `theorem-map.csv` / `.json` | Programme I (v4) theorem-to-equation map, hypotheses and limitations |
-| `CONTRACTS.md` | Specifications for the 21 full certificate groups and Programme II review and proof requirements |
+| `theorem-map.csv` / `.json` | Active theorem register, retaining all 563 Programme I rows with their v4 anchors |
+| `CONTRACTS.md` | Contracts for T00–T20 and T21–T28, including assumptions and failure tests |
 | `PROOF-ORDER.md` | Accepted v5 scope and dependencies, with links to the v4 evidence |
 | `AUDIT.md` | Historical six-part fidelity and scope reviews and Programme II source review |
 | `evidence/` | Retained build, type and axiom evidence |
@@ -545,7 +571,7 @@ python3 scripts/check-release.py
 bash scripts/ci-build.sh
 ```
 
-From a clean Git checkout, `python3 scripts/check-release.py --rebuild` also packages the tracked files, restores them in an empty directory, compares every byte and runs the same build there. GitHub Actions uses this route for v1.8.x and v2.0.x review checkpoints. The build checks the dependency lock, printed theorem types and transitive axioms. [Recovery instructions](SOURCE-RECOVERY.md#programme-i-release-candidate) include the source ZIP checksum and the separate manuscript check. The cloud workflow requires no Windows installation.
+From a clean Git checkout, `python3 scripts/check-release.py --rebuild` also packages the tracked files, restores them in an empty directory, compares every byte and runs the same build there. GitHub Actions uses this route for v1.8.x and all v2.x checkpoints. The build checks the dependency lock, printed theorem types and transitive axioms. [Recovery instructions](SOURCE-RECOVERY.md#programme-i-release-candidate) include the source ZIP checksum and the separate manuscript check. The cloud workflow requires no Windows installation.
 
 ## Contributors
 

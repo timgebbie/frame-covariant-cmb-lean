@@ -244,6 +244,44 @@ Work in the following order. Use the [two verified manuscripts](SOURCE-RECOVERY.
 
 The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](evidence/programme-ii/v1.1.6-groups.csv) and specify the v5 extensions, including C9 and C10. The [full comparison](evidence/programme-ii/coverage.csv) and [outstanding implications](evidence/programme-ii/gap-routing.csv) separate inherited statements from missing proofs. The [first derivation](AUDIT.md#first-finite-projection) uses three existing mode tests. The additional conclusions remain to be proved.
 
+### Programme II certificate groups
+
+**One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
+
+T21–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+
+#### T21
+
+**Finite velocity projection · OPEN.** Combine the two neighbouring inputs for a finite PSTF sky and handle the dipole separately. Use a common orthonormal basis in three dimensions and arbitrary real weights. Require 5/11 at rank four for multiplication. The angular upper coefficient at rank two is 12/7 and the bolometric one vanishes. The modules are `FiniteVelocity`, `LowVelocity`.
+
+#### T22
+
+**Thomson scattering · OPEN.** Project the supplied kernel, isolate density modulation once and bound the retained velocity weights. Assume the unpolarised baryon-frame kernel and positive mean with controlled variations. Require quadrupole gain 1/10 and loss minus gain 9/10. A doubled velocity-density source fails. Requires T21. The modules are `SkyTails`, `BrightnessMean`, `ThomsonGain`, `DensitySource`, `CollisionRanks`.
+
+#### T23
+
+**Time and energy at observation · OPEN.** Vary B(t,E) and bound five residual components under the stated uniform assumptions. Keep physical endpoints fixed and impose the uniform gradient, spectral response and tight-coupling hypotheses. Test B=tE for the mixed derivative and recover T20 for a time-independent background. Requires T22. The modules are `TimeEnergy`, `ObservationBounds`.
+
+#### T24
+
+**Distance-dependent potential · OPEN.** Control the observer endpoint and derive the distance ratios and signed potential split. Use a common observer subtraction and dominated derivatives. For s=b/2 obtain 3/2 at the nearer peak and 2 for the ratio of first moments. Equal distances give zero signed difference. The modules are `ObserverKernel`, `ForegroundWeights`, `PotentialSplit`.
+
+#### T25
+
+**Distributed remapping · OPEN.** Prove the common-support case, the counterexample and the role of the cross term. For integrable sources with equal shifts on support require equality. In the continuous example below require the difference uθb³/9. Neither geometry nor this example determines the sign of a general power bias. Requires T24. The modules are `DistributedSky`, `CoherentPower`.
+
+#### T26
+
+**Common null flow · OPEN.** Derive both operator laws and the common-data consequence at fixed endpoints. Assume differentiable charts on one future null shell and positive energies. Test a nonzero residual to detect a missing inverse energy ratio. Require uniqueness and transversality for the incoming-data consequence. The modules are `ShellCharts`, `NormalisedFlow`, `IncomingSky`.
+
+#### T27
+
+**Brightness transport · OPEN.** Derive the energy ratio rate and the D³ transport factor for a D⁴ brightness law. Use integrable moment derivatives and a vanishing energy boundary. A constant nonunit ratio with a nonzero residual distinguishes D³ from D⁴. Requires T26. The modules are `SpatialSlots`, `EnergyRatio`, `TransportMoment`.
+
+#### T28
+
+**Tilt and angular projection · OPEN.** Derive the first variation, lift compensation and fixed-rank projection. Test loss under truncation. Work at fixed rank with differentiable tilt and separate bounds for finite remainders. Test a varying tilt, the expansion term and the rank-four contribution lost at cutoff three. Requires T21 T26 T27. The modules are `TiltDerivative`, `HorizontalLift`, `LiftCancellation`, `BoostProjection`.
+
 ### Sequential Lean work after reconciliation
 
 **Programme II · Paper 1 v5 · manuscript v1.2.5.** References in the following contracts use v5 numbering unless v4 is explicit. The version families indicate the order of work. Reuse a matching declaration by supplying the missing evidence link. Where the implication fails, first isolate the weakest sufficient additional lemma and its physical assumptions.
@@ -285,6 +323,6 @@ Compare v5 Eqs. (J1)–(J12) with v4 Eqs. (41)–(51) and (86), including the pr
 
 ### Proof and evidence checks
 
-Keep the existing flat `CMBLean/` modules and namespace. Import new modules through `CMBLean.lean`. For each export add `#print` and `#print axioms` to `Audit.lean`. Maintain the CSV and JSON theorem maps and the claim and group maps together. Before adding exports, extend the fixed Programme I checks to validate the original 563 declarations as a preserved subset and the entire active set independently. Retain the original versioned anchors and the [accepted types and axioms](evidence/sky-observation/). Test that a missing earlier name, a changed earlier type or axiom set, an unmapped export and a false edition reference each fail. Keep the restored-archive build active at subsequent checkpoints.
+Keep the existing flat `CMBLean/` modules and namespace. Import new modules through `CMBLean.lean`. For each export add `#print` and `#print axioms` to `Audit.lean`. Maintain the CSV and JSON theorem maps and the claim and group maps together. The [export checks](scripts/export_register.py) validate all 563 released declarations as a preserved subset and the active set independently. For a new declaration append the v5 row to both theorem maps and add a [group link](evidence/programme-ii/v1.2.5-links.csv). Retain the original versioned anchors and the [accepted types and axioms](evidence/sky-observation/). Test that a missing earlier name, a changed earlier type or axiom set, an unmapped export and a false edition reference each fail. Keep the restored-archive build active at subsequent checkpoints.
 
 For each substantive result record the exact source and cloud build, compare with the last accepted checkpoint and v1.8.0, and audit statement fidelity, explicit hypotheses, transitive axioms and proof gaps, definitions, claim coverage and limitations. No admissions, new axioms or unchecked computational shortcuts. Update [NEXT.md](NEXT.md) with the tested result and first remaining obligation. A citation change needs evidence of equivalence. A new scientific conclusion needs proof of its additional content.

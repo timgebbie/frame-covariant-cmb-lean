@@ -1,12 +1,14 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.43 documentation.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
 ## Claim inventory
 
-Retain the eight claims in their [released form](claim-coverage.csv). The second column below reproduces the [26 links](evidence/programme-ii/v1.1.6-groups.csv), including their restricted uses. The third column gives the agreed change in scope for v1.2.5. Only the evidence within the old hypotheses transfers. The [README](README.md#programme-ii--primary-claims) distinguishes the proved parts from the remaining obligations.
+**One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number. [New groups](CONTRACTS.md#programme-ii-certificate-groups) · [Register](evidence/programme-ii/v1.2.5-groups.csv)
+
+Retain the eight claims in their [released form](claim-coverage.csv). The second column below reproduces the [26 links](evidence/programme-ii/v1.1.6-groups.csv), including their restricted uses. The third column gives the further work for v1.2.5. Only the evidence within the old hypotheses transfers. The [README](README.md#programme-ii--primary-claims) distinguishes the proved parts from the remaining obligations.
 
 | Claim | v4 released groups | v5 question and boundary |
 |---|---|---|
@@ -19,20 +21,20 @@ Retain the eight claims in their [released form](claim-coverage.csv). The second
 | C7 | T19 | Sec. VII. Keep common moments and independent sampling. Require absolute integrability for the integrated power identity. |
 | C8 | T03 T10 T20 | Tab. II and App. E. T20 reuses T03 through sky_shear_operator and T10 through sky_frame_variation. Test the nonzero-mode obstruction to scalar representation. No tensor amplitude follows. |
 
-The two additional primary claims are C9 and C10. Both are OPEN. The scattering and aligned estimates refine C1. Extending the domain of the background refines C5. None needs a separate primary claim at present.
+The two additional primary claims are C9 and C10. Both are OPEN. The scattering and aligned estimates build on C1. T23 builds on C5. None needs a separate primary claim at present.
 
 * **C9, collisionless transport** (V5-201–213, App. I). Derive the operator identities on the common shell for arbitrary fields. Deduce equality for common incoming data at fixed physical endpoints. At first order compare the lifts and the retained multipoles at fixed rank. Agreement on one solution in C2 alone cannot determine an operator on test fields.
 * **C10, source-distance bias** (V5-193–200, App. H). Determine the signed difference of potentials, evaluate the geometrical ratios and decide when a common remapping is valid. A continuous counterexample and the coherent cross term distinguish this from C4 and from the independent primary power in C6.
 
 ### What remains to prove for C9 and C10
 
-Each T identifies a group of results. The following five proof obligations separate the new conclusions from the existing ingredients. The module names refer to the ordered tables below. The grouping is proposed for review. It assigns no new T numbers and confers no certification.
+Each T identifies a group of results. The following five proof obligations separate the new conclusions from the existing ingredients. The module names refer to the ordered tables below. T24–T28 are agreed contracts. They are OPEN. T28 also depends on the shared finite projection T21.
 
-* **C9 · Common flow and incoming data, v5 Eqs. (I1)–(I2).** Derive the change of affine spray and the inverse energy factor on arbitrary fields, then obtain the fixed-receiver result for common incoming data. ShellCharts, NormalisedFlow and IncomingSky extend the use of T00, T06 and T10. Test a nonzero residual, since an equality between zero residuals hides the factor.
-* **C9 · Brightness transport, v5 Eqs. (I3)–(I4).** EnergyRatio and TransportMoment use the two redshift rates, energy domination and the vanishing boundary term. T07 gives the D⁴ brightness transformation. Prove the D³ factor on its transported value and test a constant nonunit Doppler factor.
-* **C9 · First variation and projection, v5 Eqs. (I5)–(I10).** TiltDerivative, HorizontalLift, LiftCancellation and BoostProjection use the fixed-rank tests shared with C1 and C2. Derive the streaming compensation, then project with the Newtonian inputs. Require one cancellation of the vertical shift and exhibit a cutoff that loses a neighbouring mode. No uniform rank limit follows.
-* **C10 · Distance dependence, v5 Eqs. (H1)–(H4).** ObserverKernel, ForegroundWeights and PotentialSplit start with the T14 weight from C4. Prove the observer prescription, foreground ratios and signed difference. Recover zero difference at equal distances, without dividing by a weight at its zero.
-* **C10 · Distributed sources, v5 Eq. (H5) and adjoining text.** DistributedSky and CoherentPower separate a sufficient equality condition on source support from a continuous counterexample. Retain the cross term in the mode power. T14 allows an integral exchange and T17 supplies a power expansion. Neither fixes the sign of a correlated correction.
+* **T26 · C9 · Common flow and incoming data, v5 Eqs. (I1)–(I2).** Derive the change of affine spray and the inverse energy factor on arbitrary fields, then obtain the fixed-receiver result for common incoming data. ShellCharts, NormalisedFlow and IncomingSky extend the use of T00, T06 and T10. Test a nonzero residual, since an equality between zero residuals hides the factor.
+* **T27 · C9 · Brightness transport, v5 Eqs. (I3)–(I4).** EnergyRatio and TransportMoment use the two redshift rates, energy domination and the vanishing boundary term. T07 gives the D⁴ brightness transformation. Prove the D³ factor on its transported value and test a constant nonunit Doppler factor.
+* **T28 · C9 · First variation and projection, v5 Eqs. (I5)–(I10).** TiltDerivative, HorizontalLift, LiftCancellation and BoostProjection use the fixed-rank tests shared with C1 and C2. Derive the streaming compensation, then project with the Newtonian inputs. Require one cancellation of the vertical shift and exhibit a cutoff that loses a neighbouring mode. No uniform rank limit follows.
+* **T24 · C10 · Distance dependence, v5 Eqs. (H1)–(H4).** ObserverKernel, ForegroundWeights and PotentialSplit start with the T14 weight from C4. Prove the observer prescription, foreground ratios and signed difference. Recover zero difference at equal distances, without dividing by a weight at its zero.
+* **T25 · C10 · Distributed sources, v5 Eq. (H5) and adjoining text.** DistributedSky and CoherentPower separate a sufficient equality condition on source support from a continuous counterexample. Retain the cross term in the mode power. T14 allows an integral exchange and T17 supplies a power expansion. Neither fixes the sign of a correlated correction.
 
 ## Reading the order
 
@@ -110,6 +112,6 @@ Read down the tables. Each name abbreviates a planned flat file under CMBLean wi
 
 ## Before the first export
 
-First implement the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Freeze the 563-name Programme I register with its statements, axiom sets and edition anchors. Validate that subset and independently check the entire active set against the root imports, both print commands, theorem maps, group and claim maps and edition keys. Test deletion, changed type, changed axiom set, an unlisted export and a false edition anchor against a temporary extension. Replay a clean restored build and the compiled dependency check. The present planning test checks the order and the existing witnesses. The production extension to the export checks remains a prerequisite.
+Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the frozen 563-name Programme I register with its statements, axiom sets and edition anchors. Validate that subset and independently check the entire active set against the root imports, both print commands, theorem maps, group and claim maps and edition keys. Test deletion, changed type, changed axiom set, an unlisted export and a false edition anchor against a temporary extension. Replay a clean restored build and the compiled dependency check. The [extension test](scripts/test-export-register.py) exercises these checks on a temporary record. The [reference test](scripts/test-proof-order.py) checks group ownership and dependencies for the 24 allocated modules. The other 16 modules remain in the plan without assigned group numbers.
 
-Then implement FiniteVelocity and review its printed type and axioms before moving to LowVelocity. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+Then implement T21 in FiniteVelocity and review its printed type and axioms before moving to LowVelocity. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.

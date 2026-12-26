@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# The Programme I close and Programme II source reviews reproduce the 563-export baseline.
+# Retain the restored-source build for the whole Programme II line.
 # The restored archive has no .git directory and takes the normal build path.
-if grep -Eq '^version = "(1\.8\.[0-9]+|2\.0\.[0-9]+)"' lakefile.toml; then
+if grep -Eq '^version = "(1\.8\.[0-9]+|2\.[0-9]+\.[0-9]+)"' lakefile.toml; then
   if [[ -d .git && "${GITHUB_ACTIONS:-}" == true ]]; then
     exec python3 scripts/check-release.py --rebuild
   fi
@@ -86,3 +86,4 @@ python3 scripts/test-reconciliation.py --compiled evidence/compiled-references.j
 python3 scripts/test-reading.py
 python3 scripts/test-coverage.py
 python3 scripts/test-proof-order.py
+python3 scripts/test-export-register.py

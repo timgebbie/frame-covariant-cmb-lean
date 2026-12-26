@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import runpy
+from export_register import released
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -174,7 +175,7 @@ def main():
     args = parser.parse_args()
     if args.write and not args.compiled:
         parser.error("--write requires --compiled")
-    exports = unique(rows(ROOT / "theorem-map.csv"), "theorem_name")
+    exports = released(unique(rows(ROOT / "theorem-map.csv"), "theorem_name"))
     linked = ledger(exports)
     if args.compiled:
         audit = runpy.run_path(str(ROOT / "scripts/check-references.py"))

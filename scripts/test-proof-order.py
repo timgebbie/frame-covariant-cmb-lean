@@ -194,38 +194,73 @@ def references(readme, audit):
     for version, block in zip(("v4", "v5"), maps):
         check(f"| Group | Claims | {version} Equations / tables |" in block, version)
     def indexed(block):
-        result = {}
-        for name, claims, field, _ in table(block, 4):
+        entries = {}
+        for name, claims, field, status in table(block, 4):
             if name.startswith("T"):
-                check(name in groups and name not in result, name)
-                result[name] = (claims.split(), field)
-        check(result.keys() == groups.keys(), "missing group")
-        return result
+                check(name in groups and name not in entries, name)
+                entries[name] = (claims.split(), field, status)
+        check(entries.keys() == groups.keys(), "missing group")
+        return entries
     v4, v5 = map(indexed, maps)
     for name, claims in groups.items():
-        check(v4[name][0] == claims and set(claims) <= set(v5[name][0]), name + " claims")
+        check(v4[name][0] == claims == v5[name][0], name + " claims")
+        check(v4[name][2].startswith("Certified ") and v5[name][2].startswith("**CERTIFIED**"),
+              name + " inherited status")
         old = equation_numbers(v4[name][1])
         new = equation_numbers(v5[name][1])
-        check(old <= pairs.keys() and {pairs[k] for k in old} <= new <= set(pairs.values()) | added,
+        check(old <= pairs.keys() and {pairs[k] for k in old} == new,
               name + " equation correspondence")
     check("§V H" in v4["T20"][1] and "Sec. V G" in v5["T20"][1], "residual section")
-    for name, signature in (("T04", "40"), ("T09", "I10"), ("T14", "H1–H5"),
-                            ("T16", "J1–J12")):
-        check(equation_numbers(signature) <= equation_numbers(v5[name][1]), name + " extension")
     check("Tab. III" in v5["T01"][1] and "Tab. I" in v5["T04"][1]
           and "Tabs. II and IV" in v5["T20"][1], "table anchors")
-    summary = readme.split("### Programme II — Primary claims\n")[-1].split("## Future situation")[0]
-    rows = list(table(summary, 4))
-    check(len(rows) == 10, "ten v5 claims")
-    for number, (link, _, names, status) in enumerate(rows, 1):
+
+    register = read(DATA / "v1.2.5-groups.csv")
+    check([r["group"] for r in register] == [f"T{i}" for i in range(21, 29)], "v5 groups")
+    extensions = [r for r in table(maps[1], 4) if r[0].startswith("[T")]
+    expected = []
+    owner = {}
+    doc = (ROOT / "PROOF-ORDER.md").read_text(encoding="utf-8")
+    graph = {name: words(deps) for name, deps, *_ in table(doc, 5)}
+    contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
+    for row in register:
+        g, refs, title = row["group"], row["v5_references"], row["title"]
+        expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
+                         f"**OPEN** · {title}"])
+        check(row["status"] == "OPEN" and
+              f"#### {g}\n\n**{title} · OPEN.** " + row["obligation"] in contracts, g + " contract")
+        other = {s.split(". ")[1] for s in refs.split(", ") if ". " in s}
+        check({labels[k][1] for k in words(row["labels"])} == equation_numbers(refs) | other,
+              g + " v5 anchors")
+        for m in words(row["modules"]):
+            check(m in graph and m not in owner, m + " ownership")
+            owner[m] = g
+    check(expected == extensions, "v5 extension table")
+    for row in register:
+        g = row["group"]
+        needed = {owner[d] for m in words(row["modules"]) for d in graph[m] if owner[d] != g}
+        check(needed == words(row["needs"]), g + " dependencies")
+    first, second = readme.split("### Programme II — Primary claims\n")
+    original = list(table(first.split("### Programme I — Eight primary claims\n")[-1], 4))
+    rows = list(table(second.split("## Future situation")[0], 4))
+    check(len(original) == 8 and len(rows) == 10, "claim inventory")
+    for number, (link, title, names, status) in enumerate(rows, 1):
         claim = f"C{number}"
         check(link == f"[{claim}](#v5-c{number})", claim)
         detail = readme.split(f"#### v5 {claim}\n")
-        check(len(detail) == 2 and detail[1].lstrip().startswith(status.split()[0].rstrip("*")),
-              claim + " status")
-        check(words(names) == {g for g, (ids, _) in v5.items() if claim in ids},
-              claim + " reverse map")
-    print("PASS: 101 v4 and 116 v5 rows, 21 paired group entries and 10 v5 claim links.")
+        check(len(detail) == 2, claim + " section")
+        if number <= 8:
+            check(original[number-1][:3] == [claim, title, names] and
+                  words(names) == {g for g in groups if claim in groups[g]}, claim + " identity")
+            check(status.startswith("**CERTIFIED** under the original hypotheses.") and
+                  detail[1].lstrip().startswith("**CERTIFIED within the original scope.**"),
+                  claim + " scope")
+        else:
+            direct = "T26 T27 T28" if number == 9 else "T24 T25"
+            check(names == direct and status.startswith("**OPEN**") and
+                  detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
+                  claim + " contract")
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 8 open groups, "
+          f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
 if __name__ == "__main__":

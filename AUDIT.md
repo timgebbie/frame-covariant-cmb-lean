@@ -1,27 +1,33 @@
-# Programme II · v2.0.43 development
+# Programme II · v2.0.44 development
 
 ## Programme II source review
 
-[Latest review](#paper-1-editions-and-accepted-proof-order) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest review](#reuse-and-new-certificate-groups) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
 
-## Paper 1 editions and accepted proof order
+## Reuse and new certificate groups
 
-**v2.0.43 · Step 5 accepted.** The [inventory](PROOF-ORDER.md#claim-inventory) and [contracts](CONTRACTS.md#accepted-step-5-scope) define the scope of Programme II. The [README](README.md#programme-ii--primary-claims) now gives the v5 claims, the next objectives, the physical arguments and the [v5 group map](README.md#programme-ii--certificate-groups). C1–C8 retain their released v4 certification. Their extended v5 questions have partial evidence. C9 and C10 are open. The v4 diagram and caption are unchanged.
+**v2.0.44 · Register and export checks.** The [identifier policy](VERSION_POLICY.md#universal-claim-and-certificate-identifiers) applies across programmes. Programme I refers to Paper 1, arXiv v4 (manuscript v1.1.6). Programme II refers to Paper 1, arXiv v5 (manuscript v1.2.5). Use the [edition comparison](#paper-1-editions-and-accepted-proof-order) to follow a moved equation. Check its hypotheses separately.
 
-**How to read the references.** Programme I covers Paper 1, arXiv v4 (manuscript v1.1.6). Programme II covers Paper 1, arXiv v5 (manuscript v1.2.5). In the comparisons below, unqualified Paper 1 references follow the v5 reading. The independent v4 review and Programme I history use v4. V4- and V5- identify observations. References to other papers retain those papers’ numbering. [Convention](VERSION_POLICY.md#paper-1-references) · [Equations](evidence/programme-ii/equations.csv) · [Labels](evidence/programme-ii/labels.csv)
+**Correction to the v2.0.43 presentation.** That review used PARTIAL for some v5 applications in rows bearing the original identifiers. This could be read as a change to the released claims. The [two tables](README.md#programme-ii--certificate-groups) now keep C1–C8, T00–T20 and their 26 relations certified within the original domains. Additional work has its own entries. The original diagram, caption, proofs, theorem maps and manuscript sources are unchanged. No application gains certification from a matching equation number.
 
-| v4 · v1.1.6 | v5 · v1.2.5 | Evidence boundary |
+| New group | Paper 1 v5 reference | What the earlier result leaves open |
 |---|---|---|
-| Eq. (40) | Eq. (40) | The upper velocity weight changes from the limiting 1/2 to the finite coefficient, 5/11 at rank four. The retained temperature convention still matters. |
-| Eqs. (41)–(51) and (86) | Eqs. (J1)–(J12) | The aligned calculation moves to an appendix. Control of the amplitudes and damping remains necessary. |
-| Eqs. (52)–(85) | Eqs. (41)–(74) | The scalar connection is v4 Eq. (61), now v5 Eq. (50). The earlier v4 Eq. (50) is v5 Eq. (J10). |
-| Eqs. (87)–(91) | Eqs. (75)–(79) | Check the statistical assumptions and the fixed-rank limit separately. |
-| Sec. V H | Sec. V G | Follow the label for the residual terms, including the revised qualifications in v5 App. G. |
-| No numbered counterpart | Eqs. (H1)–(H5) and (I1)–(I10) | The two new numbered sequences have earlier ingredients in T14 and T10. Neither earlier theorem establishes the new conclusion. |
+| [T21](CONTRACTS.md#t21) | Eqs. (16), (40), (64), (I10) | Sum the neighbouring modes of a finite sky and treat low ranks. The individual T04 and T09 tests are inputs. |
+| [T22](CONTRACTS.md#t22) | Eqs. (15)–(16), (36)–(40) | Project the supplied Thomson kernel and control the gain, density and velocity terms. |
+| [T23](CONTRACTS.md#t23) | App. G, Tab. IV | Extend the T20 background to time and energy with explicit uniform bounds. |
+| [T24](CONTRACTS.md#t24) | Eqs. (H1)–(H4) | Compare two source distances using T14 with the same observer prescription. |
+| [T25](CONTRACTS.md#t25) | Eq. (H5), Sec. VII | Establish when one remapping suffices and test failure for distributed sources. Retain coherent power. |
+| [T26](CONTRACTS.md#t26) | Eqs. (I1)–(I2) | Derive the operator law on arbitrary fields before specialising to the selected ray of T10. |
+| [T27](CONTRACTS.md#t27) | Eqs. (I3)–(I4) | Derive the D³ transport factor from the D⁴ brightness transformation and the change of parameter. |
+| [T28](CONTRACTS.md#t28) | Eqs. (I5)–(I10) | Compare both lifts at first order and project at fixed rank using T21. |
 
-**Checks and next obligation.** The correspondence spans all 101 v4 and 116 v5 numbered rows. Equal numbers do not guarantee equal statements. The cross-edition check reads the published tables against both inventories and the 26 original claim links. It rejected 61 changes in a separate trial, including each omitted group row in either edition, each broken claim link and nine changes to edition or anchor information. The [v2.0.42 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51965984561) preserves the 563 declarations. This checkpoint changes documentation and its checks only. The [next task](NEXT.md#future-situation) is to validate the retained subset and active theorem register before the first new export.
+**Scope.** All eight [new groups](evidence/programme-ii/v1.2.5-groups.csv) are OPEN. C9 requires T26–T28 and uses T21 through T28. C10 requires T24–T25. C2 and C4 retain their original conclusions. No further primary claim is required by this allocation. The [proof order](PROOF-ORDER.md) assigns 24 of the 40 proposed modules to these groups. The remaining 16, including the aligned and statistical work, stay in the plan until their group boundaries are agreed. All 232 outstanding evidence rows remain in the comparison record.
 
-**Reproduction and rendering.** The [v2.0.43 edition check](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) at [8c1504e8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/8c1504e8bf9107e29a9f80b2a6bf9c622af188b1) uses 581 files. The independently reconstructed source ZIP has SHA-256 `7f95acfa32ac869329a7b3a3bf2f0bc35c8ae1487036c6f570d643d1ed0b251b`. All 29 local checks passed after extraction, including the checks against both frozen manuscripts. GitHub rendered 192 mathematical expressions in the README and 1,065 in this audit, including all 103 displays through the final Programme I review. In the v5 contract for Eqs. (J9)–(J11), Markdown treated two subscript stars as emphasis. The documentation follow-up protects the three occurrences of the emission scale factor. It changes only CONTRACTS.md, AUDIT.md and NEXT.md. The source ZIP for the follow-up has its own commit identity and digest.
+**Checks.** The [register check](scripts/export_register.py) reads the original 563 names from the released type evidence. A canonical SHA-256 comparison covers their theorem rows, types, axiom sets, claim and group indices and the 26 links. The full active set must agree with the source declarations, both theorem maps and both print commands. Every additional export needs its own [v5 link](evidence/programme-ii/v1.2.5-links.csv), module, claim, manuscript digest and label correspondence. The compiled checks compare all printed types and transitive axioms with the allowed evidence and replay the original dependency table on its original domain.
+
+The [temporary extension test](scripts/test-export-register.py) accepted a synthetic 564th record in memory and rejected 16 inconsistent variants covering names, imports, print commands, group and claim assignment, edition anchors, types and axioms. There are still 563 active declarations. The [reference test](scripts/test-proof-order.py) verifies exact correspondence of the inherited numbered anchors, both claim tables and the new group dependencies. No new Lean proof or release accompanies this review.
+
+**Previous build and rendering.** The [final v2.0.43 run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969505633) at [34b0f11b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/34b0f11bd86c9374ca674f2e9fe310334d19fad6) restored 581 files. Its [source archive in the build evidence](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969505633/artifacts/17921205659) matched the independently assembled ZIP with SHA-256 `a277fa8dadf56d6eda54f169c3a313cd90f9fb5ec33f2571c00fcd7248f3ab20`. All 563 printed types and axiom sets agreed. GitHub rendered 165 expressions in the repaired contracts, 192 in the README and 1,065 in the audit, including the 103 displays through the final Programme I review.
 
 ## Programme II audit index
 
@@ -31,6 +37,7 @@ The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of 
 
 | Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
 |---|---|---:|---:|---:|---:|---:|
+| v2.0.44 | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
 | [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
 | [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
 | [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
@@ -52,6 +59,25 @@ The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of 
 | **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
 
 At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
+
+## Paper 1 editions and accepted proof order
+
+**v2.0.43 · Step 5 accepted.** The [inventory](PROOF-ORDER.md#claim-inventory) and [contracts](CONTRACTS.md#accepted-step-5-scope) define the scope of Programme II. The [README](README.md#programme-ii--primary-claims) now gives the v5 claims, the next objectives, the physical arguments and the [v5 group map](README.md#programme-ii--certificate-groups). C1–C8 retain their released v4 certification. Their extended v5 questions have partial evidence. C9 and C10 are open. The v4 diagram and caption are unchanged.
+
+**How to read the references.** Programme I covers Paper 1, arXiv v4 (manuscript v1.1.6). Programme II covers Paper 1, arXiv v5 (manuscript v1.2.5). In the comparisons below, unqualified Paper 1 references follow the v5 reading. The independent v4 review and Programme I history use v4. V4- and V5- identify observations. References to other papers retain those papers’ numbering. [Convention](VERSION_POLICY.md#paper-1-references) · [Equations](evidence/programme-ii/equations.csv) · [Labels](evidence/programme-ii/labels.csv)
+
+| v4 · v1.1.6 | v5 · v1.2.5 | Evidence boundary |
+|---|---|---|
+| Eq. (40) | Eq. (40) | The upper velocity weight changes from the limiting 1/2 to the finite coefficient, 5/11 at rank four. The retained temperature convention still matters. |
+| Eqs. (41)–(51) and (86) | Eqs. (J1)–(J12) | The aligned calculation moves to an appendix. Control of the amplitudes and damping remains necessary. |
+| Eqs. (52)–(85) | Eqs. (41)–(74) | The scalar connection is v4 Eq. (61), now v5 Eq. (50). The earlier v4 Eq. (50) is v5 Eq. (J10). |
+| Eqs. (87)–(91) | Eqs. (75)–(79) | Check the statistical assumptions and the fixed-rank limit separately. |
+| Sec. V H | Sec. V G | Follow the label for the residual terms, including the revised qualifications in v5 App. G. |
+| No numbered counterpart | Eqs. (H1)–(H5) and (I1)–(I10) | The two new numbered sequences have earlier ingredients in T14 and T10. Neither earlier theorem establishes the new conclusion. |
+
+**Checks and next obligation.** The correspondence spans all 101 v4 and 116 v5 numbered rows. Equal numbers do not guarantee equal statements. The cross-edition check reads the published tables against both inventories and the 26 original claim links. It rejected 61 changes in a separate trial, including each omitted group row in either edition, each broken claim link and nine changes to edition or anchor information. The [v2.0.42 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51965984561) preserves the 563 declarations. This checkpoint changes documentation and its checks only. The [next task](NEXT.md#future-situation) is to validate the retained subset and active theorem register before the first new export.
+
+**Reproduction and rendering.** The [v2.0.43 edition check](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) at [8c1504e8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/8c1504e8bf9107e29a9f80b2a6bf9c622af188b1) uses 581 files. The independently reconstructed source ZIP has SHA-256 `7f95acfa32ac869329a7b3a3bf2f0bc35c8ae1487036c6f570d643d1ed0b251b`. All 29 local checks passed after extraction, including the checks against both frozen manuscripts. GitHub rendered 192 mathematical expressions in the README and 1,065 in this audit, including all 103 displays through the final Programme I review. In the v5 contract for Eqs. (J9)–(J11), Markdown treated two subscript stars as emphasis. The documentation follow-up protects the three occurrences of the emission scale factor. It changes only CONTRACTS.md, AUDIT.md and NEXT.md. The source ZIP for the follow-up has its own commit identity and digest.
 
 ## Proof order across editions
 
