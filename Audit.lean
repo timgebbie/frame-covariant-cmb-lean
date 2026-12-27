@@ -1674,3 +1674,42 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.brightness_mean_subtraction
 #print axioms CMBLean.brightness_mean_subtraction
+
+#print CMBLean.thomson_kernel_split
+#print axioms CMBLean.thomson_kernel_split
+
+#print CMBLean.thomson_doppler_rate
+#print axioms CMBLean.thomson_doppler_rate
+
+#print CMBLean.thomson_baryon_variation
+#print axioms CMBLean.thomson_baryon_variation
+
+#print CMBLean.thomson_gain_projection
+#print axioms CMBLean.thomson_gain_projection
+
+#print CMBLean.thomson_gain_constant
+#print axioms CMBLean.thomson_gain_constant
+
+#print CMBLean.thomson_gain_other
+#print axioms CMBLean.thomson_gain_other
+
+#print CMBLean.thomson_gain_quadrupole
+#print axioms CMBLean.thomson_gain_quadrupole
+
+#print CMBLean.thomson_damping_witness
+#print axioms CMBLean.thomson_damping_witness
+
+#print CMBLean.thomson_linear_source
+#print axioms CMBLean.thomson_linear_source
+
+#print CMBLean.thomson_collision_mean
+#print axioms CMBLean.thomson_collision_mean
+
+#print CMBLean.thomson_dipole_relaxation
+#print axioms CMBLean.thomson_dipole_relaxation
+
+#print CMBLean.thomson_quadrupole_damping
+#print axioms CMBLean.thomson_quadrupole_damping
+
+#print CMBLean.thomson_higher_loss
+#print axioms CMBLean.thomson_higher_loss

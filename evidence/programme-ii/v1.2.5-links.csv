@@ -28,3 +28,16 @@ CMBLean.brightness_log_rate,T22,C1
 CMBLean.brightness_streaming_mean,T22,C1
 CMBLean.brightness_mean_rate,T22,C1
 CMBLean.brightness_mean_subtraction,T22,C1
+CMBLean.thomson_kernel_split,T22,C1
+CMBLean.thomson_doppler_rate,T22,C1
+CMBLean.thomson_baryon_variation,T22,C1
+CMBLean.thomson_gain_projection,T22,C1
+CMBLean.thomson_gain_constant,T22,C1
+CMBLean.thomson_gain_other,T22,C1
+CMBLean.thomson_gain_quadrupole,T22,C1
+CMBLean.thomson_damping_witness,T22,C1
+CMBLean.thomson_linear_source,T22,C1
+CMBLean.thomson_collision_mean,T22,C1
+CMBLean.thomson_dipole_relaxation,T22,C1
+CMBLean.thomson_quadrupole_damping,T22,C1
+CMBLean.thomson_higher_loss,T22,C1

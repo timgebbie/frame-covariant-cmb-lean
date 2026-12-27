@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.1.4 · T22 · build pending.** Review the thirteen proposed [ThomsonGain](CMBLean/ThomsonGain.lean) statements and their transitive axiom sets before updating the status below.
+
 **Programme II · Lean v2.1.3 · development.** [T21](CONTRACTS.md#t21) is CERTIFIED for finite velocity projection. [T22](CONTRACTS.md#t22) remains PARTIAL. The twelve [BrightnessMean](CMBLean/BrightnessMean.lean) results give the linear brightness conversion and mean subtraction alongside the five [SkyTails](CMBLean/SkyTails.lean) results and twelve T21 results. All 563 Programme I statements and axiom sets are preserved among 592 exports. C1–C8, T00–T20 and their 26 links retain the released scope. T23–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 52063227486](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) at [c9238947](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/c92389475ee025105a8bdc310b1fd4d5bf09a8d2) restored 600 files. [Build record](evidence/brightness-mean/verification.json) · [Printed types](evidence/brightness-mean/exported-types.json) · [Axioms](evidence/brightness-mean/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
