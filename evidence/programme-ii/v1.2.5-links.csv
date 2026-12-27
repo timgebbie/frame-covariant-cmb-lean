@@ -16,3 +16,15 @@ CMBLean.sky_tail_pstf,T22,C1
 CMBLean.sky_tail_projection,T22,C1
 CMBLean.sky_tail_projected_derivative,T22,C1
 CMBLean.sky_tail_amplitude_control,T22,C1
+CMBLean.brightness_energy_contrast,T22,C1
+CMBLean.brightness_root_error,T22,C1
+CMBLean.brightness_mean_gap,T22,C1
+CMBLean.brightness_temperature_error,T22,C1
+CMBLean.brightness_projection_error,T22,C1
+CMBLean.brightness_low_factors,T22,C1
+CMBLean.brightness_product_error,T22,C1
+CMBLean.brightness_two_zones,T22,C1
+CMBLean.brightness_log_rate,T22,C1
+CMBLean.brightness_streaming_mean,T22,C1
+CMBLean.brightness_mean_rate,T22,C1
+CMBLean.brightness_mean_subtraction,T22,C1

@@ -1638,3 +1638,39 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.sky_tail_amplitude_control
 #print axioms CMBLean.sky_tail_amplitude_control
+
+#print CMBLean.brightness_energy_contrast
+#print axioms CMBLean.brightness_energy_contrast
+
+#print CMBLean.brightness_root_error
+#print axioms CMBLean.brightness_root_error
+
+#print CMBLean.brightness_mean_gap
+#print axioms CMBLean.brightness_mean_gap
+
+#print CMBLean.brightness_temperature_error
+#print axioms CMBLean.brightness_temperature_error
+
+#print CMBLean.brightness_projection_error
+#print axioms CMBLean.brightness_projection_error
+
+#print CMBLean.brightness_low_factors
+#print axioms CMBLean.brightness_low_factors
+
+#print CMBLean.brightness_product_error
+#print axioms CMBLean.brightness_product_error
+
+#print CMBLean.brightness_two_zones
+#print axioms CMBLean.brightness_two_zones
+
+#print CMBLean.brightness_log_rate
+#print axioms CMBLean.brightness_log_rate
+
+#print CMBLean.brightness_streaming_mean
+#print axioms CMBLean.brightness_streaming_mean
+
+#print CMBLean.brightness_mean_rate
+#print axioms CMBLean.brightness_mean_rate
+
+#print CMBLean.brightness_mean_subtraction
+#print axioms CMBLean.brightness_mean_subtraction
