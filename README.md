@@ -502,7 +502,7 @@ Here $\mathcal T_i$ is the energy-independent transport operator and $\mathcal Z
 \end{aligned}
 ```
 
-Both terms vanish at equal distances. The first weight is constant along the foreground interval, although its contribution can vary across the sky. The deflection is the angular gradient $\boldsymbol\alpha_s=\nabla_{\!\theta}\psi(\boldsymbol\theta;s)$.
+Both terms vanish at equal distances. The first weight is constant along the foreground interval, although its contribution can vary across the sky. The deflection is the angular gradient $\boldsymbol\alpha_s=\nabla_{\theta}\psi(\boldsymbol\theta;s)$.
 
 **Proved — T14.** For a continuous transverse force, the angular efficiency of a source at $s$ is $1-\chi/s$ in the foreground. The order of the two distance integrals can be exchanged when the weighted integrand is integrable on the source triangle. [Efficiency proof](CMBLean/LineOfSight.lean#L157) · [Integral exchange](CMBLean/LineOfSight.lean#L181)
 
