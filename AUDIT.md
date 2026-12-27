@@ -1,8 +1,116 @@
-# Programme II · v2.1.5 development
+# Programme II · v2.1.6 development
 
 ## Programme II source review
 
-[Latest review](#electron-density-modulation) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest review](#high-rank-thomson-scattering) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+
+## High-rank Thomson scattering
+
+**v2.1.6 · T22 · CERTIFIED under the stated hypotheses.** Nine [CollisionRanks](CMBLean/CollisionRanks.lean) results complete the [T22 contract](CONTRACTS.md#t22) for C1. [V5-041 and V5-077](evidence/programme-ii/v1.2.5-claims.csv) concern the intensity loss and velocity terms in Paper 1 **arXiv v5 (manuscript v1.2.5)** Eq. (16) and the explicit temperature products in Eq. (40). The comparison is local to a scattering event. The proof uses T21 and the original angular and hierarchy tests without extending their scope.
+
+**1. Edition and sign checks.** In Paper 1 **arXiv v4 (manuscript v1.1.6)** Eq. (38) the two barred gains are unspecified [V4-065](evidence/programme-ii/v1.1.6-claims.csv). The rest-frame kernel and the common first variation in [ThomsonGain](#thomson-gain-and-loss) give velocity coefficient 1 and quadrupole gain 1/10 in v5 Eq. (38). The latter leaves damping 9/10. In v4 Eq. (40) the upper coefficient is the limiting 1/2 [V4-068](evidence/programme-ii/v1.1.6-claims.csv). In v5 Eq. (40) it depends on rank. No equation or proof in the v4 release changes.
+
+Use a forward parameter with positive scattering rate r = σ n at physical density n. Per unit accumulated optical depth the collision source is gain minus loss. An optical depth measured back from the receiver has derivative −r along this forward parameter. Reversing that convention without reversing the derivative reverses the source. The negative outer sign in v5 Eq. (16) acts on both negative velocity products inside the bracket. Both therefore enter the right side positively. Tab. I gives the gravitational coefficients on the left.
+
+**2. Supplied intensity law.** Fix a unit ray e and baryon velocity v. Write d = v·e, s = |v|², D = E′/E = γ(1 − d) and W = D e′ in identified spatial axes. The incident brightness is B + P, with B its positive mean and P of order ε. Let G be the bounded baryon-frame monopole, Q the baryon-frame PSTF quadrupole of order ε, q = Q(e,e) and z = Q(v,e). Use the unpolarised boosted law
+
+> D⁻³ G + D⁻⁵ Q(W,W)/10 − D(B + P).
+
+The rate contributes D, the outgoing brightness transformation contributes D⁻⁴, and the two arguments of the rest quadrupole give another D⁻² in its term. These transformation and frame assumptions are supplied. The scalar argument W of the Lean identity stands for the value Q(W,W). The proof does not derive the boost from a kinetic equation.
+
+**3. Truncation before projection.** Supply the following decompositions. They define residuals without any rank assumption.
+
+| Quantity | Expansion |
+|---|---|
+| D | 1 − d + s/2 + a |
+| D⁻³ | 1 + 3d + 6d² − 3s/2 + b |
+| D⁻⁵ | 1 + 5d + c |
+| Q(W,W) | q − 2z + f |
+
+The [exact split](CMBLean/CollisionRanks.lean#L23) gives L − (B + P) + dP plus an error R, where
+
+> L = G(1 − 3s/2) − sB/2 + (3G + B)d + 6Gd² + q/10 + dq/2 − z/5.
+>
+> R = bG + [cq − 2(D⁻⁵ − 1)z + D⁻⁵ f]/10 − a(B + P) − sP/2.
+
+Bound the absolute values of bG and a(B + P) by X of order |v|³. Bound cq, (D⁻⁵ − 1)z, D⁻⁵ f and sP in absolute value by Y of order ε|v|². The [pointwise bound](CMBLean/CollisionRanks.lean#L34) is 2X + 9Y/10. With continuous R, uniform bounds on this sphere and a test bounded by M, the [normalised projection](CMBLean/CollisionRanks.lean#L113) is bounded by 4π M(2X + 9Y/10)/Δℓ per unit rate. This gives the two orders quoted in v5 Eq. (16) at fixed rank. Bounds on the expansion residuals are hypotheses. Neither M nor the inverse test normalisation is assumed uniform in rank.
+
+**4. Angular selection.** In L the constant drops out of every positive-rank PSTF test. The terms d and z are dipoles. The square d² contains ranks zero and two, q has rank two and dq can reach ranks one and three. [The low-rank test](CMBLean/CollisionRanks.lean#L140) uses the angular orthogonality and acceleration product identities with zero screen-derivative weight. A monopole has zero angular derivative. Multiplication by d on a constant gives only a dipole. At rank three dq can survive, so the restriction ℓ ≥ 4 matters.
+
+For a finite PSTF expansion the [collision projection](CMBLean/CollisionRanks.lean#L192) gives ordinary loss at rank ℓ and the following positive contributions from dP. The finite set may omit either neighbour. In the Lean indexing the input i has rank i + 1 and ℓ = m + 4.
+
+| Incident rank | Operation | Weight |
+|---|---|---|
+| ℓ − 1 | Form the PSTF product with v | 1 |
+| ℓ + 1 | Contract one index with v | (ℓ + 1)/(2ℓ + 3) |
+
+The [T21 identity](CMBLean/FiniteVelocity.lean#L12) puts the upper coefficient strictly between zero and 1/2. Its deficit is 1/(4ℓ + 6), giving [5/11 at rank four](CMBLean/FiniteVelocity.lean#L31) and [limit 1/2](CMBLean/FiniteVelocity.lean#L21). For an infinite sky use the [fixed-test convergence conditions](#sky-tails-and-projection) on the products. A bounded angular multiplier preserves a summable uniform majorant. Each retained neighbour eventually appears in the partial sums. The finite projection theorem itself has no infinite input.
+
+**5. Temperature and density.** In v5 Eq. (15) divide each incident brightness perturbation by 4B. Assume the two component errors against the first-order temperatures are bounded by L₁ ε² and the corresponding velocity factors, including the rate if desired, by K ε. The [substitution error](CMBLean/CollisionRanks.lean#L52) is at most 3K L₁ ε³/2 per such pair. In applying a component estimate to a tensor sum, include all contraction factors. Scaling both the velocity and the anisotropies by t makes both products quadratic in t and gives [zero first variation](CMBLean/CollisionRanks.lean#L66) at isotropy.
+
+Use the [density split](#electron-density-modulation) once on the linear source of v5 Eq. (38). For a separate quadratic product H and a first-order density contrast δ the error δH in using the mean rate is [cubic](CMBLean/DensitySource.lean#L73). This gives the mean density in v5 Eq. (40) while retaining the density correction to Eq. (38) in Eq. (36). Applying the first-order conversion to the entire quadratic equation would miss other terms from the bolometric law and low ranks.
+
+**6. Comparison with gravity.** Suppose the absolute values of the rate-weighted raised and contracted inputs before the two numerical weights are bounded by M and N, independently of ℓ. Then the [combined bound](CMBLean/CollisionRanks.lean#L42) is M + N/2. The [comparison](CMBLean/CollisionRanks.lean#L74) divides by ℓ and yields zero for scattering. In v5 Tab. I order the [signed left-side limits](CMBLean/HierarchyTable.lean) from the T03–T05 calculation are +1, −1/2, +1, −1/4, 0, −1 for raised and contracted acceleration, raised, doubly contracted and mixed shear, and rotation. Transposing them to the source changes their signs. In particular the scalar CDM reduction under the assumptions of v5 Eq. (39) gives −1 and +1/4 for the two leading shear terms. A scalar shear-free frame removes shear separately. Neither specialisation enters the collision projection.
+
+For a lower input growing as ℓ and upper input zero the normalised source equals one. For an upper input growing as ℓ alone it tends to 1/2. Thus a weight bound cannot replace a uniform contraction bound. A vanishing slope gives no ratio estimate against a gravitational term that can itself vanish. The observation-map extension of C5 still requires T23.
+
+**7. Independent checks.** The [rational tests](scripts/test-proof-order.py) integrate monic Legendre modes against the target polynomial for each rank 4–32, each of five input ranks from ℓ − 2 through ℓ + 2, and speeds with signs −1/7 and +2/9 along the axis. The axial contraction is obtained from the ratio of the two monic polynomials at unity. All 290 projections recover signed loss and the two neighbours. Wrong signs and use of 1/2 at finite rank fail for the corresponding nonzero input. The cubic test at rank three is nonzero.
+
+Rescaling the two incident modes in turn gives 58 examples with a rate-weighted input growing as ℓ. In every case the projected response divided by rank exceeds 1/3. For the temperature test set B = 7/5 and take velocity components t and −t, temperatures 2t and −3t and conversion errors t² and −t². For t = ±1/8 and ±1/16 the 116 cases give a quadratic source (2 + 3w)t² and cubic error (1 + w)t³, with w the upper weight.
+
+For an independent check use t = ±1/n with n = 32, 64, 128, 256, 512, axial velocity 2t/(1 + t²), γ = (1 + t²)/(1 − t²) and 21 direction cosines μ from −1 to 1. Use B = 1, G = 1 + t², incident anisotropy t times the third Legendre polynomial and baryon quadrupole t times the second evaluated at (μ − v)/(1 − vμ). All 210 exact residuals equal the expression in §3 above and obey its bound, itself at most 500 times the cube of the absolute parameter on this test family. The last constant concerns these examples only. The export tests reject 30 mutations including changes to the projection statement and its transitive axiom set.
+
+**8. T22 decision.** [T21](CONTRACTS.md#t21) supplies both finite neighbours and the separate dipole tests. The five T22 modules meet the [accepted obligations](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering) under their recorded hypotheses.
+
+| Module | Exports | Evidence and decisive check |
+|---|---:|---|
+| [SkyTails](evidence/sky-tails/verification.json) | 5 | [Fixed projection and differentiation](#sky-tails-and-projection) require separate derivative control. |
+| [BrightnessMean](evidence/brightness-mean/verification.json) | 12 | [Positive mean and linear balance](#brightness-and-the-temperature-mean) control the first-order conversion. |
+| [ThomsonGain](evidence/thomson-gain/verification.json) | 13 | [Normalised kernel](#thomson-gain-and-loss) preserves constants and separates gain 1/10 from damping 9/10. |
+| [DensitySource](evidence/density-source/verification.json) | 10 | [Physical-density reconstruction](#electron-density-modulation) excludes the doubled velocity source. |
+| [CollisionRanks](evidence/collision-ranks/verification.json) | 9 | [Printed statements](evidence/collision-ranks/exported-types.json) and [axioms](evidence/collision-ranks/axioms.json) cover the two products and conditional bounds. |
+
+The [register](evidence/programme-ii/v1.2.5-groups.csv) records T22 as CERTIFIED for these 49 results. The earlier PARTIAL records describe their respective builds. The full quadratic temperature collision law, polarisation and the integrated observable remain outside the contract. C1 keeps its original scope. App. J estimates, the comparison of sources under a tilt, C9 and C10 remain open.
+
+**9. Build and preservation.** [Run 52132548116](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52132548116) failed in CollisionRanks. An inequality needed an explicit equality proof for the factor 3/2. Two low-rank tests needed equality of the radial functions before simplification inside the sky integral. The repair uses function extensionality and removes unnecessary section assumptions on private continuity lemmas. All nine public statements and hypotheses are unchanged. [Run 52133221251](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251) at [fd8df03a](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/fd8df03aeed3bdf228ec6c404d7d3f34d9e9d8e3) restored 612 files and checked 624 exports among 1,968 compiled project constants. The independently assembled archive matched SHA-256 `d0176485f295ed30b9fadef3fd3d5ea329c147846a3f1e0f85948e5465135aa5`. The [build record](evidence/collision-ranks/verification.json) records the proof inputs, compiled references and evidence artefact. All 615 previous statements and transitive axiom sets agree, including 563 from Programme I. The follow-up updates tests, documentation and evidence with identical Lean sources and pins. Continue with [T23](CONTRACTS.md#t23) at v2.2.0.
+
+## Programme II audit index
+
+Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
+
+The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test. Step 5 groups those records without adding comparisons.
+
+| Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
+|---|---|---:|---:|---:|---:|---:|
+| [v2.1.6](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251) | [T22 high ranks and group review](#high-rank-thomson-scattering) | — | — | — | — | — |
+| [v2.1.5](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) | [T22 electron density modulation](#electron-density-modulation) | — | — | — | — | — |
+| [v2.1.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) | [T22 Thomson gain and loss](#thomson-gain-and-loss) | — | — | — | — | — |
+| [v2.1.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) | [T22 brightness and temperature](#brightness-and-the-temperature-mean) | — | — | — | — | — |
+| [v2.1.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) | [T22 sky tails and projection](#sky-tails-and-projection) | — | — | — | — | — |
+| [v2.1.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) | [T21 dipole and velocity square](#dipole-and-velocity-square) | — | — | — | — | — |
+| [v2.1.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) | [T21 finite angular projection](#finite-velocity-projection) | — | — | — | — | — |
+| [v2.0.44](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51971315216) | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
+| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
+| [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
+| [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
+| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
+| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
+| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
+| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
+| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
+| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
+| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
+| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
+| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
+| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
+| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
+| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
+| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
+| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
+| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
+| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
+
+At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Electron density modulation
 
@@ -47,43 +155,6 @@ For a separate order test take δ = t, scale the incident perturbations by t and
 **7. Build and preservation.** [Run 52119525190](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) at [e3f72012](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/e3f72012b1ec8c643f08b23d7a3f77ea08ae9727) restored 608 files and checked 615 exports among 1,937 compiled project constants. The independently assembled source archive matched SHA-256 `72d07b30e298c5874221a509064a50c1442cacd103408925ade474bd017a70ef`. The [build record](evidence/density-source/verification.json) identifies the source, proof inputs, compiled reference digest and evidence artefact. All 605 previous statements and transitive axiom sets agree, including 563 from Programme I. The follow-up adds evidence, tests and documentation with identical Lean sources and pins.
 
 **8. Remaining work.** CollisionRanks must derive the separate velocity products of v5 Eq. (40) from the supplied boosted intensity law and verify the signed weights above rank three. The comparison of the individual sources under a tilt is a separate obligation. T22 stays partial pending its full contract review. [C9](README.md#v5-c9) and [C10](README.md#v5-c10) remain open.
-
-## Programme II audit index
-
-Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
-
-The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test. Step 5 groups those records without adding comparisons.
-
-| Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
-|---|---|---:|---:|---:|---:|---:|
-| [v2.1.5](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) | [T22 electron density modulation](#electron-density-modulation) | — | — | — | — | — |
-| [v2.1.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) | [T22 Thomson gain and loss](#thomson-gain-and-loss) | — | — | — | — | — |
-| [v2.1.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) | [T22 brightness and temperature](#brightness-and-the-temperature-mean) | — | — | — | — | — |
-| [v2.1.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) | [T22 sky tails and projection](#sky-tails-and-projection) | — | — | — | — | — |
-| [v2.1.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) | [T21 dipole and velocity square](#dipole-and-velocity-square) | — | — | — | — | — |
-| [v2.1.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) | [T21 finite angular projection](#finite-velocity-projection) | — | — | — | — | — |
-| [v2.0.44](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51971315216) | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
-| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
-| [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
-| [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
-| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
-| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
-| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
-| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
-| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
-| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
-| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
-| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
-| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
-| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
-| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
-| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
-| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
-| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
-| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
-| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
-
-At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Thomson gain and loss
 

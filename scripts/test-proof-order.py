@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering and density modulation."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation and velocity products."""
 import csv
 import json
 import re
@@ -496,6 +496,79 @@ def density_source():
           f"detected apiece, 360 cubic residuals.")
 
 
+def collision_ranks():
+    """Project monic Legendre modes by integration and test exact axial boosts."""
+    @cache
+    def monic(n):
+        p = mode(n, 0)
+        return {k: c / p[n] for k, c in p.items()}
+
+    @cache
+    def coeff(l, k):
+        return (2*l+1)*mode(l, 0)[l]*sum(c / (i+k+1) for i, c in mode(l, 0).items()
+                                         if (i+k) % 2 == 0)
+
+    count = boosts = 0
+    for l in range(4, 33):
+        w = Q(l+1, 2*l+3)
+        check(Q(1, 2)-w == Q(1, 4*l+6) > 0 and (l != 4 or w == Q(5, 11)), "upper weight")
+        # Contraction of STF(z^(l+1)) by the unit axis, relative to STF(z^l).
+        contraction = sum(monic(l+1).values()) / sum(monic(l).values())
+        for n in range(l-2, l+3):
+            for v in (Q(-1, 7), Q(2, 9)):
+                # Retained boosted gain, isotropic corrections and the incident mode.
+                terms = defaultdict(Q, {0: 2-3*v*v, 1: 7*v, 2: 12*v*v, 3: v/2})
+                for k, c in monic(n).items():
+                    terms[k] -= c
+                    terms[k+1] += v*c
+                measured = sum(c*coeff(l, k) for k, c in terms.items())
+                total = -(n == l) + v*((n == l-1) + w*contraction*(n == l+1))
+                check(measured == total, "signed loss and neighbours")
+                if n == l+1:
+                    check(measured != v*contraction/2 and measured != -total, "finite contraction")
+                if n == l-1:
+                    check(measured != -total, "raised sign")
+                count += 1
+        # Rescale one incident mode so its contraction grows as the target rank.
+        for n, scale, limit in ((l-1, Q(l), 1), (l+1, l/contraction, w)):
+            response = sum(c*scale*coeff(l, k+1) for k, c in monic(n).items())
+            check(response/l == limit > Q(1, 3), "unbounded input survives division by rank")
+        for t in (Q(1, 8), Q(-1, 8), Q(1, 16), Q(-1, 16)):
+            # Unit velocity amplitudes, opposite signs and a non-unit mean.
+            B, x, y = Q(7, 5), 2*t, -3*t
+            p, q = 4*B*(x+t*t), 4*B*(y-t*t)
+            intensity = (t*p - w*t*q)/(4*B)
+            temperature = t*x - w*t*y
+            check(temperature == (2+3*w)*t*t, "joint perturbation is quadratic")
+            check((intensity-temperature)/t**3 == 1+w < Q(3, 2), "conversion is cubic")
+    check(coeff(3, 3) == 1, "cubic gain survives at rank three")
+    for t in [Q(sign, n) for n in (32, 64, 128, 256, 512) for sign in (-1, 1)]:
+        v, gamma = 2*t/(1+t*t), (1+t*t)/(1-t*t)
+        check(gamma**2*(1-v*v) == 1, "boost")
+        for k in range(-10, 11):
+            mu = Q(k, 10)
+            d, s, B, G = v*mu, v*v, Q(1), 1+t*t
+            D = gamma*(1-d)
+            # Axisymmetric baryon quadrupole Q'(e',e') = t P2(mu').
+            mup = (mu-v)/(1-d)
+            W = t*D**2*(3*mup**2-1)/2
+            P = t*(5*mu**3-3*mu)/2
+            q, z = t*(3*mu**2-1)/2, t*v*mu
+            exact = (G + W/(10*D**2))/D**3 - D*(B+P)
+            low = G*(1-3*s/2)-s*B/2+(3*G+B)*d+6*G*d*d+q/10+d*q/2-z/5
+            diff = exact - (low-(B+P)+d*P)
+            a, b = D-(1-d+s/2), D**-3-(1+3*d+6*d*d-3*s/2)
+            c, f = D**-5-(1+5*d), W-(q-2*z)
+            X = max(abs(b*G), abs(a*(B+P)))
+            Y = max(abs(c*q), abs((D**-5-1)*z), abs(D**-5*f), abs(s*P))
+            check(diff == b*G+(c*q-2*(D**-5-1)*z+D**-5*f)/10-a*(B+P)-s*P/2,
+                  "exact Doppler residual")
+            check(abs(diff) <= 2*X+9*Y/10 <= 500*abs(t)**3, "cubic control on test family")
+            boosts += 1
+    print(f"PASS: {count} signed high-rank projections, 58 growing inputs, 116 temperature "
+          f"conversions and {boosts} exact Doppler residuals.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -583,7 +656,7 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
-        status = {"T21": "CERTIFIED", "T22": "PARTIAL"}.get(g, "OPEN")
+        status = {"T21": "CERTIFIED", "T22": "CERTIFIED"}.get(g, "OPEN")
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
                          f"**{status}** · {title}"])
         check(row["status"] == status and
@@ -600,7 +673,8 @@ def references(readme, audit):
         needed = {owner[d] for m in words(row["modules"]) for d in graph[m] if owner[d] != g}
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
-    for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource"):
+    for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
+                   "CollisionRanks"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     for claim, refs in (("C9", ("(I1)", "(I2)", "(I4)")), ("C10", ("(H4)", "(H5)"))):
         entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
@@ -627,7 +701,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**OPEN**") and
                   detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 1 newly certified, 1 partial and 6 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 2 newly certified and 6 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -644,6 +718,7 @@ if __name__ == "__main__":
     brightness_mean()
     thomson_gain()
     density_source()
+    collision_ranks()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

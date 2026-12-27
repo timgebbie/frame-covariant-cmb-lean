@@ -248,7 +248,7 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21 is CERTIFIED. T22 is PARTIAL. T23–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21 and T22 are CERTIFIED. T23–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
@@ -260,7 +260,7 @@ T21 is CERTIFIED. T22 is PARTIAL. T23–T28 are OPEN. The [group register](evide
 
 #### T22
 
-**Thomson scattering · PARTIAL.** Project the supplied kernel, isolate density modulation once and bound the retained velocity weights. Assume the unpolarised baryon-frame kernel and positive mean with controlled variations. Require quadrupole gain 1/10 and loss minus gain 9/10. A doubled velocity-density source fails. Requires T21. The modules are `SkyTails`, `BrightnessMean`, `ThomsonGain`, `DensitySource`, `CollisionRanks`.
+**Thomson scattering · CERTIFIED.** Project the supplied kernel, isolate density modulation once and bound the retained velocity weights. Assume the unpolarised baryon-frame kernel and positive mean with controlled variations. Require quadrupole gain 1/10 and loss minus gain 9/10. A doubled velocity-density source fails. Requires T21. The modules are `SkyTails`, `BrightnessMean`, `ThomsonGain`, `DensitySource`, `CollisionRanks`.
 
 **Proved at v2.1.2.** [SkyTails](CMBLean/SkyTails.lean) supplies an analytic condition for the hierarchy in v5 Eq. (16). After transport to a fixed unit sphere, test at one rank against a fixed tensor. For modes differentiable in a real parameter, assume continuity in direction of each mode and its first derivative, with separate summable uniform bounds throughout a parameter ball. Projection commutes with summation and the first derivative. For the screened PSTF derivative on a chart, summability of the values at the centre and a summable bound on the chart derivatives suffice. [Statements](evidence/sky-tails/exported-types.json) · [Axioms](evidence/sky-tails/axioms.json) · [Audit](AUDIT.md#sky-tails-and-projection)
 
@@ -270,7 +270,9 @@ T21 is CERTIFIED. T22 is PARTIAL. T23–T28 are OPEN. The [group register](evide
 
 **Proved at v2.1.5.** [DensitySource](CMBLean/DensitySource.lean) uses a positive mean electron density and a scalar density contrast at one event. Under the ThomsonGain hypotheses, adding the velocity-density term and the remaining gain and loss modulation to the mean-density operator reconstructs the physical-density result. With the remainder fixed, the coefficient of a nonzero velocity product is uniquely one. Each correction has zero local angular mean. Separate first-order bounds make the total correction quadratic. Modulating a separate quadratic source by the same contrast adds only a cubic term. [Statements](evidence/density-source/exported-types.json) · [Axioms](evidence/density-source/axioms.json) · [Audit](AUDIT.md#electron-density-modulation)
 
-**Remaining work.** The frame identification, linear balance and unpolarised scattering law are inputs. The local density split does not determine the integrated sky. CollisionRanks must derive the retained velocity products of v5 Eq. (40) from the supplied boosted intensity law, check their signs and bound the coefficients for all ranks above three.
+**Proved at v2.1.6.** [CollisionRanks](CMBLean/CollisionRanks.lean) expands the supplied boosted intensity law per unit forward optical depth. Controlled Doppler and quadrupole errors give a fixed-test remainder of order ε times speed squared plus speed cubed. For a finite incident PSTF expansion and a scalar rate the retained gain has zero projection at ℓ ≥ 4. The incident loss leaves the two positive products of v5 Eq. (16). The conversion to Eq. (40) assumes a positive mean, first-order velocity and quadratic conversion errors for each input. A uniform comparison with v5 Tab. I requires rank-independent bounds on the rate-weighted contractions. [Statements](evidence/collision-ranks/exported-types.json) · [Axioms](evidence/collision-ranks/axioms.json) · [Audit and five-module review](AUDIT.md#high-rank-thomson-scattering)
+
+**Scope.** The frame identification, linear balance, unpolarised kernel and controlled boost are inputs. SkyTails gives conditions for interchanging projection and summation at fixed rank. No uniform tail estimate, full quadratic temperature collision law, polarisation or integrated observable follows. T23 retains the observation-map check for C5.
 
 #### T23
 

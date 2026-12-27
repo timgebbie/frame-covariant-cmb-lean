@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.1.5 electron density modulation.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.1.6 high-rank scattering and T22 review.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -122,4 +122,6 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 
 **v2.1.4.** [ThomsonGain](AUDIT.md#thomson-gain-and-loss) establishes the linear source in v5 Eq. (38) and the collision monopole used in the preceding step. The reuse column includes the photon energy variation, common-label tests and angular rank-two identity used in this proof.
 
-**v2.1.5.** [DensitySource](AUDIT.md#electron-density-modulation) reconstructs the collision term at the physical density and isolates the Ostriker–Vishniac product in the paragraph following v5 Eq. (38). T01 supplies angular tests and T09 the common-label dipole identity. T22 remains partial. Continue with CollisionRanks, the last planned T22 module. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+**v2.1.5.** [DensitySource](AUDIT.md#electron-density-modulation) reconstructs the collision term at the physical density and isolates the Ostriker–Vishniac product in the paragraph following v5 Eq. (38). T01 supplies angular tests and T09 the common-label dipole identity.
+
+**v2.1.6.** [CollisionRanks](AUDIT.md#high-rank-thomson-scattering) projects the supplied boosted intensity law for ℓ ≥ 4. The two explicit velocity weights are bounded. The five modules complete T22 under its stated hypotheses. Continue with [TimeEnergy](#v22--observation-and-distance) in T23. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.

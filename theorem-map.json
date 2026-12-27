@@ -10466,8 +10466,8 @@
     "explicit_hypotheses": "Supplied Doppler and quadrupole expansions with explicit residuals",
     "definition_restrictions": "Algebraic identity per unit forward optical depth",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   },
@@ -10483,8 +10483,8 @@
     "explicit_hypotheses": "Product bounds for speed cubed and anisotropy times speed squared",
     "definition_restrictions": "Pointwise conditional error",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   },
@@ -10500,8 +10500,8 @@
     "explicit_hypotheses": "Separate absolute bounds on contracted inputs",
     "definition_restrictions": "No estimate from weights alone",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   },
@@ -10517,8 +10517,8 @@
     "explicit_hypotheses": "Positive mean brightness, quadratic conversion errors and first-order velocity factors",
     "definition_restrictions": "Componentwise, excludes full nonlinear temperature conversion",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   },
@@ -10534,8 +10534,8 @@
     "explicit_hypotheses": "Velocity and both anisotropies scale together",
     "definition_restrictions": "Explicit products only",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   },
@@ -10551,8 +10551,8 @@
     "explicit_hypotheses": "Uniformly bounded rate-weighted contractions above rank three",
     "definition_restrictions": "Local coefficients, without propagation",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   },
@@ -10568,8 +10568,8 @@
     "explicit_hypotheses": "Continuous angular residual and bounds on the sphere",
     "definition_restrictions": "The test bound and skyDelta may depend on rank",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   },
@@ -10585,8 +10585,8 @@
     "explicit_hypotheses": "PSTF quadrupole and output test at rank four or above",
     "definition_restrictions": "Truncated boost, no polarisation",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   },
@@ -10602,8 +10602,8 @@
     "explicit_hypotheses": "Finite incident expansion, PSTF inputs and test, angle-independent rate",
     "definition_restrictions": "Retained unpolarised intensity through the specified order",
     "normalisation_bridge": "Positive forward scattering rate, skyDelta test and first-order brightness divided by four times the mean",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251",
     "axiom_report": "evidence/collision-ranks/axioms.json",
     "coverage_limits": "Paper 1 v5 Eqs. (16) and (40), explicit velocity products only. Density modulation and low ranks are separate."
   }

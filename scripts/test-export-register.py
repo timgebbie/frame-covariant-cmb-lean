@@ -165,6 +165,29 @@ def main():
                 "Density record disagrees with the inspected build " + n)
     types.update(density)
     ax.update(density_ax)
+    folder = ROOT / "evidence/collision-ranks"
+    record = json.loads((folder / "verification.json").read_bytes())
+    ranks = json.loads((folder / "exported-types.json").read_bytes())
+    ranks_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(ranks) == 9 and ranks.keys() == ranks_ax.keys() == set(record["new_exports"])
+            and not ranks.keys() & types.keys() and ranks.keys() <= active.keys()
+            and record["group_status"] == "CERTIFIED" and record["group"] == "T22"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered ranks evidence")
+    for n in ranks:
+        r = active[n]
+        intensity = n in ("CMBLean.collision_boost_split", "CMBLean.collision_boost_error",
+                          "CMBLean.collision_projection_error", "CMBLean.collision_low_test",
+                          "CMBLean.collision_rank_projection")
+        anchor = ("eq:hierarchy-exact", "16") if intensity else ("eq:thomson-high", "40")
+        require(r["module"] == "CMBLean.CollisionRanks" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C1" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/collision-ranks/axioms.json"
+                and dict(declaration=n, group="T22", claim="C1") in links,
+                "Collision record disagrees with the inspected build " + n)
+    types.update(ranks)
+    ax.update(ranks_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -191,7 +214,10 @@ def main():
     changed = "CMBLean.density_kernel_reconstruction"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 28 rejections.")
+    changed = "CMBLean.collision_rank_projection"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 30 rejections.")
 
 
 if __name__ == "__main__":
