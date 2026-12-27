@@ -125,7 +125,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 For a finite sky, multiplication by the radial velocity couples rank $\ell$ to its two neighbours. In Eq. (40) the lower weight is one and the upper weight is $(\ell+1)/(2\ell+3)$. At rank four this gives $5/11$. The limiting value $1/2$ used in Paper 1 v4 Eq. (40) would overstate that contribution by $1/22$ times the contracted input. [Finite projection](CMBLean/FiniteVelocity.lean) · [Rank-four proof](CMBLean/FiniteVelocity.lean#L31)
 
-The angular derivative of the monopole vanishes. Its action on the quadrupole contributes $6/5$ times its contraction with the velocity to the dipole. Eq. (64) uses the Newtonian input dipole. Substituting the CDM dipole adds $v_{\langle a}v_{b\rangle}$ to the angular quadrupole. The full second-order boost also contains terms without a growing factor of rank. [Low-rank proofs](CMBLean/LowVelocity.lean) · [Change of input](CMBLean/LowVelocity.lean#L161)
+The monopole has zero angular derivative. At rank one, the angular term is $6/5$ times the contraction of the quadrupole with the velocity. Eq. (64) uses the Newtonian input dipole. Substituting the CDM dipole adds $v_{\langle a}v_{b\rangle}$ to the angular quadrupole. The full second-order boost also contains terms without a growing factor of rank. [Low-rank proofs](CMBLean/LowVelocity.lean) · [Change of input](CMBLean/LowVelocity.lean#L161)
 
 In Eq. (16), identify the directions on a common sphere in a transported frame. At fixed output rank the projected sum can be differentiated term by term when the modes and their first variations are continuous in direction and have summable uniform bounds. The test tensor and sphere measure are held fixed. This supplies the convergence step in T22. The Thomson kernel and its density dependence remain to be treated. [Sky series](CMBLean/SkyTails.lean) · [Projection proof](CMBLean/SkyTails.lean#L86) · [Audit](AUDIT.md#sky-tails-and-projection)
 
@@ -401,7 +401,7 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 For any finite three-dimensional PSTF sky, the [joint projection](CMBLean/FiniteVelocity.lean#L93) combines multiplication by the radial velocity and differentiation along its screen projection. At ℓ ≥ 2 only inputs of ranks ℓ−1 and ℓ+1 survive. Either can be absent. The [product theorem](CMBLean/FiniteVelocity.lean#L128) specialises this result to ℓ ≥ 4. [Printed statements](evidence/finite-velocity/exported-types.json) · [Axioms](evidence/finite-velocity/axioms.json) · [Checks and limits](AUDIT.md#finite-velocity-projection)
 
-**T22 · PARTIAL · When may the hierarchy be differentiated term by term?** For v5 Eq. (16), let $P_U$ denote the normalised sphere integral against a fixed rank-$\ell$ test tensor $U$. Write $f_n(t,e)$ for a mode in a transported frame and use a dot for differentiation in the frame parameter $t$. Then
+**T22 · PARTIAL · When may the hierarchy be differentiated term by term?** For v5 Eq. (16), let $P_U$ denote the normalised sphere integral against a fixed test tensor $U$ of rank $\ell$. Write $f_n(t,e)$ for a mode in a transported frame and use a dot for differentiation in the frame parameter $t$. Then
 
 ```math
 \frac{d}{dt} P_U\!\left(\sum_n f_n\right)
