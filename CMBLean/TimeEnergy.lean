@@ -111,10 +111,9 @@ private theorem te_second_limit (f g : ℝ → ℝ) (q : ℝ)
   · apply Tendsto.mono_left _ nhdsWithin_le_nhds
     simpa using (hd 0).continuousAt.tendsto
   · apply (hg.tendsto_slope_zero.div_const 2).congr'
-    filter_upwards [self_mem_nhdsWithin] with s hs
-    have h : s ≠ 0 := hs
-    simp only [zero_add, smul_eq_mul]
-    field_simp <;> ring
+    filter_upwards with s
+    simp only [zero_add, smul_eq_mul, div_eq_mul_inv, mul_inv_rev]
+    ring
 
 private theorem te_hessian (B : TimeEnergyPoint → ℝ) (x v w : TimeEnergyPoint)
     (hB : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ B y)
@@ -167,7 +166,7 @@ theorem time_energy_product (t E a b : ℝ) :
       ((t+s*a)*(E+s*b) - t*E - s*(E*a+t*b))/s^2 = a*b := by
   intro s hs
   field_simp
-  <;> ring
+  ring
 
 /-- The background acts through second order, whereas the first-order
 anisotropy samples only the first map velocity. Keep intrinsic emission
@@ -187,7 +186,8 @@ theorem time_energy_separation (B : TimeEnergyPoint → ℝ) (γ u : ℝ → Tim
   apply (hb.add hf).congr'
   filter_upwards [self_mem_nhdsWithin] with s hs
   have h : s ≠ 0 := hs
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-- Fixed physical receiver, common selected rays and a supplied
 positive energy relabelling. Differentiate the *integrated* third moment
