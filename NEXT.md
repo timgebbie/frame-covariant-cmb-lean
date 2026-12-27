@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.1.5 · T22 · build pending.** Review the ten proposed [DensitySource](CMBLean/DensitySource.lean) statements and their transitive axiom sets before updating the status below.
+
 **Programme II · Lean v2.1.4 · development.** [T21](CONTRACTS.md#t21) is CERTIFIED for finite velocity projection. [T22](CONTRACTS.md#t22) remains PARTIAL. Thirteen [ThomsonGain](CMBLean/ThomsonGain.lean) results now give the linear scattering source and its vanishing angular mean. T22 has 30 results and T21 has twelve. The 605 exports preserve all 563 Programme I statements and axiom sets. C1–C8, T00–T20 and their 26 links retain the released scope. T23–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 52115475300](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) at [6bc09839](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/6bc09839585b40a642e6aa09b0057b2a68fc1376) restored 604 files. [Build record](evidence/thomson-gain/verification.json) · [Printed types](evidence/thomson-gain/exported-types.json) · [Axioms](evidence/thomson-gain/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

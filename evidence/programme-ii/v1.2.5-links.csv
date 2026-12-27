@@ -41,3 +41,13 @@ CMBLean.thomson_collision_mean,T22,C1
 CMBLean.thomson_dipole_relaxation,T22,C1
 CMBLean.thomson_quadrupole_damping,T22,C1
 CMBLean.thomson_higher_loss,T22,C1
+CMBLean.density_rate,T22,C1
+CMBLean.density_source_split,T22,C1
+CMBLean.density_zero_contrast,T22,C1
+CMBLean.density_ov_unique,T22,C1
+CMBLean.density_quadratic_bound,T22,C1
+CMBLean.density_retained_error,T22,C1
+CMBLean.density_kernel_reconstruction,T22,C1
+CMBLean.density_collision_means,T22,C1
+CMBLean.density_dipole_tests,T22,C1
+CMBLean.density_ov_higher,T22,C1

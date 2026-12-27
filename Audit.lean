@@ -1713,3 +1713,33 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.thomson_higher_loss
 #print axioms CMBLean.thomson_higher_loss
+
+#print CMBLean.density_rate
+#print axioms CMBLean.density_rate
+
+#print CMBLean.density_source_split
+#print axioms CMBLean.density_source_split
+
+#print CMBLean.density_zero_contrast
+#print axioms CMBLean.density_zero_contrast
+
+#print CMBLean.density_ov_unique
+#print axioms CMBLean.density_ov_unique
+
+#print CMBLean.density_quadratic_bound
+#print axioms CMBLean.density_quadratic_bound
+
+#print CMBLean.density_retained_error
+#print axioms CMBLean.density_retained_error
+
+#print CMBLean.density_kernel_reconstruction
+#print axioms CMBLean.density_kernel_reconstruction
+
+#print CMBLean.density_collision_means
+#print axioms CMBLean.density_collision_means
+
+#print CMBLean.density_dipole_tests
+#print axioms CMBLean.density_dipole_tests
+
+#print CMBLean.density_ov_higher
+#print axioms CMBLean.density_ov_higher
