@@ -1,8 +1,72 @@
-# Programme II · v2.1.1 development
+# Programme II · v2.1.2 development
 
 ## Programme II source review
 
-[Latest review](#dipole-and-velocity-square) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest review](#sky-tails-and-projection) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+
+## Sky tails and projection
+
+**v2.1.2 · T22 · PARTIAL.** The five [SkyTails](CMBLean/SkyTails.lean) results give sufficient conditions for the infinite sum and the first derivative in the hierarchy of Paper 1, **arXiv v5 (manuscript v1.2.5), Eq. (16)**. This is analytic support for C1. The scattering calculation remains open. Programme I, **arXiv v4 (manuscript v1.1.6)**, retains the original [T01](CONTRACTS.md#t01--pstfpolynomial-equivalence) and [T02](CONTRACTS.md#t02--angular-derivative-and-rank) statements. The accepted [v2.1.1 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51980790063) at [71738ca6](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/71738ca6c41fffb01deb1e74ddd41b6a37aaf1c8) checked 575 exports.
+
+**1. Which derivative?** Use a fixed sphere of directions after identifying the orthonormal frames along the parameter curve. The real parameter t specifies a variation through this identification. The sphere measure, the rank ℓ and the test tensor U are independent of t. Thus a mode can already include the dependence of the transported direction on t. The theorem does not construct that transport. If one varies the measure or the test independently, their variations would also have to enter the derivative.
+
+**2. The chart calculation.** For any complete normed additive group, a summable sequence of uniform norm bounds gives uniform convergence of the net of sums over finite index sets. Apply this to the continuous linear maps obtained by composing the derivative of each diagonal polynomial with the chart derivative. Use a ball in a proper real normed parameter space, a differentiable unit-sphere chart and a common three-dimensional orthonormal basis. The positive ranks are n+1. Require the PSTF fixed-point identities, summable mode values at the centre and one summable uniform majorant of the composed derivative norms. Uniform convergence supplies the locally uniform hypothesis of [infinite_pstf_sky_screen_derivative](CMBLean/InfiniteAngularSky.lean). The chosen tangent vector maps to the screened vector. The limit differentiates the sum and the screened differences have the stated sum. Separating the two parts into independent series would require extra convergence control.
+
+**3. Fixed-rank projection.** Let P(U) divide the sphere integral against the diagonal of U by the manuscript normalisation at its rank. For this test the rest space is finite-dimensional and real with its Borel structure. For each mode assume continuity on the sphere and a uniform bound u(n), summable over n. The product with the test has majorant u(n) times the absolute diagonal of U. The latter is continuous on the compact sphere and the area measure is finite. Dominated summation gives the projection of the sum as the limit of the sums of individual projections.
+
+For the parameter derivative assume each mode differentiable on an open ball about the evaluation point. Both the modes and their first derivatives are continuous in direction, with separate summable uniform bounds u(n) and w(n) valid on that whole ball and sphere. At fixed direction the value bound gives summability at the centre and the derivative bound permits termwise differentiation. The derivative of the tested sky is dominated by the sum of w(n) times the absolute diagonal of U. Differentiate under the integral, divide by the fixed normalisation and apply the projection result separately to the mode values and derivatives. This gives all three conclusions of [sky_tail_projected_derivative](CMBLean/SkyTails.lean#L86). It gives no bound uniform in ℓ.
+
+**4. Statements inspected.** [Printed types](evidence/sky-tails/exported-types.json) · [Transitive axioms](evidence/sky-tails/axioms.json) · [Declaration links](evidence/programme-ii/v1.2.5-links.csv)
+
+| Declaration | Verified content | Scope |
+|---|---|---|
+| `sky_tail_uniform` | Finite subsums converge uniformly | Summable majorant on the given set |
+| `sky_tail_pstf` | Derivative of the infinite sky and sum of its screened terms | Centre values and chart derivative bounds |
+| `sky_tail_projection` | Projection commutes with summation | Continuous sphere restrictions and fixed tensor |
+| `sky_tail_projected_derivative` | Derivative of the projection and both projected series | Common sphere and summable bounds for values and derivatives |
+| `sky_tail_amplitude_control` | Absolute value at most 1/k and derivative one at zero for sin(kt)/k | Positive real frequency |
+
+**5. Failure and independent checks.** Taking k to infinity in the last example gives uniform decay of the functions while the derivatives at zero stay one. Even the frequencies 2ⁿ give a summable sequence of amplitude bounds with derivatives at zero that fail to sum. This explains the derivative hypothesis.
+
+The [exact polynomial tests](scripts/test-proof-order.py) use z equal to the cosine of the polar angle, B = 1 + tz + (tz)² and tails B · (tz/2)ⁿ. Each input is the difference of consecutive tails. Sum the first m inputs. The omitted tail is B times (tz/2)ᵐ. Its absolute value for |t| ≤ 1 is at most 3/2ᵐ and its derivative is bounded by 3(m+1)/2ᵐ. Compare termwise monomial integration and differentiation against the closed tail and its product rule, using Rodrigues polynomials and the Legendre coefficient normalisation. The limiting coefficients are 1+t²/3, t, 2t²/3 and zero above rank two. Ranks 0–6, t in {−1, −1/3, 0, 2/5, 1} and m from 1 to 20 give 700 comparisons, 537 with a nonzero derivative tail. The initial test used floating-point division for an empty moment sum. Starting that coefficient in rational arithmetic restored exact equality. The export checks reject 22 mutations, including changes to the projected derivative type or axiom set.
+
+**6. Build and preservation.** [Run 52056954148](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) at [b0deec44](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/b0deec44da3b9b17676f5d4e3b2d430405fe5219) restored 596 files and checked 580 exports among 1,873 compiled project constants. The independent source archive matched SHA-256 `aa2a8cdef9506bd41e7857d2c763807d9e78a429b8d12df9cb7515432dc936d5`. The [build record](evidence/sky-tails/verification.json) identifies all proof inputs, the compiled reference digest and the evidence artefact. All 563 Programme I and twelve T21 printed statements and transitive axiom sets agree with their preceding evidence. The 26 original claim relations and Programme I dependency table are unchanged. The follow-up adds the evidence, tests and documentation with the same Lean sources and pins.
+
+**7. Reading and next obligation.** [Current situation](README.md#programme-ii--primary-claims) now records the physical result and proof for each completed v5 module. The entries for [C9](README.md#v5-c9) and [C10](README.md#v5-c10) distinguish the manuscript equations from the released proofs and remaining implications. Both claims remain open. No figure or status change follows for either claim. Next, apply the first-order temperature convention of v5 Eq. (15) with the mean subtraction of v5 Eq. (37). The Thomson gain, density source and collision rank coefficients require separate proofs.
+
+## Programme II audit index
+
+Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
+
+The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test. Step 5 groups those records without adding comparisons.
+
+| Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
+|---|---|---:|---:|---:|---:|---:|
+| [v2.1.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) | [T22 sky tails and projection](#sky-tails-and-projection) | — | — | — | — | — |
+| [v2.1.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) | [T21 dipole and velocity square](#dipole-and-velocity-square) | — | — | — | — | — |
+| [v2.1.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) | [T21 finite angular projection](#finite-velocity-projection) | — | — | — | — | — |
+| [v2.0.44](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51971315216) | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
+| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
+| [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
+| [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
+| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
+| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
+| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
+| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
+| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
+| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
+| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
+| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
+| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
+| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
+| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
+| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
+| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
+| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
+| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
+| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
+
+At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Dipole and velocity square
 
@@ -35,39 +99,6 @@ The [single-mode tests](CMBLean/AccelerationHierarchy.lean) remove every positiv
 [Run 51978924008](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) at [e9b42c1b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/e9b42c1bc409aaa92e5bf786e99980f4e2be6b20) restored 592 files and checked 575 exports among 1,867 compiled project constants. The independent source archive matched SHA-256 `afad7a0270aa62dff20780fbb53f4fc5070e15c1851a5060923f3e5e9d5de376`. The [verification record](evidence/low-velocity/verification.json) gives the compiled reference digest, build artefact, source hashes and complete T21 membership. The printed types and transitive axioms agree for all 563 released and [five earlier v5 declarations](evidence/finite-velocity/verification.json). The 26 released claim relations and the Programme I dependency table are unchanged. The follow-up preserves the tested Lean files, toolchain and manifest and adds these records and regression checks.
 
 **7. Limits and next test.** T21 proves the finite angular projections. The full second-order boost needs the unenhanced terms and a treatment of the directional mean. The collision kernel, density perturbation and higher-order transport conclusions remain outside T21. T22 begins with [SkyTails](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering). Uniform decay of the amplitude alone is insufficient. The functions sin(nθ)/n tend uniformly to zero while their derivatives equal one at θ = 0. Require control of the first-derivative tails in transported frames before passing to the limit.
-
-## Programme II audit index
-
-Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
-
-The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test. Step 5 groups those records without adding comparisons.
-
-| Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
-|---|---|---:|---:|---:|---:|---:|
-| [v2.1.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) | [T21 dipole and velocity square](#dipole-and-velocity-square) | — | — | — | — | — |
-| [v2.1.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) | [T21 finite angular projection](#finite-velocity-projection) | — | — | — | — | — |
-| [v2.0.44](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51971315216) | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
-| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
-| [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
-| [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
-| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
-| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
-| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
-| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
-| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
-| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
-| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
-| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
-| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
-| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
-| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
-| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
-| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
-| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
-| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
-| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
-
-At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Finite velocity projection
 

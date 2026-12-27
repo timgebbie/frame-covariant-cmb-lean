@@ -292,6 +292,8 @@ The README connects physical questions and mathematical statements to their form
 
 ### Programme II in the README
 
+As Programme II proofs are completed, follow the Programme I style in Current situation. Give each result a short physical explanation with the essential hypothesis, Paper 1 v5 anchor and direct Lean reference. Keep the primary-claim table, detailed proof entries, verification links, group map and remaining work in step with the evidence. For C9 and C10 use a physical question, the key displayed equations, the existing results and the outstanding proof obligations. Retain the established claim anchors.
+
 The maintainer approved the presentation sequence on 16 December 2026. The independent readings preceded the allocation of C9 and C10. The accepted [Step 5 inventory](PROOF-ORDER.md#claim-inventory) adds C9 for collisionless transport and C10 for source-distance bias. Both conclusions enter as OPEN. C1–C8 retain their released v4 scope.
 
 The v2.0.43 README transition records the [accepted proof contracts](CONTRACTS.md#accepted-step-5-scope). Maintain these four sections together, including open obligations.

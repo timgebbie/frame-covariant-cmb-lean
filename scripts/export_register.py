@@ -53,13 +53,13 @@ def reports(active, types, axioms):
         require(previous[name].split() == types[name].split(), "Changed type " + name)
         require(prior_axioms[name] == sorted(axioms[name]), "Changed axioms " + name)
     # Compare each accepted v5 module with its own inspected evidence.
-    for module in ("finite-velocity", "low-velocity"):
+    for module in ("finite-velocity", "low-velocity", "sky-tails"):
         folder = ROOT / "evidence" / module
         accepted = json.loads((folder / "exported-types.json").read_bytes())
         used = json.loads((folder / "axioms.json").read_bytes())
         for name in accepted:
             require(name in types and accepted[name].split() == types[name].split()
-                    and sorted(axioms[name]) == used[name], "Changed finite projection " + name)
+                    and sorted(axioms[name]) == used[name], "Changed Programme II result " + name)
     for name in types:
         require(re.match(r"theorem " + re.escape(name) + r"(?:\.|\s|:)", types[name])
                 and set(axioms[name]) <= {"Classical.choice", "Quot.sound", "propext"},

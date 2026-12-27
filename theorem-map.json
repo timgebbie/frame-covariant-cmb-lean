@@ -9786,8 +9786,8 @@
     "explicit_hypotheses": "Complete normed additive group and a summable majorant independent of the point",
     "definition_restrictions": "Applies separately to mode values and their variations",
     "normalisation_bridge": "Analytic estimate independent of normalisation",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148",
     "axiom_report": "evidence/sky-tails/axioms.json",
     "coverage_limits": "Analytic input for Paper 1 v5 Eq. (16). No collision law, derivation of the transported frame or uniform estimate in the target rank."
   },
@@ -9803,8 +9803,8 @@
     "explicit_hypotheses": "Three-dimensional orthonormal basis, PSTF inputs, differentiable sphere chart on a ball in a proper real normed space, summable centre values, summable uniform bound on composed derivatives, tangent vector mapping to the screened direction",
     "definition_restrictions": "The screened difference is summed as one expression",
     "normalisation_bridge": "T01 tensor pairing and T02 screen derivative",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148",
     "axiom_report": "evidence/sky-tails/axioms.json",
     "coverage_limits": "Analytic input for Paper 1 v5 Eq. (16). No collision law, derivation of the transported frame or uniform estimate in the target rank."
   },
@@ -9820,8 +9820,8 @@
     "explicit_hypotheses": "Finite-dimensional real inner product space with Borel structure, fixed tensor test, continuous sphere restrictions with summable uniform bounds",
     "definition_restrictions": "One output rank and tensor at a time",
     "normalisation_bridge": "skyModeTest divides the sphere integral by skyDelta at fixed rank",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148",
     "axiom_report": "evidence/sky-tails/axioms.json",
     "coverage_limits": "Analytic input for Paper 1 v5 Eq. (16). No collision law, derivation of the transported frame or uniform estimate in the target rank."
   },
@@ -9837,8 +9837,8 @@
     "explicit_hypotheses": "Fixed sphere in a finite-dimensional real inner product space with Borel structure, fixed test, differentiable modes along a real parameter, angular continuity and separate summable uniform bounds on values and derivatives on a ball",
     "definition_restrictions": "Transport to a common sphere and fixed test is supplied",
     "normalisation_bridge": "skyModeTest divides the sphere integral by skyDelta at fixed rank",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148",
     "axiom_report": "evidence/sky-tails/axioms.json",
     "coverage_limits": "Analytic input for Paper 1 v5 Eq. (16). No collision law, derivation of the transported frame or uniform estimate in the target rank."
   },
@@ -9854,8 +9854,8 @@
     "explicit_hypotheses": "Arbitrary strictly positive real frequency",
     "definition_restrictions": "Failure test for amplitude control alone",
     "normalisation_bridge": "Analytic estimate independent of normalisation",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148",
     "axiom_report": "evidence/sky-tails/axioms.json",
     "coverage_limits": "Analytic input for Paper 1 v5 Eq. (16). No collision law, derivation of the transported frame or uniform estimate in the target rank."
   }

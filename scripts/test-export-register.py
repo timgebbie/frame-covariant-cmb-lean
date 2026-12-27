@@ -81,7 +81,26 @@ def main():
                 "Low-velocity record disagrees with the inspected build " + n)
     types.update(low)
     ax.update(low_ax)
-    fixture = {**prior, **{n: active[n] for n in fresh.keys() | low.keys()}, name: row}
+    folder = ROOT / "evidence/sky-tails"
+    record = json.loads((folder / "verification.json").read_bytes())
+    sky = json.loads((folder / "exported-types.json").read_bytes())
+    sky_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(sky) == 5 and sky.keys() == sky_ax.keys() == set(record["new_exports"])
+            and not sky.keys() & types.keys() and sky.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T22"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered sky-tail evidence")
+    for n in sky:
+        r = active[n]
+        require(r["module"] == "CMBLean.SkyTails" and r["build_log"] == record["run_url"]
+                and r["paper_label"] == "eq:hierarchy-exact" and r["equation_number"] == "16"
+                and r["claim_id"] == "C1" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/sky-tails/axioms.json"
+                and dict(declaration=n, group="T22", claim="C1") in links,
+                "Sky-tail record disagrees with the inspected build " + n)
+    types.update(sky)
+    ax.update(sky_ax)
+    fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
     reports(fixture, t, a)
@@ -95,7 +114,10 @@ def main():
     changed = "CMBLean.velocity_dipole_shift"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 20 rejections.")
+    changed = "CMBLean.sky_tail_projected_derivative"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 22 rejections.")
 
 
 if __name__ == "__main__":

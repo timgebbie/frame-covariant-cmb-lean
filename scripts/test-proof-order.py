@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test its first projection."""
+"""Reconcile the accepted order with both readings and test the velocity projections and sky tails."""
 import csv
 import json
 import re
@@ -239,6 +239,51 @@ def low_velocity():
           "three octupole orders.")
 
 
+def sky_tails():
+    """Project exact polynomial sums in a fixed frame and compare with the tail."""
+    @cache
+    def coefficient(rank, degree):
+        # Legendre coefficient of z^degree, z the cosine of the polar angle.
+        return Q(2*rank + 1)*sum(c / (k+degree+1) for k, c in mode(rank, 0).items()
+                               if (k+degree) % 2 == 0)
+
+    def term(n, rank, t):
+        # Difference of two adjacent tails B(t,z) (tz/2)^n, B = 1 + tz + (tz)^2.
+        value = derivative = 0
+        for i in range(3):
+            for j, sign in ((n, 1), (n+1, -1)):
+                power = i+j
+                a = sign*coefficient(rank, power)/2**j
+                value += a*t**power
+                if power:
+                    derivative += a*power*t**(power-1)
+        return value, derivative
+
+    count = active = 0
+    for rank in range(7):
+        for t in (Q(-1), Q(-1, 3), Q(0), Q(2, 5), Q(1)):
+            target = {0: (1+t*t/3, 2*t/3), 1: (t, 1), 2: (2*t*t/3, 4*t/3)}
+            limit, variation = target.get(rank, (0, 0))
+            x = dx = 0
+            for n in range(20):
+                y, dy = term(n, rank, t)
+                x += y
+                dx += dy
+                m = n+1
+                weights = [coefficient(rank, m+i) for i in range(3)]
+                b = weights[0] + t*weights[1] + t*t*weights[2]
+                db = weights[1] + 2*t*weights[2]
+                tail = (t/2)**m*b
+                dtail = (t/2)**m*db + m*(t/2)**(m-1)*b/2
+                check(limit-x == tail and variation-dx == dtail, "projected tail")
+                check(abs(tail) <= Q(3*(2*rank+1), 2**m), "value bound")
+                check(abs(dtail) <= Q(3*(m+1)*(2*rank+1), 2**m), "derivative bound")
+                active += int(dtail != 0)
+                count += 1
+    check(active > 0, "trivial derivative tests")
+    print(f"PASS: {count} exact projected tails and first derivatives ({active} nonzero derivatives).")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -326,7 +371,7 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
-        status = "CERTIFIED" if g == "T21" else "OPEN"
+        status = {"T21": "CERTIFIED", "T22": "PARTIAL"}.get(g, "OPEN")
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
                          f"**{status}** · {title}"])
         check(row["status"] == status and
@@ -342,6 +387,14 @@ def references(readme, audit):
         g = row["group"]
         needed = {owner[d] for m in words(row["modules"]) for d in graph[m] if owner[d] != g}
         check(needed == words(row["needs"]), g + " dependencies")
+    current = readme.split("## Current situation")[1].split("## Future situation")[0]
+    for module in ("FiniteVelocity", "LowVelocity", "SkyTails"):
+        check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
+    for claim, refs in (("C9", ("(I1)", "(I2)", "(I4)")), ("C10", ("(H4)", "(H5)"))):
+        entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
+        check(entry.count("```math") >= 2 and all(r in entry for r in refs)
+              and "**Physics." in entry and "**Proved" in entry and "**Open" in entry,
+              claim + " physics, equations and proof scope")
     first, second = readme.split("### Programme II — Primary claims\n")
     original = list(table(first.split("### Programme I — Eight primary claims\n")[-1], 4))
     rows = list(table(second.split("## Future situation")[0], 4))
@@ -362,7 +415,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**OPEN**") and
                   detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 1 new certified and 7 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 1 newly certified, 1 partial and 6 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -375,6 +428,7 @@ if __name__ == "__main__":
     edges = plan(doc, routes, coverage)
     witnesses()
     low_velocity()
+    sky_tails()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
