@@ -1623,3 +1623,18 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.velocity_quadrupole_weights
 #print axioms CMBLean.velocity_quadrupole_weights
+
+#print CMBLean.sky_tail_uniform
+#print axioms CMBLean.sky_tail_uniform
+
+#print CMBLean.sky_tail_pstf
+#print axioms CMBLean.sky_tail_pstf
+
+#print CMBLean.sky_tail_projection
+#print axioms CMBLean.sky_tail_projection
+
+#print CMBLean.sky_tail_projected_derivative
+#print axioms CMBLean.sky_tail_projected_derivative
+
+#print CMBLean.sky_tail_amplitude_control
+#print axioms CMBLean.sky_tail_amplitude_control

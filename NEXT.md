@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.1.2 · T22 · build pending.** Review the five proposed [SkyTails](CMBLean/SkyTails.lean) statements and their transitive axiom sets before updating the status below.
+
 **Programme II · Lean v2.1.1 · development.** [T21](CONTRACTS.md#t21) is CERTIFIED for the finite sky. [FiniteVelocity](CMBLean/FiniteVelocity.lean) contributes five statements and [LowVelocity](CMBLean/LowVelocity.lean) seven. The 575 exports include all 563 released statements. The [register](README.md#programme-ii--certificate-groups) preserves C1–C8, T00–T20 and the 26 original links. T22–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 51978924008](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) at [e9b42c1b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/e9b42c1bc409aaa92e5bf786e99980f4e2be6b20) restored 592 files. [Low-rank evidence](evidence/low-velocity/verification.json) · [Printed types](evidence/low-velocity/exported-types.json) · [Axioms](evidence/low-velocity/axioms.json) · [First five statements](evidence/finite-velocity/verification.json). The evidence follow-up keeps the same Lean inputs. Use the run corresponding to each exact checkout for its source ZIP digest.

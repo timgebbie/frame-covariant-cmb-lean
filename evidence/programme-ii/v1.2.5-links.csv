@@ -11,3 +11,8 @@ CMBLean.velocity_square_split,T21,C2
 CMBLean.velocity_square_test,T21,C2
 CMBLean.velocity_dipole_shift,T21,C2
 CMBLean.velocity_quadrupole_weights,T21,C2
+CMBLean.sky_tail_uniform,T22,C1
+CMBLean.sky_tail_pstf,T22,C1
+CMBLean.sky_tail_projection,T22,C1
+CMBLean.sky_tail_projected_derivative,T22,C1
+CMBLean.sky_tail_amplitude_control,T22,C1

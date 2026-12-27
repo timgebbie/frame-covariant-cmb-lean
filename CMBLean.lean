@@ -98,3 +98,4 @@ import CMBLean.SkyObservation
 import CMBLean.SkyShear
 import CMBLean.FiniteVelocity
 import CMBLean.LowVelocity
+import CMBLean.SkyTails
