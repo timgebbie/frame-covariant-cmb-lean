@@ -15,12 +15,16 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 def thomsonKernel (e n : V) : ℝ := 3 * (1 + inner (𝕜 := ℝ) e n ^ 2) / 4
 
+private theorem tg_fixed (b : OrthonormalBasis (Fin 3) ℝ V) (e : V) :
+    tensorPSTFIn b (angularPSTF b 2 e) = angularPSTF b 2 e :=
+  tensor_pstf_in_idempotent b _
+
 /-- Both the incoming and outgoing directions have unit length. -/
 theorem thomson_kernel_split (b : OrthonormalBasis (Fin 3) ℝ V) (e n : V)
     (he : inner (𝕜 := ℝ) e e = 1) (hn : inner (𝕜 := ℝ) n n = 1) :
     thomsonKernel e n = 1 + (3/4) * diagonal (angularPSTF b 2 e) n := by
   have h := aligned_lambda_quadrupole b e n he hn
-  rw [alignedLambda, angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _) n] at h
+  rw [alignedLambda, angular_pstf_pairing b _ (tg_fixed b e) n] at h
   rw [thomsonKernel, h]
   ring
 
@@ -30,11 +34,15 @@ theorem thomson_doppler_rate {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ
     (hs : ∀ x y, g x y = g y x) (hu : g u u = -1) (he : g e u = 0) (hw : g w u = 0) :
     let D := fun t : ℝ => photonEnergy g (u+e) (boostedObserver g u (t • w))
     D 0 = 1 ∧ HasDerivAt D (-(g w e)) 0 := by
+  intro D
   constructor
-  · simpa [photonBoostGamma] using
-      boosted_photon_energy g (u+e) u e (0 • w) 1 hs hu he (by simp) (by simp)
-  · simpa using (photon_boost_first_variation g (u+e) u e w 1 hs hu he hw
+  · unfold D
+    rw [boosted_photon_energy g (u+e) u e ((0 : ℝ) • w) 1 hs hu he (by simp) (by simp)]
+    simp [photonBoostGamma]
+  · have h := (photon_boost_first_variation g (u+e) u e w 1 hs hu he hw
       (by norm_num) (by simp)).1
+    rw [neg_mul, one_mul] at h
+    exact h
 
 /-- Along the same ray, in common background temperature units, take a
 joint first variation about isotropy. The incident first variation is p
@@ -52,17 +60,23 @@ theorem thomson_baryon_variation (D T B : ℝ → ℝ) {a d p : ℝ} (ha : 0 < a
   convert hvar using 1
   ring
 
-variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
-
-def thomsonGain (f : V → ℝ) (e : V) : ℝ :=
-  (∫ n : sphere (0 : V) 1, thomsonKernel e n.val * f n.val ∂sphereArea V) / (4*Real.pi)
-
 private theorem tg_unit (e : sphere (0 : V) 1) : inner (𝕜 := ℝ) e.val e.val = 1 := by
   rw [real_inner_self_eq_norm_sq, show ‖e.val‖ = 1 from
     (by simpa only [mem_sphere, dist_zero_right] using e.property), one_pow]
 
 private theorem tg_diag {l : ℕ} (U : RestSpaceForm V l) : Continuous (diagonal U) :=
   continuous_iff_continuousAt.mpr fun x => (diagonal_hasFDerivAt U x).continuousAt
+
+private theorem tg_velocity (v : V) :
+    (fun e => inner (𝕜 := ℝ) v e) = diagonal (velocityDipole v) := by
+  funext e
+  rw [velocityDipole, product_tensor_diagonal]
+  simp
+
+variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
+
+def thomsonGain (f : V → ℝ) (e : V) : ℝ :=
+  (∫ n : sphere (0 : V) 1, thomsonKernel e n.val * f n.val ∂sphereArea V) / (4*Real.pi)
 
 private theorem tg_int {f : V → ℝ} (h : Continuous f) :
     Integrable (fun n : sphere (0 : V) 1 => f n.val) (sphereArea V) := by
@@ -100,7 +114,7 @@ theorem thomson_gain_constant (b : OrthonormalBasis (Fin 3) ℝ V)
     thomsonGain (fun _ => c) e.val = c := by
   rw [thomson_gain_projection b _ continuous_const e, sphere_area_integral_const b,
     skyModeTest, integral_const_mul, sphere_stf_mean_zero b (by decide : 0 < 2) _
-      (tensor_pstf_in_idempotent b _)]
+      (tg_fixed b e.val)]
   simp only [mul_zero, zero_div, add_zero]
   field_simp [Real.pi_pos.ne']
 
@@ -109,7 +123,7 @@ theorem thomson_gain_other (b : OrthonormalBasis (Fin 3) ℝ V) {l : ℕ}
     (hl : 0 < l) (hne : l ≠ 2) (U : RestSpaceForm V l) (hU : tensorPSTFIn b U = U)
     (e : sphere (0 : V) 1) : thomsonGain (diagonal U) e.val = 0 := by
   rw [thomson_gain_projection b _ (tg_diag U) e, sphere_stf_mean_zero b hl U hU,
-    sky_mode_test_distinct_ranks b U _ hne hU (tensor_pstf_in_idempotent b _)]
+    sky_mode_test_distinct_ranks b U _ hne hU (tg_fixed b e.val)]
   ring
 
 theorem thomson_gain_quadrupole (b : OrthonormalBasis (Fin 3) ℝ V)
@@ -121,7 +135,7 @@ theorem thomson_gain_quadrupole (b : OrthonormalBasis (Fin 3) ℝ V)
     unfold tensorPairing
     exact Finset.sum_congr rfl fun i _ => mul_comm _ _
   rw [thomson_gain_projection b _ (tg_diag Q) e, sphere_stf_mean_zero b (by decide) Q hQ,
-    sky_mode_test_same_rank b Q _ hQ (tensor_pstf_in_idempotent b _), h]
+    sky_mode_test_same_rank b Q _ hQ (tg_fixed b e.val), h]
   constructor <;> ring
 
 /-- A unit axial quadrupole evaluated on its own axis rules out unit damping. -/
@@ -130,22 +144,16 @@ theorem thomson_damping_witness (b : OrthonormalBasis (Fin 3) ℝ V)
     let f := diagonal (angularPSTF b 2 e.val)
     thomsonGain f e.val - f e.val = -(3/5) ∧ thomsonGain f e.val - f e.val ≠ -f e.val := by
   have h := aligned_lambda_quadrupole b e.val e.val (tg_unit e) (tg_unit e)
-  rw [alignedLambda, angular_pstf_pairing b _ (tensor_pstf_in_idempotent b _) e.val,
+  rw [alignedLambda, angular_pstf_pairing b _ (tg_fixed b e.val) e.val,
     tg_unit e] at h
   intro f
   unfold f
-  rw [(thomson_gain_quadrupole b _ (tensor_pstf_in_idempotent b _) e).2, h]
+  rw [(thomson_gain_quadrupole b _ (tg_fixed b e.val) e).2, h]
   norm_num
 
 /-- The linear source in the original frame, with the mean scattering rate. -/
 def thomsonSource (r : ℝ) (v : V) (τ : V → ℝ) (Q : RestSpaceForm V 2) (e : V) : ℝ :=
   r * ((1/10)*diagonal Q e - (τ e - inner (𝕜 := ℝ) v e))
-
-private theorem tg_velocity (v : V) :
-    (fun e => inner (𝕜 := ℝ) v e) = diagonal (velocityDipole v) := by
-  funext e
-  rw [velocityDipole, product_tensor_diagonal]
-  simp
 
 /-- Supply the quadrupole by its T01 tests. A first-order baryon tilt
 changes neither these tests nor the monopole. Subtract the tilted sky. -/
@@ -166,8 +174,8 @@ theorem thomson_linear_source (b : OrthonormalBasis (Fin 3) ℝ V)
   have hg : thomsonGain (fun n => τ n - inner (𝕜 := ℝ) v n) e.val =
       thomsonGain (diagonal Q) e.val := by
     rw [thomson_gain_projection b _ (ht.sub hv) e, integral_sub (tg_int ht) (tg_int hv),
-      h0, hz, common_label_higher_test b 0 _ (tensor_pstf_in_idempotent b _) v τ ht,
-      hq _ (tensor_pstf_in_idempotent b _), thomson_gain_projection b _ (tg_diag Q) e,
+      h0, hz, common_label_higher_test b 0 _ (tg_fixed b e.val) v τ ht,
+      hq _ (tg_fixed b e.val), thomson_gain_projection b _ (tg_diag Q) e,
       sphere_stf_mean_zero b (by decide) Q hQ, sub_zero]
   rw [hg, (thomson_gain_quadrupole b Q hQ e).1, thomsonSource]
 
