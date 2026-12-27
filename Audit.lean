@@ -1770,3 +1770,30 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.collision_rank_projection
 #print axioms CMBLean.collision_rank_projection
+
+#print CMBLean.time_energy_variation
+#print axioms CMBLean.time_energy_variation
+
+#print CMBLean.time_energy_fractional
+#print axioms CMBLean.time_energy_fractional
+
+#print CMBLean.time_energy_fixed_slots
+#print axioms CMBLean.time_energy_fixed_slots
+
+#print CMBLean.time_energy_no_time
+#print axioms CMBLean.time_energy_no_time
+
+#print CMBLean.time_energy_static
+#print axioms CMBLean.time_energy_static
+
+#print CMBLean.time_energy_taylor
+#print axioms CMBLean.time_energy_taylor
+
+#print CMBLean.time_energy_product
+#print axioms CMBLean.time_energy_product
+
+#print CMBLean.time_energy_separation
+#print axioms CMBLean.time_energy_separation
+
+#print CMBLean.time_energy_receiver
+#print axioms CMBLean.time_energy_receiver

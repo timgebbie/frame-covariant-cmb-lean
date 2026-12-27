@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.2.0 · T23 · build pending.** Review the nine proposed [TimeEnergy](CMBLean/TimeEnergy.lean) statements and their transitive axiom sets before updating the status below.
+
 **Programme II · Lean v2.1.6 · development.** [T21](CONTRACTS.md#t21) and [T22](CONTRACTS.md#t22) are CERTIFIED within their contracts. Nine [CollisionRanks](CMBLean/CollisionRanks.lean) results give the retained velocity products and bounds in Paper 1 v5 Eqs. (16) and (40). The [five-module review](AUDIT.md#high-rank-thomson-scattering) covers 49 T22 results. T21 has twelve. The 624 exports preserve all 563 Programme I statements and axiom sets. C1–C8, T00–T20 and their 26 links retain the released scope. T23–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 52133221251](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251) at [fd8df03a](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/fd8df03aeed3bdf228ec6c404d7d3f34d9e9d8e3) restored 612 files. [Build record](evidence/collision-ranks/verification.json) · [Printed types](evidence/collision-ranks/exported-types.json) · [Axioms](evidence/collision-ranks/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

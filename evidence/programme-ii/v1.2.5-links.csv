@@ -60,3 +60,12 @@ CMBLean.collision_signed_comparison,T22,C1
 CMBLean.collision_projection_error,T22,C1
 CMBLean.collision_low_test,T22,C1
 CMBLean.collision_rank_projection,T22,C1
+CMBLean.time_energy_variation,T23,C5
+CMBLean.time_energy_fractional,T23,C5
+CMBLean.time_energy_fixed_slots,T23,C5
+CMBLean.time_energy_no_time,T23,C5
+CMBLean.time_energy_static,T23,C5
+CMBLean.time_energy_taylor,T23,C5
+CMBLean.time_energy_product,T23,C5
+CMBLean.time_energy_separation,T23,C5
+CMBLean.time_energy_receiver,T23,C5
