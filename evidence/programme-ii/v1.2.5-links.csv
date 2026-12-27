@@ -51,3 +51,12 @@ CMBLean.density_kernel_reconstruction,T22,C1
 CMBLean.density_collision_means,T22,C1
 CMBLean.density_dipole_tests,T22,C1
 CMBLean.density_ov_higher,T22,C1
+CMBLean.collision_boost_split,T22,C1
+CMBLean.collision_boost_error,T22,C1
+CMBLean.collision_velocity_bound,T22,C1
+CMBLean.collision_temperature_error,T22,C1
+CMBLean.collision_isotropic_variation,T22,C1
+CMBLean.collision_signed_comparison,T22,C1
+CMBLean.collision_projection_error,T22,C1
+CMBLean.collision_low_test,T22,C1
+CMBLean.collision_rank_projection,T22,C1

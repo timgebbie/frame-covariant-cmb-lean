@@ -1743,3 +1743,30 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.density_ov_higher
 #print axioms CMBLean.density_ov_higher
+
+#print CMBLean.collision_boost_split
+#print axioms CMBLean.collision_boost_split
+
+#print CMBLean.collision_boost_error
+#print axioms CMBLean.collision_boost_error
+
+#print CMBLean.collision_velocity_bound
+#print axioms CMBLean.collision_velocity_bound
+
+#print CMBLean.collision_temperature_error
+#print axioms CMBLean.collision_temperature_error
+
+#print CMBLean.collision_isotropic_variation
+#print axioms CMBLean.collision_isotropic_variation
+
+#print CMBLean.collision_signed_comparison
+#print axioms CMBLean.collision_signed_comparison
+
+#print CMBLean.collision_projection_error
+#print axioms CMBLean.collision_projection_error
+
+#print CMBLean.collision_low_test
+#print axioms CMBLean.collision_low_test
+
+#print CMBLean.collision_rank_projection
+#print axioms CMBLean.collision_rank_projection

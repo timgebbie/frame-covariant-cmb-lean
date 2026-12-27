@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.1.6 · T22 · build pending.** Review the nine proposed [CollisionRanks](CMBLean/CollisionRanks.lean) statements and their transitive axiom sets before updating the status below.
+
 **Programme II · Lean v2.1.5 · development.** [T21](CONTRACTS.md#t21) is CERTIFIED for finite velocity projection. [T22](CONTRACTS.md#t22) remains PARTIAL. Ten [DensitySource](CMBLean/DensitySource.lean) results reconstruct the modulated collision term and separate the Ostriker–Vishniac source. T22 has 40 results and T21 has twelve. The 615 exports preserve all 563 Programme I statements and axiom sets. C1–C8, T00–T20 and their 26 links retain the released scope. T23–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 52119525190](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) at [e3f72012](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/e3f72012b1ec8c643f08b23d7a3f77ea08ae9727) restored 608 files. [Build record](evidence/density-source/verification.json) · [Printed types](evidence/density-source/exported-types.json) · [Axioms](evidence/density-source/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
