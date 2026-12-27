@@ -188,6 +188,27 @@ def main():
                 "Collision record disagrees with the inspected build " + n)
     types.update(ranks)
     ax.update(ranks_ax)
+    folder = ROOT / "evidence/time-energy"
+    record = json.loads((folder / "verification.json").read_bytes())
+    background = json.loads((folder / "exported-types.json").read_bytes())
+    background_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(background) == 9 and background.keys() == background_ax.keys() == set(record["new_exports"])
+            and not background.keys() & types.keys() and background.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T23"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered background evidence")
+    for n in background:
+        r = active[n]
+        table = n in ("CMBLean.time_energy_fractional", "CMBLean.time_energy_separation")
+        anchor = ("app:enumeration tab:enumeration", "G; IV") if table else ("app:enumeration", "G")
+        require(r["module"] == "CMBLean.TimeEnergy" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C5" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/time-energy/axioms.json"
+                and dict(declaration=n, group="T23", claim="C5") in links,
+                "Time and energy record disagrees with the inspected build " + n)
+    types.update(background)
+    ax.update(background_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -217,7 +238,10 @@ def main():
     changed = "CMBLean.collision_rank_projection"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 30 rejections.")
+    changed = "CMBLean.time_energy_taylor"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 32 rejections.")
 
 
 if __name__ == "__main__":

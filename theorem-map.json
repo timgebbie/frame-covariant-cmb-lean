@@ -10619,8 +10619,8 @@
     "explicit_hypotheses": "Differentiable background and two differentiable scalar paths at the same event",
     "definition_restrictions": "Local variation before energy integration",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   },
@@ -10636,8 +10636,8 @@
     "explicit_hypotheses": "Differentiable spectrum in a time and energy chart",
     "definition_restrictions": "Physical fractional interpretation at positive energy",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   },
@@ -10653,8 +10653,8 @@
     "explicit_hypotheses": "Background factors through time and energy alone",
     "definition_restrictions": "No assertion along paths changing either argument",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   },
@@ -10670,8 +10670,8 @@
     "explicit_hypotheses": "Vanishing time partial at the selected event",
     "definition_restrictions": "Does not eliminate second derivatives",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   },
@@ -10687,8 +10687,8 @@
     "explicit_hypotheses": "Differentiable energy-only background at slot five",
     "definition_restrictions": "Time independence of the entire background",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   },
@@ -10704,8 +10704,8 @@
     "explicit_hypotheses": "Differentiable on a neighbourhood with derivative differentiable at the base point, path velocity differentiable at zero",
     "definition_restrictions": "Local two-sided Taylor limit",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   },
@@ -10721,8 +10721,8 @@
     "explicit_hypotheses": "Affine shifts and nonzero parameter",
     "definition_restrictions": "Exact algebraic witness",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   },
@@ -10738,8 +10738,8 @@
     "explicit_hypotheses": "Local second-order background and path data, differentiable field and first map variation, separate emission and collision terms",
     "definition_restrictions": "No uniform rank bound on the five residual slots",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   },
@@ -10755,8 +10755,8 @@
     "explicit_hypotheses": "Common selected rays with integrable moments, positive differentiable energy relabelling and differentiable physical moment",
     "definition_restrictions": "The moment derivative is supplied, no interchange with the energy integral",
     "normalisation_bridge": "Physical energy variation E times its fractional shift, half the path acceleration as second coefficient, fourth-power relabelling for the integrated moment",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170",
     "axiom_report": "evidence/time-energy/axioms.json",
     "coverage_limits": "Paper 1 v5 App. G, V5-191 and the separation in Tab. IV, V5-188. Uniform response bounds remain with ObservationBounds."
   }

@@ -2,11 +2,11 @@
 
 ## Current situation
 
-**v2.2.0 · T23 · build pending.** Review the nine proposed [TimeEnergy](CMBLean/TimeEnergy.lean) statements and their transitive axiom sets before updating the status below.
+**Programme II · Lean v2.2.0 · development.** [T21](CONTRACTS.md#t21) and [T22](CONTRACTS.md#t22) are CERTIFIED under their recorded hypotheses. [T23](CONTRACTS.md#t23) is PARTIAL. Nine [TimeEnergy](CMBLean/TimeEnergy.lean) results separate the background response from the nine couplings to anisotropy in Paper 1 v5 App. G and Tab. IV. [Audit](AUDIT.md#time-and-energy-at-observation). The 633 exports comprise 563 Programme I results and 12, 49 and 9 in T21, T22 and T23 respectively. The released C1–C8, T00–T20 and their 26 links are unchanged. T24–T28, C9 and C10 remain OPEN.
 
-**Programme II · Lean v2.1.6 · development.** [T21](CONTRACTS.md#t21) and [T22](CONTRACTS.md#t22) are CERTIFIED within their contracts. Nine [CollisionRanks](CMBLean/CollisionRanks.lean) results give the retained velocity products and bounds in Paper 1 v5 Eqs. (16) and (40). The [five-module review](AUDIT.md#high-rank-thomson-scattering) covers 49 T22 results. T21 has twelve. The 624 exports preserve all 563 Programme I statements and axiom sets. C1–C8, T00–T20 and their 26 links retain the released scope. T23–T28, C9 and C10 remain OPEN.
+**Proof checkpoint.** [Run 52138406170](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170) at [adaf597d](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/adaf597d682ecd6f03f6bb67816d9561e2378057) restored 616 files. [Build record](evidence/time-energy/verification.json) · [Printed types](evidence/time-energy/exported-types.json) · [Axioms](evidence/time-energy/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
 
-**Proof checkpoint.** [Run 52133221251](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251) at [fd8df03a](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/fd8df03aeed3bdf228ec6c404d7d3f34d9e9d8e3) restored 612 files. [Build record](evidence/collision-ranks/verification.json) · [Printed types](evidence/collision-ranks/exported-types.json) · [Axioms](evidence/collision-ranks/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
+**Accepted v2.1.6 baseline.** [Run 52134901464](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52134901464) at [f24d0a1b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f24d0a1b55d2b969e79181bc12c58300bb564b8a) restored 615 files and checked 624 exports. [CollisionRanks](evidence/collision-ranks/verification.json)
 
 **Accepted v2.1.5 baseline.** [Run 52121569810](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52121569810) at [e74df02d](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/e74df02d148d62e04430849bb1cd0420a040a97b) restored 611 files and checked 615 exports. [DensitySource](evidence/density-source/verification.json)
 
@@ -73,7 +73,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 released exports, 624 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
+| Release and evidence | 563 released exports, 633 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -95,13 +95,14 @@ Expected results for the restored source
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
-| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, two newly certified groups and six open groups, 24 allocated modules and ten v5 claim links. |
-| Export register | 563 preserved, 624 active, one temporary extension and 30 rejected mutations. |
+| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, two newly certified groups, one partial and five open groups, 24 allocated modules and ten v5 claim links. |
+| Export register | 563 preserved, 633 active, one temporary extension and 32 rejected mutations. |
 | Density modulation | 600 reconstructions, 360 detected duplications and 360 omissions, 360 cubic residual checks. |
 | Thomson gain | 1,210 exact angular tests through rank ten, 40 mixed-sky evaluations and 30 finite tilt checks. |
 | Brightness and mean | 45 exact cap tests at ranks 0–8, six streaming balances with zero and nonzero collision means. |
 | Sky series | 700 projected tails and first derivatives, 537 nonzero derivative tails. |
 | High-rank scattering | 290 signed projections at ranks 4–32 with 58 growing inputs, 116 temperature conversions and 210 exact Doppler residuals. |
+| Time and energy | 405 Taylor paths, 108 mixed-term omissions detected, 162 energy-only checks, 1,215 map separations and 85 boosted moments. |
 | Accepted proof order | 26 original claim links, 146 outstanding comparisons, 40 planned modules, 42 direct dependencies, 2,080 exact angular projections and 864 further sparse cases. |
 | Low ranks | 1,400 dipoles, 175 quadrupole shifts (95 nonzero) and three octupole orders. |
 | Complete comparison | 404 comparisons in 1,303 rows, 1,127 original links, 60 cross-references and 357 distinct exports. For v5 App. I expect 160 shell and brightness cases, 90 commutators, 96 lift variations and 510 angular coefficients. |
@@ -113,7 +114,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v2.2.0 · T23.** Begin TimeEnergy. Read Paper 1 arXiv v5 (manuscript v1.2.5) App. G and Tab. IV, the [T23 contract](CONTRACTS.md#t23) and the [proof order](PROOF-ORDER.md#v22--observation-and-distance). Reuse T07, T10 and [T20](CMBLean/SkyObservation.lean) with fixed physical endpoints. For an isotropic background B(t,E) twice differentiable on a compact neighbourhood, obtain the time and energy variations, zero angular derivative and the mixed Taylor term. Test B=tE and recover the energy-only result when B is independent of time. Leave the five uniform bounds to ObservationBounds. Keep C9 and C10 open. No tag or release.
+**Next task · v2.2.1 · T23.** Begin ObservationBounds. Read Paper 1 arXiv v5 (manuscript v1.2.5) App. G and Tab. IV, the [T23 contract](CONTRACTS.md#t23) and [proof order](PROOF-ORDER.md#v22--observation-and-distance). Keep the physical emitter and receiver fixed. Use T10 and T20 with [TimeEnergy](CMBLean/TimeEnergy.lean) and [CollisionRanks](CMBLean/CollisionRanks.lean). Identify the two transverse pairs and bound the five remaining components under separate radial, baryon-frame tight-coupling, spectral and longitudinal assumptions. Treat the spectral response before integration. For a bolometric conclusion justify differentiation under the integral and retain energy boundary terms. Test an oscillatory spectrum, a nonzero boundary term and the bounded sine with radial frequency ℓ. Review both T23 modules before changing its status. Keep C9 and C10 open. No tag or release.
 
 **Audit order and rendering.** Prepend each new review directly below the [source review navigation](AUDIT.md#programme-ii-source-review). Keep its derivation, hypotheses, counterexamples, outstanding tests and build evidence together. Update the [audit index](AUDIT.md#programme-ii-audit-index) in descending version order. Retain earlier qualifications and failed checks. Inspect the GitHub preview in both programmes, including the last equations of Programme I. The repaired v2.0.42 GitHub preview rendered all 1,065 expressions through the final Programme I equation. Earlier failures occurred at different counts. Use plain type for simple quantities, protect inline subscripts and stars, and separate displays from lists.
 

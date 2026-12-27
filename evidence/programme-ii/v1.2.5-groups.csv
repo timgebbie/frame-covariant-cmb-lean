@@ -1,7 +1,7 @@
 group,title,related_claims,v5_references,labels,modules,needs,status,obligation
 T21,Finite velocity projection,C1 C2 C9,"16, 40, 64, I10",eq:hierarchy-exact eq:thomson-high eq:relabel eq:thread-pstf,FiniteVelocity LowVelocity,-,CERTIFIED,Combine the two neighbouring inputs for a finite PSTF sky and handle the dipole separately.
 T22,Thomson scattering,C1,"15–16, 36–40",eq:taupi eq:hierarchy-exact eq:master eq:B eq:linear-thomson eq:source-cdm eq:thomson-high,SkyTails BrightnessMean ThomsonGain DensitySource CollisionRanks,T21,CERTIFIED,"Project the supplied kernel, isolate density modulation once and bound the retained velocity weights."
-T23,Time and energy at observation,C5,"App. G, Tab. IV",app:enumeration tab:enumeration,TimeEnergy ObservationBounds,T22,OPEN,"Vary B(t,E) and bound five residual components under the stated uniform assumptions."
+T23,Time and energy at observation,C5,"App. G, Tab. IV",app:enumeration tab:enumeration,TimeEnergy ObservationBounds,T22,PARTIAL,"Vary B(t,E) and bound five residual components under the stated uniform assumptions."
 T24,Distance-dependent potential,C4 C10,H1–H4,eq:sd-potential eq:sd-efficiency eq:sd-ratio eq:sd-difference,ObserverKernel ForegroundWeights PotentialSplit,-,OPEN,Control the observer endpoint and derive the distance ratios and signed potential split.
 T25,Distributed remapping,C10,"H5, Sec. VII",eq:sd-order sec:quartic,DistributedSky CoherentPower,T24,OPEN,"Prove the common-support case, the counterexample and the role of the cross term."
 T26,Common null flow,C2 C9,I1–I2,eq:thread-affine eq:thread-normalised,ShellCharts NormalisedFlow IncomingSky,-,OPEN,Derive both operator laws and the common-data consequence at fixed endpoints.

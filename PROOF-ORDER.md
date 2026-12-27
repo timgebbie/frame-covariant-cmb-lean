@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.1.6 high-rank scattering and T22 review.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.2.0 time and energy at observation.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -62,7 +62,7 @@ Read down the tables. Each name abbreviates a planned flat file under CMBLean wi
 
 | Proposed module | Needs | Reuse | Statement and hypotheses | Test and failure |
 |---|---|---|---|---|
-| TimeEnergy | - | T07 T20 | For a twice differentiable isotropic background B(t,E) on a compact neighbourhood obtain the two first variations, zero angular derivative and mixed Taylor term. | B=tE detects a missing mixed term. Time-independent B must recover T20. |
+| TimeEnergy | - | T07 T10 T20 | For a twice differentiable isotropic background B(t,E) on a compact neighbourhood obtain the two first variations, zero angular derivative and mixed Taylor term. | B=tE detects a missing mixed term. Time-independent B must recover T20. |
 | ObservationBounds | TimeEnergy CollisionRanks | T10 T20 | Decompose the nine first-order components at fixed endpoints. Bound the five outside the transverse pairs by a rank-independent sum under the App. G response, radial and tight-coupling bounds. | A bounded sine with radial frequency ℓ violates a derivative estimate from amplitude alone. |
 | FiniteLens | - | T11 T12 T15 | For positive impact parameter differentiate the specified scalar profile and integrate each signed transverse force from the incoming limit to finite radius. | At closest approach require half the full-line bend. Reject the reversed incoming sign. |
 | ObserverKernel | - | T11 T12 T13 T14 | Extend the efficiency by zero from the source onwards and by one at the observer. Prove differentiation of the reference-subtracted potential with an integrable majorant on a common angular neighbourhood. | A constant observer value can give a divergent absolute integral. Reject division by zero. |
@@ -124,4 +124,6 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 
 **v2.1.5.** [DensitySource](AUDIT.md#electron-density-modulation) reconstructs the collision term at the physical density and isolates the Ostriker–Vishniac product in the paragraph following v5 Eq. (38). T01 supplies angular tests and T09 the common-label dipole identity.
 
-**v2.1.6.** [CollisionRanks](AUDIT.md#high-rank-thomson-scattering) projects the supplied boosted intensity law for ℓ ≥ 4. The two explicit velocity weights are bounded. The five modules complete T22 under its stated hypotheses. Continue with [TimeEnergy](#v22--observation-and-distance) in T23. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+**v2.1.6.** [CollisionRanks](AUDIT.md#high-rank-thomson-scattering) projects the supplied boosted intensity law for ℓ ≥ 4. The two explicit velocity weights are bounded. The five modules complete T22 under its stated hypotheses.
+
+**v2.2.0.** [TimeEnergy](AUDIT.md#time-and-energy-at-observation) separates the quadratic background response in v5 App. G from the first-order field evaluated along a displaced map. T10 identifies the common receiver brightness before T07 supplies its change of energy label. T20 gives the energy-only test and the retained field variation. T23 remains partial. Continue with [ObservationBounds](#v22--observation-and-distance). Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.

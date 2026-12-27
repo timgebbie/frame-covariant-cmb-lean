@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation and velocity products."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products and background shifts."""
 import csv
 import json
 import re
@@ -59,6 +59,7 @@ def plan(doc, routes, coverage):
     check(len(graph) == 40 and next(iter(graph)) == "FiniteVelocity", "first contract")
     edges = {("FiniteVelocity", "CollisionRanks"), ("FiniteVelocity", "BoostProjection"),
              ("ShellCharts", "TransportMoment"), ("ObserverKernel", "DistributedSky"),
+             ("TimeEnergy", "ObservationBounds"), ("CollisionRanks", "ObservationBounds"),
              ("DistributedSky", "CoherentPower"), ("ScalarModes", "TensorExclusion")}
     closure = {}
     for name, deps in graph.items():
@@ -89,6 +90,7 @@ def plan(doc, routes, coverage):
         return set().union(*(words(x["proofs"]) for x in routes if x["v5"] == v5))
     check({"CollisionRanks", "FiniteVelocity"} <= route("V5-077")
           and {"FiniteVelocity", "BoostProjection"} <= route("V5-213")
+          and all({"TimeEnergy", "ObservationBounds"} <= route(n) for n in ("V5-188", "V5-191"))
           and "DistributedSky" in route("V5-199")
           and "NormalisedFlow" in route("V5-203"), "extension routes")
     return sum(len(d) for d in graph.values())
@@ -569,6 +571,67 @@ def collision_ranks():
           f"conversions and {boosts} exact Doppler residuals.")
 
 
+def time_energy():
+    """Read the first two coefficients by interpolation of the full perturbed sky."""
+    from itertools import product
+    # Five-point central stencils are exact through degree four. The even
+    # stencil also cancels the fifth-order term in s F(eta(s)).
+    def first(f):
+        h = Q(1, 64)
+        return (f(-2*h)-8*f(-h)+8*f(h)-f(2*h))/(12*h)
+
+    def second(f):
+        h = Q(1, 64)
+        return (-f(-2*h)+16*f(-h)-30*f(Q(0))+16*f(h)-f(2*h))/(24*h*h)
+
+    # Coefficients of 1, t, E, t^2, tE, E^2. Include a stationary time
+    # partial at t=2, E=3/2 with a nonzero mixed derivative.
+    cases = ((1, 0, 0, 0, 0, 0), (2, 0, 3, 0, 0, 4), (0, 0, 0, 0, 1, 0),
+             (1, -3, 0, 0, 2, 0), (2, 1, -1, 3, -2, 5))
+    count = mixed = static = maps = 0
+    t, E = Q(2), Q(3, 2)
+    for c, p, q, r, m, n in cases:
+        bt, be = p+2*r*t+m*E, q+m*t+2*n*E
+        for a, b, A, C in product((-1, 0, 1), (Q(-1, 3), Q(0), Q(2, 5)), (-1, 0, 2), (-2, 0, 1)):
+            def background(s):
+                x = t+a*s+A*s*s
+                y = E*(1+b*s)+C*s*s
+                return c+p*x+q*y+r*x*x+m*x*y+n*y*y
+
+            linear = bt*a+be*E*b
+            quad = bt*A+be*C+r*a*a+m*a*E*b+n*(E*b)**2
+            check(first(background) == linear and second(background) == quad, "Taylor response")
+            if m*a*b:
+                check(second(background) != quad-m*a*E*b, "omitted mixed derivative")
+                mixed += 1
+            if p == r == m == 0:
+                check(linear == be*E*b and quad == be*C+n*(E*b)**2, "energy-only recovery")
+                static += 1
+            count += 1
+            for k in (-2, 0, 3):
+                # Signed first-order shifts of all nine slots, independent
+                # second-order shifts and separate intrinsic and collision data.
+                def sky(s):
+                    z = [i*s + k*(10-i)*s*s for i in range(1, 10)]
+                    F = 3 + sum((-1)**i*i*x for i, x in enumerate(z, 1)) + z[0]*z[8]
+                    return background(s) + s*F + s*s*(Q(3, 7)-Q(1, 4))
+                check(second(sky)-Q(3, 7)+Q(1, 4) == quad-45, "separate nine-slot variation")
+                maps += 1
+    # f(s,a) = (1+2s+3s²)(1+a) on 0<a<1, zero elsewhere.
+    # Integrate a'^3 f(s,a'/D) on 0<a'<D. The linear coefficient
+    # comes from the endpoints of the two primitives and the 1/D factor.
+    for k in range(-8, 9):
+        slope = 2*Q(9, 20) + Q(4*k, 4) + Q(5*k-k, 5)
+        check(slope == (2+4*k)*Q(9, 20), "boosted moment variation")
+        for j in (-2, -1, 0, 1, 2):
+            s = Q(j, 64)
+            D = 1+k*s
+            moment = (1+2*s+3*s*s)*(D**4/4+D**5/(5*D))
+            check(D > 0 and moment == D**4*(1+2*s+3*s*s)*Q(9, 20), "moment endpoints")
+    print(f"PASS: {count} Taylor paths, {mixed} mixed-term omissions detected, {static} energy-only "
+          f"checks, {maps} map separations and 85 boosted moments.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -656,7 +719,7 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
-        status = {"T21": "CERTIFIED", "T22": "CERTIFIED"}.get(g, "OPEN")
+        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "PARTIAL"}.get(g, "OPEN")
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
                          f"**{status}** · {title}"])
         check(row["status"] == status and
@@ -674,8 +737,12 @@ def references(readme, audit):
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
-                   "CollisionRanks"):
+                   "CollisionRanks", "TimeEnergy"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
+    c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
+    check("**T23 · PARTIAL" in c5 and "**Open — ObservationBounds." in c5
+          and "CMBLean/TimeEnergy.lean#L" in c5 and c5.count("```math") >= 2,
+          "C5 background proof and remaining bounds")
     for claim, refs in (("C9", ("(I1)", "(I2)", "(I4)")), ("C10", ("(H4)", "(H5)"))):
         entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
         check(entry.count("```math") >= 2 and all(r in entry for r in refs)
@@ -701,7 +768,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**OPEN**") and
                   detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 2 newly certified and 6 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 2 newly certified, 1 partial and 5 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -719,6 +786,7 @@ if __name__ == "__main__":
     thomson_gain()
     density_source()
     collision_ranks()
+    time_energy()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
