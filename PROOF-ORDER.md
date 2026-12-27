@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.1.2 sky series.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.1.3 brightness and temperature.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -116,4 +116,6 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 
 **v2.1.1.** Both T21 modules passed review. [FiniteVelocity](AUDIT.md#finite-velocity-projection) treats the neighbouring inputs for ℓ ≥ 2. [LowVelocity](AUDIT.md#dipole-and-velocity-square) treats the dipole and the velocity square.
 
-**v2.1.2.** [SkyTails](AUDIT.md#sky-tails-and-projection) establishes the fixed-test convergence step. T22 is partial. Continue with BrightnessMean. Keep the bolometric and directional means separate through the first-order reduction of Paper 1 v5 Eqs. (15) and (37). Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+**v2.1.2.** [SkyTails](AUDIT.md#sky-tails-and-projection) establishes the fixed-test convergence step.
+
+**v2.1.3.** [BrightnessMean](AUDIT.md#brightness-and-the-temperature-mean) bounds the difference of the temperature means and proves the linear subtraction in Paper 1 v5 Eqs. (15) and (36)–(37). T22 remains partial. Continue with ThomsonGain and test the quadrupole gain and loss separately. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.

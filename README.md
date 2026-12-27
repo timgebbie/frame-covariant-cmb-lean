@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.1.2 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.1.3 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -24,7 +24,7 @@
 
 ## Current situation
 
-The [v2.1.2 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) checks **580 Lean declarations**. Programme I retains its 563 released results. The [17 Programme II results](#programme-ii--primary-claims) establish the finite velocity projection in T21 and the convergence conditions for the first part of T22. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+The [v2.1.3 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) checks **592 Lean declarations**. Programme I retains its 563 released results. The [29 Programme II results](#programme-ii--primary-claims) establish the finite velocity projection in T21, the convergence conditions in T22 and the linear conversion from brightness to temperature. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -127,13 +127,15 @@ For a finite sky, multiplication by the radial velocity couples rank $\ell$ to i
 
 The monopole has zero angular derivative. At rank one, the angular term is $6/5$ times the contraction of the quadrupole with the velocity. Eq. (64) uses the Newtonian input dipole. Substituting the CDM dipole adds $v_{\langle a}v_{b\rangle}$ to the angular quadrupole. The full second-order boost also contains terms without a growing factor of rank. [Low-rank proofs](CMBLean/LowVelocity.lean) · [Change of input](CMBLean/LowVelocity.lean#L161)
 
-In Eq. (16), identify the directions on a common sphere in a transported frame. At fixed output rank the projected sum can be differentiated term by term when the modes and their first variations are continuous in direction and have summable uniform bounds. The test tensor and sphere measure are held fixed. This supplies the convergence step in T22. The Thomson kernel and its density dependence remain to be treated. [Sky series](CMBLean/SkyTails.lean) · [Projection proof](CMBLean/SkyTails.lean#L86) · [Audit](AUDIT.md#sky-tails-and-projection)
+In Eq. (16), identify the directions on a common sphere in a transported frame. At fixed output rank the projected sum can be differentiated term by term when the modes and their first variations are continuous in direction and have summable uniform bounds. The test tensor and sphere measure are held fixed. [Sky series](CMBLean/SkyTails.lean) · [Projection proof](CMBLean/SkyTails.lean#L86) · [Audit](AUDIT.md#sky-tails-and-projection)
+
+The mean temperature of the sky and the temperature inferred from its mean brightness agree to first order. Their difference is quadratic in the brightness contrast. This gives the conversion in Eq. (15). With a vanishing linear collision monopole, subtracting the mean leaves **plus one third of the dipole divergence** in Eq. (37). [Brightness and temperature](CMBLean/BrightnessMean.lean) · [Mean subtraction](CMBLean/BrightnessMean.lean#L222) · [Audit](AUDIT.md#brightness-and-the-temperature-mean)
 
 The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certificate-identifiers). The groups listed for C1–C8 retain their released hypotheses. The final column records the additional v5 evidence and open questions.
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 gives the finite projection. T22 now justifies the fixed-rank limit under summable bounds. The collision terms and aligned estimates remain open. |
+| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 gives the finite projection. T22 gives the fixed-rank limit, the first-order brightness conversion and the linear mean subtraction. The collision terms and aligned estimates remain open. |
 | [C2](#v5-c2) | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | **CERTIFIED** under the original hypotheses. T21 fixes the sign of the quadrupole correction. T28 and the transport claim C9 remain open. |
 | [C3](#v5-c3) | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | **CERTIFIED** under the original hypotheses. The finite-path primitive and field inputs require separate checks. |
 | [C4](#v5-c4) | Source-distance efficiency | T14 T15 | **CERTIFIED** under the original hypotheses. T24 and T25 address the distance comparison in C10. |
@@ -146,7 +148,7 @@ The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certifi
 
 ## Future situation
 
-The next [T22 calculation](CONTRACTS.md#t22) relates bolometric brightness to the directional temperature. With a positive mean, expand the fourth root to first order and track the subtraction of the mean in Paper 1 v5 Eqs. (15) and (37). The [proof order](PROOF-ORDER.md) then turns to the Thomson kernel, density modulation and the retained velocity terms. [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
+The next [T22 calculation](CONTRACTS.md#t22) projects the supplied Thomson kernel in the baryon rest frame and subtracts the loss term. The quadrupole retains one tenth of the incident amplitude in the gain term of Paper 1 v5 Eq. (38). The [proof order](PROOF-ORDER.md) then treats density modulation and the retained velocity terms. [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the treatment of extended sources and the effect of truncation on a change of threading. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -411,7 +413,28 @@ For any finite three-dimensional PSTF sky, the [joint projection](CMBLean/Finite
 
 **Proved — SkyTails.** Each mode and its derivative are continuous in direction. On a parameter neighbourhood the two series have separate summable bounds uniform in direction and parameter. The [sphere projection](CMBLean/SkyTails.lean#L58) and [derivative](CMBLean/SkyTails.lean#L86) then pass through the limit. The [screen derivative](CMBLean/SkyTails.lean#L28) uses the Programme I chart theorem with summable centre values. Amplitude control alone fails. For $k>0$, the mode $\sin(kt)/k$ is bounded by $1/k$ and its derivative at zero is one. [Failure test](CMBLean/SkyTails.lean#L142) · [Printed statements](evidence/sky-tails/exported-types.json) · [Axioms](evidence/sky-tails/axioms.json) · [Audit](AUDIT.md#sky-tails-and-projection)
 
-**Open — T22.** The remaining scattering calculation needs the supplied unpolarised Thomson kernel and the first-order temperature convention of v5 Eqs. (15)–(16) and (36)–(40). Keep the density perturbation separate. The common-axis calculation in v4 Eqs. (41)–(51) and (86) moves to v5 Eqs. (J1)–(J12), where the source and damping require bounds. [Hierarchy contract](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering) · [Aligned estimates](PROOF-ORDER.md#v24--aligned-estimates)
+**T22 · PARTIAL · Which temperature enters the linear hierarchy?** Let $T$ be the angular mean of the directional temperature and $T_R$ the bolometric temperature. Its fourth power is the angular mean of the fourth power of the directional temperature. For a small uniform brightness contrast bounded by $\varepsilon$, v5 Eqs. (14)–(15) give, at each fixed positive rank,
+
+```math
+\frac{T(e)^4}{T_R^4}=\frac{4\pi\,\Pi(e)}{\rho_R},
+\qquad
+\tau_{A_\ell}=\frac{\pi}{\rho_R}\Pi_{A_\ell}+O(\varepsilon^2).
+```
+
+**Proved — BrightnessMean.** For positive mean brightness the [fourth-root remainder](CMBLean/BrightnessMean.lean#L27) bounds the [difference of the means](CMBLean/BrightnessMean.lean#L47). The [projected error](CMBLean/BrightnessMean.lean#L97) is quadratic, so its product with a first-order kinematic quantity is cubic. The first two factors are $3/(4\rho_R)$ for flux and $15/(8\rho_R)$ for anisotropic stress. Two equally sized regions at temperatures $1+s$ and $1-s$ have mean one, yet their mean fourth power is $1+6s^2+s^4$. [Low ranks](CMBLean/BrightnessMean.lean#L138) · [Two regions](CMBLean/BrightnessMean.lean#L153)
+
+The [streaming average](CMBLean/BrightnessMean.lean#L172) selects the dipole. When the remaining anisotropies and the linear collision term have zero mean, the [mean equation](CMBLean/BrightnessMean.lean#L196) and [subtraction](CMBLean/BrightnessMean.lean#L222) in v5 Eqs. (36)–(37) give, to first order,
+
+```math
+\frac{\dot T}{T}=-\frac{\Theta}{3}-\frac{1}{3}\mathrm{D}^a\tau_a,
+\qquad
+\mathcal{B}=\frac{1}{3}\mathrm{D}^a\tau_a
+-(\mathrm{D}_a\ln T+A_a)e^a-\sigma_{ab}e^ae^b .
+```
+
+[Printed statements](evidence/brightness-mean/exported-types.json) · [Axioms](evidence/brightness-mean/axioms.json) · [Audit](AUDIT.md#brightness-and-the-temperature-mean)
+
+**Open — T22.** The scattering terms in v5 Eqs. (38)–(40) still require the projection of the supplied unpolarised Thomson kernel and the corresponding loss and velocity terms. Keep the density perturbation separate. The common-axis calculation in v4 Eqs. (41)–(51) and (86) moves to v5 Eqs. (J1)–(J12), where the source and damping require bounds. [Hierarchy contract](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering) · [Aligned estimates](PROOF-ORDER.md#v24--aligned-estimates)
 
 #### v5 C2
 
@@ -524,7 +547,7 @@ Equal deflections on the source support suffice for equality. T25 requires both 
 
 **Programme I.** The released [printed types](evidence/sky-observation/exported-types.json) and [transitive axioms](evidence/sky-observation/axioms.json) cover all 563 original declarations.
 
-**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [Fidelity audit](AUDIT.md)
+**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [Fidelity audit](AUDIT.md)
 
 ## Full certificate-group map
 
@@ -599,7 +622,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | [T27](CONTRACTS.md#t27) | C9 | I3–I4 | **OPEN** · Brightness transport |
 | [T28](CONTRACTS.md#t28) | C2 C9 | I5–I10 | **OPEN** · Tilt and angular projection |
 
-[T21 finite projection](evidence/finite-velocity/verification.json) · [T21 low ranks](evidence/low-velocity/verification.json) · [T22 sky series](evidence/sky-tails/verification.json) · [Programme II declarations](evidence/programme-ii/v1.2.5-links.csv)
+[T21 finite projection](evidence/finite-velocity/verification.json) · [T21 low ranks](evidence/low-velocity/verification.json) · [T22 sky series](evidence/sky-tails/verification.json) · [T22 brightness and mean](evidence/brightness-mean/verification.json) · [Programme II declarations](evidence/programme-ii/v1.2.5-links.csv)
 
 The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. Further groups can be allocated once their contracts are agreed.
 

@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test the velocity projections and sky tails."""
+"""Reconcile the accepted order with both readings and test the projections, sky tails and brightness mean."""
 import csv
 import json
 import re
@@ -284,6 +284,60 @@ def sky_tails():
     print(f"PASS: {count} exact projected tails and first derivatives ({active} nonzero derivatives).")
 
 
+def brightness_mean():
+    """Exact cap integrals and a separate degree-two sphere cubature."""
+    for n in (12, 24, 48, 96, 192):
+        s = Q(1, n)
+        hi, lo = 1+s, 1-s
+        check((hi**4+lo**4)/2 == 1+6*s*s+s**4 > 1, "two temperature conventions")
+        # Choose the area of the hot cap so the mean fourth power is one.
+        w = (1-lo**4)/(hi**4-lo**4)
+        z = 1-2*w
+        m = w*hi+(1-w)*lo
+        eps = max(hi**4-1, 1-lo**4)
+        check(w*hi**4+(1-w)*lo**4 == 1 and eps <= Q(1, 2)
+              and 0 < 1-m <= eps**2, "bolometric normalisation")
+        for y in (hi, lo):
+            r = y/m-1-(y**4-1)/4
+            check(0 <= (y**4+3)/4-y <= eps**2 and abs(r) <= 6*eps**2
+                  and abs(s*r) <= 6*eps**3, "root and product errors")
+        for l in range(9):
+            def cap(a, b):
+                return sum(c*(b**(k+1)-a**(k+1))/(2*(k+1)) for k, c in mode(l, 0).items())
+            hot, cold = cap(z, 1), cap(-1, z)
+            t = hot*(hi/m-1)+cold*(lo/m-1)
+            p = hot*hi**4+cold*lo**4
+            if l == 0:
+                check(t == 0 and p == 1, "temperature and brightness monopoles")
+                continue
+            check(hot+cold == 0 and abs(t-p/4) <= 6*eps**2, "fixed Legendre test")
+            # q_z / rho and pi_zz / rho from direct directional moments.
+            if l == 1:
+                flux = (hi**4-lo**4)*(1-z*z)/4
+                check(3*p/4 == 3*flux/4 != 3*t, "flux and nonlinear mismatch")
+            if l == 2:
+                stress = (hi**4-lo**4)*(z-z**3)/6
+                check(5*p/4 == 15*stress/8, "stress")
+    for trace in (-6, 0, 9):
+        for collision in (0, Q(2, 7)):
+            H = Q(7, 5)
+            data = []
+            for i, diag in enumerate((3, -2, trace-1)):
+                for sign in (-1, 1):
+                    # D_i tau = diag_i e_i on each axis. The shear is trace free.
+                    g, a = Q(sign*(i+1), 3), Q(-sign, 5)
+                    shear = (4, -1, -3)[i]
+                    gain = collision + sign*Q(i+1, 7)
+                    data.append((-H-diag-g-a-shear+gain, diag, g, a, shear, gain))
+            rate = sum(x[0] for x in data)/6
+            check(rate == -H-Q(trace, 3)+collision, "mean balance")
+            for raw, stream, g, a, shear, gain in data:
+                source = raw-rate+stream+g+a+shear-gain
+                check(source == Q(trace, 3)-collision, "subtraction sign or collision mean")
+                check((source == Q(trace, 3)) == (collision == 0), "zero collision required")
+    print("PASS: 45 exact cap tests and six streaming balances including nonzero collision means.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -388,7 +442,7 @@ def references(readme, audit):
         needed = {owner[d] for m in words(row["modules"]) for d in graph[m] if owner[d] != g}
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
-    for module in ("FiniteVelocity", "LowVelocity", "SkyTails"):
+    for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     for claim, refs in (("C9", ("(I1)", "(I2)", "(I4)")), ("C10", ("(H4)", "(H5)"))):
         entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
@@ -429,6 +483,7 @@ if __name__ == "__main__":
     witnesses()
     low_velocity()
     sky_tails()
+    brightness_mean()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
