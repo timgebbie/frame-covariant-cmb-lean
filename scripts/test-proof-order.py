@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test the projections, sky tails and brightness mean."""
+"""Reconcile the accepted order with both readings and test angular projections, sky tails, brightness and scattering."""
 import csv
 import json
 import re
@@ -338,6 +338,84 @@ def brightness_mean():
     print("PASS: 45 exact cap tests and six streaming balances including nonzero collision means.")
 
 
+def thomson_gain():
+    """Integrate the raw kernel against real solid-angle modes in Cartesian coordinates."""
+    @cache
+    def odd_product(n):
+        return 1 if n <= 0 else n*odd_product(n-2)
+
+    @cache
+    def moment(a, b, c):
+        if a % 2 or b % 2 or c % 2:
+            return Q(0)
+        return Q(odd_product(a-1)*odd_product(b-1)*odd_product(c-1), odd_product(a+b+c+1))
+
+    def raw(sky):
+        # Store the mean and all nine second moments before choosing the output direction.
+        mean = sum(v*moment(*k) for k, v in sky.items())
+        def pair(i, j):
+            return sum(v*moment(*(p+(d == i)+(d == j) for d, p in enumerate(k)))
+                       for k, v in sky.items())
+        matrix = [(i, j, pair(i, j)) for i in range(3) for j in range(3)]
+        return lambda e: Q(3, 4)*(mean+sum(e[i]*e[j]*a for i, j, a in matrix))
+
+    def value(sky, e):
+        x, y, z = e
+        return sum(v*x**a*y**b*z**c for (a, b, c), v in sky.items())
+
+    axes = [(Q(1), Q(0), Q(0)), (Q(0), Q(0), Q(1)), (Q(2, 3), Q(-2, 3), Q(1, 3)),
+            (Q(2, 7), Q(3, 7), Q(6, 7)), (Q(-4, 9), Q(8, 9), Q(-1, 9))]
+    axes += [tuple(-x for x in e) for e in axes]
+    check(all(sum(x*x for x in e) == 1 for e in axes), "unit rays")
+    count = 0
+    for l in range(11):
+        factor = {0: Q(1), 2: Q(1, 10)}.get(l, Q(0))
+        for m in range(l+1):
+            for phase in range(1 if m == 0 else 2):
+                # Real and imaginary parts of (x+iy)^m times the m-th Legendre derivative.
+                f = {(m-j, j, k): a*comb(m, j)*(-1)**(j//2)
+                     for j in range(phase, m+1, 2) for k, a in mode(l, m).items()}
+                gain = raw(f)
+                check(any(value(f, e) for e in axes), "unobserved harmonic")
+                for e in axes:
+                    incident, result = value(f, e), gain(e)
+                    check(result == factor*incident, "kernel gain")
+                    if l == 2 and incident:
+                        check(result-incident == -Q(9, 10)*incident != -incident, "damping")
+                    count += 1
+    # A mixed sky with dipole, off-axis quadrupole and octupole, in both tilt senses.
+    dip = {(1, 0, 0): Q(3, 7), (0, 1, 0): -Q(2, 5), (0, 0, 1): Q(1, 6)}
+    quad = {(2, 0, 0): Q(2), (0, 0, 2): -Q(2), (1, 1, 0): Q(3, 4)}
+    sky = {**dip, **quad, (1, 1, 1): Q(3)}
+    for scale in (-1, 0, 1, 2):
+        shifted = {**sky, **{k: (1-scale)*v for k, v in dip.items()}}
+        gain = raw(shifted)
+        # Averaging on the three axes extracts the mean of a constant plus a quadratic.
+        basis = [tuple(Q(i == j) for j in range(3)) for i in range(3)]
+        coeff = [gain(u) for u in basis]
+        check(sum(coeff)/3 == sum(v*moment(*k) for k, v in shifted.items()) == 0,
+              "collision monopole")
+        for i in range(3):
+            def component(poly):
+                return 3*sum(v*moment(*(p+(j == i) for j, p in enumerate(k)))
+                             for k, v in poly.items())
+            check(-component(shifted) == (scale-1)*component(dip), "dipole relaxation")
+        for e in axes:
+            source = gain(e)-value(shifted, e)
+            expected = scale*value(dip, e)+value(quad, e)/10-value(sky, e)
+            check(source == expected, "baryon sign or duplicated gain")
+        check((all(shifted[k] == 0 for k in dip)) == (scale == 1), "dipole equilibrium")
+    # Exact finite Doppler tilt beta=2t/(1+t^2), gamma=(1+t^2)/(1-t^2).
+    for e in axes:
+        p, mu = value(sky, e), e[2]
+        def temperature(t):
+            return (1+t*t-2*t*mu)*(1+t*p)/(1-t*t)
+        for t in (Q(1, 8), Q(1, 16), Q(1, 32)):
+            slope = (temperature(t)-temperature(-t))/(2*t)
+            check((1-t*t)*slope-p*t*t == p-2*mu, "first variation at rest")
+    print(f"PASS: {count} exact Thomson projections, 40 mixed skies and 30 tilt checks.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -442,7 +520,7 @@ def references(readme, audit):
         needed = {owner[d] for m in words(row["modules"]) for d in graph[m] if owner[d] != g}
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
-    for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean"):
+    for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     for claim, refs in (("C9", ("(I1)", "(I2)", "(I4)")), ("C10", ("(H4)", "(H5)"))):
         entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
@@ -484,6 +562,7 @@ if __name__ == "__main__":
     low_velocity()
     sky_tails()
     brightness_mean()
+    thomson_gain()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

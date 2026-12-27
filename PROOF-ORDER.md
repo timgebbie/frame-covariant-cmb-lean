@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.1.3 brightness and temperature.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.1.4 linear scattering.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -53,7 +53,7 @@ Read down the tables. Each name abbreviates a planned flat file under CMBLean wi
 | LowVelocity | FiniteVelocity | T04 T09 | Separate the monopole product into rank one and the vanishing angular derivative. Include the rank-two input to the dipole and project the velocity square to its trace-free part. | Angular weight 6/5 at one. Reject loss of the dipole shift at two. |
 | SkyTails | - | T01 T02 | For finite partial sums converging with summable uniform bounds on first derivatives in transported frames, commute projection with differentiation and passage to the limit. | A mode of amplitude 1/n and frequency n defeats an amplitude-only derivative bound. |
 | BrightnessMean | SkyTails | T00 T01 T07 | For positive mean bounded away from zero, integrable energy moments and a bounded second variation, expand the fourth root to first order. With zero linear collision monopole derive the mean and subtract it in Eq. (37). | Require positive one-third dipole divergence after subtraction. Reject a linear identity at quadratic order. |
-| ThomsonGain | LowVelocity | T01 T04 T07 | Project the supplied normalised rest kernel 3(1+μ²)/4 and subtract loss. With the first-order baryon boost obtain dipole relaxation and quadrupole damping. | Gains 1, 0, 1/10. Reject damping 1 at rank two. |
+| ThomsonGain | LowVelocity | T01 T04 T06 T07 T09 T16 | Project the supplied normalised rest kernel 3(1+μ²)/4 and subtract loss. With the first-order baryon boost obtain dipole relaxation and quadrupole damping. | Gains 1, 0, 1/10. Reject damping 1 at rank two. |
 | DensitySource | ThomsonGain BrightnessMean | T00 | Expand the rate once in the fractional density and separate the velocity-density source from the remaining modulation at retained order. | Zero perturbation recovers the mean rate. Reject a doubled velocity-density term. |
 | CollisionRanks | DensitySource FiniteVelocity | T03 T04 T05 | Under the supplied boosted intensity law derive the two high-rank velocity products. Bound each weight uniformly and compare with signed Tab. I terms for bounded inputs at the stated order. | Linearisation about isotropy removes both products. Reject an angular derivative on the monopole or a uniform estimate for unbounded inputs. |
 | TracePairs | - | T01 T03 | Count surviving labelled contractions against a symmetric trace-free test, including the multiplicities for the two shear slots. | Enumerate the first admissible ranks. Reject any internal trace. |
@@ -118,4 +118,6 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 
 **v2.1.2.** [SkyTails](AUDIT.md#sky-tails-and-projection) establishes the fixed-test convergence step.
 
-**v2.1.3.** [BrightnessMean](AUDIT.md#brightness-and-the-temperature-mean) bounds the difference of the temperature means and proves the linear subtraction in Paper 1 v5 Eqs. (15) and (36)–(37). T22 remains partial. Continue with ThomsonGain and test the quadrupole gain and loss separately. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+**v2.1.3.** [BrightnessMean](AUDIT.md#brightness-and-the-temperature-mean) bounds the difference of the temperature means and proves the linear subtraction in Paper 1 v5 Eqs. (15) and (36)–(37).
+
+**v2.1.4.** [ThomsonGain](AUDIT.md#thomson-gain-and-loss) establishes the linear source in v5 Eq. (38) and the collision monopole used in the preceding step. The reuse column includes the photon energy variation, common-label tests and angular rank-two identity used in this proof. T22 remains partial. Continue with DensitySource. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.

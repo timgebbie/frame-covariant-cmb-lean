@@ -125,6 +125,25 @@ def main():
                 "Brightness record disagrees with the inspected build " + n)
     types.update(mean)
     ax.update(mean_ax)
+    folder = ROOT / "evidence/thomson-gain"
+    record = json.loads((folder / "verification.json").read_bytes())
+    gain = json.loads((folder / "exported-types.json").read_bytes())
+    gain_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(gain) == 13 and gain.keys() == gain_ax.keys() == set(record["new_exports"])
+            and not gain.keys() & types.keys() and gain.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T22"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered Thomson evidence")
+    for n in gain:
+        r = active[n]
+        require(r["module"] == "CMBLean.ThomsonGain" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == ("eq:linear-thomson", "38")
+                and r["claim_id"] == "C1" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/thomson-gain/axioms.json"
+                and dict(declaration=n, group="T22", claim="C1") in links,
+                "Thomson record disagrees with the inspected build " + n)
+    types.update(gain)
+    ax.update(gain_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -145,7 +164,10 @@ def main():
     changed = "CMBLean.brightness_mean_subtraction"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 24 rejections.")
+    changed = "CMBLean.thomson_quadrupole_damping"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 26 rejections.")
 
 
 if __name__ == "__main__":

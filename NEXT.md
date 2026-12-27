@@ -2,17 +2,17 @@
 
 ## Current situation
 
-**v2.1.4 · T22 · build pending.** Review the thirteen proposed [ThomsonGain](CMBLean/ThomsonGain.lean) statements and their transitive axiom sets before updating the status below.
+**Programme II · Lean v2.1.4 · development.** [T21](CONTRACTS.md#t21) is CERTIFIED for finite velocity projection. [T22](CONTRACTS.md#t22) remains PARTIAL. Thirteen [ThomsonGain](CMBLean/ThomsonGain.lean) results now give the linear scattering source and its vanishing angular mean. T22 has 30 results and T21 has twelve. The 605 exports preserve all 563 Programme I statements and axiom sets. C1–C8, T00–T20 and their 26 links retain the released scope. T23–T28, C9 and C10 remain OPEN.
 
-**Programme II · Lean v2.1.3 · development.** [T21](CONTRACTS.md#t21) is CERTIFIED for finite velocity projection. [T22](CONTRACTS.md#t22) remains PARTIAL. The twelve [BrightnessMean](CMBLean/BrightnessMean.lean) results give the linear brightness conversion and mean subtraction alongside the five [SkyTails](CMBLean/SkyTails.lean) results and twelve T21 results. All 563 Programme I statements and axiom sets are preserved among 592 exports. C1–C8, T00–T20 and their 26 links retain the released scope. T23–T28, C9 and C10 remain OPEN.
+**Proof checkpoint.** [Run 52115475300](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) at [6bc09839](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/6bc09839585b40a642e6aa09b0057b2a68fc1376) restored 604 files. [Build record](evidence/thomson-gain/verification.json) · [Printed types](evidence/thomson-gain/exported-types.json) · [Axioms](evidence/thomson-gain/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
 
-**Proof checkpoint.** [Run 52063227486](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) at [c9238947](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/c92389475ee025105a8bdc310b1fd4d5bf09a8d2) restored 600 files. [Build record](evidence/brightness-mean/verification.json) · [Printed types](evidence/brightness-mean/exported-types.json) · [Axioms](evidence/brightness-mean/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
+**Accepted v2.1.3 baseline.** [Run 52064372250](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52064372250) at [87d7c486](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/87d7c4860cda90e22538ee6154f0e5622ee73313) restored 603 files and checked 592 exports. [BrightnessMean](evidence/brightness-mean/verification.json)
 
 **Accepted v2.1.2 baseline.** [Run 52058568801](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52058568801) at [bc53f52e](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/bc53f52ee2f714bd6ad607d2f297359d2ccecc53) restored 599 files and checked 580 exports. [SkyTails](evidence/sky-tails/verification.json)
 
 **Accepted v2.1.1 baseline.** [Run 51980790063](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51980790063) at [71738ca6](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/71738ca6c41fffb01deb1e74ddd41b6a37aaf1c8) restored 595 files and checked 575 exports. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [Approved figure](figures/claims.svg)
 
-**Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. [Reference convention](VERSION_POLICY.md#paper-1-references) · [Audit](AUDIT.md#brightness-and-the-temperature-mean)
+**Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. [Reference convention](VERSION_POLICY.md#paper-1-references) · [Audit](AUDIT.md#thomson-gain-and-loss)
 
 [Step 4](CONTRACTS.md#independent-claim-reviews-and-comparison) uses v5 numbering for the [opening](AUDIT.md#opening-claims-across-editions), [Sec. II](AUDIT.md#conventions-across-editions), [Sec. III](AUDIT.md#radiation-hierarchy-across-editions), [Sec. IV with App. J](AUDIT.md#weakly-nonlinear-transport-across-editions), [Sec. V](AUDIT.md#lensing-and-aberration-across-editions), [Sec. VI](AUDIT.md#frame-covariance-across-editions), [Sec. VII](AUDIT.md#quartic-lensing-across-editions), [Sec. VIII with the end matter](AUDIT.md#conclusions-across-editions), [Apps. A and B](AUDIT.md#harmonic-conventions-and-trace-counting-across-editions), [App. C](AUDIT.md#quartic-remainder-across-editions), [App. D](AUDIT.md#the-moving-projector-across-editions), [App. E](AUDIT.md#tensor-shear-and-intrinsic-curvature-across-editions), [App. F](AUDIT.md#signed-bending-and-source-displacement-across-editions), [App. G](AUDIT.md#emission-and-observer-maps-across-editions), [App. H](AUDIT.md#source-distance-and-remapping-across-editions) and [App. I](AUDIT.md#collisionless-transport-across-editions). The [ledger](evidence/programme-ii/coverage.csv) covers V4-001–164 and V5-001–229. Step 4 is complete. Of the revised observations, 127 have at least one open or conditional relation, including 68 with evidence for part of the statement. All 1,127 declaration links from the v1.1.6 reading have been compared. The citation discrepancy at V5-064 remains recorded. The independent readings are intact. These are the intake counts before the T21 proofs. See the [live register](evidence/programme-ii/v1.2.5-groups.csv) for current certification.
 
@@ -67,7 +67,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 released exports, 592 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
+| Release and evidence | 563 released exports, 605 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -90,7 +90,8 @@ Expected results for the restored source
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
 | Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, one newly certified group, one partial and six open groups, 24 allocated modules and ten v5 claim links. |
-| Export register | 563 preserved, 592 active, one temporary extension and 24 rejected mutations. |
+| Export register | 563 preserved, 605 active, one temporary extension and 26 rejected mutations. |
+| Thomson gain | 1,210 exact angular tests through rank ten, 40 mixed-sky evaluations and 30 finite tilt checks. |
 | Brightness and mean | 45 exact cap tests at ranks 0–8, six streaming balances with zero and nonzero collision means. |
 | Sky series | 700 projected tails and first derivatives, 537 nonzero derivative tails. |
 | Accepted proof order | 26 original claim links, 146 outstanding comparisons, 40 planned modules, 42 direct dependencies, 2,080 exact angular projections and 864 further sparse cases. |
@@ -104,7 +105,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v2.1.4 · T22.** Begin ThomsonGain. Read Paper 1 v5 Eq. (38) and the [contract](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering). Project the supplied normalised unpolarised kernel in the baryon rest frame. Check gains 1, 0 and 1/10 in ranks zero through two and zero above. Subtract loss, recover the vanishing linear collision monopole used in [BrightnessMean](AUDIT.md#brightness-and-the-temperature-mean), and include the first-order baryon boost in the dipole. Test damping 9/10 at rank two and reject unit damping there. Keep density modulation and the other velocity terms for DensitySource and CollisionRanks. No tag or release.
+**Next task · v2.1.5 · T22.** Begin DensitySource. Read the paragraph after Paper 1 v5 Eq. (38) and the [contract](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering). Combine [BrightnessMean](CMBLean/BrightnessMean.lean) and [ThomsonGain](CMBLean/ThomsonGain.lean). Expand the rate once with the fractional electron density perturbation. Separate the positive Ostriker–Vishniac velocity source from the remaining gain and loss modulation. Recover the mean rate at zero perturbation and reject a doubled velocity-density term. Reserve the high-rank velocity couplings of Eq. (40) for CollisionRanks. No tag or release.
 
 **Audit order and rendering.** Prepend each new review directly below the [source review navigation](AUDIT.md#programme-ii-source-review). Keep its derivation, hypotheses, counterexamples, outstanding tests and build evidence together. Update the [audit index](AUDIT.md#programme-ii-audit-index) in descending version order. Retain earlier qualifications and failed checks. Inspect the GitHub preview in both programmes, including the last equations of Programme I. The repaired v2.0.42 GitHub preview rendered all 1,065 expressions through the final Programme I equation. Earlier failures occurred at different counts. Use plain type for simple quantities, protect inline subscripts and stars, and separate displays from lists.
 
