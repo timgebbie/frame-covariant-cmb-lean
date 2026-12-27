@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test angular projections, sky tails, brightness and scattering."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering and density modulation."""
 import csv
 import json
 import re
@@ -416,6 +416,86 @@ def thomson_gain():
     print(f"PASS: {count} exact Thomson projections, 40 mixed skies and 30 tilt checks.")
 
 
+def density_source():
+    """Recompute the physical-density collision integral on a rational sphere rule."""
+    from itertools import product
+    # Axis and (1,2,2)/3 orbits. The rule is exact through total degree five.
+    rays = []
+    for i in range(3):
+        for s in (-1, 1):
+            rays.append((tuple(Q(s if i == j else 0) for j in range(3)), Q(13, 240)))
+        for signs in product((-1, 1), repeat=3):
+            rays.append((tuple(Q(s*(1 if i == j else 2), 3) for j, s in enumerate(signs)),
+                         Q(9, 320)))
+
+    def avg(f):
+        return sum(w*f(e) for e, w in rays)
+
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y))
+
+    check(len(dict(rays)) == 30 and avg(lambda e: 1) == 1 and
+          all(dot(e, e) == 1 for e, _ in rays), "solid angle")
+    for i, j, k in product(range(6), repeat=3):
+        if i+j+k <= 5:
+            powers = sorted((i, j, k))
+            target = {(0, 0, 0): 1, (0, 0, 2): Q(1, 3),
+                      (0, 0, 4): Q(1, 5), (0, 2, 2): Q(1, 15)}.get(tuple(powers), 0)
+            check(avg(lambda e: e[0]**i*e[1]**j*e[2]**k) == target, "sphere moment")
+    count = rejected = positive = negative = 0
+    sigma, mean = Q(5, 13), Q(7, 4)
+    r = sigma*mean
+    a = (Q(1, 7), -Q(2, 5), Q(1, 3))
+    for scale in (-1, 0, 1, 2):
+        v = tuple(scale*x for x in a)
+
+        def quad(e):
+            return Q(2, 3)*(e[0]**2-e[1]**2)+Q(5, 11)*e[0]*e[2]
+
+        def sky(e):
+            return dot(a, e)+quad(e)+Q(3, 4)*e[0]*e[1]*e[2]
+
+        def incident(e):
+            return sky(e)-dot(v, e)
+
+        # Integrate the original kernel before decomposing the density factor.
+        raw = {e: avg(lambda n: Q(3, 4)*(1+dot(e, n)**2)*incident(n))-incident(e)
+               for e, _ in rays}
+        for fraction in (Q(0), Q(4, 5), Q(1), Q(11, 10), Q(5, 3)):
+            n = mean*fraction
+            delta = (n-mean)/mean
+            ov = {e: r*delta*dot(v, e) for e, _ in rays}
+            rest = {e: r*delta*(quad(e)/10-sky(e)) for e, _ in rays}
+            check(avg(ov.get) == avg(rest.get) == 0, "modulation monopoles")
+            for i in range(3):
+                check(3*avg(lambda e: ov[e]*e[i]) == r*delta*v[i] and
+                      3*avg(lambda e: rest[e]*e[i]) == -r*delta*a[i], "local dipoles")
+            for e, _ in rays:
+                physical = sigma*n*raw[e]
+                split = r*raw[e]+ov[e]+rest[e]
+                check(physical == split, "physical rate reconstruction")
+                if delta == 0:
+                    check(ov[e] == rest[e] == 0, "mean density")
+                check((split+ov[e] != physical) == (ov[e] != 0), "double counting")
+                check((split-ov[e] != physical) == (ov[e] != 0), "missing velocity")
+                rejected += ov[e] != 0
+                positive += ov[e] > 0
+                negative += ov[e] < 0
+                count += 1
+        for e, _ in rays:
+            # Scale contrast and temperature together, keeping an independent
+            # quadratic input H. Halving t must divide the residual by eight.
+            H = Q(2, 7)+e[0]**2
+            for t in (Q(-1, 4), Q(1, 4), Q(1, 8)):
+                full = sigma*(mean*(1+t))*(t*raw[e]+t*t*H)
+                retained = r*(t*raw[e]+t*t*(dot(v, e)+quad(e)/10-sky(e)+H))
+                check((full-retained)/t**3 == r*H, "cubic residual")
+    check(positive == negative > 0 and rejected == positive+negative < count,
+          "signed and degenerate controls")
+    print(f"PASS: {count} density reconstructions, {rejected} doubled and omitted products "
+          f"detected apiece, 360 cubic residuals.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -520,7 +600,7 @@ def references(readme, audit):
         needed = {owner[d] for m in words(row["modules"]) for d in graph[m] if owner[d] != g}
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
-    for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain"):
+    for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     for claim, refs in (("C9", ("(I1)", "(I2)", "(I4)")), ("C10", ("(H4)", "(H5)"))):
         entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
@@ -563,6 +643,7 @@ if __name__ == "__main__":
     sky_tails()
     brightness_mean()
     thomson_gain()
+    density_source()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

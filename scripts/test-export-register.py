@@ -144,6 +144,27 @@ def main():
                 "Thomson record disagrees with the inspected build " + n)
     types.update(gain)
     ax.update(gain_ax)
+    folder = ROOT / "evidence/density-source"
+    record = json.loads((folder / "verification.json").read_bytes())
+    density = json.loads((folder / "exported-types.json").read_bytes())
+    density_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(density) == 10 and density.keys() == density_ax.keys() == set(record["new_exports"])
+            and not density.keys() & types.keys() and density.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T22"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered density evidence")
+    for n in density:
+        r = active[n]
+        order = n in ("CMBLean.density_quadratic_bound", "CMBLean.density_retained_error")
+        anchor = ("eq:master", "36") if order else ("eq:linear-thomson", "38")
+        require(r["module"] == "CMBLean.DensitySource" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C1" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/density-source/axioms.json"
+                and dict(declaration=n, group="T22", claim="C1") in links,
+                "Density record disagrees with the inspected build " + n)
+    types.update(density)
+    ax.update(density_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -167,7 +188,10 @@ def main():
     changed = "CMBLean.thomson_quadrupole_damping"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 26 rejections.")
+    changed = "CMBLean.density_kernel_reconstruction"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 28 rejections.")
 
 
 if __name__ == "__main__":

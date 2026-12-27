@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.1.4 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.1.5 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -24,7 +24,7 @@
 
 ## Current situation
 
-The [v2.1.4 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) checks **605 Lean declarations**. Programme I retains its 563 released results. The [42 Programme II results](#programme-ii--primary-claims) cover the finite velocity projection in T21 and the convergence, temperature and linear scattering results in T22. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+The [v2.1.5 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) checks **615 Lean declarations**. Programme I retains its 563 released results. The [52 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21 and convergence, temperature, linear scattering and its density modulation in T22. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -133,11 +133,13 @@ The mean temperature of the sky and the temperature inferred from its mean brigh
 
 The unpolarised Thomson kernel preserves the monopole, so the linear collision integral in the mean equation vanishes. In Eq. (38) the dipole relaxes towards the baryon velocity. Scattering returns one tenth of the incident quadrupole, leaving a damping rate of nine tenths of the mean scattering rate. [Thomson gain](CMBLean/ThomsonGain.lean) · [Collision mean](CMBLean/ThomsonGain.lean#L183) · [Quadrupole damping](CMBLean/ThomsonGain.lean#L232)
 
+Replacing the mean electron density in Eq. (38) by the local density modulates both gain and loss. The velocity part of this correction is the Ostriker–Vishniac source. It and the remaining modulation each have zero angular mean at the scattering event. [Density modulation](CMBLean/DensitySource.lean) · [Reconstruction](CMBLean/DensitySource.lean#L99) · [Audit](AUDIT.md#electron-density-modulation)
+
 The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certificate-identifiers). The groups listed for C1–C8 retain their released hypotheses. The final column records the additional v5 evidence and open questions.
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 gives the finite projection. T22 gives the fixed-rank limit, brightness conversion, mean subtraction and linear Thomson source. Density modulation, nonlinear collision terms and aligned estimates remain open. |
+| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 gives the finite projection. T22 gives the fixed-rank limit, brightness conversion, mean subtraction and linear Thomson source with density modulation. The velocity products in Eq. (40) and the aligned estimates remain open. |
 | [C2](#v5-c2) | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | **CERTIFIED** under the original hypotheses. T21 fixes the sign of the quadrupole correction. T28 and the transport claim C9 remain open. |
 | [C3](#v5-c3) | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | **CERTIFIED** under the original hypotheses. The finite-path primitive and field inputs require separate checks. |
 | [C4](#v5-c4) | Source-distance efficiency | T14 T15 | **CERTIFIED** under the original hypotheses. T24 and T25 address the distance comparison in C10. |
@@ -150,7 +152,7 @@ The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certifi
 
 ## Future situation
 
-The next [T22 calculation](CONTRACTS.md#t22) expands the electron density once in the linear scattering term of Paper 1 v5 Eq. (38). It separates the Ostriker–Vishniac velocity source from the remaining density modulation. The velocity couplings in v5 Eq. (40) follow separately. [Proof order](PROOF-ORDER.md) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
+The next [T22 calculation](CONTRACTS.md#t22) derives the two velocity couplings in Paper 1 v5 Eq. (40) from the supplied boosted intensity law. At ranks above three the upper coefficient approaches one half. The finite-rank value and its sign must agree with v5 Tab. I. [Proof order](PROOF-ORDER.md) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the treatment of extended sources and the effect of truncation on a change of threading. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -454,7 +456,17 @@ C[\tau]\!(e)=\sigma_T\bar n_E
 
 The [collision mean](CMBLean/ThomsonGain.lean#L183) supplies the zero integral used in Eq. (37). The [dipole](CMBLean/ThomsonGain.lean#L224) relaxes towards the baryon velocity. The [quadrupole](CMBLean/ThomsonGain.lean#L232) damps at $9/10$ of the rate and [higher ranks](CMBLean/ThomsonGain.lean#L240) at the full rate. [Source proof](CMBLean/ThomsonGain.lean#L160) · [Printed statements](evidence/thomson-gain/exported-types.json) · [Axioms](evidence/thomson-gain/axioms.json) · [Audit](AUDIT.md#thomson-gain-and-loss)
 
-**Open — T22.** The density modulation following v5 Eq. (38) and the velocity products in v5 Eq. (40) remain to be derived. The common-axis calculation in v4 Eqs. (41)–(51) and (86) moves to v5 Eqs. (J1)–(J12), where the source and damping require bounds. [Hierarchy contract](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering) · [Aligned estimates](PROOF-ORDER.md#v24--aligned-estimates)
+**T22 · PARTIAL · Where does the Ostriker–Vishniac term enter?** The paragraph following v5 Eq. (38) writes $`n_E=\bar n_E(1+\delta_E)`$. With $`r=\sigma_T\bar n_E`$, the density correction to the linear collision term splits as
+
+```math
+\delta_E C[\tau]
+= \underbrace{r\,\delta_E\,e^av^B_a}_{\mathrm{OV}}
++ r\,\delta_E\left(\frac{1}{10}\tau_{ab}e^ae^b-\tau\right).
+```
+
+**Proved — DensitySource.** Adding both terms to the [mean-density source](CMBLean/DensitySource.lean#L29) recovers gain minus loss at the [physical electron density](CMBLean/DensitySource.lean#L99). The first term is a [local dipole](CMBLean/DensitySource.lean#L152). The second supplies the remaining density modulation in the nonlinear collision term of v5 Eq. (36). Their dipoles cancel when the incident dipole equals the baryon velocity. Adding the velocity term to the full density correction would [count it twice](CMBLean/DensitySource.lean#L47) wherever the velocity product is nonzero. [Dipole tests](CMBLean/DensitySource.lean#L134) · [Order estimate](CMBLean/DensitySource.lean#L73) · [Statements](evidence/density-source/exported-types.json) · [Axioms](evidence/density-source/axioms.json) · [Audit](AUDIT.md#electron-density-modulation)
+
+**Open — T22.** The two velocity products in v5 Eq. (40) remain to be derived. The common-axis calculation in v4 Eqs. (41)–(51) and (86) moves to v5 Eqs. (J1)–(J12), where the source and damping require bounds. [Hierarchy contract](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering) · [Aligned estimates](PROOF-ORDER.md#v24--aligned-estimates)
 
 #### v5 C2
 
@@ -567,7 +579,7 @@ Equal deflections on the source support suffice for equality. T25 requires both 
 
 **Programme I.** The released [printed types](evidence/sky-observation/exported-types.json) and [transitive axioms](evidence/sky-observation/axioms.json) cover all 563 original declarations.
 
-**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [Fidelity audit](AUDIT.md)
+**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [Fidelity audit](AUDIT.md)
 
 ## Full certificate-group map
 
@@ -642,7 +654,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | [T27](CONTRACTS.md#t27) | C9 | I3–I4 | **OPEN** · Brightness transport |
 | [T28](CONTRACTS.md#t28) | C2 C9 | I5–I10 | **OPEN** · Tilt and angular projection |
 
-[T21 finite projection](evidence/finite-velocity/verification.json) · [T21 low ranks](evidence/low-velocity/verification.json) · [T22 sky series](evidence/sky-tails/verification.json) · [T22 brightness and mean](evidence/brightness-mean/verification.json) · [T22 Thomson gain](evidence/thomson-gain/verification.json) · [Programme II declarations](evidence/programme-ii/v1.2.5-links.csv)
+[T21 finite projection](evidence/finite-velocity/verification.json) · [T21 low ranks](evidence/low-velocity/verification.json) · [T22 sky series](evidence/sky-tails/verification.json) · [T22 brightness and mean](evidence/brightness-mean/verification.json) · [T22 Thomson gain](evidence/thomson-gain/verification.json) · [T22 density modulation](evidence/density-source/verification.json) · [Programme II declarations](evidence/programme-ii/v1.2.5-links.csv)
 
 The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. Further groups can be allocated once their contracts are agreed.
 

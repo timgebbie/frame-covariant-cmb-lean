@@ -1,8 +1,89 @@
-# Programme II · v2.1.4 development
+# Programme II · v2.1.5 development
 
 ## Programme II source review
 
-[Latest review](#thomson-gain-and-loss) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest review](#electron-density-modulation) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+
+## Electron density modulation
+
+**v2.1.5 · T22 · PARTIAL.** Ten [DensitySource](CMBLean/DensitySource.lean) results address C1 in Paper 1 **arXiv v5 (manuscript v1.2.5)**. Observation [V5-075](evidence/programme-ii/v1.2.5-claims.csv) refers to the paragraph following Eq. (38). It identifies the velocity-density part of the second-order source in Eq. (36). The [comparison with V4-066](evidence/programme-ii/coverage.csv) records that the Programme I transport result T00 takes a collision moment as input. Programme I uses **arXiv v4 (manuscript v1.1.6)**. Its proofs, equation anchors and historical assessment remain unchanged.
+
+**1. Density and rate.** At one event let N > 0 be the background electron density, n the local density, σ the Thomson cross-section and δ = (n − N)/N. Then σn = r(1 + δ) with r = σN. This identity also holds at n = 0. The algebra permits arbitrary signed contrast. The physical application takes σ and n nonnegative. The small-contrast assumption is needed for perturbative ordering only.
+
+**2. Reconstruction.** Use a continuous zero-mean temperature sky τ, the same first-order baryon velocity v as in [ThomsonGain](#thomson-gain-and-loss), a unit outgoing direction e and a PSTF quadrupole Q matching all rank-two tests of τ. Write d for the contraction of v with e, q for Q(e,e) and C for the mean-density source r(d + q/10 − τ). In the baryon frame the incident combination is τ − d. Start with the supplied unpolarised gain integral on that combination, subtract the same incident combination, and multiply by the physical rate σn. The [kernel reconstruction](CMBLean/DensitySource.lean#L99) gives C + V + R with
+
+| Contribution | Value at e | Assignment in v5 Eq. (36) |
+|---|---|---|
+| V | rδd | Ostriker–Vishniac source |
+| R | rδ(q/10 − τ) | Remaining density dependence of nonlinear scattering |
+
+Thus V + R = δC. The positive coefficient of d comes from the subtraction of the incident baryon-frame dipole. The sign of V itself depends on δ and d. Adding V to the whole of δC counts V twice. With R fixed, replacing V by cV preserves the original operator exactly when c = 1 or V = 0. Zero contrast annihilates both corrections, whereas a velocity perpendicular to e can annul V alone. The [uniqueness result](CMBLean/DensitySource.lean#L47) therefore requires a nonzero product to distinguish coefficients.
+
+**3. Angular content.** The rate and contrast are scalars on the local direction sphere. V is a pure dipole. R is the same Thomson expression at rate rδ and zero velocity. The separate zero integrals use T01 and the [linear collision mean](CMBLean/ThomsonGain.lean). Applying the T09 dipole test gives rδ times the tested baryon velocity for V and −rδ times the tested incident dipole for R. These cancel in dipole equilibrium even when the individual contributions are nonzero. Orthogonality removes V from every local rank above one. Along different sight lines the scattering events themselves change. No restriction on the observed angular spectrum follows from this local statement.
+
+**4. Retained order.** For absolute bounds Kε on δ and Lε on C, the reconstructed correction has absolute value at most KLε². Let H be an additional second-order term already evaluated at the mean rate and subject to the same density multiplier. Subtracting C + V + R + H from (1 + δ)(C + H) leaves δH exactly. If H is bounded by Mε², the [product estimate](CMBLean/BrightnessMean.lean) bounds this residual by KMε³. This conditional bound does not identify H with any particular nonlinear collision law. The density identity itself is exact for the supplied linear operator.
+
+**5. Statements inspected.** The two order estimates refer to v5 Eq. (36). The other eight use Eq. (38) as the numbered anchor for its following paragraph. [Printed types](evidence/density-source/exported-types.json) · [Transitive axioms](evidence/density-source/axioms.json) · [Declaration links](evidence/programme-ii/v1.2.5-links.csv)
+
+| Declaration | Verified result | Limit |
+|---|---|---|
+| [`density_rate`](CMBLean/DensitySource.lean#L14) | Recover the physical scattering rate from the fractional electron contrast | Algebraic rate identity at a single event |
+| [`density_source_split`](CMBLean/DensitySource.lean#L29) | Reconstruct the density-dependent linear source and its correction | Exact for the supplied linear operator |
+| [`density_zero_contrast`](CMBLean/DensitySource.lean#L36) | Zero contrast restores the mean operator and annihilates both corrections | Local identity |
+| [`density_ov_unique`](CMBLean/DensitySource.lean#L47) | The velocity coefficient is one unless the velocity product vanishes | Pointwise reconstruction tests only nonzero products |
+| [`density_quadratic_bound`](CMBLean/DensitySource.lean#L63) | Bound the complete density modulation at quadratic order | Pointwise bounds |
+| [`density_retained_error`](CMBLean/DensitySource.lean#L73) | Bound the error from retaining a second-order source at the mean density | Does not derive the separate second-order source |
+| [`density_kernel_reconstruction`](CMBLean/DensitySource.lean#L99) | Reconstruct rest-frame gain minus loss at the physical electron density | Unpolarised linear kernel with one density multiplier |
+| [`density_collision_means`](CMBLean/DensitySource.lean#L113) | The two density corrections separately have zero angular integral | Local monopoles only |
+| [`density_dipole_tests`](CMBLean/DensitySource.lean#L134) | The local dipole splits into positive velocity and negative incident terms | Direction-independent rate and contrast at one event |
+| [`density_ov_higher`](CMBLean/DensitySource.lean#L152) | Velocity-density term has no local projection above the dipole | No assertion about the integrated sky |
+
+**6. Independent checks.** The [rational calculation](scripts/test-proof-order.py) integrates the raw kernel with six signed axes of weight 13/240 each and 24 signed permutations of (1,2,2)/3 of weight 9/320 each. It verifies all 56 Cartesian monomial moments through degree five. A sky consisting of a dipole, an off-axis quadrupole and an xyz octupole gives an integrand of degree at most five after multiplication by the kernel. This makes the angular rule exact for the chosen test.
+
+Set σ = 5/13, N = 7/4 and n/N equal to 0, 4/5, 1, 11/10 or 5/3. The four velocities are −1, 0, 1 and 2 times the incident dipole. All 600 directional comparisons reconstruct physical-density gain minus loss. The two pieces have zero means and the expected dipole components in every configuration. Doubling or omitting V fails in exactly 360 cases each, with 180 positive and 180 negative products. The other 240 cases have V = 0. The zero-density endpoint tests exact cancellation outside the small-contrast approximation.
+
+For a separate order test take δ = t, scale the incident perturbations by t and add a per-rate quadratic term t²(2/7 + x²), where x is the first direction cosine. For t equal to −1/4, 1/4 and 1/8, all 360 residuals divided by t³ equal r(2/7 + x²). The export checks reject 28 mutations, including changes to the kernel reconstruction type and its transitive axiom set.
+
+**7. Build and preservation.** [Run 52119525190](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) at [e3f72012](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/e3f72012b1ec8c643f08b23d7a3f77ea08ae9727) restored 608 files and checked 615 exports among 1,937 compiled project constants. The independently assembled source archive matched SHA-256 `72d07b30e298c5874221a509064a50c1442cacd103408925ade474bd017a70ef`. The [build record](evidence/density-source/verification.json) identifies the source, proof inputs, compiled reference digest and evidence artefact. All 605 previous statements and transitive axiom sets agree, including 563 from Programme I. The follow-up adds evidence, tests and documentation with identical Lean sources and pins.
+
+**8. Remaining work.** CollisionRanks must derive the separate velocity products of v5 Eq. (40) from the supplied boosted intensity law and verify the signed weights above rank three. The comparison of the individual sources under a tilt is a separate obligation. T22 stays partial pending its full contract review. [C9](README.md#v5-c9) and [C10](README.md#v5-c10) remain open.
+
+## Programme II audit index
+
+Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
+
+The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test. Step 5 groups those records without adding comparisons.
+
+| Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
+|---|---|---:|---:|---:|---:|---:|
+| [v2.1.5](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) | [T22 electron density modulation](#electron-density-modulation) | — | — | — | — | — |
+| [v2.1.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) | [T22 Thomson gain and loss](#thomson-gain-and-loss) | — | — | — | — | — |
+| [v2.1.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) | [T22 brightness and temperature](#brightness-and-the-temperature-mean) | — | — | — | — | — |
+| [v2.1.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) | [T22 sky tails and projection](#sky-tails-and-projection) | — | — | — | — | — |
+| [v2.1.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) | [T21 dipole and velocity square](#dipole-and-velocity-square) | — | — | — | — | — |
+| [v2.1.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) | [T21 finite angular projection](#finite-velocity-projection) | — | — | — | — | — |
+| [v2.0.44](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51971315216) | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
+| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
+| [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
+| [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
+| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
+| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
+| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
+| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
+| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
+| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
+| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
+| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
+| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
+| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
+| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
+| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
+| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
+| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
+| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
+| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
+
+At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Thomson gain and loss
 
@@ -54,42 +135,6 @@ The mixed sky combines a dipole, a quadrupole with a nonzero off-diagonal compon
 **7. Build and preservation.** [Run 52067897394](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52067897394) failed when rewriting the implicit rank-two projection and exceeded the elaboration limit in the Doppler calculation. The repair specifies the projected tensor, evaluates the energy at zero tilt and uses the existing derivative theorem directly. The thirteen statements are unchanged. [Run 52115475300](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) at [6bc09839](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/6bc09839585b40a642e6aa09b0057b2a68fc1376) restored 604 files and checked 605 exports among 1,915 compiled project constants. The independently assembled source archive matched SHA-256 `47c6beeefc3db83f81840851d66da91cb1f1446e402f1983c1aadcae5b676520`. The [build record](evidence/thomson-gain/verification.json) identifies the source, proof inputs, compiled reference digest and evidence artefact. All 592 previous statements and transitive axiom sets agree, including all 563 from Programme I. The follow-up adds evidence, tests and documentation with identical Lean sources and pins.
 
 **8. Remaining work.** In DensitySource expand the electron number density once in the paragraph after v5 Eq. (38) and exclude double counting of the Ostriker–Vishniac term. In CollisionRanks derive the nonlinear velocity couplings in v5 Eq. (40). Eq. (39) concerns the shear source. Neither the density expansion nor those velocity couplings follow from the linear rank tests. [C9](README.md#v5-c9) and [C10](README.md#v5-c10) remain open.
-
-## Programme II audit index
-
-Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
-
-The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test. Step 5 groups those records without adding comparisons.
-
-| Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
-|---|---|---:|---:|---:|---:|---:|
-| [v2.1.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) | [T22 Thomson gain and loss](#thomson-gain-and-loss) | — | — | — | — | — |
-| [v2.1.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) | [T22 brightness and temperature](#brightness-and-the-temperature-mean) | — | — | — | — | — |
-| [v2.1.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) | [T22 sky tails and projection](#sky-tails-and-projection) | — | — | — | — | — |
-| [v2.1.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) | [T21 dipole and velocity square](#dipole-and-velocity-square) | — | — | — | — | — |
-| [v2.1.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) | [T21 finite angular projection](#finite-velocity-projection) | — | — | — | — | — |
-| [v2.0.44](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51971315216) | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
-| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
-| [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
-| [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
-| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
-| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
-| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
-| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
-| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
-| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
-| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
-| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
-| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
-| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
-| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
-| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
-| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
-| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
-| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
-| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
-
-At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Brightness and the temperature mean
 
