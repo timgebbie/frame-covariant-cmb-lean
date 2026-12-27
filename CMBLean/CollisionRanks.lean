@@ -60,7 +60,7 @@ theorem collision_temperature_error (l : ℕ) {B : ℝ} (hB : 0 < B)
       (u*x + velocityUpperWeight l*(v*y)) =
       u*(p/(4*B)-x) + velocityUpperWeight l*(v*(q/(4*B)-y)) by
         field_simp [hB.ne'] <;> ring]
-  exact he.trans (by right; ring)
+  exact he.trans (le_of_eq (by ring))
 
 /-- Scaling velocity and both anisotropies together gives zero first variation. -/
 theorem collision_isotropic_variation (l : ℕ) (r u v x y : ℝ) :
@@ -86,6 +86,7 @@ theorem collision_signed_comparison (row : HierarchyChannel) (x y : ℕ → ℝ)
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
 
+omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] in
 private theorem cr_diag {l : ℕ} (U : RestSpaceForm V l) : Continuous (diagonal U) :=
   continuous_iff_continuousAt.mpr fun e => (diagonal_hasFDerivAt U e).continuousAt
 
@@ -127,6 +128,7 @@ theorem collision_projection_error (b : OrthonormalBasis (Fin 3) ℝ V)
 def collisionLowSky (B G s : ℝ) (v : V) (Q : RestSpaceForm V 2) (e : V) : ℝ :=
   collisionLow B G s (inner (𝕜 := ℝ) v e) (diagonal Q e) (diagonal (Q.curryLeft v) e)
 
+omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] in
 private theorem cr_low_cont (B G s : ℝ) (v : V) (Q : RestSpaceForm V 2) :
     Continuous (collisionLowSky B G s v Q) := by
   have hd : Continuous (fun e : V => inner (𝕜 := ℝ) v e) := continuous_const.inner continuous_id
@@ -151,11 +153,15 @@ theorem collision_low_test (b : OrthonormalBasis (Fin 3) ℝ V)
   have h2 := sky_mode_test_distinct_ranks b Q U (by omega) hQ hU
   have h3 := sky_mode_test_distinct_ranks b (Q.curryLeft v) U
     (by omega : 1 ≠ m+4) (tensor_pstf_in_low_rank b (by decide : 1 ≤ 1) _) hU
+  have hmul {n : ℕ} (A : RestSpaceForm V n) :
+      accelerationSkyTerm v A 1 0 = fun e => d e * diagonal A e := by
+    funext e
+    simp only [accelerationSkyTerm, one_mul, zero_mul, add_zero, d]
   have h4 : skyModeTest U (fun e => d e * d e) = 0 := by
-    simpa only [accelerationSkyTerm, one_mul, zero_mul, add_zero, hv] using
+    simpa only [hmul, hv] using
       acceleration_other_mode_test b 0 v (velocityDipole v) U hV hU (by omega) (by omega) 1 0
   have h5 : skyModeTest U (fun e => d e * diagonal Q e) = 0 := by
-    simpa only [accelerationSkyTerm, one_mul, zero_mul, add_zero] using
+    simpa only [hmul] using
       acceleration_other_mode_test b 1 v Q U hQ hU (by omega) (by omega) 1 0
   have h0 (k : ℝ) : skyModeTest U (fun _ => k) = 0 := by
     unfold skyModeTest
