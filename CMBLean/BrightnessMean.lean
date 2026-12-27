@@ -21,7 +21,7 @@ theorem brightness_energy_contrast (f g : ℝ → ℝ)
   simp only [mul_sub]
   rw [integral_sub hf hg, hT, hR, div_pow]
   field_simp
-  <;> ring
+  ring
 
 /-- Polynomial remainder on the nonnegative fourth-root branch. -/
 theorem brightness_root_error {y ε : ℝ} (hy : 0 ≤ y) (hx : |y^4 - 1| ≤ ε) :
@@ -53,11 +53,14 @@ theorem brightness_mean_gap (b : OrthonormalBasis (Fin 3) ℝ V)
   letI : IsFiniteMeasure (sphereArea V) := by unfold sphereArea; infer_instance
   let r := fun e => 3/4 + (1/4)*y e ^ 4 - y e
   have hi := bm_int hc
-  have hj := (bm_int (hc.pow 4)).const_mul (1/4 : ℝ)
-  have hk : Integrable r (sphereArea V) := ((integrable_const _).add hj).sub hi
+  have hj : Integrable (fun e => (1/4)*y e ^ 4) (sphereArea V) :=
+    (bm_int (hc.pow 4)).const_mul (1/4 : ℝ)
+  have hs : Integrable (fun e => 3/4 + (1/4)*y e ^ 4) (sphereArea V) :=
+    (integrable_const (3/4 : ℝ)).add hj
+  have hk : Integrable r (sphereArea V) := hs.sub hi
   have he : (∫ e, r e ∂sphereArea V) = 4 * Real.pi * (1-m) := by
     unfold r
-    rw [integral_sub ((integrable_const _).add hj) hi, integral_add (integrable_const _) hj,
+    rw [integral_sub hs hi, integral_add (integrable_const (3/4 : ℝ)) hj,
       sphere_area_integral_const b, integral_const_mul, h4, hm]
     ring
   have h0 : 0 ≤ ∫ e, r e ∂sphereArea V :=
@@ -67,7 +70,8 @@ theorem brightness_mean_gap (b : OrthonormalBasis (Fin 3) ℝ V)
   rw [he] at h0
   rw [he, sphere_area_integral_const b] at h1
   have hp : 0 < 4 * Real.pi := by positivity
-  exact ⟨nonneg_of_mul_nonneg_right h0 hp, (mul_le_mul_iff_right₀ hp).mp h1⟩
+  refine ⟨nonneg_of_mul_nonneg_right h0 hp, ?_⟩
+  exact le_of_not_gt fun h => (not_lt_of_ge h1) (mul_lt_mul_of_pos_left h hp)
 
 /-- Pointwise comparison with the brightness normalisation used in Eq. (15). -/
 theorem brightness_temperature_error {m y ε : ℝ} (hy : 0 ≤ y)
@@ -103,12 +107,18 @@ theorem brightness_projection_error (b : OrthonormalBasis (Fin 3) ℝ V)
     continuous_iff_continuousAt.mpr fun x => (diagonal_hasFDerivAt U x).continuousAt
   have hc : Continuous (fun e : sphere (0 : V) 1 => diagonal U e.val) :=
     hd.comp continuous_subtype_val
-  have hi := bm_int ((ht.comp continuous_subtype_val).mul hc)
-  have hj := (bm_int ((hp.comp continuous_subtype_val).mul hc)).const_mul (Real.pi/ρ)
-  have hk := (bm_int hc).const_mul (1/4 : ℝ)
+  have hi : Integrable (fun e : sphere (0 : V) 1 => τ e.val * diagonal U e.val)
+      (sphereArea V) := bm_int ((ht.comp continuous_subtype_val).mul hc)
+  have hj : Integrable (fun e : sphere (0 : V) 1 => Real.pi/ρ * (P e.val * diagonal U e.val))
+      (sphereArea V) := (bm_int ((hp.comp continuous_subtype_val).mul hc)).const_mul (Real.pi/ρ)
+  have hk : Integrable (fun e : sphere (0 : V) 1 => (1/4)*diagonal U e.val)
+      (sphereArea V) := (bm_int hc).const_mul (1/4 : ℝ)
+  have hs : Integrable (fun e : sphere (0 : V) 1 =>
+      Real.pi/ρ * (P e.val * diagonal U e.val) - (1/4)*diagonal U e.val)
+      (sphereArea V) := hj.sub hk
   let r := fun e : sphere (0 : V) 1 => τ e.val * diagonal U e.val -
     (Real.pi/ρ * (P e.val * diagonal U e.val) - (1/4)*diagonal U e.val)
-  have hr : Integrable r (sphereArea V) := hi.sub (hj.sub hk)
+  have hr : Integrable r (sphereArea V) := hi.sub hs
   have bound (e) : |r e| ≤ 6*ε^2*M := by
     rw [show r e = (τ e.val - (4*Real.pi*P e.val/ρ-1)/4)*diagonal U e.val by
       unfold r; ring, abs_mul]
@@ -118,7 +128,7 @@ theorem brightness_projection_error (b : OrthonormalBasis (Fin 3) ℝ V)
   have ha : |∫ e, r e ∂sphereArea V| ≤ 4*Real.pi*(6*ε^2*M) :=
     (abs_integral_le_integral_abs).trans h
   unfold r at ha
-  rw [integral_sub hi (hj.sub hk), integral_sub hj hk, integral_const_mul, integral_const_mul,
+  rw [integral_sub hi hs, integral_sub hj hk, integral_const_mul, integral_const_mul,
     sphere_stf_mean_zero b hl U hU, mul_zero, sub_zero] at ha
   unfold skyModeTest
   rw [← mul_div_assoc, ← sub_div, abs_div, abs_of_pos (sky_delta_pos l)]
@@ -137,7 +147,7 @@ theorem brightness_product_error {w r K L ε : ℝ}
     |w*r| ≤ K*L*ε^3 := by
   rw [abs_mul]
   convert mul_le_mul hw hr (abs_nonneg _) ((abs_nonneg _).trans hw) using 1
-  <;> ring
+  ring
 
 /-- Equal-area zones with temperatures 1 ± s have mean one. -/
 theorem brightness_two_zones {s : ℝ} (hs : 0 < s) (hu : s < 1) :
@@ -153,8 +163,8 @@ theorem brightness_log_rate {R B : ℝ → ℝ} {a t u v : ℝ}
   subst B
   rw [hB.unique ((hR.pow 4).const_mul a)]
   norm_num
-  <;> field_simp
-  <;> ring
+  field_simp
+  ring
 
 /-- Spatial streaming averaged in a transported orthonormal frame.
 D i is the derivative sky along b i. SkyTails supplies the interchange
@@ -179,6 +189,7 @@ theorem brightness_streaming_mean (b : OrthonormalBasis (Fin 3) ℝ V)
     ring
   simp only [skyModeTest, hv, hδ]
   field_simp [Real.pi_pos.ne']
+  ring
 
 /-- In the divided, linear balance let Z comprise the zero-mean time
 derivative and redshift anisotropies. Keep the collision integral separate. -/
