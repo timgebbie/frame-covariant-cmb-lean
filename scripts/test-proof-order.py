@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products background shifts, observation bounds and the observer endpoint."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint and foreground weights."""
 import csv
 import json
 import re
@@ -770,6 +770,68 @@ def observer_kernel():
           f"{projections} angular projections and {cutoffs} cutoffs.")
 
 
+def foreground_weights():
+    """Exact common-foreground tests for v5 Eq. (H3) and its footnote."""
+    def weight(d, r):
+        return max(Q(0), (d-r)/d)
+
+    def ratio(s, b, r):
+        if not 0 <= r < s <= b:
+            raise ValueError("outside common foreground")
+        return weight(b, r)/weight(s, r)
+
+    def quad(f, s):
+        # Simpson's rule integrates each polynomial of degree at most two exactly.
+        return s*(f(Q(0))+4*f(s/2)+f(s))/6
+
+    pairs = lenses = rejected = limits = wrong_range = 0
+    for b in (Q(1, 7), Q(1), Q(5, 2), Q(31)):
+        for x in (Q(1, 100), Q(1, 5), Q(1, 2), Q(4, 5), Q(999, 1000), Q(1)):
+            s = x*b
+            points = [j*s/32 for j in range(33)]
+            ratios = [ratio(s, b, r) for r in points[:-1]]
+            check(ratios[0] == 1, "observer normalisation")
+            for r, value in zip(points[:-1], ratios):
+                check(value == s*(b-r)/(b*(s-r)), "foreground ratio")
+                lenses += 1
+            try:
+                ratio(s, b, s)
+            except ValueError:
+                rejected += 1
+            else:
+                raise ValueError("zero denominator accepted")
+            peak = [r*weight(s, r) for r in points + [s+b]]
+            check(max(peak) == s/4 and peak.count(s/4) == 1 and peak[16] == s/4,
+                  "unique nearer peak")
+            area, far = [quad(lambda r: weight(d, r), s) for d in (s, b)]
+            moment, distant = [quad(lambda r: r*weight(d, r), s) for d in (s, b)]
+            check(area == s/2 and moment == s*s/6 and min(area, moment) > 0,
+                  "nearer denominators")
+            check(far/area == ratios[16] == 2-x and distant/moment == 3-2*x,
+                  "peak, area and first moment")
+            if x == Q(1, 2):
+                check(ratios[16] == Q(3, 2) and distant/moment == 2, "half distance")
+            pairs += 1
+            if s == b:
+                check(all(q == 1 for q in ratios), "coincident limit")
+                continue
+            check(all(u < v for u, v in zip(ratios, ratios[1:])), "strict increase")
+            check(weight(b, s) > 0 == weight(s, s), "endpoint obstruction")
+            check(quad(lambda r: weight(b, r), b) != far and
+                  quad(lambda r: r*weight(b, r), b) != distant, "wrong upper limit")
+            wrong_range += 1
+            for j in range(1, 17):
+                gap = s/2**j
+                q = ratio(s, b, s-gap)
+                check(q == x+(1-x)*2**j and gap*q-s*(1-x) == x*gap,
+                      "pole coefficient")
+                limits += 1
+    check((pairs, lenses, rejected, limits, wrong_range) == (24, 768, 24, 320, 20),
+          "foreground counts")
+    print(f"PASS: foreground checks, {pairs} screen pairs, {lenses} ratios, {rejected} "
+          f"excluded endpoints, {limits} scaled limits, {wrong_range} range controls.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -875,7 +937,7 @@ def references(readme, audit):
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
-                   "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel"):
+                   "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -890,7 +952,9 @@ def references(readme, audit):
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
-                  and "T24 is PARTIAL" in current and entry.count("```math") >= 3,
+                  and "**Proved — T24 · ForegroundWeights." in entry
+                  and "CMBLean/ForegroundWeights.lean#L" in entry
+                  and "T24 is PARTIAL" in current and entry.count("```math") >= 4,
                   "C10 observer evidence and remaining obligations")
     first, second = readme.split("### Programme II — Primary claims\n")
     original = list(table(first.split("### Programme I — Eight primary claims\n")[-1], 4))
@@ -933,6 +997,7 @@ if __name__ == "__main__":
     time_energy()
     observation_bounds()
     observer_kernel()
+    foreground_weights()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

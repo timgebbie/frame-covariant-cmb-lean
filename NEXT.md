@@ -2,11 +2,11 @@
 
 ## Current situation
 
-**v2.2.3 · build pending.** Seventeen [ForegroundWeights](CMBLean/ForegroundWeights.lean) results await the pinned build and review against v5 Eq. (H3) and its footnote. The last accepted checkpoint follows.
+**Programme II · Lean v2.2.3 · development.** [T21](CONTRACTS.md#t21), [T22](CONTRACTS.md#t22) and [T23](CONTRACTS.md#t23) are CERTIFIED under their recorded hypotheses. [T24](CONTRACTS.md#t24) is PARTIAL. [ObserverKernel](CMBLean/ObserverKernel.lean) treats the observer endpoint. [ForegroundWeights](CMBLean/ForegroundWeights.lean) proves the comparisons in Paper 1 v5 App. H, Eq. (H3) and its footnote. [Audit](AUDIT.md#foreground-efficiencies-and-distance-moments). The 679 exports comprise 563 Programme I results and 12, 49, 23 and 32 in T21–T24 respectively. C1–C8, T00–T20 and their 26 links are unchanged. T25–T28, C9 and C10 remain OPEN.
 
-**Programme II · Lean v2.2.2 · development.** [T21](CONTRACTS.md#t21), [T22](CONTRACTS.md#t22) and [T23](CONTRACTS.md#t23) are CERTIFIED under their recorded hypotheses. [T24](CONTRACTS.md#t24) is PARTIAL. [ObserverKernel](CMBLean/ObserverKernel.lean) controls the observer endpoint for a single positive source distance under the [recorded assumptions](AUDIT.md#the-observer-endpoint-in-the-lensing-potential) in Paper 1 v5 App. H, Eqs. (H1)–(H2). The 662 exports comprise 563 Programme I results and 12, 49, 23 and 15 in T21–T24 respectively. C1–C8, T00–T20 and their 26 links are unchanged. T25–T28, C9 and C10 remain OPEN.
+**Proof checkpoint.** [Run 52300280677](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52300280677) at [80a59997](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/80a5999758fc682864cee06f44e113a8544c85ed) restored 628 files. [Build record](evidence/foreground-weights/verification.json) · [Printed types](evidence/foreground-weights/exported-types.json) · [Axioms](evidence/foreground-weights/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
 
-**Proof checkpoint.** [Run 52249684620](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52249684620) at [373372c2](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/373372c21f37bcd4dd938d683eea1abdc50d10d3) restored 624 files. [Build record](evidence/observer-kernel/verification.json) · [Printed types](evidence/observer-kernel/exported-types.json) · [Axioms](evidence/observer-kernel/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
+**Accepted v2.2.2 baseline.** [Run 52252303424](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52252303424) at [f62ceba4](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f62ceba4e37bde37087ab92f04a4870dfbd6f35d) restored 627 files and checked 662 exports. [ObserverKernel](evidence/observer-kernel/verification.json)
 
 **Accepted v2.2.1 baseline.** [Run 52214346436](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52214346436) at [64ec11b6](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/64ec11b66f457f801ffb5b597fe78d84020c01c6) restored 623 files and checked 647 exports. [ObservationBounds](evidence/observation-bounds/verification.json)
 
@@ -79,7 +79,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 released exports, 662 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
+| Release and evidence | 563 released exports, 679 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -102,7 +102,7 @@ Expected results for the restored source
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
 | Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, three newly certified groups, one partial and four open groups, 24 allocated modules and ten v5 claim links. |
-| Export register | 563 preserved, 662 active, one temporary extension and 36 rejected mutations. |
+| Export register | 563 preserved, 679 active, one temporary extension and 38 rejected mutations. |
 | Density modulation | 600 reconstructions, 360 detected duplications and 360 omissions, 360 cubic residual checks. |
 | Thomson gain | 1,210 exact angular tests through rank ten, 40 mixed-sky evaluations and 30 finite tilt checks. |
 | Brightness and mean | 45 exact cap tests at ranks 0–8, six streaming balances with zero and nonzero collision means. |
@@ -111,6 +111,7 @@ Expected results for the restored source
 | Time and energy | 405 Taylor paths, 108 mixed-term omissions detected, 162 energy-only checks, 1,215 map separations and 85 boosted moments. |
 | Observation bounds | 2,605 signed map and tilt checks, 185 sharp bounds, 27 finite bands and nine compact spectra. |
 | Observer endpoint | 84 weights, 20 excluded denominators, 576 exact angular projections and 96 cutoff comparisons. |
+| Foreground weights | 24 screen pairs, 768 ratios, 24 excluded endpoints, 320 near-source checks and 20 integration-range controls. |
 | Accepted proof order | 26 original claim links, 146 outstanding comparisons, 40 planned modules, 42 direct dependencies, 2,080 exact angular projections and 864 further sparse cases. |
 | Low ranks | 1,400 dipoles, 175 quadrupole shifts (95 nonzero) and three octupole orders. |
 | Complete comparison | 404 comparisons in 1,303 rows, 1,127 original links, 60 cross-references and 357 distinct exports. For v5 App. I expect 160 shell and brightness cases, 90 commutators, 96 lift variations and 510 angular coefficients. |
@@ -122,7 +123,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v2.2.3 · T24.** Begin ForegroundWeights for C10. Read Paper 1 arXiv v5 (manuscript v1.2.5) App. H, Eq. (H3) and its footnote, the [T24 contract](CONTRACTS.md#t24), [observer review](AUDIT.md#the-observer-endpoint-in-the-lensing-potential) and [proof order](PROOF-ORDER.md#v22--observation-and-distance). For 0 < s < b use [ObserverKernel](CMBLean/ObserverKernel.lean) to compare the weights on 0 ≤ r < s. Prove the observer value, divergent left limit, peak of the nearer distance-weighted efficiency, areas and first moments. At s = b/2 test 3/2 at the nearer peak and 2 for the first moments. Reject a finite ratio at s. Leave the signed split for PotentialSplit. Keep C9 and C10 open. No tag or release.
+**Next task · v2.2.4 · T24.** Begin PotentialSplit for C10. Read Paper 1 arXiv v5 (manuscript v1.2.5) App. H, Eq. (H4), the [T24 contract](CONTRACTS.md#t24), [observer prescription](AUDIT.md#the-observer-endpoint-in-the-lensing-potential), [foreground review](AUDIT.md#foreground-efficiencies-and-distance-moments) and [proof order](PROOF-ORDER.md#v22--observation-and-distance). For 0 < s ≤ b compare the potential at b minus the potential at s with one fixed reference. Control integrability before splitting at s. Retain both minus signs from Eq. (H4). Test coincident distances, a profile restricted to the interval between the two sources and a foreground-only profile. Review the three T24 modules before any change of group status. Leave the common-remapping and power questions for T25. No tag or release.
 
 **Audit order and rendering.** Prepend each new review directly below the [source review navigation](AUDIT.md#programme-ii-source-review). Keep its derivation, hypotheses, counterexamples, outstanding tests and build evidence together. Update the [audit index](AUDIT.md#programme-ii-audit-index) in descending version order. Retain earlier qualifications and failed checks. Inspect the GitHub preview in both programmes, including the last equations of Programme I. The repaired v2.0.42 GitHub preview rendered all 1,065 expressions through the final Programme I equation. Earlier failures occurred at different counts. Use plain type for simple quantities, protect inline subscripts and stars, and separate displays from lists.
 

@@ -257,6 +257,30 @@ def main():
                 "Observer record disagrees with the inspected build " + n)
     types.update(kernel)
     ax.update(kernel_ax)
+    folder = ROOT / "evidence/foreground-weights"
+    record = json.loads((folder / "verification.json").read_bytes())
+    weights = json.loads((folder / "exported-types.json").read_bytes())
+    weights_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(weights) == 17 and weights.keys() == weights_ax.keys() == set(record["new_exports"])
+            and not weights.keys() & types.keys() and weights.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T24"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered weights evidence")
+    for n in weights:
+        r = active[n]
+        if n in {"CMBLean.foreground_square", "CMBLean.foreground_peak", "CMBLean.foreground_area",
+                 "CMBLean.foreground_moment", "CMBLean.foreground_normalisation"}:
+            anchor = ("eq:sd-efficiency", "H2")
+        else:
+            anchor = ("eq:sd-efficiency eq:sd-ratio", "H2; H3")
+        require(r["module"] == "CMBLean.ForegroundWeights" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C10" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/foreground-weights/axioms.json"
+                and dict(declaration=n, group="T24", claim="C10") in links,
+                "Foreground record disagrees with the inspected build " + n)
+    types.update(weights)
+    ax.update(weights_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -295,7 +319,10 @@ def main():
     changed = "CMBLean.observer_derivative"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 36 rejections.")
+    changed = "CMBLean.foreground_left_limit"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 38 rejections.")
 
 
 if __name__ == "__main__":
