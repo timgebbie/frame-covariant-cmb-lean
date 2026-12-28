@@ -1935,3 +1935,45 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.foreground_half
 #print axioms CMBLean.foreground_half
+
+#print CMBLean.potential_cancellation
+#print axioms CMBLean.potential_cancellation
+
+#print CMBLean.potential_weight_integrable
+#print axioms CMBLean.potential_weight_integrable
+
+#print CMBLean.potential_term_integrable
+#print axioms CMBLean.potential_term_integrable
+
+#print CMBLean.potential_split_integrable
+#print axioms CMBLean.potential_split_integrable
+
+#print CMBLean.potential_split_cutoff
+#print axioms CMBLean.potential_split_cutoff
+
+#print CMBLean.potential_split_limit
+#print axioms CMBLean.potential_split_limit
+
+#print CMBLean.potential_split_sub
+#print axioms CMBLean.potential_split_sub
+
+#print CMBLean.potential_split_coincident
+#print axioms CMBLean.potential_split_coincident
+
+#print CMBLean.potential_split_tail_only
+#print axioms CMBLean.potential_split_tail_only
+
+#print CMBLean.potential_split_foreground_only
+#print axioms CMBLean.potential_split_foreground_only
+
+#print CMBLean.potential_split_constant
+#print axioms CMBLean.potential_split_constant
+
+#print CMBLean.potential_constant_limit
+#print axioms CMBLean.potential_constant_limit
+
+#print CMBLean.potential_split_observer
+#print axioms CMBLean.potential_split_observer
+
+#print CMBLean.potential_split_reference
+#print axioms CMBLean.potential_split_reference

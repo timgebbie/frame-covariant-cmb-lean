@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.2.4 · build pending.** Fourteen [PotentialSplit](CMBLean/PotentialSplit.lean) results await the pinned build and review against v5 Eq. (H4). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.2.3 · development.** [T21](CONTRACTS.md#t21), [T22](CONTRACTS.md#t22) and [T23](CONTRACTS.md#t23) are CERTIFIED under their recorded hypotheses. [T24](CONTRACTS.md#t24) is PARTIAL. [ObserverKernel](CMBLean/ObserverKernel.lean) treats the observer endpoint. [ForegroundWeights](CMBLean/ForegroundWeights.lean) proves the comparisons in Paper 1 v5 App. H, Eq. (H3) and its footnote. [Audit](AUDIT.md#foreground-efficiencies-and-distance-moments). The 679 exports comprise 563 Programme I results and 12, 49, 23 and 32 in T21–T24 respectively. C1–C8, T00–T20 and their 26 links are unchanged. T25–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 52300280677](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52300280677) at [80a59997](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/80a5999758fc682864cee06f44e113a8544c85ed) restored 628 files. [Build record](evidence/foreground-weights/verification.json) · [Printed types](evidence/foreground-weights/exported-types.json) · [Axioms](evidence/foreground-weights/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

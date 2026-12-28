@@ -107,3 +107,4 @@ import CMBLean.TimeEnergy
 import CMBLean.ObservationBounds
 import CMBLean.ObserverKernel
 import CMBLean.ForegroundWeights
+import CMBLean.PotentialSplit

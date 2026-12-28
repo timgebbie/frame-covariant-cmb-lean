@@ -115,3 +115,17 @@ CMBLean.foreground_normalisation,T24,C10
 CMBLean.foreground_area_ratio,T24,C10
 CMBLean.foreground_moment_ratio,T24,C10
 CMBLean.foreground_half,T24,C10
+CMBLean.potential_cancellation,T24,C10
+CMBLean.potential_weight_integrable,T24,C10
+CMBLean.potential_term_integrable,T24,C10
+CMBLean.potential_split_integrable,T24,C10
+CMBLean.potential_split_cutoff,T24,C10
+CMBLean.potential_split_limit,T24,C10
+CMBLean.potential_split_sub,T24,C10
+CMBLean.potential_split_coincident,T24,C10
+CMBLean.potential_split_tail_only,T24,C10
+CMBLean.potential_split_foreground_only,T24,C10
+CMBLean.potential_split_constant,T24,C10
+CMBLean.potential_constant_limit,T24,C10
+CMBLean.potential_split_observer,T24,C10
+CMBLean.potential_split_reference,T24,C10
