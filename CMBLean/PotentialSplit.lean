@@ -32,7 +32,11 @@ theorem potential_weight_integrable (ha : 0 < a) (hab : a ≤ b)
 
 theorem potential_term_integrable (ha : 0 < a) (hab : a ≤ b)
     (hF : IntervalIntegrable F volume a b) : IntervalIntegrable (potentialTerm b F) volume a b := by
-  simpa only [potentialTerm, neg_mul] using (potential_weight_integrable ha hab hF).neg
+  have he : potentialTerm b F = -(fun r => observerKernel b r * F r) := by
+    funext r
+    exact neg_mul (observerKernel b r) (F r)
+  rw [he]
+  exact (potential_weight_integrable ha hab hF).neg
 
 /-- Also applies at a = 0 when both weighted differences are integrable. -/
 theorem potential_split_integrable (has : a ≤ s) (hsb : s ≤ b)
@@ -137,7 +141,7 @@ theorem potential_split_constant (hs : 0 < s) (hsb : s ≤ b) (c : ℝ) :
     integral_inv_of_pos hs hb, intervalIntegral.integral_const, intervalIntegral.integral_const]
   simp only [smul_eq_mul, sub_zero]
   field_simp
-  <;> ring
+  ring
 
 theorem potential_constant_limit (hs : 0 < s) (hsb : s ≤ b) (c : ℝ) :
     Tendsto (fun a => cutoffPotential b (fun _ => c) a - cutoffPotential s (fun _ => c) a)
