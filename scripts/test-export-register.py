@@ -209,6 +209,27 @@ def main():
                 "Time and energy record disagrees with the inspected build " + n)
     types.update(background)
     ax.update(background_ax)
+    folder = ROOT / "evidence/observation-bounds"
+    record = json.loads((folder / "verification.json").read_bytes())
+    bounds = json.loads((folder / "exported-types.json").read_bytes())
+    bounds_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(bounds) == 14 and bounds.keys() == bounds_ax.keys() == set(record["new_exports"])
+            and not bounds.keys() & types.keys() and bounds.keys() <= active.keys()
+            and record["group_status"] == "CERTIFIED" and record["group"] == "T23"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered bounds evidence")
+    for n in bounds:
+        r = active[n]
+        table = n not in ("CMBLean.observation_receiver_total", "CMBLean.observation_tilt_bound")
+        anchor = ("app:enumeration tab:enumeration", "G; IV") if table else ("app:enumeration", "G")
+        require(r["module"] == "CMBLean.ObservationBounds" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C5" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/observation-bounds/axioms.json"
+                and dict(declaration=n, group="T23", claim="C5") in links,
+                "Observation record disagrees with the inspected build " + n)
+    types.update(bounds)
+    ax.update(bounds_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -241,7 +262,10 @@ def main():
     changed = "CMBLean.time_energy_taylor"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 32 rejections.")
+    changed = "CMBLean.observation_bolometric_response"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 34 rejections.")
 
 
 if __name__ == "__main__":

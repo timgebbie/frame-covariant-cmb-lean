@@ -248,7 +248,7 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21 and T22 are CERTIFIED. T23 is PARTIAL. T24–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21, T22 and T23 are CERTIFIED. T24–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
@@ -276,11 +276,13 @@ T21 and T22 are CERTIFIED. T23 is PARTIAL. T24–T28 are OPEN. The [group regist
 
 #### T23
 
-**Time and energy at observation · PARTIAL.** Vary B(t,E) and bound five residual components under the stated uniform assumptions. Keep physical endpoints fixed and impose the uniform gradient, spectral response and tight-coupling hypotheses. Test B=tE for the mixed derivative and recover T20 for a time-independent background. Requires T22. The modules are `TimeEnergy`, `ObservationBounds`.
+**Time and energy at observation · CERTIFIED.** Vary B(t,E) and bound five residual components under the stated uniform assumptions. Keep physical endpoints fixed and impose the uniform gradient, spectral response and tight-coupling hypotheses. Test B=tE for the mixed derivative and recover T20 for a time-independent background. Requires T22. The modules are `TimeEnergy`, `ObservationBounds`.
 
 **Proved at v2.2.0.** [TimeEnergy](CMBLean/TimeEnergy.lean) splits the first variation of the spectral background in v5 App. G into time and energy parts. Both angular and transverse variations at fixed arguments vanish. For the quadratic limit assume differentiability on a neighbourhood, differentiability of the first derivative at the event and a path with differentiable velocity there. The coefficient contains the first derivative applied to half the path acceleration and half the Hessian on the first velocity twice. Symmetry leaves one mixed term. The energy-only case recovers T20. The first-order anisotropy contributes only its derivative on the first map shift. A separate application of T07 and T10 to a common receiver assumes positive energy relabelling, integrable moments on common rays and a differentiable integrated brightness. [Statements](evidence/time-energy/exported-types.json) · [Axioms](evidence/time-energy/axioms.json) · [Audit](AUDIT.md#time-and-energy-at-observation)
 
-**Remaining work.** ObservationBounds must supply the application of the nine-component result to v5 Tab. IV under explicit, rank-independent response bounds. In particular, the local variation of the background gives no estimate for the energy derivative of the first-order anisotropy. Keep the physical emitter and receiver fixed in each comparison.
+**Proved at v2.2.1.** [ObservationBounds](CMBLean/ObservationBounds.lean) applies T20 at fixed shifts to the first-order field in v5 Tab. IV. Assume differentiability, a uniform radial derivative bound, intrinsic dipole and quadrupole bounds on both baryon-frame axes and bounds on the two factors of the longitudinal modulation. For a spectral measurement assume a uniform fractional energy response at the chosen positive energy. For brightness use a dominated chart derivative, integrability of the weighted spectral derivative, vanishing endpoint terms and a uniform third-moment bound. The other bounds must hold in the units of the chosen field. The five-term remainder divided by rank tends to zero. The two explicit velocity products in T22 can be added under their own rate-weighted bounds.
+
+**Scope.** Both modules keep the physical endpoints fixed. T10 gives equal integrated receiver totals on common rays. Comparing the two quadratic limits requires the same lower coefficients. A change in the other sources enters the comparison of the transverse pairs. Neither a growth lower bound for those pairs nor a uniform estimate for an arbitrary transported spectrum follows. [Statements](evidence/observation-bounds/exported-types.json) · [Axioms](evidence/observation-bounds/axioms.json) · [Audit](AUDIT.md#bounds-on-the-observation-map)
 
 #### T24
 

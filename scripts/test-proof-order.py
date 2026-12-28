@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products and background shifts."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products background shifts and observation bounds."""
 import csv
 import json
 import re
@@ -632,6 +632,76 @@ def time_energy():
           f"checks, {maps} map separations and 85 boosted moments.")
 
 
+def observation_bounds():
+    """Signed first variations in the zero-based T20 chart, then energy moments."""
+    from itertools import product
+    from math import sin
+
+    shifts = list(product((-1, 1), repeat=9))
+    shifts += [tuple(int(i == j) for i in range(9)) for j in range(9)]
+    ranks = (4, 8, 32, 128, 512)
+    cases = sharp = cancellations = wrong_sign = 0
+    for n in ranks:
+        # Radial slope -3, odd intrinsic coefficients (+2,+2), (-2,-2),
+        # spectral slope 3 at E=2, modulation (-2)*3. Only screen slopes scale.
+        d = (n, -2*n, -3, 2+2*2, -2-2*2, 2*3, n, -n, -2*3)
+        for v in shifts:
+            total = sum(a*b for a, b in zip(v, d))
+            screen = n*(v[0]-2*v[1]+v[6]-v[7])
+            bound = 3*abs(v[2])+6*(abs(v[3])+abs(v[4])+abs(v[5])+abs(v[8]))
+            residual = total-screen
+            check(abs(residual) <= bound, "rank-independent response")
+            sharp += int(bound == abs(residual) and bound > 0)
+            # Redistribute a growing transverse term and reverse the residual.
+            other_screen = screen+n
+            other_total = other_screen-residual
+            source_change = total-other_total
+            check(abs(screen-other_screen-source_change) <= 2*bound, "signed tilt balance")
+            wrong_sign += int(abs(screen-other_screen+source_change) > 2*bound)
+            cases += 1
+        # Two opposing angular derivatives can cancel exactly.
+        check(d[0]+d[7] == 0 and d[0] != 0, "screen cancellation")
+        cancellations += 1
+        # For sin(n*x/s), fixed x gives zero intrinsic response. At x=s*theta
+        # the transported derivative at theta=0 is n for every positive distance.
+        h = 1/(n*4096)
+        for distance in (Q(1, 3), Q(1), Q(7, 2)):
+            def emitted(x, theta):
+                return sin(n*x/distance)
+            local = (emitted(0, h)-emitted(0, -h))/(2*h)
+            carried = (emitted(distance*h, h)-emitted(-distance*h, -h))/(2*h)
+            check(local == 0 and abs(carried/n-1) < 1e-6, "fixed and propagated direction")
+        # For sin(k*x), the radial derivative at zero is k even when k/n² is small.
+        for k in (1, n, n*n):
+            step = 1/(4096*k)
+            radial = (sin(k*step)-sin(-k*step))/(2*step)
+            check(abs(radial/k-1) < 1e-6 and (radial > 3) == (k > 1), "radial slope")
+        check(Q(1, n*n) < Q(n, n*n) < 1 and n > 3, "nearly transverse mode")
+        # Central differences for a compactly tapered oscillatory spectrum.
+        def spectrum(E):
+            return max(0, 1-4*(E-1)**2)**2 * sin(n*(E-1))
+        slope = (spectrum(1+h)-spectrum(1-h))/(2*h)
+        check(abs(slope/n-1) < 1e-6 and spectrum(0.5) == spectrum(1.5) == 0,
+              "bounded spectrum with growing response")
+    check(cases == 2605 and sharp == 185 and cancellations == 5, "signed map counts")
+    check(wrong_sign == 1465, "reversed source change")
+
+    bands = 0
+    for p in range(9):
+        for a, b in ((Q(0), Q(1)), (Q(1, 2), Q(2)), (Q(3), Q(1))):
+            moment = (b**(p+4)-a**(p+4))/(p+4)
+            response = p*moment
+            boundary = b**4*b**p-a**4*a**p
+            check(response == boundary-4*moment and response != -4*moment, "band endpoints")
+            bands += 1
+        # E^p (1-E)^2 up to one, zero thereafter. Integrate the derivative directly.
+        moment = sum(Q(c, p+i+4) for i, c in enumerate((1, -2, 1)))
+        response = sum(Q((p+i)*c, p+i+4) for i, c in enumerate((1, -2, 1)))
+        check(response == -4*moment and moment > 0, "full energy moment")
+    print(f"PASS: {cases} signed observation and tilt checks, {sharp} sharp bounds, "
+          f"{bands} finite bands and 9 compact spectra.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -719,7 +789,7 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
-        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "PARTIAL"}.get(g, "OPEN")
+        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED"}.get(g, "OPEN")
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
                          f"**{status}** · {title}"])
         check(row["status"] == status and
@@ -737,12 +807,13 @@ def references(readme, audit):
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
-                   "CollisionRanks", "TimeEnergy"):
+                   "CollisionRanks", "TimeEnergy", "ObservationBounds"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
-    check("**T23 · PARTIAL" in c5 and "**Open — ObservationBounds." in c5
-          and "CMBLean/TimeEnergy.lean#L" in c5 and c5.count("```math") >= 2,
-          "C5 background proof and remaining bounds")
+    check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
+          and "CMBLean/TimeEnergy.lean#L" in c5 and "CMBLean/ObservationBounds.lean#L" in c5
+          and c5.count("```math") >= 3,
+          "C5 background and observation proofs")
     for claim, refs in (("C9", ("(I1)", "(I2)", "(I4)")), ("C10", ("(H4)", "(H5)"))):
         entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
         check(entry.count("```math") >= 2 and all(r in entry for r in refs)
@@ -768,7 +839,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**OPEN**") and
                   detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 2 newly certified, 1 partial and 5 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 3 newly certified and 5 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -787,6 +858,7 @@ if __name__ == "__main__":
     density_source()
     collision_ranks()
     time_energy()
+    observation_bounds()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
