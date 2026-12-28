@@ -56,7 +56,7 @@ theorem observer_kernel_weight {s r : ℝ} (hs : 0 < s) (hr : 0 < r) (hrs : r �
   have hk : observerKernel s r = (s-r)/(s*r) := by
     unfold observerKernel
     field_simp
-    <;> ring
+    <;> ring_nf <;> simp
   refine ⟨hk, ?_⟩
   rw [hk, (observer_foreground hs hrs).1]
   simpa only [smul_eq_mul, mul_one] using lens_potential_weight s r hr (1:ℝ)
@@ -138,7 +138,8 @@ theorem observer_difference_bound (hs : 0 < s) (h : ObserverControl s U ref x D)
     fun a ha => (observer_pointwise hs hr U ref a _ (h.spatial r hr a ha)).hasFDerivWithinAt
   have hb : ∀ a ∈ Metric.ball x h.radius, ‖(-observerEfficiency s r) • D r a‖ ≤ h.bound r := by
     intro a ha
-    rw [norm_smul, norm_neg, Real.norm_eq_abs, abs_of_nonneg hw.1]
+    refine (norm_smul_le (-observerEfficiency s r) (D r a)).trans ?_
+    rw [norm_neg, Real.norm_eq_abs, abs_of_nonneg hw.1]
     exact (mul_le_of_le_one_left (norm_nonneg _) hw.2).trans (h.majorant r hr a ha)
   exact (convex_ball x h.radius).norm_image_sub_le_of_norm_hasFDerivWithin_le hd hb hz hy
 
