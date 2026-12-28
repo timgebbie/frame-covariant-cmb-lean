@@ -109,6 +109,7 @@ theorem observation_transverse_ratio :
     filter_upwards [eventually_gt_atTop 0] with m hm
     have hp : 0 < (m:ℝ) := by exact_mod_cast hm
     field_simp
+    exact pow_two _
   · intro R
     obtain ⟨m, hm⟩ := exists_nat_gt R
     exact ⟨m, hm, (observation_growing_modes m).2.1⟩
@@ -124,7 +125,7 @@ structure ObservationGeometry (F : SkyArguments → ℝ) (x : SkyArguments)
     |k| ≤ K ∧ |τ| ≤ A
 
 def observationBudget (v : SkyArguments) (R M S K A : ℝ) : ℝ :=
-  |v 2|*R + |v 3|*(3*M) + |v 4|*(3*M) + |v 5|*S + |v 8|*(K*A)
+  |v 2| * R + |v 3| * (3 * M) + |v 4| * (3 * M) + |v 5| * S + |v 8| * (K * A)
 
 /-- All five estimates at one rank. Energy is supplied separately so
 that a spectral slope bound is never inferred from a moment bound. -/
