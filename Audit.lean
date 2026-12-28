@@ -1839,3 +1839,48 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.observation_tilt_bound
 #print axioms CMBLean.observation_tilt_bound
+
+#print CMBLean.observer_foreground
+#print axioms CMBLean.observer_foreground
+
+#print CMBLean.observer_endpoints
+#print axioms CMBLean.observer_endpoints
+
+#print CMBLean.observer_positive_iff
+#print axioms CMBLean.observer_positive_iff
+
+#print CMBLean.observer_unit_bound
+#print axioms CMBLean.observer_unit_bound
+
+#print CMBLean.observer_kernel_weight
+#print axioms CMBLean.observer_kernel_weight
+
+#print CMBLean.observer_constant_diverges
+#print axioms CMBLean.observer_constant_diverges
+
+#print CMBLean.observer_reference_zero
+#print axioms CMBLean.observer_reference_zero
+
+#print CMBLean.observer_offset
+#print axioms CMBLean.observer_offset
+
+#print CMBLean.observer_pointwise
+#print axioms CMBLean.observer_pointwise
+
+#print CMBLean.observer_difference_bound
+#print axioms CMBLean.observer_difference_bound
+
+#print CMBLean.observer_integrable
+#print axioms CMBLean.observer_integrable
+
+#print CMBLean.observer_derivative
+#print axioms CMBLean.observer_derivative
+
+#print CMBLean.observer_reference_independent
+#print axioms CMBLean.observer_reference_independent
+
+#print CMBLean.observer_direction
+#print axioms CMBLean.observer_direction
+
+#print CMBLean.observer_displacement
+#print axioms CMBLean.observer_displacement

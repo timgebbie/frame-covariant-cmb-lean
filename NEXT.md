@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.2.2 · build pending.** Fifteen [ObserverKernel](CMBLean/ObserverKernel.lean) declarations for T24 and C10 await the pinned build and contract review. The accepted checkpoint follows.
+
 **Programme II · Lean v2.2.1 · development.** [T21](CONTRACTS.md#t21), [T22](CONTRACTS.md#t22) and [T23](CONTRACTS.md#t23) are CERTIFIED under their recorded hypotheses. In Paper 1 v5 App. G and Tab. IV, [TimeEnergy](CMBLean/TimeEnergy.lean) separates the background response. [ObservationBounds](CMBLean/ObservationBounds.lean) bounds the five residual components at fixed shifts. [Review of both modules](AUDIT.md#bounds-on-the-observation-map). The 647 exports comprise 563 Programme I results and 12, 49 and 23 in T21, T22 and T23 respectively. The released C1–C8, T00–T20 and their 26 links are unchanged. T24–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 52212725613](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52212725613) at [3f044ea2](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/3f044ea2a22c3fc16a8ada14545fa1c429a8cc0c) restored 620 files. [Build record](evidence/observation-bounds/verification.json) · [Printed types](evidence/observation-bounds/exported-types.json) · [Axioms](evidence/observation-bounds/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
