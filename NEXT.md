@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.2.3 · build pending.** Seventeen [ForegroundWeights](CMBLean/ForegroundWeights.lean) results await the pinned build and review against v5 Eq. (H3) and its footnote. The last accepted checkpoint follows.
+
 **Programme II · Lean v2.2.2 · development.** [T21](CONTRACTS.md#t21), [T22](CONTRACTS.md#t22) and [T23](CONTRACTS.md#t23) are CERTIFIED under their recorded hypotheses. [T24](CONTRACTS.md#t24) is PARTIAL. [ObserverKernel](CMBLean/ObserverKernel.lean) controls the observer endpoint for a single positive source distance under the [recorded assumptions](AUDIT.md#the-observer-endpoint-in-the-lensing-potential) in Paper 1 v5 App. H, Eqs. (H1)–(H2). The 662 exports comprise 563 Programme I results and 12, 49, 23 and 15 in T21–T24 respectively. C1–C8, T00–T20 and their 26 links are unchanged. T25–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 52249684620](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52249684620) at [373372c2](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/373372c21f37bcd4dd938d683eea1abdc50d10d3) restored 624 files. [Build record](evidence/observer-kernel/verification.json) · [Printed types](evidence/observer-kernel/exported-types.json) · [Axioms](evidence/observer-kernel/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

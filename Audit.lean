@@ -1884,3 +1884,54 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.observer_displacement
 #print axioms CMBLean.observer_displacement
+
+#print CMBLean.foreground_ratio
+#print axioms CMBLean.foreground_ratio
+
+#print CMBLean.foreground_observer
+#print axioms CMBLean.foreground_observer
+
+#print CMBLean.foreground_strict
+#print axioms CMBLean.foreground_strict
+
+#print CMBLean.foreground_source
+#print axioms CMBLean.foreground_source
+
+#print CMBLean.foreground_coincident
+#print axioms CMBLean.foreground_coincident
+
+#print CMBLean.foreground_scaled_limit
+#print axioms CMBLean.foreground_scaled_limit
+
+#print CMBLean.foreground_left_limit
+#print axioms CMBLean.foreground_left_limit
+
+#print CMBLean.foreground_no_finite_limit
+#print axioms CMBLean.foreground_no_finite_limit
+
+#print CMBLean.foreground_square
+#print axioms CMBLean.foreground_square
+
+#print CMBLean.foreground_peak
+#print axioms CMBLean.foreground_peak
+
+#print CMBLean.foreground_peak_ratio
+#print axioms CMBLean.foreground_peak_ratio
+
+#print CMBLean.foreground_area
+#print axioms CMBLean.foreground_area
+
+#print CMBLean.foreground_moment
+#print axioms CMBLean.foreground_moment
+
+#print CMBLean.foreground_normalisation
+#print axioms CMBLean.foreground_normalisation
+
+#print CMBLean.foreground_area_ratio
+#print axioms CMBLean.foreground_area_ratio
+
+#print CMBLean.foreground_moment_ratio
+#print axioms CMBLean.foreground_moment_ratio
+
+#print CMBLean.foreground_half
+#print axioms CMBLean.foreground_half
