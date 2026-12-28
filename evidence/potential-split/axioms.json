@@ -1,0 +1,72 @@
+{
+  "CMBLean.potential_cancellation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_weight_integrable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_term_integrable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_integrable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_cutoff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_coincident": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_tail_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_foreground_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_constant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_constant_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_observer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.potential_split_reference": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

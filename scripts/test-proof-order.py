@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint and foreground weights."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights and the potential split."""
 import csv
 import json
 import re
@@ -832,6 +832,42 @@ def foreground_weights():
           f"excluded endpoints, {limits} scaled limits, {wrong_range} range controls.")
 
 
+def potential_split():
+    """Compare direct H1 integrations with H4 on each interval, using rational arithmetic."""
+    def moment(n, a, d):
+        return (d**(n+1) - a**(n+1))/(n+1)
+
+    def ray(n, a, d, screen):
+        return moment(n, a, d)/screen - moment(n-1, a, d)
+
+    profiles = cutoffs = 0
+    for i in range(1, 9):
+        s = Q(i, 3)
+        for j in range(i, 10):
+            b = Q(j, 3)
+            for n in range(1, 5):
+                for c, ref in [(Q(3, 2), Q(-1)), (Q(-2), Q(1, 3)), (Q(0), Q(0))]:
+                    front = (1/b - 1/s)*moment(n, Q(0), s)
+                    tail = ray(n, s, b, b)
+                    direct = ray(n, Q(0), b, b) - ray(n, Q(0), s, s)
+                    check(front == ray(n, Q(0), s, b) - ray(n, Q(0), s, s), "foreground only")
+                    check(tail == ray(n, Q(0), b, b) - ray(n, Q(0), s, b), "tail only")
+                    check((front == tail == 0) if s == b else (front < 0 and tail < 0),
+                          "coincident screens or signed weights")
+                    check(c*direct == -c*(b**n-s**n)/(n*(n+1)), "signed angular profile")
+                    check((c-ref)*(front+tail) == c*direct-ref*direct, "fixed reference")
+                    profiles += 1
+                    for a in (s/8, s/2, s):
+                        delta = ray(n, a, b, b) - ray(n, a, s, s)
+                        check(c*delta == c*((1/b-1/s)*moment(n, a, s)+tail), "common cutoff")
+                        check(delta-direct == (1/s-1/b)*moment(n, Q(0), a), "removed segment")
+                        # The shared log(a) cancels for constant F. Check the rational remainder.
+                        check((b-a)/b - (s-a)/s == a*(1/s-1/b), "constant remainder")
+                        cutoffs += 1
+    check((profiles, cutoffs) == (528, 1584), "potential counts")
+    print(f"PASS: potential checks, {profiles} profiles and {cutoffs} shared cutoffs.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -848,8 +884,12 @@ def figure():
         if i <= 8:
             check(box.get("stroke") == "#18713c" and box.get("stroke-dasharray") is None,
                   "Certified claim")
-        else:
+        elif i == 9:
             check(box.get("stroke-dasharray") == "2 1.5", "Open claim")
+        else:
+            check(box.get("stroke") == "#2563eb" and box.get("stroke-width") == "2"
+                  and box.get("stroke-dasharray") is None
+                  and node.find("{*}title").text.endswith("· partial"), "Partial claim")
 
 
 def equation_numbers(field):
@@ -919,7 +959,7 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
-        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "PARTIAL"}.get(g, "OPEN")
+        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED"}.get(g, "OPEN")
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
                          f"**{status}** · {title}"])
         check(row["status"] == status and
@@ -937,7 +977,7 @@ def references(readme, audit):
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
-                   "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights"):
+                   "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -954,7 +994,9 @@ def references(readme, audit):
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
                   and "**Proved — T24 · ForegroundWeights." in entry
                   and "CMBLean/ForegroundWeights.lean#L" in entry
-                  and "T24 is PARTIAL" in current and entry.count("```math") >= 4,
+                  and "**Proved — T24 · PotentialSplit." in entry
+                  and "CMBLean/PotentialSplit.lean#L" in entry and "**Open — T25." in entry
+                  and "T24 is CERTIFIED" in current and entry.count("```math") >= 4,
                   "C10 observer evidence and remaining obligations")
     first, second = readme.split("### Programme II — Primary claims\n")
     original = list(table(first.split("### Programme I — Eight primary claims\n")[-1], 4))
@@ -973,10 +1015,11 @@ def references(readme, audit):
                   claim + " scope")
         else:
             direct = "T26 T27 T28" if number == 9 else "T24 T25"
-            check(names == direct and status.startswith("**OPEN**") and
-                  detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
+            state = "OPEN" if number == 9 else "PARTIAL"
+            check(names == direct and status.startswith("**" + state + "**") and
+                  detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 3 newly certified, 1 partial and 4 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 4 newly certified and 4 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -998,6 +1041,7 @@ if __name__ == "__main__":
     observation_bounds()
     observer_kernel()
     foreground_weights()
+    potential_split()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.2.3 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.2.4 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -24,7 +24,7 @@
 
 ## Current situation
 
-The [v2.2.3 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52300280677) checks **679 Lean declarations**. Programme I retains its 563 released results. The [116 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23 and the observer endpoint and source weights in T24. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+The [v2.2.4 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52354270086) checks **693 Lean declarations**. Programme I retains its 563 released results. The [130 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23 and the distance dependence of the lensing potential in T24. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -121,7 +121,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ### Programme II — Primary claims
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** [T21](CONTRACTS.md#t21) is certified for a finite sky. [T22](CONTRACTS.md#t22) is certified under the stated kernel, frame and expansion hypotheses. [T23](CONTRACTS.md#t23) is certified under the stated response bounds. T24 is PARTIAL. The following results use the v5 equation numbers. [Proof details](#programme-ii--physics-and-proofs) · [Group map](#programme-ii--certificate-groups)
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** [T21](CONTRACTS.md#t21) is certified for a finite sky. [T22](CONTRACTS.md#t22) is certified under the stated kernel, frame and expansion hypotheses. [T23](CONTRACTS.md#t23) is certified under the stated response bounds. T24 is CERTIFIED for the flat scalar Born calculation with a common observer prescription. The following results use the v5 equation numbers. [Proof details](#programme-ii--physics-and-proofs) · [Group map](#programme-ii--certificate-groups)
 
 For a finite sky, multiplication by the radial velocity couples rank $\ell$ to its two neighbours. In Eq. (40) the lower weight is one and the upper weight is $(\ell+1)/(2\ell+3)$. At rank four this gives $5/11$. The limiting value $1/2$ used in Paper 1 v4 Eq. (40) would overstate that contribution by $1/22$ times the contracted input. [Finite projection](CMBLean/FiniteVelocity.lean) · [Rank-four proof](CMBLean/FiniteVelocity.lean#L31)
 
@@ -145,6 +145,8 @@ How can the potential have a finite deflection when its kernel diverges at the o
 
 For a source at half the last-scattering distance, assigning the last-scattering weight increases the area under the foreground efficiency by a factor of 3/2 and its first distance moment by a factor of 2. Both curves are integrated to the nearer source. Paper 1 v5 App. H, Eq. (H3) and its footnote give the comparison for any two ordered source distances. [Foreground weights](CMBLean/ForegroundWeights.lean) · [C10](#v5-c10) · [Audit](AUDIT.md#foreground-efficiencies-and-distance-moments)
 
+What changes when a source is placed farther away? The lenses in front of the nearer source acquire a different weight, and lenses between the two sources now contribute. At a fixed angle the singular observer terms cancel before the common cutoff is removed. Both contributions vanish at equal distances. Paper 1 v5 App. H, Eq. (H4). [PotentialSplit](CMBLean/PotentialSplit.lean) · [C10](#v5-c10) · [Audit](AUDIT.md#the-signed-difference-of-lensing-potentials)
+
 The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certificate-identifiers). The groups listed for C1–C8 retain their released hypotheses. The final column records the additional v5 evidence and open questions.
 
 | Claim | Target | Groups | Current evidence |
@@ -158,11 +160,11 @@ The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certifi
 | [C7](#v5-c7) | Independent homogeneous-remapping ensemble variance | T19 | **CERTIFIED** under the original hypotheses. Check integrability for the v5 spectral application. |
 | [C8](#v5-c8) | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | **CERTIFIED** under the original hypotheses. The nonzero-mode divergence argument remains open. |
 | [C9](#v5-c9) | Covariance of collisionless transport | T26 T27 T28 | **OPEN** · T07 and T10 give the event and endpoint results. The transformation of the transport operator on arbitrary fields remains open. |
-| [C10](#v5-c10) | Source-distance bias | T24 T25 | **OPEN** · T24 establishes the observer prescription and the efficiency ratios. The signed potential difference and the common remapping remain open. |
+| [C10](#v5-c10) | Source-distance bias | T24 T25 | **PARTIAL** · T24 gives the signed potential difference. T25 must determine when a common remapping is valid and how correlations enter the power. |
 
 ## Future situation
 
-The next [T24 calculation](CONTRACTS.md#t24) separates the signed potential difference in Paper 1 v5 App. H, Eq. (H4), into a term on the common foreground and a term behind the nearer source. [Proof order](PROOF-ORDER.md#v22--observation-and-distance) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
+The next [T25 calculation](CONTRACTS.md#t25) asks when remapping each source and then integrating gives the same sky as remapping the integrated source at last scattering. Paper 1 v5 App. H, Eq. (H5) supplies the test. [Proof order](PROOF-ORDER.md#v22--observation-and-distance) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the treatment of extended sources and the effect of truncation on a change of threading. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -174,7 +176,7 @@ The inner frame and C1–C8 below describe **Programme I · Paper 1 v4 · manusc
 
 The [current proof status](#current-situation) gives the checked export count. **Certified** means the group contract holds under its recorded hypotheses, or that all mapped groups cover the claim in its stated domain. [Verification](#verification-evidence) · [Certificate groups](#full-certificate-group-map)
 
-![Programme I contains the eight certified claims. Programme II adds the two open claims C9, collisionless transport, from C2 and C10, source-distance bias, from C4.](figures/claims.svg)
+![Programme I contains the eight certified claims. Programme II adds C9, collisionless transport, from C2 (open) and C10, source-distance bias, from C4 (partial).](figures/claims.svg)
 
 *Arrows connect physical questions. Heavy solid outlines mark all eight claims as certified within their stated hypotheses. Each heading repeats the status in words. Formal dependencies and assumptions are recorded in the [group contracts](CONTRACTS.md).*
 
@@ -407,7 +409,7 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 ### Programme II — Physics and proofs
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. Of the [new groups](CONTRACTS.md#programme-ii-certificate-groups), T21, T22 and T23 are CERTIFIED under their stated hypotheses. T24 is PARTIAL. T25–T28 are OPEN.
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. Of the [new groups](CONTRACTS.md#programme-ii-certificate-groups), T21–T24 are CERTIFIED under their stated hypotheses. T25–T28 are OPEN.
 
 #### v5 C1
 
@@ -510,7 +512,7 @@ Replacing the input dipole D by D−v [adds the positive trace-free part](CMBLea
 
 **CERTIFIED within the original scope.**
 
-**Proved · How much does a foreground lens contribute?** For a source at distance s > 0 the [line-of-sight proof](CMBLean/LineOfSight.lean) gives the weight $(s-r)/s$ for a deflection at r in front of the source. Compare v4 Eqs. (54)–(56) with v5 Eqs. (43)–(45). For v5 Eqs. (H1)–(H2), [ObserverKernel](CMBLean/ObserverKernel.lean) extends the efficiency by zero beyond the source and justifies differentiation with a common reference and an integrable gradient bound. The comparison of two distances in v5 Eq. (H3) is given under [C10](#v5-c10). [Contract](PROOF-ORDER.md#v22--observation-and-distance)
+**Proved · How much does a foreground lens contribute?** For a source at distance s > 0 the [line-of-sight proof](CMBLean/LineOfSight.lean) gives the weight $(s-r)/s$ for a deflection at r in front of the source. Compare v4 Eqs. (54)–(56) with v5 Eqs. (43)–(45). For v5 Eqs. (H1)–(H2), [ObserverKernel](CMBLean/ObserverKernel.lean) extends the efficiency by zero beyond the source and justifies differentiation with a common reference and an integrable gradient bound. The efficiency ratio and signed potential difference in v5 Eqs. (H3)–(H4) are given under [C10](#v5-c10). [Contract](PROOF-ORDER.md#v22--observation-and-distance)
 
 #### v5 C5
 
@@ -596,9 +598,9 @@ Here $\mathcal T_i$ is the energy-independent transport operator and $\mathcal Z
 
 #### v5 C10
 
-**OPEN · T24–T25 · Source-distance bias**
+**PARTIAL · T24–T25 · Source-distance bias**
 
-**Physics.** Can every source be remapped at the last-scattering distance? A secondary anisotropy generated at distance $s>0$ encounters only the deflectors between that source and the observer. Assigning it the last-scattering distance $b>s$ changes the weight of those deflectors and admits others behind the source. In the flat scalar Born approximation, let $F(\chi)$ be the value of $\Phi_A-\Phi_H$ on the chosen ray minus its value on one fixed reference ray at the same distance and time. Use that reference for both potentials. The target in v5 Eq. (H4) is
+**Physics.** Can every source be remapped at the last-scattering distance? A secondary anisotropy generated at distance $s>0$ encounters only the deflectors between that source and the observer. Assigning it the last-scattering distance $b>s$ changes the weight of those deflectors and admits others behind the source. In the flat scalar Born approximation, let $F(\chi)$ be the value of $\Phi_A-\Phi_H$ on the chosen ray minus its value on one fixed reference ray at the same distance and time. Use that reference for both potentials. With this prescription v5 Eq. (H4) reads
 
 ```math
 \begin{aligned}
@@ -642,7 +644,9 @@ The [efficiency](CMBLean/ObserverKernel.lean#L28) is one at the observer and zer
 
 The [pointwise ratio](CMBLean/ForegroundWeights.lean#L14) starts at one and [diverges](CMBLean/ForegroundWeights.lean#L72) as the lens approaches the nearer source from below. Both integrals stop at that source. The [area ratio](CMBLean/ForegroundWeights.lean#L172) in the Fig. 2 inset equals the pointwise ratio at the [peak](CMBLean/ForegroundWeights.lean#L98) of the nearer distance-weighted efficiency. For [half the last-scattering distance](CMBLean/ForegroundWeights.lean#L187) both give $3/2$, while the [first moments](CMBLean/ForegroundWeights.lean#L179) give $2$. These are geometrical comparisons. A power spectrum also depends on the sources and their correlations. [Statements](evidence/foreground-weights/exported-types.json) · [Axioms](evidence/foreground-weights/axioms.json) · [Audit](AUDIT.md#foreground-efficiencies-and-distance-moments)
 
-**Open — T24–T25.** T24 still requires the signed potential difference in v5 Eq. (H4) with the same reference for both sources. For T25, let $S_s$ be the weighted source per unit distance and $\mathcal R_s$ its angular remapping. Paper 1 v5 Eq. (H5) states that in general
+**Proved — T24 · PotentialSplit.** Subtract the nearer potential from the more distant one at the same angle. For an integrable radial profile the two inverse-distance singularities [cancel](CMBLean/PotentialSplit.lean#L21) on the common foreground. The [common-cutoff limit](CMBLean/PotentialSplit.lean#L75) gives both minus signs in v5 Eq. (H4). Even a constant profile $C$ gives a finite difference $-C\log(b/s)$ although each absolute potential diverges for $C\ne 0$. With the observer bounds on both screens, the [fixed-reference identity](CMBLean/PotentialSplit.lean#L155) applies directly to the profile above. For integrable individual profiles this subtracts the [same expression at the reference angle](CMBLean/PotentialSplit.lean#L168). [Statements](evidence/potential-split/exported-types.json) · [Axioms](evidence/potential-split/axioms.json) · [Audit](AUDIT.md#the-signed-difference-of-lensing-potentials)
+
+**Open — T25.** Let $S_s$ be the weighted source per unit distance and $\mathcal R_s$ its angular remapping. Paper 1 v5 Eq. (H5) states that in general
 
 ```math
 \int_0^b \mathcal R_s S_s\,ds
@@ -660,7 +664,7 @@ Equal deflections on the source support suffice for equality. T25 requires both 
 
 **Programme I.** The released [printed types](evidence/sky-observation/exported-types.json) and [transitive axioms](evidence/sky-observation/axioms.json) cover all 563 original declarations.
 
-**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [Fidelity audit](AUDIT.md)
+**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [Fidelity audit](AUDIT.md)
 
 ## Full certificate-group map
 
@@ -729,13 +733,13 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | [T21](CONTRACTS.md#t21) | C1 C2 C9 | 16, 40, 64, I10 | **CERTIFIED** · Finite velocity projection |
 | [T22](CONTRACTS.md#t22) | C1 | 15–16, 36–40 | **CERTIFIED** · Thomson scattering |
 | [T23](CONTRACTS.md#t23) | C5 | App. G, Tab. IV | **CERTIFIED** · Time and energy at observation |
-| [T24](CONTRACTS.md#t24) | C4 C10 | H1–H4 | **PARTIAL** · Distance-dependent potential |
+| [T24](CONTRACTS.md#t24) | C4 C10 | H1–H4 | **CERTIFIED** · Distance-dependent potential |
 | [T25](CONTRACTS.md#t25) | C10 | H5, Sec. VII | **OPEN** · Distributed remapping |
 | [T26](CONTRACTS.md#t26) | C2 C9 | I1–I2 | **OPEN** · Common null flow |
 | [T27](CONTRACTS.md#t27) | C9 | I3–I4 | **OPEN** · Brightness transport |
 | [T28](CONTRACTS.md#t28) | C2 C9 | I5–I10 | **OPEN** · Tilt and angular projection |
 
-[T21 finite projection](evidence/finite-velocity/verification.json) · [T21 low ranks](evidence/low-velocity/verification.json) · [T22 sky series](evidence/sky-tails/verification.json) · [T22 brightness and mean](evidence/brightness-mean/verification.json) · [T22 Thomson gain](evidence/thomson-gain/verification.json) · [T22 density modulation](evidence/density-source/verification.json) · [T22 high ranks](evidence/collision-ranks/verification.json) · [T23 background response](evidence/time-energy/verification.json) · [T23 observation bounds](evidence/observation-bounds/verification.json) · [T24 observer endpoint](evidence/observer-kernel/verification.json) · [T24 foreground weights](evidence/foreground-weights/verification.json) · [Programme II declarations](evidence/programme-ii/v1.2.5-links.csv)
+[T21 finite projection](evidence/finite-velocity/verification.json) · [T21 low ranks](evidence/low-velocity/verification.json) · [T22 sky series](evidence/sky-tails/verification.json) · [T22 brightness and mean](evidence/brightness-mean/verification.json) · [T22 Thomson gain](evidence/thomson-gain/verification.json) · [T22 density modulation](evidence/density-source/verification.json) · [T22 high ranks](evidence/collision-ranks/verification.json) · [T23 background response](evidence/time-energy/verification.json) · [T23 observation bounds](evidence/observation-bounds/verification.json) · [T24 observer endpoint](evidence/observer-kernel/verification.json) · [T24 foreground weights](evidence/foreground-weights/verification.json) · [T24 signed potential difference](evidence/potential-split/verification.json) · [Programme II declarations](evidence/programme-ii/v1.2.5-links.csv)
 
 The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. Further groups can be allocated once their contracts are agreed.
 
