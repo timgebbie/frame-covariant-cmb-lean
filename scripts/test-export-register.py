@@ -230,6 +230,33 @@ def main():
                 "Observation record disagrees with the inspected build " + n)
     types.update(bounds)
     ax.update(bounds_ax)
+    folder = ROOT / "evidence/observer-kernel"
+    record = json.loads((folder / "verification.json").read_bytes())
+    kernel = json.loads((folder / "exported-types.json").read_bytes())
+    kernel_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(kernel) == 15 and kernel.keys() == kernel_ax.keys() == set(record["new_exports"])
+            and not kernel.keys() & types.keys() and kernel.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T24"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered kernel evidence")
+    for n in kernel:
+        r = active[n]
+        if n in {"CMBLean.observer_foreground", "CMBLean.observer_endpoints",
+                 "CMBLean.observer_positive_iff", "CMBLean.observer_unit_bound"}:
+            anchor = ("eq:sd-efficiency", "H2")
+        elif n in {"CMBLean.observer_constant_diverges", "CMBLean.observer_reference_zero",
+                   "CMBLean.observer_offset"}:
+            anchor = ("eq:sd-potential", "H1")
+        else:
+            anchor = ("eq:sd-potential eq:sd-efficiency", "H1; H2")
+        require(r["module"] == "CMBLean.ObserverKernel" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C10" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/observer-kernel/axioms.json"
+                and dict(declaration=n, group="T24", claim="C10") in links,
+                "Observer record disagrees with the inspected build " + n)
+    types.update(kernel)
+    ax.update(kernel_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -265,7 +292,10 @@ def main():
     changed = "CMBLean.observation_bolometric_response"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 34 rejections.")
+    changed = "CMBLean.observer_derivative"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 36 rejections.")
 
 
 if __name__ == "__main__":

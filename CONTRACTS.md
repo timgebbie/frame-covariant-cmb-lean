@@ -248,7 +248,7 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21, T22 and T23 are CERTIFIED. T24–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21, T22 and T23 are CERTIFIED. T24 is PARTIAL. T25–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
@@ -286,7 +286,11 @@ T21, T22 and T23 are CERTIFIED. T24–T28 are OPEN. The [group register](evidenc
 
 #### T24
 
-**Distance-dependent potential · OPEN.** Control the observer endpoint and derive the distance ratios and signed potential split. Use a common observer subtraction and dominated derivatives. For s=b/2 obtain 3/2 at the nearer peak and 2 for the ratio of first moments. Equal distances give zero signed difference. The modules are `ObserverKernel`, `ForegroundWeights`, `PotentialSplit`.
+**Distance-dependent potential · PARTIAL.** Control the observer endpoint and derive the distance ratios and signed potential split. Use a common observer subtraction and dominated derivatives. For s=b/2 obtain 3/2 at the nearer peak and 2 for the ratio of first moments. Equal distances give zero signed difference. The modules are `ObserverKernel`, `ForegroundWeights`, `PotentialSplit`.
+
+**Proved at v2.2.2.** [ObserverKernel](CMBLean/ObserverKernel.lean) treats v5 Eqs. (H1)–(H2) for one positive source distance in the flat scalar Born approximation. The efficiency equals one at zero and vanishes at and beyond the source. Strict positivity requires a lens in front of the source. A nonzero constant potential gives a divergent absolute integral. Subtract one fixed reference ray before integration. On a common angular ball containing that ray, assume spatial differentiability, an integrable majorant on the spatial derivative, measurable weighted differences and a measurable weighted derivative at the centre. The mean value estimate gives absolute integrability and permits the angular derivative to pass through the integral. Its value is independent of the reference. With continuous projected force on the closed segment the derivative is the T14 displacement divided by source distance. [Statements](evidence/observer-kernel/exported-types.json) · [Axioms](evidence/observer-kernel/axioms.json) · [Audit](AUDIT.md#the-observer-endpoint-in-the-lensing-potential)
+
+**Remaining work.** ForegroundWeights must establish the ratios on their actual domains and PotentialSplit the signed difference with the same reference for both distances. The single-source result alone leaves C10 open.
 
 #### T25
 

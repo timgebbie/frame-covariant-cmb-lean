@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products background shifts and observation bounds."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products background shifts, observation bounds and the observer endpoint."""
 import csv
 import json
 import re
@@ -702,6 +702,74 @@ def observation_bounds():
           f"{bands} finite bands and 9 compact spectra.")
 
 
+def observer_kernel():
+    """Independent checks of the observer prescription in v5 (H1) and (H2)."""
+    from math import log
+
+    def efficiency(s, r):
+        return max(0, 1-r/s)
+
+    def ratio_denominator(s, r):
+        if not 0 <= r < s:
+            raise ValueError("efficiency must be positive")
+        return 1/efficiency(s, r)
+
+    weights = rejected = projections = cutoffs = 0
+    for s in (Q(1, 3), Q(1), Q(5, 2), Q(7)):
+        for j in range(21):
+            r = j*s/16
+            w = efficiency(s, r)
+            check(0 <= w <= 1 and (w > 0) == (r < s), "efficiency support")
+            triangular = (s-r)/s if 0 < r <= s else 0
+            check((triangular != w) == (r == 0), "T14 triangle boundary")
+            if j == 0:
+                check(w == 1, "observer endpoint")
+            elif r <= s:
+                check((1/r-1/s)*r == w, "potential kernel cancellation")
+            try:
+                inverse = ratio_denominator(s, r)
+            except ValueError:
+                check(r >= s, "foreground rejected")
+                rejected += 1
+            else:
+                check(r < s and inverse*w == 1, "division at zero")
+            weights += 1
+
+        # For U(r,y) = r^p y^k plus any radial offset, integrate the two
+        # powers of the kernel separately. A fourth-order centred stencil
+        # is exact on these polynomials, even with a nonzero reference.
+        for p in range(4):
+            for k in range(1, 5):
+                n = p+k
+                for ref in (Q(-1), Q(0), Q(2, 3)):
+                    def psi(x):
+                        return -(x**k-ref**k)*(s**n/n-s**(n+1)/(s*(n+1)))
+                    check(psi(ref) == 0, "reference value")
+                    for x in (Q(-2), Q(0), Q(3, 2)):
+                        h = Q(1, 11)
+                        d = (psi(x-2*h)-8*psi(x-h)+8*psi(x+h)-psi(x+2*h))/(12*h)
+                        # Twice integrate the projected spatial force from zero.
+                        displacement = -k*x**(k-1)*s**(n+1)/(n*(n+1))
+                        check(d == displacement/s, "angular normalisation or sign")
+                        projections += 1
+        # Unit offset has zero angular response but an unbounded raw integral.
+        # For U(r,y)=r sin(y/r^2) at y=r*x the value is integrable after
+        # weighting, while the formal derivative at x=0 has the same divergence.
+        previous = 0
+        for j in range(1, 25):
+            eps = s/2**j
+            raw = log(s/eps)-1+float(eps/s)
+            check(abs(raw-previous-(log(2)-2**(-j))) < 1e-12 and raw > previous,
+                  "observer cutoff increment")
+            check((1/eps-1/s)*eps <= 1 and (1-eps/s)/eps == 1/eps-1/s,
+                  "integrable values alone cannot control the derivative")
+            previous = raw
+            cutoffs += 1
+    check((weights, rejected, projections, cutoffs) == (84, 20, 576, 96), "observer counts")
+    print(f"PASS: observer checks, {weights} weights, {rejected} excluded denominators, "
+          f"{projections} angular projections and {cutoffs} cutoffs.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -789,7 +857,7 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
-        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED"}.get(g, "OPEN")
+        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "PARTIAL"}.get(g, "OPEN")
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
                          f"**{status}** · {title}"])
         check(row["status"] == status and
@@ -807,7 +875,7 @@ def references(readme, audit):
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
-                   "CollisionRanks", "TimeEnergy", "ObservationBounds"):
+                   "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -819,6 +887,11 @@ def references(readme, audit):
         check(entry.count("```math") >= 2 and all(r in entry for r in refs)
               and "**Physics." in entry and "**Proved" in entry and "**Open" in entry,
               claim + " physics, equations and proof scope")
+        if claim == "C10":
+            check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
+                  and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
+                  and "T24 is PARTIAL" in current and entry.count("```math") >= 3,
+                  "C10 observer evidence and remaining obligations")
     first, second = readme.split("### Programme II — Primary claims\n")
     original = list(table(first.split("### Programme I — Eight primary claims\n")[-1], 4))
     rows = list(table(second.split("## Future situation")[0], 4))
@@ -839,7 +912,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**OPEN**") and
                   detail[1].lstrip().startswith("**OPEN · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 3 newly certified and 5 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 3 newly certified, 1 partial and 4 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -859,6 +932,7 @@ if __name__ == "__main__":
     collision_ranks()
     time_energy()
     observation_bounds()
+    observer_kernel()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.2.1 observation bounds.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.2.2 observer endpoint.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -28,7 +28,7 @@ The two additional primary claims are C9 and C10. Both are OPEN. The scattering 
 
 ### What remains to prove for C9 and C10
 
-Each T identifies a group of results. The following five proof obligations separate the new conclusions from the existing ingredients. The module names refer to the ordered tables below. T24–T28 are agreed contracts. They are OPEN. T28 also depends on the shared finite projection T21.
+Each T identifies a group of results. The following five proof obligations separate the new conclusions from the existing ingredients. The module names refer to the ordered tables below. T24 is PARTIAL. T25–T28 are OPEN. T28 also depends on the shared finite projection T21.
 
 * **T26 · C9 · Common flow and incoming data, v5 Eqs. (I1)–(I2).** Derive the change of affine spray and the inverse energy factor on arbitrary fields, then obtain the fixed-receiver result for common incoming data. ShellCharts, NormalisedFlow and IncomingSky extend the use of T00, T06 and T10. Test a nonzero residual, since an equality between zero residuals hides the factor.
 * **T27 · C9 · Brightness transport, v5 Eqs. (I3)–(I4).** EnergyRatio and TransportMoment use the two redshift rates, energy domination and the vanishing boundary term. T07 gives the D⁴ brightness transformation. Prove the D³ factor on its transported value and test a constant nonunit Doppler factor.
@@ -128,4 +128,6 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 
 **v2.2.0.** [TimeEnergy](AUDIT.md#time-and-energy-at-observation) separates the quadratic background response in v5 App. G from the first-order field evaluated along a displaced map. T10 identifies the common receiver brightness before T07 supplies its change of energy label. T20 gives the energy-only test and the retained field variation.
 
-**v2.2.1.** [ObservationBounds](AUDIT.md#bounds-on-the-observation-map) completes T23 for C5 under the uniform response hypotheses of v5 App. G and Tab. IV. The spectral result holds at fixed positive energy. The brightness result uses T00 with domination and vanishing energy endpoints. T10 compares receiver totals and T20 separates the transverse pairs. The T22 products require their own bounds. Continue with [ObserverKernel](#v22--observation-and-distance) for T24 and C10, using v5 App. H, Eqs. (H1)–(H2). Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+**v2.2.1.** [ObservationBounds](AUDIT.md#bounds-on-the-observation-map) completes T23 for C5 under the uniform response hypotheses of v5 App. G and Tab. IV. The spectral result holds at fixed positive energy. The brightness result uses T00 with domination and vanishing energy endpoints. T10 compares receiver totals and T20 separates the transverse pairs. The T22 products require their own bounds.
+
+**v2.2.2.** [ObserverKernel](AUDIT.md#the-observer-endpoint-in-the-lensing-potential) establishes the reference prescription, angular derivative and efficiency endpoints in v5 App. H, Eqs. (H1)–(H2). T24 is PARTIAL. Continue with [ForegroundWeights](#v22--observation-and-distance) for Eq. (H3) and the two integrated ratios. PotentialSplit and the T25 remapping tests remain open. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
