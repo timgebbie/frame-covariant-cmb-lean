@@ -29,6 +29,8 @@ theorem foreground_strict (hs : 0 < s) (hb : s < b) :
     StrictMonoOn (fun t => observerEfficiency b t / observerEfficiency s t) (Ico (0:ℝ) s) := by
   intro p hp q hq hpq
   have h := hs.trans hb
+  change observerEfficiency b p / observerEfficiency s p <
+    observerEfficiency b q / observerEfficiency s q
   rw [(foreground_ratio hs hb.le hp).2, (foreground_ratio hs hb.le hq).2,
       div_lt_div_iff₀ (mul_pos h (sub_pos.mpr hp.2)) (mul_pos h (sub_pos.mpr hq.2))]
   have he : s*(b-q)*(b*(s-p)) - s*(b-p)*(b*(s-q)) = s*b*(b-s)*(q-p) := by ring
@@ -90,7 +92,7 @@ theorem foreground_square (hs : 0 < s) (hr : r ∈ Icc (0:ℝ) s) :
     r * observerEfficiency s r = s/4 - (r-s/2)^2/s := by
   rw [(observer_foreground hs hr.2).1]
   field_simp
-  <;> ring
+  ring
 
 /-- The nearer distance-weighted efficiency has a unique global peak on r ≥ 0. -/
 theorem foreground_peak (hs : 0 < s) (hr : 0 ≤ r) :
@@ -119,7 +121,7 @@ theorem foreground_peak_ratio (hs : 0 < s) (hb : s ≤ b) :
   have ha : observerEfficiency s (s/2) = 1/2 := by
     rw [(observer_foreground hs hk).1]
     field_simp
-    <;> ring
+    ring
   rw [mul_div_mul_left _ _ hh.ne', ha, (observer_foreground (hs.trans_le hb) (hk.trans hb)).2]
   constructor <;> ring
 
@@ -145,6 +147,7 @@ theorem foreground_moment (hs : 0 < s) (hb : s ≤ b) :
     apply intervalIntegral.integral_congr
     intro t ht
     rw [uIcc_of_le hs.le] at ht
+    change t * observerEfficiency b t = t - t^2/b
     rw [(observer_foreground (hs.trans_le hb) (ht.2.trans hb)).2]
     ring
   have hi : IntervalIntegrable (fun t : ℝ => t) volume 0 s :=
@@ -161,8 +164,8 @@ theorem foreground_normalisation (hs : 0 < s) :
     0 < (∫ t in (0:ℝ)..s, observerEfficiency s t) ∧
     0 < (∫ t in (0:ℝ)..s, t * observerEfficiency s t) := by
   rw [foreground_area hs le_rfl, foreground_moment hs le_rfl]
-  have ha : s - s^2/2/s = s/2 := by field_simp <;> ring
-  have hm : s^2/2 - s^3/3/s = s^2/6 := by field_simp <;> ring
+  have ha : s - s^2/2/s = s/2 := by field_simp; ring
+  have hm : s^2/2 - s^3/3/s = s^2/6 := by field_simp; ring
   rw [ha, hm]
   exact ⟨rfl, rfl, half_pos hs, div_pos (sq_pos_of_pos hs) (by norm_num)⟩
 
@@ -189,7 +192,7 @@ theorem foreground_half (hb : 0 < b) :
       (∫ t in (0:ℝ)..(b/2), t * observerEfficiency (b/2) t) = 2 := by
   have hs := half_pos hb
   have h := (half_lt_self hb).le
-  have hx : b/2/b = 1/2 := by field_simp
+  have hx : b/2/b = 1/2 := by field_simp; ring
   rw [(foreground_peak_ratio hs h).1, foreground_area_ratio hs h,
       foreground_moment_ratio hs h, hx]
   norm_num
