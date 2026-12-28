@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.2.1 · T23 · build pending.** Review the fourteen proposed [ObservationBounds](CMBLean/ObservationBounds.lean) statements and their transitive axiom sets before updating the status below.
+
 **Programme II · Lean v2.2.0 · development.** [T21](CONTRACTS.md#t21) and [T22](CONTRACTS.md#t22) are CERTIFIED under their recorded hypotheses. [T23](CONTRACTS.md#t23) is PARTIAL. Nine [TimeEnergy](CMBLean/TimeEnergy.lean) results separate the background response from the nine couplings to anisotropy in Paper 1 v5 App. G and Tab. IV. [Audit](AUDIT.md#time-and-energy-at-observation). The 633 exports comprise 563 Programme I results and 12, 49 and 9 in T21, T22 and T23 respectively. The released C1–C8, T00–T20 and their 26 links are unchanged. T24–T28, C9 and C10 remain OPEN.
 
 **Proof checkpoint.** [Run 52138406170](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170) at [adaf597d](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/adaf597d682ecd6f03f6bb67816d9561e2378057) restored 616 files. [Build record](evidence/time-energy/verification.json) · [Printed types](evidence/time-energy/exported-types.json) · [Axioms](evidence/time-energy/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

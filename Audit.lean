@@ -1797,3 +1797,45 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.time_energy_receiver
 #print axioms CMBLean.time_energy_receiver
+
+#print CMBLean.observation_fractional_response
+#print axioms CMBLean.observation_fractional_response
+
+#print CMBLean.observation_band_response
+#print axioms CMBLean.observation_band_response
+
+#print CMBLean.observation_bolometric_response
+#print axioms CMBLean.observation_bolometric_response
+
+#print CMBLean.observation_radial_profile
+#print axioms CMBLean.observation_radial_profile
+
+#print CMBLean.observation_growing_modes
+#print axioms CMBLean.observation_growing_modes
+
+#print CMBLean.observation_transverse_ratio
+#print axioms CMBLean.observation_transverse_ratio
+
+#print CMBLean.observation_five
+#print axioms CMBLean.observation_five
+
+#print CMBLean.observation_bound
+#print axioms CMBLean.observation_bound
+
+#print CMBLean.observation_spectral_map
+#print axioms CMBLean.observation_spectral_map
+
+#print CMBLean.observation_bolometric_map
+#print axioms CMBLean.observation_bolometric_map
+
+#print CMBLean.observation_retained_limit
+#print axioms CMBLean.observation_retained_limit
+
+#print CMBLean.observation_rank_limit
+#print axioms CMBLean.observation_rank_limit
+
+#print CMBLean.observation_receiver_total
+#print axioms CMBLean.observation_receiver_total
+
+#print CMBLean.observation_tilt_bound
+#print axioms CMBLean.observation_tilt_bound

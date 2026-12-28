@@ -69,3 +69,17 @@ CMBLean.time_energy_taylor,T23,C5
 CMBLean.time_energy_product,T23,C5
 CMBLean.time_energy_separation,T23,C5
 CMBLean.time_energy_receiver,T23,C5
+CMBLean.observation_fractional_response,T23,C5
+CMBLean.observation_band_response,T23,C5
+CMBLean.observation_bolometric_response,T23,C5
+CMBLean.observation_radial_profile,T23,C5
+CMBLean.observation_growing_modes,T23,C5
+CMBLean.observation_transverse_ratio,T23,C5
+CMBLean.observation_five,T23,C5
+CMBLean.observation_bound,T23,C5
+CMBLean.observation_spectral_map,T23,C5
+CMBLean.observation_bolometric_map,T23,C5
+CMBLean.observation_retained_limit,T23,C5
+CMBLean.observation_rank_limit,T23,C5
+CMBLean.observation_receiver_total,T23,C5
+CMBLean.observation_tilt_bound,T23,C5
