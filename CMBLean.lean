@@ -111,3 +111,4 @@ import CMBLean.PotentialSplit
 import CMBLean.DistributedSky
 import CMBLean.CoherentPower
 import CMBLean.ShellCharts
+import CMBLean.NormalisedFlow

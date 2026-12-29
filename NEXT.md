@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.1 · build pending.** Fifteen [NormalisedFlow](CMBLean/NormalisedFlow.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, Eq. (I2). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.3.0 · development.** [ShellCharts](CMBLean/ShellCharts.lean) establishes the local affine identity of Paper 1 v5 (manuscript v1.2.5), App. I, Eq. (I1) on arbitrary differentiable scalar fields. [T26](CONTRACTS.md#t26) and [C9](README.md#v5-c9) are PARTIAL. [Audit](AUDIT.md#affine-transport-on-one-null-shell). T27 and T28 remain OPEN. T21–T25 and C10 are CERTIFIED under their recorded hypotheses. The 744 exports comprise 563 Programme I results and 12, 49, 23, 46, 36 and 15 in T21–T26 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52559948475](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475) at [06092a89](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/06092a89994e21fc1fcc0cc5977bcb377a096a7c) restored 644 files. [Build record](evidence/shell-charts/verification.json) · [Printed types](evidence/shell-charts/exported-types.json) · [Axioms](evidence/shell-charts/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

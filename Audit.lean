@@ -2130,3 +2130,48 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.shell_mixed_test
 #print axioms CMBLean.shell_mixed_test
+
+#print CMBLean.normalised_tangent
+#print axioms CMBLean.normalised_tangent
+
+#print CMBLean.normalised_residual
+#print axioms CMBLean.normalised_residual
+
+#print CMBLean.normalised_compose
+#print axioms CMBLean.normalised_compose
+
+#print CMBLean.normalised_unchanged
+#print axioms CMBLean.normalised_unchanged
+
+#print CMBLean.normalised_ratio_point
+#print axioms CMBLean.normalised_ratio_point
+
+#print CMBLean.normalised_ratio_positive
+#print axioms CMBLean.normalised_ratio_positive
+
+#print CMBLean.normalised_transport
+#print axioms CMBLean.normalised_transport
+
+#print CMBLean.normalised_representatives
+#print axioms CMBLean.normalised_representatives
+
+#print CMBLean.normalised_source_iff
+#print axioms CMBLean.normalised_source_iff
+
+#print CMBLean.normalised_affine_source
+#print axioms CMBLean.normalised_affine_source
+
+#print CMBLean.normalised_collisionless_iff
+#print axioms CMBLean.normalised_collisionless_iff
+
+#print CMBLean.normalised_equal_rates_iff
+#print axioms CMBLean.normalised_equal_rates_iff
+
+#print CMBLean.normalised_observers
+#print axioms CMBLean.normalised_observers
+
+#print CMBLean.normalised_boost_ratio
+#print axioms CMBLean.normalised_boost_ratio
+
+#print CMBLean.normalised_mixed_test
+#print axioms CMBLean.normalised_mixed_test
