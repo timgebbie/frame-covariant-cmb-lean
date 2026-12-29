@@ -28,13 +28,13 @@ theorem normalised_tangent (E : ℝ) (f : C → ℝ) (x v : C) :
 theorem normalised_residual (A a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     A / a = (a / b)⁻¹ * (A / b) := by
   rw [inv_div]
-  field_simp <;> ring
+  field_simp; ring
 
 /-- Successive changes of energy unit telescope at the same shell point. -/
-theorem normalised_compose (a b d : ℝ) (ha : 0 < a) (hb : 0 < b) (hd : 0 < d) :
+theorem normalised_compose (a b d : ℝ) (ha : 0 < a) (hb : 0 < b) (_hd : 0 < d) :
     (a / b)⁻¹ * (b / d)⁻¹ = (a / d)⁻¹ := by
   simp only [inv_div]
-  field_simp <;> ring
+  field_simp; ring
 
 /-- An unchanged residual is possible precisely at equal energies or on a zero. -/
 theorem normalised_unchanged (A a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
@@ -95,8 +95,8 @@ theorem normalised_source_iff (c : ShellChartAt q r y) (n : ShellChartAt Q R y)
         (shellRatio (R ∘ q) ec en (r y))⁻¹ * (source ∘ (R ∘ q)) (r y) ↔
       shellRate (en (R y)) f (R y) (shellLift R y Y) = source (R y) := by
   have hD := inv_pos.mpr (normalised_ratio_positive c hc hn)
-  rw [normalised_transport c n Y f hf hc hn, Function.comp_apply source,
-    shell_transition_point c R]
+  have hs : (source ∘ (R ∘ q)) (r y) = source (R y) := congrArg source (shell_transition_point c R)
+  rw [normalised_transport c n Y f hf hc hn, hs]
   exact ⟨fun h => mul_left_cancel₀ hD.ne' h, fun h => congrArg (fun t : ℝ => (shellRatio (R ∘ q) ec en (r y))⁻¹ * t) h⟩
 
 /-- A common affine right-hand side is divided by each local energy once. -/
