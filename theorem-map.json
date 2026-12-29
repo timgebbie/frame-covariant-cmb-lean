@@ -12404,9 +12404,9 @@
     "explicit_hypotheses": "Unit observer, spatial direction and positive energy",
     "definition_restrictions": "Eventwise left inverse",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12421,9 +12421,9 @@
     "explicit_hypotheses": "Symmetric pairing, null momentum and two positive-energy unit observers",
     "definition_restrictions": "Eventwise right inverse",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. E = −g(p,u), p = E(u+e).",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12438,9 +12438,9 @@
     "explicit_hypotheses": "One local chart pair",
     "definition_restrictions": "Pointwise identity",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12455,9 +12455,9 @@
     "explicit_hypotheses": "One chart and a second reading map",
     "definition_restrictions": "Pointwise identity",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12472,9 +12472,9 @@
     "explicit_hypotheses": "Two local chart pairs",
     "definition_restrictions": "At the indicated point",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12489,9 +12489,9 @@
     "explicit_hypotheses": "Local chart and arbitrary physical tangent",
     "definition_restrictions": "Differentiate the local right inverse",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12506,9 +12506,9 @@
     "explicit_hypotheses": "Local chart and arbitrary coordinate tangent",
     "definition_restrictions": "Differentiate the local left inverse",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12523,9 +12523,9 @@
     "explicit_hypotheses": "Local chart and two tangent vectors",
     "definition_restrictions": "Uniqueness at a point",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12540,9 +12540,9 @@
     "explicit_hypotheses": "Two local chart pairs",
     "definition_restrictions": "On the common overlap",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12557,9 +12557,9 @@
     "explicit_hypotheses": "Two local chart pairs and one supplied physical tangent",
     "definition_restrictions": "The spray is evaluated at one shell point",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12574,9 +12574,9 @@
     "explicit_hypotheses": "Two local chart pairs, a physical tangent and differentiability at the target label",
     "definition_restrictions": "Arbitrary real scalar field",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12591,9 +12591,9 @@
     "explicit_hypotheses": "Two local chart pairs and tangent vectors with the same image, differentiable test field",
     "definition_restrictions": "No solution hypothesis",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Local result. Chart regularity and the physical geodesic spray are inputs. No common-data conclusion."
   },
   {
@@ -12608,9 +12608,9 @@
     "explicit_hypotheses": "Real pair and tangent",
     "definition_restrictions": "Polynomial test field",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Coordinate diagnostic only, not a physical boost."
   },
   {
@@ -12625,9 +12625,9 @@
     "explicit_hypotheses": "Real pair and tangent",
     "definition_restrictions": "Polynomial test map",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Coordinate diagnostic only, not a physical boost."
   },
   {
@@ -12642,9 +12642,9 @@
     "explicit_hypotheses": "Evaluate at (2,3) in direction (1,0)",
     "definition_restrictions": "Local coordinate test with full and truncated lifts",
     "normalisation_bridge": "Paper 1 v5 App. I, lines 2248–2261. Affine parameter, no division by energy.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "pending",
-    "axiom_report": "pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475",
+    "axiom_report": "evidence/shell-charts/axioms.json",
     "coverage_limits": "V5-201. Coordinate diagnostic only, not a physical boost."
   }
 ]

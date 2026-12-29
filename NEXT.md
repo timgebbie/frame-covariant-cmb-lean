@@ -2,11 +2,11 @@
 
 ## Current situation
 
-**Working v2.3.0 · T26 pending verification.** ShellCharts adds 15 declarations for the local affine identity of Paper 1 v5 (v1.2.5), Eq. (I1). Review the restored build, all 729 previous types and axiom sets, the new statements and the mixed position and energy test before changing C9 or T26. The accepted baseline below remains in force. [v2.2.6 final run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52509311664) at [49aad26e](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/49aad26e702b6a7da09156cdf7c831f58a882c62) restored 643 files.
+**Programme II · Lean v2.3.0 · development.** [ShellCharts](CMBLean/ShellCharts.lean) establishes the local affine identity of Paper 1 v5 (manuscript v1.2.5), App. I, Eq. (I1) on arbitrary differentiable scalar fields. [T26](CONTRACTS.md#t26) and [C9](README.md#v5-c9) are PARTIAL. [Audit](AUDIT.md#affine-transport-on-one-null-shell). T27 and T28 remain OPEN. T21–T25 and C10 are CERTIFIED under their recorded hypotheses. The 744 exports comprise 563 Programme I results and 12, 49, 23, 46, 36 and 15 in T21–T26 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
-**Programme II · Lean v2.2.6 · development.** T21–T25 are CERTIFIED under their recorded hypotheses. [CoherentPower](CMBLean/CoherentPower.lean) completes [T25](CONTRACTS.md#t25) and the [C10](README.md#v5-c10) review for Paper 1 v5 App. H and Sec. VII. Geometry alone cannot fix the sign of the power bias. [Audit](AUDIT.md#coherent-power-at-fixed-geometry). C9 and T26–T28 remain OPEN. The 729 exports comprise 563 Programme I results and 12, 49, 23, 46 and 36 in T21–T25 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
+**Proof checkpoint.** [Run 52559948475](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475) at [06092a89](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/06092a89994e21fc1fcc0cc5977bcb377a096a7c) restored 644 files. [Build record](evidence/shell-charts/verification.json) · [Printed types](evidence/shell-charts/exported-types.json) · [Axioms](evidence/shell-charts/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
 
-**Proof checkpoint.** [Run 52506308081](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52506308081) at [02ccf56b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/02ccf56b74e97c63463489ec3e4a36182eae022c) restored 640 files. [Build record](evidence/coherent-power/verification.json) · [Printed types](evidence/coherent-power/exported-types.json) · [Axioms](evidence/coherent-power/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
+**Accepted v2.2.6 baseline.** [Run 52509311664](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52509311664) at [49aad26e](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/49aad26e702b6a7da09156cdf7c831f58a882c62) restored 643 files and checked 729 exports. [CoherentPower](evidence/coherent-power/verification.json)
 
 **Accepted v2.2.5 baseline.** [Run 52458145913](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52458145913) at [7e18948e](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7e18948e7dc252ff32d677c0ce853da72cbb9ff7) restored 639 files and checked 708 exports. [DistributedSky](evidence/distributed-sky/verification.json)
 
@@ -87,7 +87,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 released exports, 729 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
+| Release and evidence | 563 released exports, 744 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -109,8 +109,8 @@ Expected results for the restored source
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
-| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, five newly certified groups and three open groups, 24 allocated modules and ten v5 claim links. |
-| Export register | 563 preserved, 729 active, one temporary extension and 44 rejected mutations. |
+| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, five newly certified groups, one partial and two open groups, 24 allocated modules and ten v5 claim links. |
+| Export register | 563 preserved, 744 active, one temporary extension and 46 rejected mutations. |
 | Density modulation | 600 reconstructions, 360 detected duplications and 360 omissions, 360 cubic residual checks. |
 | Thomson gain | 1,210 exact angular tests through rank ten, 40 mixed-sky evaluations and 30 finite tilt checks. |
 | Brightness and mean | 45 exact cap tests at ranks 0–8, six streaming balances with zero and nonzero collision means. |
@@ -123,6 +123,7 @@ Expected results for the restored source
 | Signed potential difference | 528 exact profile comparisons and 1,584 shared cutoffs. |
 | Distributed sky | 100 continuous cases including 36 zeros, 300 finite shells and 300 signed plane pairs. |
 | Coherent power | 625 complex mode comparisons, 540 detected omissions, 625 phase and amplitude cases and 320 nonzero reversals. |
+| Shell charts | 480 affine checks including 120 constant boosts. Omitting the energy rate changes 306 derivatives and omitting the direction rate changes 360. |
 | Accepted proof order | 26 original claim links, 146 outstanding comparisons, 40 planned modules, 42 direct dependencies, 2,080 exact angular projections and 864 further sparse cases. |
 | Low ranks | 1,400 dipoles, 175 quadrupole shifts (95 nonzero) and three octupole orders. |
 | Complete comparison | 404 comparisons in 1,303 rows, 1,127 original links, 60 cross-references and 357 distinct exports. For v5 App. I expect 160 shell and brightness cases, 90 commutators, 96 lift variations and 510 angular coefficients. |
@@ -134,7 +135,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v2.3.0 · T26.** Begin ShellCharts for C9. Read Paper 1 arXiv v5 (manuscript v1.2.5) App. I, Eqs. (I1)–(I2), the [T26 contract](CONTRACTS.md#t26), [App. I review](AUDIT.md#collisionless-transport-across-editions) and [proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading). On overlapping differentiable charts of one future null shell, reconstruct the same physical momentum and use the chain rule for the affine spray acting on arbitrary fields. Include a test field varying in position and energy. Reserve the energy ratio and incoming-data consequence for NormalisedFlow and IncomingSky. Preserve Programme I and the approved diagram geometry. No tag or release.
+**Next task · v2.3.1 · T26.** NormalisedFlow for C9. Read Paper 1 arXiv v5 (manuscript v1.2.5), App. I, lines 2269–2276, [T26](CONTRACTS.md#t26), the [affine proof](CMBLean/ShellCharts.lean#L118) and the [proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading). Divide the two affine derivatives by their respective positive measured energies at the same shell point. Prove Eq. (I2) for arbitrary differentiable test fields and obtain the source scaling for a supplied right-hand side. Include a nonzero residual at a nonunit energy ratio and check the equal-energy case. Keep the common-data consequence for IncomingSky. Preserve Programme I and the approved diagram geometry. No tag or release.
 
 **Audit order and rendering.** Prepend each new review directly below the [source review navigation](AUDIT.md#programme-ii-source-review). Keep its derivation, hypotheses, counterexamples, outstanding tests and build evidence together. Update the [audit index](AUDIT.md#programme-ii-audit-index) in descending version order. Retain earlier qualifications and failed checks. Inspect the GitHub preview in both programmes, including the last equations of Programme I. The repaired v2.0.42 GitHub preview rendered all 1,065 expressions through the final Programme I equation. Earlier failures occurred at different counts. Use plain type for simple quantities, protect inline subscripts and stars, and separate displays from lists.
 

@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping and coherent power."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power and affine transport."""
 import csv
 import json
 import re
@@ -949,6 +949,45 @@ def coherent_power():
           f"{pairs} phase and amplitude cases, {flips} nonzero reversals.")
 
 
+def shell_charts():
+    """Check I1 in flat space using both Cartesian momentum and polar labels."""
+    from itertools import product
+    counts = Counter()
+    # q = exp(rapidity), b = derivative of rapidity per unit coordinate time.
+    # The unboosted energy E is dt/dλ along the fixed null ray.
+    for q, mu, E, t, b in product((Q(1, 2), Q(1), Q(3, 2), Q(3)),
+                                 (Q(-4, 5), Q(-1, 2), Q(0), Q(3, 5), Q(4, 5)),
+                                 (Q(1, 3), Q(2)), (Q(0), Q(1, 2), Q(2)),
+                                 (Q(-2), Q(0), Q(1), Q(3, 2))):
+        c, s = (q+1/q)/2, (q-1/q)/2
+        a = E*b
+        # Differentiate the Lorentz matrix on the fixed Cartesian pair (E, E mu).
+        W, P = E*(c-mu*s), E*(mu*c-s)
+        dW, dP = E*(s-mu*c)*a, E*(mu*s-c)*a
+        check(W > 0 and W**2-P**2 == E**2*(1-mu**2), "null transverse norm")
+        check(c*W+s*P == E and s*W+c*P == E*mu, "physical inverse")
+        # Independently use the energy and aberration rates for the same boost.
+        y = P/W
+        wdot, ydot = -a*y*W, -a*(1-y*y)
+        check((wdot, y*wdot+W*ydot) == (dW, dP), "full affine lift")
+        # f(t,W,y) = (1+t) W (1+2y). Its pullback uses W+2P.
+        direct = E*(W+2*P)+(1+t)*(dW+2*dP)
+        time = E*W*(1+2*y)
+        energy = (1+t)*wdot*(1+2*y)
+        angle = (1+t)*2*W*ydot
+        check(direct == time+energy+angle, "mixed field on the shell")
+        counts["cases"] += 1
+        counts["energy"] += direct != time+angle
+        counts["angle"] += direct != time+energy
+        counts["frozen"] += direct != time
+        if b == 0:
+            check(direct == time, "constant boost")
+            counts["constant"] += 1
+    check(counts == dict(cases=480, energy=306, angle=360, frozen=360, constant=120),
+          "affine lift and constant boost controls")
+    print("PASS: shell chart checks", dict(counts))
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -966,7 +1005,9 @@ def figure():
             check(box.get("stroke") == "#18713c" and box.get("stroke-dasharray") is None,
                   "Certified claim")
         elif i == 9:
-            check(box.get("stroke-dasharray") == "2 1.5", "Open claim")
+            check(box.get("stroke") == "#2563eb" and box.get("stroke-width") == "1"
+                  and box.get("stroke-dasharray") is None
+                  and node.find("{*}title").text.endswith("· partial"), "Partial transport claim")
         else:
             check(box.get("stroke") == "#18713c" and box.get("stroke-width") == "2"
                   and box.get("stroke-dasharray") is None
@@ -1054,7 +1095,7 @@ def references(readme, audit):
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
-                  "T25": "CERTIFIED"}.get(g, "OPEN")
+                  "T25": "CERTIFIED", "T26": "PARTIAL"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
@@ -1073,7 +1114,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower"):
+                   "DistributedSky", "CoherentPower", "ShellCharts"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1086,6 +1127,12 @@ def references(readme, audit):
               and "**Physics." in entry and "**Proved" in entry
               and ("**Open" in entry if claim == "C9" else "**Scope." in entry),
               claim + " physics, equations and proof scope")
+        if claim == "C9":
+            check("**Proved — T26 · ShellCharts." in entry
+                  and "CMBLean/ShellCharts.lean#L" in entry
+                  and "T26 is PARTIAL" in readme and "T27 and T28 are OPEN" in readme
+                  and "from C2 (partial)" in readme and entry.count("```math") >= 3,
+                  "C9 affine proof, normalisation and open brightness transport")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
@@ -1115,11 +1162,11 @@ def references(readme, audit):
                   claim + " scope")
         else:
             direct = "T26 T27 T28" if number == 9 else "T24 T25"
-            state = "OPEN" if number == 9 else "CERTIFIED"
+            state = "PARTIAL" if number == 9 else "CERTIFIED"
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 5 newly certified and 3 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 5 newly certified, 1 partial and 2 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1144,6 +1191,7 @@ if __name__ == "__main__":
     potential_split()
     distributed_sky()
     coherent_power()
+    shell_charts()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

@@ -248,7 +248,7 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21–T25 are CERTIFIED. T26–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21–T25 are CERTIFIED. T26 is PARTIAL. T27 and T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
@@ -310,7 +310,11 @@ For the continuous scalar Born example the T24 kernel and first moment give the 
 
 #### T26
 
-**Common null flow · OPEN.** Derive both operator laws and the common-data consequence at fixed endpoints. Assume differentiable charts on one future null shell and positive energies. Test a nonzero residual to detect a missing inverse energy ratio. Require uniqueness and transversality for the incoming-data consequence. The modules are `ShellCharts`, `NormalisedFlow`, `IncomingSky`.
+**Common null flow · PARTIAL.** Derive both operator laws and the common-data consequence at fixed endpoints. Assume differentiable charts on one future null shell and positive energies. Test a nonzero residual to detect a missing inverse energy ratio. Require uniqueness and transversality for the incoming-data consequence. The modules are `ShellCharts`, `NormalisedFlow`, `IncomingSky`.
+
+**Proved at v2.3.0.** [ShellCharts](CMBLean/ShellCharts.lean) establishes Paper 1 v5 Eq. (I1) on a common local chart of the future null shell. Each description has a differentiable chart and inverse at the corresponding points, with both inverse identities holding locally. Given one physical affine tangent, differentiate the inverse identities to recover its unique components in each chart. The transition carries one lift to the other. The [operator identity](CMBLean/ShellCharts.lean#L118) holds for every real scalar field differentiable at the Newtonian label. The eventwise momentum calculation uses positive energies, a symmetric pairing and unit observers. Existence of the overlap and the geodesic spray are inputs. The mixed test distinguishes the full derivative (12) from the derivative with the energy change omitted (6). [Statements](evidence/shell-charts/exported-types.json) · [Axioms](evidence/shell-charts/axioms.json) · [Audit](AUDIT.md#affine-transport-on-one-null-shell)
+
+**Remaining.** NormalisedFlow must give the inverse energy ratio and source scaling in v5 Eq. (I2). IncomingSky must use common incoming data, uniqueness and a transverse intersection to reach the same physical receiver. T27 and T28 have separate obligations.
 
 #### T27
 

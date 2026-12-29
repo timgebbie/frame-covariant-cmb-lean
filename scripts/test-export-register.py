@@ -341,6 +341,25 @@ def main():
                 "Coherent power record disagrees with the inspected build " + n)
     types.update(power)
     ax.update(power_ax)
+    folder = ROOT / "evidence/shell-charts"
+    record = json.loads((folder / "verification.json").read_bytes())
+    shell = json.loads((folder / "exported-types.json").read_bytes())
+    shell_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(shell) == 15 and shell.keys() == shell_ax.keys() == set(record["new_exports"])
+            and not shell.keys() & types.keys() and shell.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T26"
+            and record["claim"] == "C9" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(shell), "Missing or altered affine evidence")
+    for n in shell:
+        r = active[n]
+        require(r["module"] == "CMBLean.ShellCharts" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == ("eq:thread-affine", "I1")
+                and r["claim_id"] == "C9" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/shell-charts/axioms.json"
+                and dict(declaration=n, group="T26", claim="C9") in links,
+                "Affine record disagrees with the inspected build " + n)
+    types.update(shell)
+    ax.update(shell_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -391,7 +410,10 @@ def main():
     changed = "CMBLean.coherent_two_plane"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 44 rejections.")
+    changed = "CMBLean.shell_affine_transport"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 46 rejections.")
 
 
 if __name__ == "__main__":
