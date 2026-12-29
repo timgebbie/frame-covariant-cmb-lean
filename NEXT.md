@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.2.5 · build pending.** Fifteen [DistributedSky](CMBLean/DistributedSky.lean) results await the pinned build and review against v5 Eq. (H5). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.2.4 · development.** [T21](CONTRACTS.md#t21), [T22](CONTRACTS.md#t22), [T23](CONTRACTS.md#t23) and [T24](CONTRACTS.md#t24) are CERTIFIED under their recorded hypotheses. [PotentialSplit](CMBLean/PotentialSplit.lean) proves Paper 1 v5 App. H, Eq. (H4) with a common cutoff and with a fixed reference. [Audit](AUDIT.md#the-signed-difference-of-lensing-potentials). [C10](README.md#v5-c10) is PARTIAL pending T25. C9 and T25–T28 remain OPEN. The 693 exports comprise 563 Programme I results and 12, 49, 23 and 46 in T21–T24 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52354270086](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52354270086) at [1d432511](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/1d4325116ef4716738333eeb7976e11f59aa513a) restored 632 files. [Build record](evidence/potential-split/verification.json) · [Printed types](evidence/potential-split/exported-types.json) · [Axioms](evidence/potential-split/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

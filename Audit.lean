@@ -1977,3 +1977,48 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.potential_split_reference
 #print axioms CMBLean.potential_split_reference
+
+#print CMBLean.remapping_difference
+#print axioms CMBLean.remapping_difference
+
+#print CMBLean.remapping_on_support
+#print axioms CMBLean.remapping_on_support
+
+#print CMBLean.remapping_primary_shell
+#print axioms CMBLean.remapping_primary_shell
+
+#print CMBLean.remapping_lipschitz
+#print axioms CMBLean.remapping_lipschitz
+
+#print CMBLean.remapping_shell_bound
+#print axioms CMBLean.remapping_shell_bound
+
+#print CMBLean.quadratic_ray_term
+#print axioms CMBLean.quadratic_ray_term
+
+#print CMBLean.quadratic_ray_integrable
+#print axioms CMBLean.quadratic_ray_integrable
+
+#print CMBLean.quadratic_potential_value
+#print axioms CMBLean.quadratic_potential_value
+
+#print CMBLean.quadratic_potential_derivative
+#print axioms CMBLean.quadratic_potential_derivative
+
+#print CMBLean.quadratic_source_integrable
+#print axioms CMBLean.quadratic_source_integrable
+
+#print CMBLean.quadratic_individual_sky
+#print axioms CMBLean.quadratic_individual_sky
+
+#print CMBLean.quadratic_common_sky
+#print axioms CMBLean.quadratic_common_sky
+
+#print CMBLean.remapping_quadratic_gap
+#print axioms CMBLean.remapping_quadratic_gap
+
+#print CMBLean.remapping_quadratic_eq_iff
+#print axioms CMBLean.remapping_quadratic_eq_iff
+
+#print CMBLean.remapping_counterexample
+#print axioms CMBLean.remapping_counterexample
