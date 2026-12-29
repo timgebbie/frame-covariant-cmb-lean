@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights and the potential split."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split and distributed remapping."""
 import csv
 import json
 import re
@@ -868,6 +868,48 @@ def potential_split():
     print(f"PASS: potential checks, {profiles} profiles and {cutoffs} shared cutoffs.")
 
 
+def distributed_sky():
+    """Independent exact quadrature for Paper 1 v5 Eq. (H5)."""
+    def simpson(f, a, b):
+        return (b-a)*(f(a) + 4*f((a+b)/2) + f(b))/6
+
+    cases = zeros = shells = 0
+    for b in (Q(1, 2), Q(1), Q(5, 3), Q(3)):
+        for u in (Q(-3), Q(-1, 3), Q(0), Q(1, 2), Q(2)):
+            for x in (Q(-2), Q(-1, 4), Q(0), Q(2, 3), Q(3)):
+                def potential(s, y):
+                    if not s:
+                        return Q(0)
+                    # Cancel r before sampling the observer endpoint in H1.
+                    return simpson(lambda r: -(1-r/s)*r*u*y*y/2, Q(0), s)
+
+                def shift(s):
+                    # Centred difference is exact on quadratic profiles.
+                    return potential(s, x+Q(1, 2)) - potential(s, x-Q(1, 2))
+
+                common = shift(b)
+                check(common == -u*x*b*b/6, "signed deflection")
+                gap = simpson(lambda s: x+shift(s), Q(0), b) - b*(x+common)
+                check(gap == u*x*b**3/9 and (gap == 0) == (u*x == 0), "H5 sign and zero set")
+                zeros += gap == 0
+                cases += 1
+                for a in (b/3, b/2, b*7/8):
+                    mean = simpson(lambda s: shift(s)-common, a, b)/(b-a)
+                    bound = simpson(lambda s: abs(shift(s)-common), a, b)/(b-a)
+                    check(abs(mean) <= bound <= abs(u*x)*b*(b-a)/3, "finite shell")
+                    check(2*(x+shift(a)) - (x+common) - (x+common) == u*x*(b*b-a*a)/3,
+                          "signed two-plane source")
+                    shells += 1
+
+    # With three atoms a shift at an empty plane has no effect. Opposite errors
+    # can also cancel on contributing planes, so the support criterion is sufficient.
+    check(sum(w*d for w, d in [(1, 0), (0, 7), (-2, 0)]) == 0, "empty plane")
+    check(sum(w*d for w, d in [(1, 2), (-2, 1), (1, 0)]) == 0, "cancellation")
+    check((cases, zeros, shells) == (100, 36, 300), "remapping counts")
+    print(f"PASS: remapping checks, {cases} continuous cases including {zeros} zeros, "
+          f"{shells} finite shells and {shells} signed plane pairs.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -959,7 +1001,8 @@ def references(readme, audit):
     contracts = (ROOT / "CONTRACTS.md").read_text(encoding="utf-8")
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
-        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED"}.get(g, "OPEN")
+        status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
+                  "T25": "PARTIAL"}.get(g, "OPEN")
         expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
                          f"**{status}** · {title}"])
         check(row["status"] == status and
@@ -977,7 +1020,8 @@ def references(readme, audit):
         check(needed == words(row["needs"]), g + " dependencies")
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
-                   "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit"):
+                   "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
+                   "DistributedSky"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -996,7 +1040,9 @@ def references(readme, audit):
                   and "CMBLean/ForegroundWeights.lean#L" in entry
                   and "**Proved — T24 · PotentialSplit." in entry
                   and "CMBLean/PotentialSplit.lean#L" in entry and "**Open — T25." in entry
-                  and "T24 is CERTIFIED" in current and entry.count("```math") >= 4,
+                  and "**Proved — T25 · DistributedSky." in entry and "CMBLean/DistributedSky.lean#L" in entry
+                  and "T24 is CERTIFIED" in current and "T25 is PARTIAL" in current
+                  and entry.count("```math") >= 6,
                   "C10 observer evidence and remaining obligations")
     first, second = readme.split("### Programme II — Primary claims\n")
     original = list(table(first.split("### Programme I — Eight primary claims\n")[-1], 4))
@@ -1019,7 +1065,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 4 newly certified and 4 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 4 newly certified, 1 partial and 3 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1042,6 +1088,7 @@ if __name__ == "__main__":
     observer_kernel()
     foreground_weights()
     potential_split()
+    distributed_sky()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

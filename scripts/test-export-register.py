@@ -301,6 +301,26 @@ def main():
                 "Potential record disagrees with the inspected build " + n)
     types.update(split)
     ax.update(split_ax)
+    folder = ROOT / "evidence/distributed-sky"
+    record = json.loads((folder / "verification.json").read_bytes())
+    sky = json.loads((folder / "exported-types.json").read_bytes())
+    sky_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(sky) == 15 and sky.keys() == sky_ax.keys() == set(record["new_exports"])
+            and not sky.keys() & types.keys() and sky.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T25"
+            and record["previous_types_preserved"] == len(types),
+            "Missing or altered sky evidence")
+    for n in sky:
+        r = active[n]
+        anchor = ("eq:sd-order", "H5")
+        require(r["module"] == "CMBLean.DistributedSky" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C10" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/distributed-sky/axioms.json"
+                and dict(declaration=n, group="T25", claim="C10") in links,
+                "Distributed sky record disagrees with the inspected build " + n)
+    types.update(sky)
+    ax.update(sky_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -345,7 +365,10 @@ def main():
     changed = "CMBLean.potential_split_limit"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 40 rejections.")
+    changed = "CMBLean.remapping_quadratic_gap"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 42 rejections.")
 
 
 if __name__ == "__main__":

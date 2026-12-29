@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.2.4 signed potential difference.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.2.5 distributed remapping.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -21,20 +21,20 @@ Retain the eight claims in their [released form](claim-coverage.csv). The second
 | C7 | T19 | Sec. VII. Keep common moments and independent sampling. Require absolute integrability for the integrated power identity. |
 | C8 | T03 T10 T20 | Tab. II and App. E. T20 reuses T03 through sky_shear_operator and T10 through sky_frame_variation. Test the nonzero-mode obstruction to scalar representation. No tensor amplitude follows. |
 
-The two additional primary claims are C9 and C10. C9 is OPEN. C10 is PARTIAL with T24 certified and T25 open. The scattering and aligned estimates build on C1. T23 builds on C5. None needs a separate primary claim at present.
+The two additional primary claims are C9 and C10. C9 is OPEN. C10 is PARTIAL with T24 certified and T25 partial. The scattering and aligned estimates build on C1. T23 builds on C5. None needs a separate primary claim at present.
 
 * **C9, collisionless transport** (V5-201–213, App. I). Derive the operator identities on the common shell for arbitrary fields. Deduce equality for common incoming data at fixed physical endpoints. At first order compare the lifts and the retained multipoles at fixed rank. Agreement on one solution in C2 alone cannot determine an operator on test fields.
 * **C10, source-distance bias** (V5-193–200, App. H). Determine the signed difference of potentials, evaluate the geometrical ratios and decide when a common remapping is valid. A continuous counterexample and the coherent cross term distinguish this from C4 and from the independent primary power in C6.
 
 ### What remains to prove for C9 and C10
 
-Each T identifies a group of results. The five obligations below include the completed T24 calculation as an input to T25. The module names refer to the ordered tables below. T24 is CERTIFIED. T25–T28 are OPEN. T28 also depends on the shared finite projection T21.
+Each T identifies a group of results. The five obligations below include the completed T24 calculation as an input to T25. The module names refer to the ordered tables below. T24 is CERTIFIED. T25 is PARTIAL. T26–T28 are OPEN. T28 also depends on the shared finite projection T21.
 
 * **T26 · C9 · Common flow and incoming data, v5 Eqs. (I1)–(I2).** Derive the change of affine spray and the inverse energy factor on arbitrary fields, then obtain the fixed-receiver result for common incoming data. ShellCharts, NormalisedFlow and IncomingSky extend the use of T00, T06 and T10. Test a nonzero residual, since an equality between zero residuals hides the factor.
 * **T27 · C9 · Brightness transport, v5 Eqs. (I3)–(I4).** EnergyRatio and TransportMoment use the two redshift rates, energy domination and the vanishing boundary term. T07 gives the D⁴ brightness transformation. Prove the D³ factor on its transported value and test a constant nonunit Doppler factor.
 * **T28 · C9 · First variation and projection, v5 Eqs. (I5)–(I10).** TiltDerivative, HorizontalLift, LiftCancellation and BoostProjection use the fixed-rank tests shared with C1 and C2. Derive the streaming compensation, then project with the Newtonian inputs. Require one cancellation of the vertical shift and exhibit a cutoff that loses a neighbouring mode. No uniform rank limit follows.
 * **T24 · C10 · Distance dependence, v5 Eqs. (H1)–(H4).** ObserverKernel, ForegroundWeights and PotentialSplit start with the T14 weight from C4. The [T24 review](AUDIT.md#the-signed-difference-of-lensing-potentials) establishes the observer prescription, foreground ratios and signed difference. Equal distances give zero difference without division by a vanishing efficiency.
-* **T25 · C10 · Distributed sources, v5 Eq. (H5) and adjoining text.** DistributedSky and CoherentPower separate a sufficient equality condition on source support from a continuous counterexample. Retain the cross term in the mode power. T14 allows an integral exchange and T17 supplies a power expansion. Neither fixes the sign of a correlated correction.
+* **T25 · C10 · Distributed sources, v5 Eq. (H5) and adjoining text.** DistributedSky proves equality for common shifts on source support and gives a continuous counterexample to universal commutation. CoherentPower must retain the cross term in the mode power. T14 allows an integral exchange and T17 supplies a power expansion. Neither fixes the sign of a correlated correction.
 
 ## Reading the order
 
@@ -134,4 +134,6 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 
 **v2.2.3.** [ForegroundWeights](AUDIT.md#foreground-efficiencies-and-distance-moments) proves the foreground ratio and its endpoint behaviour in v5 Eq. (H3), the unique nearer peak and both integrated ratios in the footnote. T24 was PARTIAL at this checkpoint.
 
-**v2.2.4.** [PotentialSplit](AUDIT.md#the-signed-difference-of-lensing-potentials) proves v5 Eq. (H4) with a common cutoff and with one reference ray. T24 is CERTIFIED under the stated hypotheses. C10 is PARTIAL. Continue with [DistributedSky](#v22--observation-and-distance) in T25 for v5 Eq. (H5), then CoherentPower for the cross term. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+**v2.2.4.** [PotentialSplit](AUDIT.md#the-signed-difference-of-lensing-potentials) proves v5 Eq. (H4) with a common cutoff and with one reference ray. T24 is CERTIFIED under the stated hypotheses. C10 is PARTIAL. The next question concerns a common remapping.
+
+**v2.2.5.** [DistributedSky](AUDIT.md#remapping-a-distributed-source) proves the support criterion, shell bounds and continuous counterexample for v5 Eq. (H5). T25 and C10 remain incomplete. Continue with [CoherentPower](#v22--observation-and-distance) to check the signed cross term, then review both modules against T25 and C10 against T24 and T25. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.

@@ -248,7 +248,7 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21–T24 are CERTIFIED. T25–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21–T24 are CERTIFIED. T25 is PARTIAL. T26–T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
@@ -294,11 +294,17 @@ T21–T24 are CERTIFIED. T25–T28 are OPEN. The [group register](evidence/progr
 
 **Proved at v2.2.4.** [PotentialSplit](CMBLean/PotentialSplit.lean) gives the signed difference in v5 Eq. (H4) for 0 < s ≤ b. At fixed angle assume an integrable radial profile on [0,b]. Use a common lower cutoff and take the limit after subtraction. The foreground coefficient is −(1/s − 1/b) and the tail coefficient is −(1/r − 1/b). Both contributions vanish at s = b. For the reference-subtracted potentials of ObserverKernel assume its control hypotheses at each distance with the same field, direction and reference. Integrability of each raw profile additionally identifies the offset as the split along the reference ray. [Statements](evidence/potential-split/exported-types.json) · [Axioms](evidence/potential-split/axioms.json) · [Audit](AUDIT.md#the-signed-difference-of-lensing-potentials)
 
-**Review.** The 15 observer, 17 efficiency and 14 potential results cover the T24 contract within these hypotheses. [C10](README.md#v5-c10) is PARTIAL. T25 must treat remapping of distributed sources and the coherent power term.
+**Review.** The 15 observer, 17 efficiency and 14 potential results cover the T24 contract within these hypotheses. [C10](README.md#v5-c10) is PARTIAL. T25 covers the remapping of distributed sources and the coherent power term.
 
 #### T25
 
-**Distributed remapping · OPEN.** Prove the common-support case, the counterexample and the role of the cross term. For integrable sources with equal shifts on support require equality. In the continuous example below require the difference uθb³/9. Neither geometry nor this example determines the sign of a general power bias. Requires T24. The modules are `DistributedSky`, `CoherentPower`.
+**Distributed remapping · PARTIAL.** Prove the common-support case, the counterexample and the role of the cross term. For integrable sources with equal shifts on support require equality. In the continuous example below require the difference uθb³/9. Neither geometry nor this example determines the sign of a general power bias. Requires T24. The modules are `DistributedSky`, `CoherentPower`.
+
+**Proved at v2.2.5.** [DistributedSky](CMBLean/DistributedSky.lean) treats v5 Eq. (H5) for a real source on a normed additive angular space at fixed direction. The measure on distance may include atoms. If the individual evaluation is integrable and the shifts agree almost everywhere on the contributing distances, the common evaluation is integrable and the skies agree. A point mass at b gives the thin primary shell. For two integrable evaluations a local Lipschitz bound gives an integrated error bound when its product with the shift mismatch is integrable. A uniform mismatch δ instead gives δ times the integral of the nonnegative Lipschitz bound.
+
+For the continuous scalar Born example the T24 kernel and first moment give the potential and its angular derivative. For b > 0 the individually remapped sky minus the common-screen sky equals uθb³/9. It vanishes exactly when u or θ is zero. [Statements](evidence/distributed-sky/exported-types.json) · [Axioms](evidence/distributed-sky/axioms.json) · [Audit](AUDIT.md#remapping-a-distributed-source)
+
+**Remaining work.** CoherentPower must retain the cross term and exhibit opposite signs at fixed geometry before the T25 and C10 review.
 
 #### T26
 
