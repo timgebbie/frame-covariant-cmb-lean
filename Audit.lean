@@ -2085,3 +2085,48 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.coherent_fixed_lens
 #print axioms CMBLean.coherent_fixed_lens
+
+#print CMBLean.shell_read_write
+#print axioms CMBLean.shell_read_write
+
+#print CMBLean.shell_common_momentum
+#print axioms CMBLean.shell_common_momentum
+
+#print CMBLean.shell_chart_point
+#print axioms CMBLean.shell_chart_point
+
+#print CMBLean.shell_transition_point
+#print axioms CMBLean.shell_transition_point
+
+#print CMBLean.shell_transition_inverse
+#print axioms CMBLean.shell_transition_inverse
+
+#print CMBLean.shell_lift_writes
+#print axioms CMBLean.shell_lift_writes
+
+#print CMBLean.shell_lift_reads
+#print axioms CMBLean.shell_lift_reads
+
+#print CMBLean.shell_lift_unique
+#print axioms CMBLean.shell_lift_unique
+
+#print CMBLean.shell_transition_diff
+#print axioms CMBLean.shell_transition_diff
+
+#print CMBLean.shell_push_spray
+#print axioms CMBLean.shell_push_spray
+
+#print CMBLean.shell_affine_transport
+#print axioms CMBLean.shell_affine_transport
+
+#print CMBLean.shell_affine_representatives
+#print axioms CMBLean.shell_affine_representatives
+
+#print CMBLean.shell_probe_derivative
+#print axioms CMBLean.shell_probe_derivative
+
+#print CMBLean.shell_rescale_derivative
+#print axioms CMBLean.shell_rescale_derivative
+
+#print CMBLean.shell_mixed_test
+#print axioms CMBLean.shell_mixed_test

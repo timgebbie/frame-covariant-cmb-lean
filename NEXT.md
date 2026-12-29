@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**Working v2.3.0 · T26 pending verification.** ShellCharts adds 15 declarations for the local affine identity of Paper 1 v5 (v1.2.5), Eq. (I1). Review the restored build, all 729 previous types and axiom sets, the new statements and the mixed position and energy test before changing C9 or T26. The accepted baseline below remains in force. [v2.2.6 final run](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52509311664) at [49aad26e](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/49aad26e702b6a7da09156cdf7c831f58a882c62) restored 643 files.
+
 **Programme II · Lean v2.2.6 · development.** T21–T25 are CERTIFIED under their recorded hypotheses. [CoherentPower](CMBLean/CoherentPower.lean) completes [T25](CONTRACTS.md#t25) and the [C10](README.md#v5-c10) review for Paper 1 v5 App. H and Sec. VII. Geometry alone cannot fix the sign of the power bias. [Audit](AUDIT.md#coherent-power-at-fixed-geometry). C9 and T26–T28 remain OPEN. The 729 exports comprise 563 Programme I results and 12, 49, 23, 46 and 36 in T21–T25 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52506308081](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52506308081) at [02ccf56b](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/02ccf56b74e97c63463489ec3e4a36182eae022c) restored 640 files. [Build record](evidence/coherent-power/verification.json) · [Printed types](evidence/coherent-power/exported-types.json) · [Axioms](evidence/coherent-power/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
