@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split and distributed remapping."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping and coherent power."""
 import csv
 import json
 import re
@@ -910,6 +910,45 @@ def distributed_sky():
           f"{shells} finite shells and {shells} signed plane pairs.")
 
 
+def coherent_power():
+    """Rational complex coordinates, keeping the two subtraction orders explicit."""
+    def power(x, y):
+        return x*x + y*y
+
+    vals = [Q(-2), Q(-1, 3), Q(0), Q(1, 2), Q(1)]
+    modes = omitted = pairs = flips = 0
+    for x in vals:
+        for y in vals:
+            for a in vals:
+                for b in vals:
+                    X, Y = x+a, y+b
+                    bias = power(X, Y)-power(x, y)
+                    check(bias == 2*(x*a+y*b)+power(a, b), "additive mode error")
+                    check(bias == -(2*(X*(-a)+Y*(-b))+power(-a, -b)), "H5 orientation")
+                    omitted += bias != power(a, b)
+                    modes += 1
+    for t in (Q(1, 100), Q(1, 3), Q(1), Q(199, 100)):
+        check((1-t)**2 < 1 < (1+t)**2, "unit mode signs")
+    check((1-2)**2 == 1 and (1-3)**2 > 1, "negative-error threshold")
+    # Rational points on the unit circle include quadrature and opposite phases.
+    phases = [(1, 0), (0, 1), (-1, 0), (Q(3, 5), Q(4, 5)), (Q(5, 13), Q(-12, 13))]
+    for c, d in phases:
+        for e, f in phases:
+            for A in vals:
+                for B in vals:
+                    def direct(t):
+                        return power((A+t)*e, (A+t)*f) - power(A*c+t*e, A*d+t*f)
+                    bias = direct(B)
+                    check(bias == 2*A*B*(1-c*e-d*f), "inter-plane coherence")
+                    check(direct(-B) == -bias, "fixed lens reversal")
+                    check((bias == 0) == (A*B == 0 or (c, d) == (e, f)), "zero bias")
+                    flips += bias != 0
+                    pairs += 1
+    check((modes, pairs, flips) == (625, 625, 320) and omitted > 0, "coherence counts")
+    print(f"PASS: coherent checks, {modes} modes, {omitted} cross-term omissions detected, "
+          f"{pairs} phase and amplitude cases, {flips} nonzero reversals.")
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -929,9 +968,9 @@ def figure():
         elif i == 9:
             check(box.get("stroke-dasharray") == "2 1.5", "Open claim")
         else:
-            check(box.get("stroke") == "#2563eb" and box.get("stroke-width") == "2"
+            check(box.get("stroke") == "#18713c" and box.get("stroke-width") == "2"
                   and box.get("stroke-dasharray") is None
-                  and node.find("{*}title").text.endswith("· partial"), "Partial claim")
+                  and node.find("{*}title").text.endswith("· certified"), "Certified distance claim")
 
 
 def equation_numbers(field):
@@ -978,7 +1017,20 @@ def references(readme, audit):
                 entries[name] = (claims.split(), field, status)
         check(entries.keys() == groups.keys(), "missing group")
         return entries
-    v4, v5 = map(indexed, maps)
+    inherited, extension_block = maps[1].split("**New certificate groups · v5.**")
+    v4, v5 = indexed(maps[0]), indexed(inherited)
+    check("| Group | Claims | v5 Equations / tables | Current status |" in extension_block,
+          "Extension table headings")
+    check("/verification.json" not in extension_block, "Keep module evidence in Verification")
+    verification = readme.split("### Verification evidence\n")[1].split("## Full certificate-group map")[0]
+    reports = {row["axiom_report"].replace("axioms.json", "verification.json")
+               for row in read(ROOT / "theorem-map.csv")
+               if row["paper_version"] == "v1.2.5-arxiv" and row["proof_status"].startswith("LEAN BUILD PASS")}
+    check(all(verification.count("](" + path + ")") == 1 for path in reports),
+          "Each verified Programme II module must have one build link in Verification")
+    for name, (_, _, status) in v5.items():
+        check(status.startswith("**CERTIFIED** · [") and
+              f"](CONTRACTS.md#{name.lower()}--" in status, name + " linked description")
     for name, claims in groups.items():
         check(v4[name][0] == claims == v5[name][0], name + " claims")
         check(v4[name][2].startswith("Certified ") and v5[name][2].startswith("**CERTIFIED**"),
@@ -993,7 +1045,7 @@ def references(readme, audit):
 
     register = read(DATA / "v1.2.5-groups.csv")
     check([r["group"] for r in register] == [f"T{i}" for i in range(21, 29)], "v5 groups")
-    extensions = [r for r in table(maps[1], 4) if r[0].startswith("[T")]
+    extensions = [r for r in table(extension_block, 4) if r[0].startswith(("T", "[T"))]
     expected = []
     owner = {}
     doc = (ROOT / "PROOF-ORDER.md").read_text(encoding="utf-8")
@@ -1002,9 +1054,9 @@ def references(readme, audit):
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
-                  "T25": "PARTIAL"}.get(g, "OPEN")
-        expected.append([f"[{g}](CONTRACTS.md#{g.lower()})", row["related_claims"], refs,
-                         f"**{status}** · {title}"])
+                  "T25": "CERTIFIED"}.get(g, "OPEN")
+        expected.append([g, row["related_claims"], refs,
+                         f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
               f"#### {g}\n\n**{title} · {status}.** " + row["obligation"] in contracts, g + " contract")
         other = {s.split(". ")[1] for s in refs.split(", ") if ". " in s}
@@ -1021,7 +1073,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky"):
+                   "DistributedSky", "CoherentPower"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1031,7 +1083,8 @@ def references(readme, audit):
     for claim, refs in (("C9", ("(I1)", "(I2)", "(I4)")), ("C10", ("(H4)", "(H5)"))):
         entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
         check(entry.count("```math") >= 2 and all(r in entry for r in refs)
-              and "**Physics." in entry and "**Proved" in entry and "**Open" in entry,
+              and "**Physics." in entry and "**Proved" in entry
+              and ("**Open" in entry if claim == "C9" else "**Scope." in entry),
               claim + " physics, equations and proof scope")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
@@ -1039,11 +1092,12 @@ def references(readme, audit):
                   and "**Proved — T24 · ForegroundWeights." in entry
                   and "CMBLean/ForegroundWeights.lean#L" in entry
                   and "**Proved — T24 · PotentialSplit." in entry
-                  and "CMBLean/PotentialSplit.lean#L" in entry and "**Open — T25." in entry
+                  and "CMBLean/PotentialSplit.lean#L" in entry and "**Open — T25." not in entry
                   and "**Proved — T25 · DistributedSky." in entry and "CMBLean/DistributedSky.lean#L" in entry
-                  and "T24 is CERTIFIED" in current and "T25 is PARTIAL" in current
-                  and entry.count("```math") >= 6,
-                  "C10 observer evidence and remaining obligations")
+                  and "**Proved — T25 · CoherentPower." in entry and "CMBLean/CoherentPower.lean#L" in entry
+                  and "T24 is CERTIFIED" in current and "T25 is CERTIFIED" in current
+                  and entry.count("```math") >= 8,
+                  "C10 distance, remapping and power evidence")
     first, second = readme.split("### Programme II — Primary claims\n")
     original = list(table(first.split("### Programme I — Eight primary claims\n")[-1], 4))
     rows = list(table(second.split("## Future situation")[0], 4))
@@ -1061,11 +1115,11 @@ def references(readme, audit):
                   claim + " scope")
         else:
             direct = "T26 T27 T28" if number == 9 else "T24 T25"
-            state = "OPEN" if number == 9 else "PARTIAL"
+            state = "OPEN" if number == 9 else "CERTIFIED"
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 4 newly certified, 1 partial and 3 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 5 newly certified and 3 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1089,6 +1143,7 @@ if __name__ == "__main__":
     foreground_weights()
     potential_split()
     distributed_sky()
+    coherent_power()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

@@ -1,0 +1,23 @@
+{
+  "CMBLean.coherent_power_add": "theorem CMBLean.coherent_power_add : ∀ (z e : ℂ), ‖z + e‖ ^ 2 - ‖z‖ ^ 2 = 2 * (z * (starRingEnd ℂ) e).re + ‖e‖ ^ 2",
+  "CMBLean.coherent_t17_coefficients": "theorem CMBLean.coherent_t17_coefficients : ∀ (z e : ℂ),\n  ‖z + e‖ ^ 2 - ‖z‖ ^ 2 = (CMBLean.remapPower z e 0).coeff 3 + (CMBLean.remapPower z e 0).coeff 4",
+  "CMBLean.coherent_bias_error": "theorem CMBLean.coherent_bias_error : ∀ (z w : ℂ),\n  CMBLean.screenBias z w = 2 * (z * (starRingEnd ℂ) (w - z)).re + ‖w - z‖ ^ 2",
+  "CMBLean.coherent_h5_residual": "theorem CMBLean.coherent_h5_residual : ∀ (z w : ℂ),\n  CMBLean.screenBias z w = -(2 * (w * (starRingEnd ℂ) (z - w)).re + ‖z - w‖ ^ 2)",
+  "CMBLean.coherent_zero_error": "theorem CMBLean.coherent_zero_error : ∀ (z : ℂ), CMBLean.screenBias z z = 0",
+  "CMBLean.coherent_zero_cross": "theorem CMBLean.coherent_zero_cross : ∀ {z e : ℂ},\n  (z * (starRingEnd ℂ) e).re = 0 → CMBLean.screenBias z (z + e) = ‖e‖ ^ 2",
+  "CMBLean.coherent_real_error": "theorem CMBLean.coherent_real_error : ∀ (t : ℝ), CMBLean.screenBias 1 (1 + ↑t) = 2 * t + t ^ 2",
+  "CMBLean.coherent_opposite_errors": "theorem CMBLean.coherent_opposite_errors : ∀ {t : ℝ},\n  0 < t → t < 2 → 0 < CMBLean.screenBias 1 (1 + ↑t) ∧ CMBLean.screenBias 1 (1 + ↑(-t)) < 0",
+  "CMBLean.coherent_phase_invariant": "theorem CMBLean.coherent_phase_invariant : ∀ {q : ℂ},\n  ‖q‖ = 1 → ∀ (z w : ℂ), CMBLean.screenBias (q * z) (q * w) = CMBLean.screenBias z w",
+  "CMBLean.coherent_projected_gap": "theorem CMBLean.coherent_projected_gap.{u_1} : ∀ {X : Type u_1} (P : (X → ℝ) →ₗ[ℝ] ℂ) (I C : X → ℝ),\n  CMBLean.screenBias (P I) (P C) = -(2 * (P C * (starRingEnd ℂ) (P (I - C))).re + ‖P (I - C)‖ ^ 2)",
+  "CMBLean.coherent_on_support": "theorem CMBLean.coherent_on_support.{u_1} : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] (P : (X → ℝ) →ₗ[ℝ] ℂ)\n  {μ : MeasureTheory.Measure ℝ} {S : ℝ → X → ℝ} {α : X → ℝ → X} {b : ℝ},\n  (∀ (x : X), MeasureTheory.Integrable (fun s => S s (x + α x s)) μ) →\n    (∀ (x : X), ∀ᵐ (s : ℝ) ∂μ, (∃ y, S s y ≠ 0) → α x s = α x b) →\n      CMBLean.screenBias (P fun x => CMBLean.remappedSky μ S x (α x))\n          (P fun x => CMBLean.remappedSky μ S x fun x_1 => α x b) =\n        0",
+  "CMBLean.coherent_lens_term": "theorem CMBLean.coherent_lens_term : ∀ {s r : ℝ},\n  0 < s →\n    r ∈ Set.Ioc 0 s →\n      ∀ (u x : ℝ), CMBLean.potentialTerm s (fun t => u * t * x) r = -(u * x) * CMBLean.observerEfficiency s r",
+  "CMBLean.coherent_lens_integrable": "theorem CMBLean.coherent_lens_integrable : ∀ {s : ℝ},\n  0 < s →\n    ∀ (u x : ℝ),\n      MeasureTheory.IntegrableOn (CMBLean.potentialTerm s fun r => u * r * x) (Set.Ioc 0 s) MeasureTheory.volume",
+  "CMBLean.coherent_lens_value": "theorem CMBLean.coherent_lens_value : ∀ {s : ℝ},\n  0 < s → ∀ (u x : ℝ), CMBLean.linearLensPotential u s x = -(u * s / 2) * x",
+  "CMBLean.coherent_lens_shift": "theorem CMBLean.coherent_lens_shift : ∀ {s : ℝ},\n  0 < s → ∀ (u x : ℝ), HasDerivAt (CMBLean.linearLensPotential u s) (-(u * s / 2)) x",
+  "CMBLean.coherent_wave_power": "theorem CMBLean.coherent_wave_power : ∀ (A t : ℝ), ‖CMBLean.coherentWave A t‖ ^ 2 = A ^ 2",
+  "CMBLean.coherent_pair_power": "theorem CMBLean.coherent_pair_power : ∀ (A B p q : ℝ),\n  ‖CMBLean.coherentWave A p + CMBLean.coherentWave B q‖ ^ 2 = A ^ 2 + B ^ 2 + 2 * A * B * Real.cos (p - q)",
+  "CMBLean.coherent_two_plane": "theorem CMBLean.coherent_two_plane : ∀ (u s b A B : ℝ),\n  CMBLean.twoPlaneBias u s b A B = 2 * A * B * (1 - Real.cos (u * (b - s) / 2))",
+  "CMBLean.coherent_equal_phase": "theorem CMBLean.coherent_equal_phase : ∀ (u s b A B : ℝ),\n  Real.cos (u * (b - s) / 2) = 1 → CMBLean.twoPlaneBias u s b A B = 0",
+  "CMBLean.coherent_reverse_plane": "theorem CMBLean.coherent_reverse_plane : ∀ (u s b A B : ℝ),\n  CMBLean.twoPlaneBias u s b A (-B) = -CMBLean.twoPlaneBias u s b A B",
+  "CMBLean.coherent_fixed_lens": "theorem CMBLean.coherent_fixed_lens : CMBLean.twoPlaneBias (2 * Real.pi) 1 2 1 1 = 4 ∧\n  CMBLean.twoPlaneBias (2 * Real.pi) 1 2 1 (-1) = -4"
+}
