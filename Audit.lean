@@ -2022,3 +2022,66 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.remapping_counterexample
 #print axioms CMBLean.remapping_counterexample
+
+#print CMBLean.coherent_power_add
+#print axioms CMBLean.coherent_power_add
+
+#print CMBLean.coherent_t17_coefficients
+#print axioms CMBLean.coherent_t17_coefficients
+
+#print CMBLean.coherent_bias_error
+#print axioms CMBLean.coherent_bias_error
+
+#print CMBLean.coherent_h5_residual
+#print axioms CMBLean.coherent_h5_residual
+
+#print CMBLean.coherent_zero_error
+#print axioms CMBLean.coherent_zero_error
+
+#print CMBLean.coherent_zero_cross
+#print axioms CMBLean.coherent_zero_cross
+
+#print CMBLean.coherent_real_error
+#print axioms CMBLean.coherent_real_error
+
+#print CMBLean.coherent_opposite_errors
+#print axioms CMBLean.coherent_opposite_errors
+
+#print CMBLean.coherent_phase_invariant
+#print axioms CMBLean.coherent_phase_invariant
+
+#print CMBLean.coherent_projected_gap
+#print axioms CMBLean.coherent_projected_gap
+
+#print CMBLean.coherent_on_support
+#print axioms CMBLean.coherent_on_support
+
+#print CMBLean.coherent_lens_term
+#print axioms CMBLean.coherent_lens_term
+
+#print CMBLean.coherent_lens_integrable
+#print axioms CMBLean.coherent_lens_integrable
+
+#print CMBLean.coherent_lens_value
+#print axioms CMBLean.coherent_lens_value
+
+#print CMBLean.coherent_lens_shift
+#print axioms CMBLean.coherent_lens_shift
+
+#print CMBLean.coherent_wave_power
+#print axioms CMBLean.coherent_wave_power
+
+#print CMBLean.coherent_pair_power
+#print axioms CMBLean.coherent_pair_power
+
+#print CMBLean.coherent_two_plane
+#print axioms CMBLean.coherent_two_plane
+
+#print CMBLean.coherent_equal_phase
+#print axioms CMBLean.coherent_equal_phase
+
+#print CMBLean.coherent_reverse_plane
+#print axioms CMBLean.coherent_reverse_plane
+
+#print CMBLean.coherent_fixed_lens
+#print axioms CMBLean.coherent_fixed_lens

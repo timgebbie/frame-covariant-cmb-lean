@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.2.6 · build pending.** Twenty-one [CoherentPower](CMBLean/CoherentPower.lean) results await the pinned build and review against v5 App. H and Sec. VII. The last accepted checkpoint follows.
+
 **Programme II · Lean v2.2.5 · development.** T21–T24 are CERTIFIED under their recorded hypotheses. [T25](CONTRACTS.md#t25) is PARTIAL. [DistributedSky](CMBLean/DistributedSky.lean) proves the support condition, error bounds and continuous counterexample in Paper 1 v5 App. H, Eq. (H5). [Audit](AUDIT.md#remapping-a-distributed-source). [C10](README.md#v5-c10) remains PARTIAL pending CoherentPower. C9 and T26–T28 remain OPEN. The 708 exports comprise 563 Programme I results and 12, 49, 23, 46 and 15 in T21–T25 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52455770614](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52455770614) at [3d8a558e](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/3d8a558e5382afc383f46d79eebe9b469d30c905) restored 636 files. [Build record](evidence/distributed-sky/verification.json) · [Printed types](evidence/distributed-sky/exported-types.json) · [Axioms](evidence/distributed-sky/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
