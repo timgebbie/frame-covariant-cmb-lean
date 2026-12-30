@@ -2,11 +2,11 @@
 
 ## Current situation
 
-**v2.3.5 · build pending.** Fourteen [TransportMoment](CMBLean/TransportMoment.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, Eq. (I4). The last accepted checkpoint follows.
+**Programme II · Lean v2.3.5 · development.** [TransportMoment](CMBLean/TransportMoment.lean) proves the brightness identity in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eq. (I4). [Audit](AUDIT.md#transport-of-the-brightness-moment). [T27](CONTRACTS.md#t27) is CERTIFIED. [C9](README.md#v5-c9) remains PARTIAL pending [T28](CONTRACTS.md#t28), which is OPEN. T21–T26 and C10 remain CERTIFIED under their recorded hypotheses. The 828 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46 and 53 in T21–T27 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
-**Programme II · Lean v2.3.4 · development.** [EnergyRatio](CMBLean/EnergyRatio.lean) proves the logarithmic derivative in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eq. (I3). [Audit](AUDIT.md#the-logarithmic-energy-ratio). [T27](CONTRACTS.md#t27) and [C9](README.md#v5-c9) are PARTIAL. Eq. (I4) remains open. T28 is OPEN. T21–T26 and C10 are CERTIFIED under their recorded hypotheses. The 814 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46 and 39 in T21–T27 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
+**Proof checkpoint.** [Run 52852763556](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52852763556) at [f60b7d9f](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f60b7d9f852c703d18d5c38ef9f6bf6aae170733) restored 664 files. [Build record](evidence/transport-moment/verification.json) · [Printed types](evidence/transport-moment/exported-types.json) · [Axioms](evidence/transport-moment/axioms.json). The follow-up adds evidence, tests, group status and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
 
-**Proof checkpoint.** [Run 52777950810](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52777950810) at [7856f5c6](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7856f5c62f0ec8fb0ce2a4118c0822d614f66711) restored 660 files. [Build record](evidence/energy-ratio/verification.json) · [Printed types](evidence/energy-ratio/exported-types.json) · [Axioms](evidence/energy-ratio/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
+**Accepted v2.3.4 baseline.** [Run 52781377671](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52781377671) at [e647a85f](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/e647a85f832dc87f5c1604c0189d8b823311e4a8) restored 663 files and checked 814 exports. [EnergyRatio](evidence/energy-ratio/verification.json)
 
 **Accepted v2.3.3 baseline.** [Run 52725098455](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52725098455) at [80d31008](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/80d31008beb2fc73f7a28bf9152d3069a74289b7) restored 659 files and checked 796 exports. [SpatialSlots](evidence/spatial-slots/verification.json)
 
@@ -97,7 +97,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 released exports, 814 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
+| Release and evidence | 563 released exports, 828 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -119,8 +119,8 @@ Expected results for the restored source
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
-| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, six newly certified groups, one partial and one open group, 24 allocated modules and ten v5 claim links. |
-| Export register | 563 preserved, 814 active, one temporary extension and 54 rejected mutations. |
+| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, seven newly certified groups and one open group, 24 allocated modules and ten v5 claim links. |
+| Export register | 563 preserved, 828 active, one temporary extension and 56 rejected mutations. |
 | Density modulation | 600 reconstructions, 360 detected duplications and 360 omissions, 360 cubic residual checks. |
 | Thomson gain | 1,210 exact angular tests through rank ten, 40 mixed-sky evaluations and 30 finite tilt checks. |
 | Brightness and mean | 45 exact cap tests at ranks 0–8, six streaming balances with zero and nonzero collision means. |
@@ -138,6 +138,7 @@ Expected results for the restored source
 | Incoming sky | 168 rays with 117 shifted emission times, 840 samples, 426 wrong-energy disagreements, 126 changes of brightness under a different receiver and six section controls. |
 | Spatial projection | 108 fixed inputs, 90 variations missed by freezing the projector, 84 slot tests and 720 exact ray cases. Dropping the connection changes 675 contractions and confusing the parameters changes 376. |
 | Logarithmic energy ratio | 1,008 moving-frame cases at three energies each, 84 coincident histories, 166 crossings with unit ratio and nonzero rate, 438 failures each for omission and reversal, 360 for frozen direction |
+| Brightness transport | 1,296 spectral pairs, 216 zero residuals, 720 quartic errors, 240 constant nonunit comparisons with nonzero residuals, 936 missing Doppler derivatives and 864 nonzero boundary corrections |
 | Accepted proof order | 26 original claim links, 146 outstanding comparisons, 40 planned modules, 42 direct dependencies, 2,080 exact angular projections and 864 further sparse cases. |
 | Low ranks | 1,400 dipoles, 175 quadrupole shifts (95 nonzero) and three octupole orders. |
 | Complete comparison | 404 comparisons in 1,303 rows, 1,127 original links, 60 cross-references and 357 distinct exports. For v5 App. I expect 160 shell and brightness cases, 90 commutators, 96 lift variations and 510 angular coefficients. |
@@ -149,7 +150,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v2.3.5 · T27.** TransportMoment for [C9](README.md#v5-c9). Read Paper 1 arXiv v5 (manuscript v1.2.5), App. I, [V5-205](evidence/programme-ii/v1.2.5-claims.csv#L206), lines 2287–2296, Eq. (I4). Use [EnergyRatio](CMBLean/EnergyRatio.lean#L144), T00 and T07. Justify differentiation under the integral with integrable bounds and integrate the energy derivative with E⁴f vanishing at both ends. Apply the product rule to arbitrary brightness fields. Test a constant nonunit ratio with a nonzero residual to distinguish D³ from D⁴. Review T27 against the [contract](CONTRACTS.md#t27). Keep T28 separate. [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading). Preserve Programme I and the approved figure. No tag or release.
+**Next task · v2.3.6 · T28.** TiltDerivative for [C9](README.md#v5-c9). Read Paper 1 arXiv v5 (manuscript v1.2.5), App. I, [V5-206](evidence/programme-ii/v1.2.5-claims.csv#L207), lines 2298–2308, Eq. (I5). Differentiate [Eq. (I4)](CMBLean/TransportMoment.lean#L127) at zero tilt using T06, T07 and T09. At fixed rank use AB − BA for the bracket. Test a noncommuting pair and retain the term proportional to the original operator on nonzero residuals. State the additional second variation bounds for a quadratic remainder. Keep the horizontal lift, cancellation and angular projection distinct. [Contract](CONTRACTS.md#t28) · [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading). Preserve Programme I and the approved figure. No tag or release.
 
 **Audit order and rendering.** Prepend each new review directly below the [source review navigation](AUDIT.md#programme-ii-source-review). Keep its derivation, hypotheses, counterexamples, outstanding tests and build evidence together. Update the [audit index](AUDIT.md#programme-ii-audit-index) in descending version order. Retain earlier qualifications and failed checks. Inspect the GitHub preview in both programmes, including the last equations of Programme I. The repaired v2.0.42 GitHub preview rendered all 1,065 expressions through the final Programme I equation. Earlier failures occurred at different counts. Use plain type for simple quantities, protect inline subscripts and stars, and separate displays from lists.
 

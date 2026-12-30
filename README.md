@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.3.4 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.3.5 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -24,7 +24,7 @@
 
 ## Current situation
 
-The [v2.3.4 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52777950810) checks **814 Lean declarations**. Programme I retains its 563 released results. The [251 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, collisionless transport to a fixed receiver in T26, and spatial projection and the relative redshift of two observers in T27. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+The [v2.3.5 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52852763556) checks **828 Lean declarations**. Programme I retains its 563 released results. The [265 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, collisionless transport to a fixed receiver in T26, and relative redshift and brightness transport in T27. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -121,7 +121,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ### Programme II — Primary claims
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** [T21](CONTRACTS.md#t21) is certified for a finite sky. [T22](CONTRACTS.md#t22) is certified under the stated kernel, frame and expansion hypotheses. [T23](CONTRACTS.md#t23) is certified under the stated response bounds. T24 is CERTIFIED for the flat scalar Born calculation with a common observer prescription. T25 is CERTIFIED for the source and mode comparisons below. T26 is CERTIFIED on the common domain of the selected rays. T27 is PARTIAL. The following results use the v5 equation numbers. [Proof details](#programme-ii--physics-and-proofs) · [Group map](#programme-ii--certificate-groups)
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** [T21](CONTRACTS.md#t21) is certified for a finite sky. [T22](CONTRACTS.md#t22) is certified under the stated kernel, frame and expansion hypotheses. [T23](CONTRACTS.md#t23) is certified under the stated response bounds. T24 is CERTIFIED for the flat scalar Born calculation with a common observer prescription. T25 is CERTIFIED for the source and mode comparisons below. T26 is CERTIFIED on the common domain of the selected rays. T27 is CERTIFIED for the positive energies and integrable spectra specified below. The following results use the v5 equation numbers. [Proof details](#programme-ii--physics-and-proofs) · [Group map](#programme-ii--certificate-groups)
 
 For a finite sky, multiplication by the radial velocity couples rank $\ell$ to its two neighbours. In Eq. (40) the lower weight is one and the upper weight is $(\ell+1)/(2\ell+3)$. At rank four this gives $5/11$. The limiting value $1/2$ used in Paper 1 v4 Eq. (40) would overstate that contribution by $1/22$ times the contracted input. [Finite projection](CMBLean/FiniteVelocity.lean) · [Rank-four proof](CMBLean/FiniteVelocity.lean#L31)
 
@@ -161,6 +161,8 @@ Why can the derivative of a spatial direction have a time component? The observe
 
 How does the Doppler factor change along a photon path? The two observers can measure different energies and use different parameters along the same ray. Expressing both redshift rates in the CDM parameter gives the inverse Doppler factor in Eq. (I3). [EnergyRatio](CMBLean/EnergyRatio.lean) · [C9](#v5-c9) · [Audit](AUDIT.md#the-logarithmic-energy-ratio)
 
+Why does brightness transform with four powers of the Doppler factor while its transport equation carries only three? The change of energy variable gives four powers. Changing the parameter along the ray removes one. With vanishing energy boundary terms, Eq. (I4) then carries a collisionless solution into a collisionless solution. [TransportMoment](CMBLean/TransportMoment.lean) · [C9](#v5-c9) · [Audit](AUDIT.md#transport-of-the-brightness-moment)
+
 The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certificate-identifiers). The groups listed for C1–C8 retain their released hypotheses. The final column records the additional v5 evidence and open questions.
 
 | Claim | Target | Groups | Current evidence |
@@ -173,12 +175,12 @@ The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certifi
 | [C6](#v5-c6) | Quartic power and squeezed cancellation | T17 T18 | **CERTIFIED** under the original hypotheses. Joint sign symmetry and Taylor bounds require further proofs. |
 | [C7](#v5-c7) | Independent homogeneous-remapping ensemble variance | T19 | **CERTIFIED** under the original hypotheses. Check integrability for the v5 spectral application. |
 | [C8](#v5-c8) | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | **CERTIFIED** under the original hypotheses. The nonzero-mode divergence argument remains open. |
-| [C9](#v5-c9) | Covariance of collisionless transport | T26 T27 T28 | **PARTIAL** · T26 gives agreement at a fixed receiver. T27 gives the logarithmic energy ratio rate in Eq. (I3). Brightness transport and projected tilt remain open. |
+| [C9](#v5-c9) | Covariance of collisionless transport | T26 T27 T28 | **PARTIAL** · T26 gives agreement at a fixed receiver. T27 gives the relative redshift and brightness transport in Eqs. (I3)–(I4). The first variation and angular projection in T28 remain open. |
 | [C10](#v5-c10) | Source-distance bias | T24 T25 | **CERTIFIED** · T24 gives the signed potential difference. T25 establishes when a common remapping suffices, how it can fail and why geometry alone cannot fix the sign of the power bias. |
 
 ## Future situation
 
-Why does brightness transform with four powers of the Doppler factor while its transport equation carries only three? The next [T27 calculation](CONTRACTS.md#t27) uses Eq. (I3) and the boundary term in the energy integral to establish Paper 1 v5 App. I, Eq. (I4). [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
+The next [T28 calculation](CONTRACTS.md#t28) asks how a small relative velocity changes the brightness equation. The different Doppler powers in Paper 1 v5 App. I, Eq. (I4), leave a term proportional to the original transport operator in Eq. (I5). [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the statistical assumptions needed for spectral predictions and the effect of truncation on a change of threading. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -423,7 +425,7 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 ### Programme II — Physics and proofs
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. Of the [new groups](CONTRACTS.md#programme-ii-certificate-groups), T21–T26 are CERTIFIED under their stated hypotheses. T27 is PARTIAL. T28 is OPEN.
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. Of the [new groups](CONTRACTS.md#programme-ii-certificate-groups), T21–T27 are CERTIFIED under their stated hypotheses. T28 is OPEN.
 
 #### v5 C1
 
@@ -649,14 +651,23 @@ The [first contraction](CMBLean/SpatialSlots.lean#L147) supplies the moving-proj
 
 Here $\mathcal U_0$ evaluates the Newtonian rate at the direction of that photon in the Newtonian sky. The [direction can change along the ray](CMBLean/EnergyRatio.lean#L157). For $\mathcal D=1/2$ and rates $3$ and $1$, the [logarithmic rate](CMBLean/EnergyRatio.lean#L246) is $-1$. Omitting the inverse factor gives $-2$. [Statements](evidence/energy-ratio/exported-types.json) · [Axioms](evidence/energy-ratio/axioms.json) · [Audit](AUDIT.md#the-logarithmic-energy-ratio)
 
-**Open — T27–T28.** For T27, the inverse energy factor removes one power of $\mathcal D$ when the brightness is transported. With $\mathcal U_0$ the direction pullback, the target in v5 Eq. (I4) is
+**Proved — T27 · TransportMoment.** Brightness is the third energy moment of the distribution. Along a common ray the [change of energy variable](CMBLean/TransportMoment.lean#L100) contributes one power of $\mathcal D$ from the measure and three from the energy weight.
+
+```math
+\Pi_i=\int_0^\infty E_i^3 f_i\,dE_i,\qquad
+\Pi_C=\mathcal D^4\mathcal U_0\Pi_N .
+```
+
+The [energy integral](CMBLean/TransportMoment.lean#L61) gives the term $+4\mathcal Z_i\Pi_i$ when $E_i^4f_i$ vanishes at both ends. Differentiation along the full directional path requires an integrable bound. Eq. (I3) cancels the CDM redshift term in the [product rule](CMBLean/TransportMoment.lean#L127), leaving Paper 1 v5 App. I, Eq. (I4).
 
 ```math
 (\mathcal T_C+4\mathcal Z_C)(\mathcal D^4\mathcal U_0\Pi_N)
 =\mathcal D^3\mathcal U_0(\mathcal T_N+4\mathcal Z_N)\Pi_N .
 ```
 
-Here $\mathcal T_i$ is the energy-independent transport operator and $\mathcal Z_i$ is the redshift rate. The boundary term $E^4 f$ must vanish at both ends of the energy integral. T28 must then account for the change in the derivative at fixed direction and recover the angular projection at fixed rank, with Newtonian input multipoles.
+This [identity](CMBLean/TransportMoment.lean#L159) holds for nonzero residuals as well. At constant $\mathcal D=2$ a [unit Newtonian residual](CMBLean/TransportMoment.lean#L178) gives a CDM residual of $8$. A zero residual stays zero in either frame. [Statements](evidence/transport-moment/exported-types.json) · [Axioms](evidence/transport-moment/axioms.json) · [Audit](AUDIT.md#transport-of-the-brightness-moment)
+
+**Open — T28.** The first variation in Eq. (I5) must retain both Doppler weights. The comparison of derivatives at fixed direction and the angular projection at fixed rank with Newtonian input multipoles remain open through Eq. (I10).
 
 **Paper 1 v5 · manuscript v1.2.5** · App. I, Eqs. (I1)–(I10). [T26](CONTRACTS.md#t26) · [T27](CONTRACTS.md#t27) · [T28](CONTRACTS.md#t28) · [Projection in C2](#v5-c2) · [Audit](AUDIT.md#collisionless-transport-across-editions)
 
@@ -762,7 +773,7 @@ At $s=1$, $b=2$, $u=2\pi$ and $A=1$, changing $B$ from $1$ to $-1$ changes the [
 
 **Programme I.** The released [printed types](evidence/sky-observation/exported-types.json) and [transitive axioms](evidence/sky-observation/axioms.json) cover all 563 original declarations.
 
-**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [DistributedSky](evidence/distributed-sky/verification.json) · [CoherentPower](evidence/coherent-power/verification.json) · [ShellCharts](evidence/shell-charts/verification.json) · [NormalisedFlow](evidence/normalised-flow/verification.json) · [IncomingSky](evidence/incoming-sky/verification.json) · [SpatialSlots](evidence/spatial-slots/verification.json) · [EnergyRatio](evidence/energy-ratio/verification.json) · [Fidelity audit](AUDIT.md)
+**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [DistributedSky](evidence/distributed-sky/verification.json) · [CoherentPower](evidence/coherent-power/verification.json) · [ShellCharts](evidence/shell-charts/verification.json) · [NormalisedFlow](evidence/normalised-flow/verification.json) · [IncomingSky](evidence/incoming-sky/verification.json) · [SpatialSlots](evidence/spatial-slots/verification.json) · [EnergyRatio](evidence/energy-ratio/verification.json) · [TransportMoment](evidence/transport-moment/verification.json) · [Fidelity audit](AUDIT.md)
 
 ## Full certificate-group map
 
@@ -834,7 +845,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | T24 | C4 C10 | H1–H4 | **CERTIFIED** · [Distance-dependent potential](CONTRACTS.md#t24) |
 | T25 | C10 | H5, Sec. VII | **CERTIFIED** · [Distributed remapping](CONTRACTS.md#t25) |
 | T26 | C2 C9 | I1–I2 | **CERTIFIED** · [Common null flow](CONTRACTS.md#t26) |
-| T27 | C9 | Sec. II A, 17, D4, I3–I4 | **PARTIAL** · [Brightness transport](CONTRACTS.md#t27) |
+| T27 | C9 | Sec. II A, 17, D4, I3–I4 | **CERTIFIED** · [Brightness transport](CONTRACTS.md#t27) |
 | T28 | C2 C9 | I5–I10 | **OPEN** · [Tilt and angular projection](CONTRACTS.md#t28) |
 
 The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. Further groups can be allocated once their contracts are agreed.

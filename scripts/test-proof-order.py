@@ -93,6 +93,7 @@ def plan(doc, routes, coverage):
           and all({"TimeEnergy", "ObservationBounds"} <= route(n) for n in ("V5-188", "V5-191"))
           and "DistributedSky" in route("V5-199")
           and "IncomingSky" in route("V5-202") and "NormalisedFlow" in route("V5-203")
+          and "TransportMoment" in route("V5-205")
           and "EnergyRatio" in route("V5-204")
           and all("SpatialSlots" in route(v) for v in ("V5-012", "V5-176", "V5-207")), "extension routes")
     return sum(len(d) for d in graph.values())
@@ -1217,6 +1218,50 @@ def energy_ratio():
     print("PASS: energy ratio checks", dict(counts))
 
 
+def transport_moment():
+    """Integrate the microscopic residual of moving compact spectra exactly."""
+    from itertools import product
+    from math import comb, factorial
+
+    def integrate(k, m, R, b, r, z, u):
+        # At the event f=A*x^k*(1-x)^m on [0,R], x=E/R, A=1.
+        # b=dA/ds, r=d(log R)/ds. The energy cutoff u*R is held fixed.
+        B = stream = vertical = residual = Q(0)
+        for j in range(m+1):
+            n = k+j
+            term = (-1)**j*comb(m, j)*R**4*u**(4+n)/(4+n)
+            B += term
+            stream += (b-n*r)*term
+            vertical += n*term
+            residual += (b-n*r-z*n)*term
+        edge = R**4*u**(4+k)*(1-u)**m
+        check(vertical == edge-4*B, "finite energy boundary")
+        check(residual == stream+4*z*B-z*edge, "vertical sign")
+        return B, residual, z*edge
+
+    counts = Counter()
+    for k, m, R, D, b, r, zn, zc in product(
+            (0, 2, 5), (2, 4), (Q(1), Q(3, 2)), (Q(1, 2), Q(1), Q(2)),
+            (Q(-2), Q(0), Q(1)), (Q(-1), Q(0)), (Q(0), Q(1)), (Q(0), Q(1, 2), Q(2))):
+        # Change the clock for A and R and differentiate the moving C scale D*R.
+        bc, rc = b/D, (r+zn)/D-zc
+        bn, hn, _ = integrate(k, m, R, b, r, zn, Q(1))
+        B, h, _ = integrate(k, m, D*R, bc, rc, zc, Q(1))
+        check(bn == R**4*factorial(k+3)*factorial(m)/factorial(k+m+4), "beta integral")
+        check(hn == (b+4*(r+zn))*bn, "independent moment rate")
+        check(B == D**4*bn and h == D**3*hn and (h == 0) == (hn == 0), "I4")
+        counts["pairs"] += 1
+        counts["zero"] += hn == 0
+        counts["quartic"] += h != D**4*hn
+        counts["constant"] += D != 1 and zn == D*zc and hn != 0
+        counts["missing_rate"] += h != integrate(k, m, D*R, bc, r/D, zc, Q(1))[1]
+        _, cut, flux = integrate(k, m, D*R, bc, rc, zc, Q(1, 2))
+        counts["boundary"] += cut != cut+flux
+    check(counts == dict(pairs=1296, zero=216, quartic=720, constant=240,
+                         missing_rate=936, boundary=864), "bolometric sample")
+    print("PASS: transport moment checks", dict(counts))
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -1324,7 +1369,7 @@ def references(readme, audit):
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
-                  "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "PARTIAL"}.get(g, "OPEN")
+                  "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "CERTIFIED"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
@@ -1343,7 +1388,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1364,15 +1409,18 @@ def references(readme, audit):
                   and "IncomingSky" in entry and "normalised source" in entry
                   and "**Proved — T26 · IncomingSky." in entry
                   and "CMBLean/IncomingSky.lean#L" in entry
-                  and "T26 is CERTIFIED" in current and "T21–T26 are CERTIFIED" in readme
+                  and "T26 is CERTIFIED" in current and "T21–T27 are CERTIFIED" in readme
                   and "**Proved — T27 · SpatialSlots." in entry
                   and "CMBLean/SpatialSlots.lean#L" in entry
                   and "**Proved — T27 · EnergyRatio." in entry
                   and "CMBLean/EnergyRatio.lean#L" in entry
+                  and "**Proved — T27 · TransportMoment." in entry
+                  and "CMBLean/TransportMoment.lean#L" in entry
+                  and "**Open — T28." in entry
                   and "(D4)" in entry and "(I3)" in entry
-                  and "T27 is PARTIAL" in current and "T28 is OPEN" in readme
-                  and "from C2 (partial)" in readme and entry.count("```math") >= 7,
-                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio and open brightness transport")
+                  and "T27 is CERTIFIED" in current and "T28 is OPEN" in readme
+                  and "from C2 (partial)" in readme and entry.count("```math") >= 8,
+                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio, brightness transport and open tilt")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
@@ -1406,7 +1454,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 6 newly certified, 1 partial and 1 open group, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 7 newly certified and 1 open group, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1436,6 +1484,7 @@ if __name__ == "__main__":
     incoming_sky()
     spatial_slots()
     energy_ratio()
+    transport_moment()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
