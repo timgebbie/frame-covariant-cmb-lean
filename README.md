@@ -811,7 +811,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | T24 | C4 C10 | H1–H4 | **CERTIFIED** · [Distance-dependent potential](CONTRACTS.md#t24) |
 | T25 | C10 | H5, Sec. VII | **CERTIFIED** · [Distributed remapping](CONTRACTS.md#t25) |
 | T26 | C2 C9 | I1–I2 | **CERTIFIED** · [Common null flow](CONTRACTS.md#t26) |
-| T27 | C9 | I3–I4 | **OPEN** · [Brightness transport](CONTRACTS.md#t27) |
+| T27 | C9 | Sec. II A, 17, D4, I3–I4 | **OPEN** · [Brightness transport](CONTRACTS.md#t27) |
 | T28 | C2 C9 | I5–I10 | **OPEN** · [Tilt and angular projection](CONTRACTS.md#t28) |
 
 The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. Further groups can be allocated once their contracts are agreed.

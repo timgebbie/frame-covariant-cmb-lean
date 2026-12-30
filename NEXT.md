@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.3 · build pending.** Twenty-one [SpatialSlots](CMBLean/SpatialSlots.lean) declarations await review against Paper 1 v5 (v1.2.5), Sec. II A and Eqs. (17), (D4), in preparation for Eqs. (I3)–(I4). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.3.2 · development.** [IncomingSky](CMBLean/IncomingSky.lean) proves the common-data consequence between Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eqs. (I1) and (I2). [Audit](AUDIT.md#common-incoming-data-at-one-receiver). [T26](CONTRACTS.md#t26) is CERTIFIED on the common domain of the selected rays. [C9](README.md#v5-c9) remains PARTIAL pending T27 and T28. T21–T25 and C10 remain CERTIFIED under their own hypotheses. The 775 exports comprise 563 Programme I results and 12, 49, 23, 46, 36 and 46 in T21–T26 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52680511201](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52680511201) at [0314a2b8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/0314a2b8194a84fefb14004ab31310ef2ef599f3) restored 652 files. [Build record](evidence/incoming-sky/verification.json) · [Printed types](evidence/incoming-sky/exported-types.json) · [Axioms](evidence/incoming-sky/axioms.json). The follow-up adds evidence, tests, group status and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

@@ -113,3 +113,4 @@ import CMBLean.CoherentPower
 import CMBLean.ShellCharts
 import CMBLean.NormalisedFlow
 import CMBLean.IncomingSky
+import CMBLean.SpatialSlots

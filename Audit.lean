@@ -2223,3 +2223,66 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.incoming_changed_receiver
 #print axioms CMBLean.incoming_changed_receiver
+
+#print CMBLean.slot_observer
+#print axioms CMBLean.slot_observer
+
+#print CMBLean.slot_spatial
+#print axioms CMBLean.slot_spatial
+
+#print CMBLean.slot_fixed
+#print axioms CMBLean.slot_fixed
+
+#print CMBLean.slot_idempotent
+#print axioms CMBLean.slot_idempotent
+
+#print CMBLean.slot_pairing
+#print axioms CMBLean.slot_pairing
+
+#print CMBLean.slot_positive
+#print axioms CMBLean.slot_positive
+
+#print CMBLean.slot_tensor
+#print axioms CMBLean.slot_tensor
+
+#print CMBLean.slot_tensor_fixed
+#print axioms CMBLean.slot_tensor_fixed
+
+#print CMBLean.slot_gradient
+#print axioms CMBLean.slot_gradient
+
+#print CMBLean.slot_screen
+#print axioms CMBLean.slot_screen
+
+#print CMBLean.slot_observer_variation
+#print axioms CMBLean.slot_observer_variation
+
+#print CMBLean.slot_frozen_test
+#print axioms CMBLean.slot_frozen_test
+
+#print CMBLean.slot_orthogonality
+#print axioms CMBLean.slot_orthogonality
+
+#print CMBLean.slot_unit_rate
+#print axioms CMBLean.slot_unit_rate
+
+#print CMBLean.slot_redshift
+#print axioms CMBLean.slot_redshift
+
+#print CMBLean.slot_energy
+#print axioms CMBLean.slot_energy
+
+#print CMBLean.slot_normalised_ray
+#print axioms CMBLean.slot_normalised_ray
+
+#print CMBLean.slot_normalised_contraction
+#print axioms CMBLean.slot_normalised_contraction
+
+#print CMBLean.slot_measured_ray
+#print axioms CMBLean.slot_measured_ray
+
+#print CMBLean.slot_tilt
+#print axioms CMBLean.slot_tilt
+
+#print CMBLean.slot_corresponding
+#print axioms CMBLean.slot_corresponding
