@@ -379,6 +379,25 @@ def main():
                 "Normalised record disagrees with the inspected build " + n)
     types.update(flow)
     ax.update(flow_ax)
+    folder = ROOT / "evidence/incoming-sky"
+    record = json.loads((folder / "verification.json").read_bytes())
+    incoming = json.loads((folder / "exported-types.json").read_bytes())
+    incoming_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(incoming) == 16 and incoming.keys() == incoming_ax.keys() == set(record["new_exports"])
+            and not incoming.keys() & types.keys() and incoming.keys() <= active.keys()
+            and record["group_status"] == "CERTIFIED" and record["group"] == "T26"
+            and record["claim"] == "C9" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(incoming), "Missing or altered incoming evidence")
+    for n in incoming:
+        r = active[n]
+        require(r["module"] == "CMBLean.IncomingSky" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == ("eq:thread-affine eq:thread-normalised", "I1; I2")
+                and r["claim_id"] == "C9" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/incoming-sky/axioms.json"
+                and dict(declaration=n, group="T26", claim="C9") in links,
+                "Incoming record disagrees with the inspected build " + n)
+    types.update(incoming)
+    ax.update(incoming_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -435,7 +454,10 @@ def main():
     changed = "CMBLean.normalised_source_iff"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 48 rejections.")
+    changed = "CMBLean.incoming_distribution"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 50 rejections.")
 
 
 if __name__ == "__main__":

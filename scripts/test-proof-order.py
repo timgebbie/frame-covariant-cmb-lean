@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport and energy normalisation."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport, energy normalisation and the incoming sky."""
 import csv
 import json
 import re
@@ -92,7 +92,7 @@ def plan(doc, routes, coverage):
           and {"FiniteVelocity", "BoostProjection"} <= route("V5-213")
           and all({"TimeEnergy", "ObservationBounds"} <= route(n) for n in ("V5-188", "V5-191"))
           and "DistributedSky" in route("V5-199")
-          and "NormalisedFlow" in route("V5-203"), "extension routes")
+          and "IncomingSky" in route("V5-202") and "NormalisedFlow" in route("V5-203"), "extension routes")
     return sum(len(d) for d in graph.values())
 
 
@@ -1028,6 +1028,60 @@ def normalised_flow():
     print("PASS: normalised checks", dict(counts))
 
 
+def incoming_sky():
+    """Solve for the same incoming point in two charts before comparing moments."""
+    from itertools import product
+    counts = Counter()
+
+    def amplitude(x, mu):
+        return (2+x*x)*(1+mu/2)
+
+    def spectrum(E):
+        return 1+E if 0 < E <= 1 else Q(0)
+
+    def moment(limit, slope):
+        return limit**4/4+slope*limit**5/5
+
+    # Plane t=0 in N is t'+v x'=0 in C. The photon reaches (T,X).
+    for q, T, X, mu in product((Q(1, 2), Q(1), Q(2), Q(3)), (Q(1), Q(5, 2)),
+                                (Q(-2), Q(0), Q(3, 2)),
+                                (Q(-1), Q(-3, 5), Q(-1, 4), Q(0), Q(1, 4), Q(3, 5), Q(1))):
+        c, s = (q+1/q)/2, (q-1/q)/2
+        D = c-mu*s
+        m = (c*mu-s)/D
+        t, x = c*T-s*X, c*X-s*T
+        # Solve c*t0+s*(x+m*(t0-t))=0. The derivative is strictly positive.
+        slope = c+s*m
+        check(slope > 0 and slope*D == 1, "incoming transversality")
+        t0 = -s*(x-m*t)/slope
+        x0 = x+m*(t0-t)
+        hit = c*x0+s*t0
+        check(t0 < t and c*t0+s*x0 == 0 and hit == X-mu*T, "same emission event")
+        counts["rays"] += 1
+        counts["shifted"] += t0 != 0
+        n, k = amplitude(X-mu*T, mu), amplitude(hit, (s+c*m)/slope)
+        for E in (Q(1, 4), Q(1, 2), Q(1), Q(5, 4), Q(2)):
+            W = D*E
+            check(n*spectrum(E) == k*spectrum(slope*W), "distribution pullback")
+            counts["samples"] += 1
+            counts["wrong_energy"] += n*spectrum(E) != k*spectrum(W)
+        fixed = n*moment(Q(1), Q(1))
+        changed = k*moment(1/slope, slope)
+        check(changed == D**4*fixed and changed/D**4 == fixed, "receiver brightness")
+        check((changed != fixed) == (D != 1), "changed receiver control")
+        counts["changed"] += changed != fixed
+    # Classify section zeros on [0,2). Reject a tangent, a miss, a hit at
+    # reception and two distinct transverse hits. Accept an initial hit.
+    for roots, expected in [([], False), ([1, 1], False), ([2], False),
+                            ([0, 1], False), ([0], True), ([1, 3], True)]:
+        hits = [t for t in set(roots) if 0 <= t < 2 and roots.count(t) == 1]
+        check((len(hits) == 1) == expected, "incoming section selection")
+        counts["sections"] += 1
+    check(counts == dict(rays=168, shifted=117, samples=840, wrong_energy=426,
+                         changed=126, sections=6), "incoming sky controls")
+    print("PASS: incoming checks", dict(counts))
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -1135,7 +1189,7 @@ def references(readme, audit):
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
-                  "T25": "CERTIFIED", "T26": "PARTIAL"}.get(g, "OPEN")
+                  "T25": "CERTIFIED", "T26": "CERTIFIED"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
@@ -1154,7 +1208,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1173,9 +1227,11 @@ def references(readme, audit):
                   and "**Proved — T26 · NormalisedFlow." in entry
                   and "CMBLean/NormalisedFlow.lean#L" in entry
                   and "IncomingSky" in entry and "normalised source" in entry
-                  and "T26 is PARTIAL" in readme and "T27 and T28 are OPEN" in readme
-                  and "from C2 (partial)" in readme and entry.count("```math") >= 4,
-                  "C9 affine proof, normalisation and open brightness transport")
+                  and "**Proved — T26 · IncomingSky." in entry
+                  and "CMBLean/IncomingSky.lean#L" in entry
+                  and "T26 is CERTIFIED" in current and "T21–T26 are CERTIFIED" in readme and "T27 and T28 are OPEN" in readme
+                  and "from C2 (partial)" in readme and entry.count("```math") >= 5,
+                  "C9 affine proof, normalisation, common data and open brightness transport")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
@@ -1209,7 +1265,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 5 newly certified, 1 partial and 2 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 6 newly certified, 0 partial and 2 open groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1236,6 +1292,7 @@ if __name__ == "__main__":
     coherent_power()
     shell_charts()
     normalised_flow()
+    incoming_sky()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "
