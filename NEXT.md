@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.2 · build pending.** Sixteen [IncomingSky](CMBLean/IncomingSky.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, lines 2262–2267, between Eqs. (I1) and (I2). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.3.1 · development.** [NormalisedFlow](CMBLean/NormalisedFlow.lean) proves Paper 1 v5 (manuscript v1.2.5), App. I, Eq. (I2) and the source transformation from the [affine identity](CMBLean/ShellCharts.lean) in Eq. (I1). [Audit](AUDIT.md#energy-normalisation-and-the-source). [T26](CONTRACTS.md#t26) and [C9](README.md#v5-c9) remain PARTIAL pending the common-data argument for T26 and the separate T27 and T28 proofs for C9. T21–T25 and C10 are CERTIFIED under their recorded hypotheses. The 759 exports comprise 563 Programme I results and 12, 49, 23, 46, 36 and 30 in T21–T26 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52617743354](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52617743354) at [c3aaedb4](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/c3aaedb4dbd2e8c086e243f88fc581bf5cd20736) restored 648 files. [Build record](evidence/normalised-flow/verification.json) · [Printed types](evidence/normalised-flow/exported-types.json) · [Axioms](evidence/normalised-flow/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

@@ -2175,3 +2175,51 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.normalised_mixed_test
 #print axioms CMBLean.normalised_mixed_test
+
+#print CMBLean.incoming_regular
+#print axioms CMBLean.incoming_regular
+
+#print CMBLean.incoming_no_hit
+#print axioms CMBLean.incoming_no_hit
+
+#print CMBLean.incoming_missing_test
+#print axioms CMBLean.incoming_missing_test
+
+#print CMBLean.incoming_constant
+#print axioms CMBLean.incoming_constant
+
+#print CMBLean.incoming_derivative
+#print axioms CMBLean.incoming_derivative
+
+#print CMBLean.incoming_same_hit
+#print axioms CMBLean.incoming_same_hit
+
+#print CMBLean.incoming_initial
+#print axioms CMBLean.incoming_initial
+
+#print CMBLean.incoming_left
+#print axioms CMBLean.incoming_left
+
+#print CMBLean.incoming_pullback
+#print axioms CMBLean.incoming_pullback
+
+#print CMBLean.incoming_distribution
+#print axioms CMBLean.incoming_distribution
+
+#print CMBLean.incoming_arrival
+#print axioms CMBLean.incoming_arrival
+
+#print CMBLean.incoming_sample
+#print axioms CMBLean.incoming_sample
+
+#print CMBLean.incoming_weighted
+#print axioms CMBLean.incoming_weighted
+
+#print CMBLean.incoming_brightness
+#print axioms CMBLean.incoming_brightness
+
+#print CMBLean.incoming_multipoles
+#print axioms CMBLean.incoming_multipoles
+
+#print CMBLean.incoming_changed_receiver
+#print axioms CMBLean.incoming_changed_receiver
