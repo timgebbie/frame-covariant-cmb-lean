@@ -1,0 +1,92 @@
+{
+  "CMBLean.ratio_scale_energy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_scale_direction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_scale": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_vertical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_from_c": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_tangents": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_boost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_affine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_parameter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_reparam": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_log_rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_chart": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_transport": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_zero_tilt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_constant_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_crossing_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.ratio_mixed_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

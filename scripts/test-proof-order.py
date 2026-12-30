@@ -93,6 +93,7 @@ def plan(doc, routes, coverage):
           and all({"TimeEnergy", "ObservationBounds"} <= route(n) for n in ("V5-188", "V5-191"))
           and "DistributedSky" in route("V5-199")
           and "IncomingSky" in route("V5-202") and "NormalisedFlow" in route("V5-203")
+          and "EnergyRatio" in route("V5-204")
           and all("SpatialSlots" in route(v) for v in ("V5-012", "V5-176", "V5-207")), "extension routes")
     return sum(len(d) for d in graph.values())
 
@@ -1167,6 +1168,55 @@ def spatial_slots():
     print("PASS: spatial checks", dict(counts))
 
 
+def energy_ratio():
+    """Test I3 from two varying boosts, including drift of the N direction."""
+    from itertools import product
+
+    def boost(q):
+        return (q+1/q)/2, (q-1/q)/2
+
+    counts = Counter()
+    speeds = (Q(1, 2), Q(1), Q(2), Q(3))
+    rates = (Q(-2), Q(0), Q(3, 2))
+    for qc, qn, ac, an, mu in product(speeds, speeds, rates, rates,
+                                       (Q(-1), Q(-3, 5), Q(-1, 4), Q(0), Q(1, 4), Q(3, 5), Q(1))):
+        # q = exp(rapidity), a = d(rapidity)/dt in the common inertial frame.
+        cc, sc = boost(qc)
+        cn, sn = boost(qn)
+        wc, wn = cc-sc*mu, cn-sn*mu
+        mc, mn = (cc*mu-sc)/wc, (cn*mu-sn)/wn
+        check(wc > 0 and wn > 0, "positive readings")
+        # Compute D independently from the relative boost and the N direction.
+        c, s = boost(qc/qn)
+        D = c-s*mn
+        check(D == wc/wn and mc == (c*mn-s)/D, "direction pullback")
+        drift = -an*(1-mn**2)
+        fixed = (ac-an)*(s-c*mn)
+        dD = fixed-s*drift
+        lhs = dD/(D*wc)
+        for E in (Q(1, 3), Q(1), Q(7, 2)):
+            EC, EN = E*wc, E*wn
+            # dp/dlambda = 0 and dt/dlambda = E. Differentiate each reading.
+            dC, dN = E**2*ac*(sc-cc*mu), E**2*an*(sn-cn*mu)
+            zC, zN = -dC/EC**2, -dN/EN**2
+            check(EC/EN == D and lhs == (dC/EC-dN/EN)/EC, "affine comparison")
+            check(lhs == -zC+zN/D and D*lhs == -D*zC+zN, "I3 and ratio rate")
+            check((lhs == 0) == (zN == D*zC), "balance of redshift rates")
+            counts["energies"] += 1
+        counts["rays"] += 1
+        if qc == qn and ac == an:
+            check(D == 1 and lhs == 0, "identical threadings")
+            counts["same"] += 1
+        counts["crossing"] += D == 1 and lhs != 0
+        counts["omitted"] += lhs != -zC+zN
+        counts["reversed"] += lhs != -zC+D*zN
+        counts["frozen"] += lhs != fixed/(D*wc)
+        counts["unequal"] += D != 1 and zC != zN and zN != 0
+    check(counts == dict(energies=3024, rays=1008, same=84, crossing=166, omitted=438,
+                         reversed=438, frozen=360, unequal=434), "moving-frame sample")
+    print("PASS: energy ratio checks", dict(counts))
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -1293,7 +1343,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1317,10 +1367,12 @@ def references(readme, audit):
                   and "T26 is CERTIFIED" in current and "T21–T26 are CERTIFIED" in readme
                   and "**Proved — T27 · SpatialSlots." in entry
                   and "CMBLean/SpatialSlots.lean#L" in entry
+                  and "**Proved — T27 · EnergyRatio." in entry
+                  and "CMBLean/EnergyRatio.lean#L" in entry
                   and "(D4)" in entry and "(I3)" in entry
                   and "T27 is PARTIAL" in current and "T28 is OPEN" in readme
-                  and "from C2 (partial)" in readme and entry.count("```math") >= 6,
-                  "C9 affine proof, normalisation, common data, spatial projection and open brightness transport")
+                  and "from C2 (partial)" in readme and entry.count("```math") >= 7,
+                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio and open brightness transport")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
@@ -1383,6 +1435,7 @@ if __name__ == "__main__":
     normalised_flow()
     incoming_sky()
     spatial_slots()
+    energy_ratio()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

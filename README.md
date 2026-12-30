@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.3.3 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.3.4 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -24,7 +24,7 @@
 
 ## Current situation
 
-The [v2.3.3 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52722497596) checks **796 Lean declarations**. Programme I retains its 563 released results. The [233 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, collisionless transport to a fixed receiver in T26, and the spatial projection and redshift coefficient in T27. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+The [v2.3.4 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52777950810) checks **814 Lean declarations**. Programme I retains its 563 released results. The [251 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, collisionless transport to a fixed receiver in T26, and spatial projection and the relative redshift of two observers in T27. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -159,6 +159,8 @@ Can two collisionless solutions with the same incoming data give different skies
 
 Why can the derivative of a spatial direction have a time component? The observer defining the rest space changes along the ray. Differentiating the orthogonality condition gives the redshift coefficient before projection. In the FLRW background this coefficient is $-EH$ along the affine ray and $-H$ along its energy-normalised tangent. Paper 1 v5 Sec. II A and Eqs. (17), (D4). [SpatialSlots](CMBLean/SpatialSlots.lean) · [C9](#v5-c9) · [Audit](AUDIT.md#spatial-projection-and-the-redshift-coefficient)
 
+How does the Doppler factor change along a photon path? The two observers can measure different energies and use different parameters along the same ray. Expressing both redshift rates in the CDM parameter gives the inverse Doppler factor in Eq. (I3). [EnergyRatio](CMBLean/EnergyRatio.lean) · [C9](#v5-c9) · [Audit](AUDIT.md#the-logarithmic-energy-ratio)
+
 The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certificate-identifiers). The groups listed for C1–C8 retain their released hypotheses. The final column records the additional v5 evidence and open questions.
 
 | Claim | Target | Groups | Current evidence |
@@ -171,12 +173,12 @@ The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certifi
 | [C6](#v5-c6) | Quartic power and squeezed cancellation | T17 T18 | **CERTIFIED** under the original hypotheses. Joint sign symmetry and Taylor bounds require further proofs. |
 | [C7](#v5-c7) | Independent homogeneous-remapping ensemble variance | T19 | **CERTIFIED** under the original hypotheses. Check integrability for the v5 spectral application. |
 | [C8](#v5-c8) | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | **CERTIFIED** under the original hypotheses. The nonzero-mode divergence argument remains open. |
-| [C9](#v5-c9) | Covariance of collisionless transport | T26 T27 T28 | **PARTIAL** · T26 gives agreement at a fixed receiver. T27 establishes the local redshift coefficient. The energy ratio rate, brightness transport and projected tilt remain open. |
+| [C9](#v5-c9) | Covariance of collisionless transport | T26 T27 T28 | **PARTIAL** · T26 gives agreement at a fixed receiver. T27 gives the logarithmic energy ratio rate in Eq. (I3). Brightness transport and projected tilt remain open. |
 | [C10](#v5-c10) | Source-distance bias | T24 T25 | **CERTIFIED** · T24 gives the signed potential difference. T25 establishes when a common remapping suffices, how it can fail and why geometry alone cannot fix the sign of the power bias. |
 
 ## Future situation
 
-The next [T27 calculation](CONTRACTS.md#t27) compares the two measured energy rates along the same ray. In Paper 1 v5 App. I, Eq. (I3), the Newtonian rate must be expressed in the CDM parameter. Eq. (I4) then requires the energy integral and its boundary term. [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
+Why does brightness transform with four powers of the Doppler factor while its transport equation carries only three? The next [T27 calculation](CONTRACTS.md#t27) uses Eq. (I3) and the boundary term in the energy integral to establish Paper 1 v5 App. I, Eq. (I4). [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the statistical assumptions needed for spectral predictions and the effect of truncation on a change of threading. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -638,7 +640,16 @@ u_a\nabla_p e^a=-e_a\nabla_p u^a
 
 The [first contraction](CMBLean/SpatialSlots.lean#L147) supplies the moving-projector term $-EH v_\perp^a$ at first order about FLRW. The [normalised derivative](CMBLean/SpatialSlots.lean#L226) removes one power of energy. [Statements](evidence/spatial-slots/exported-types.json) · [Axioms](evidence/spatial-slots/axioms.json) · [Audit](AUDIT.md#spatial-projection-and-the-redshift-coefficient)
 
-**Open — T27–T28.** Eq. (I3) still requires the derivative of the logarithmic energy ratio along the common ray. For T27, the inverse energy factor removes one power of $\mathcal D$ when the brightness is transported. With $\mathcal U_0$ the direction pullback, the target in v5 Eq. (I4) is
+**Proved — T27 · EnergyRatio.** The same photon has positive energies $E_C$ and $E_N$ in the CDM and Newtonian frames. Their ratio $\mathcal D=E_C/E_N$ depends on the event and direction. [Rescaling the momentum](CMBLean/EnergyRatio.lean#L41) leaves it unchanged. The two [affine energy derivatives](CMBLean/EnergyRatio.lean#L109) give Paper 1 v5 App. I, [Eq. (I3)](CMBLean/EnergyRatio.lean#L176) after division by $E_C$.
+
+```math
+\mathcal T_C\ln\mathcal D
+=-\mathcal Z_C+\mathcal D^{-1}\mathcal U_0\mathcal Z_N .
+```
+
+Here $\mathcal U_0$ evaluates the Newtonian rate at the direction of that photon in the Newtonian sky. The [direction can change along the ray](CMBLean/EnergyRatio.lean#L157). For $\mathcal D=1/2$ and rates $3$ and $1$, the [logarithmic rate](CMBLean/EnergyRatio.lean#L246) is $-1$. Omitting the inverse factor gives $-2$. [Statements](evidence/energy-ratio/exported-types.json) · [Axioms](evidence/energy-ratio/axioms.json) · [Audit](AUDIT.md#the-logarithmic-energy-ratio)
+
+**Open — T27–T28.** For T27, the inverse energy factor removes one power of $\mathcal D$ when the brightness is transported. With $\mathcal U_0$ the direction pullback, the target in v5 Eq. (I4) is
 
 ```math
 (\mathcal T_C+4\mathcal Z_C)(\mathcal D^4\mathcal U_0\Pi_N)
@@ -751,7 +762,7 @@ At $s=1$, $b=2$, $u=2\pi$ and $A=1$, changing $B$ from $1$ to $-1$ changes the [
 
 **Programme I.** The released [printed types](evidence/sky-observation/exported-types.json) and [transitive axioms](evidence/sky-observation/axioms.json) cover all 563 original declarations.
 
-**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [DistributedSky](evidence/distributed-sky/verification.json) · [CoherentPower](evidence/coherent-power/verification.json) · [ShellCharts](evidence/shell-charts/verification.json) · [NormalisedFlow](evidence/normalised-flow/verification.json) · [IncomingSky](evidence/incoming-sky/verification.json) · [SpatialSlots](evidence/spatial-slots/verification.json) · [Fidelity audit](AUDIT.md)
+**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [DistributedSky](evidence/distributed-sky/verification.json) · [CoherentPower](evidence/coherent-power/verification.json) · [ShellCharts](evidence/shell-charts/verification.json) · [NormalisedFlow](evidence/normalised-flow/verification.json) · [IncomingSky](evidence/incoming-sky/verification.json) · [SpatialSlots](evidence/spatial-slots/verification.json) · [EnergyRatio](evidence/energy-ratio/verification.json) · [Fidelity audit](AUDIT.md)
 
 ## Full certificate-group map
 

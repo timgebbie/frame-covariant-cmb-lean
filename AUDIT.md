@@ -1,8 +1,115 @@
-# Programme II · v2.3.3 development
+# Programme II · v2.3.4 development
 
 ## Programme II source review
 
-[Latest review](#spatial-projection-and-the-redshift-coefficient) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest review](#the-logarithmic-energy-ratio) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+
+## The logarithmic energy ratio
+
+**v2.3.4 · T27 and C9 · PARTIAL.** The 18 [EnergyRatio results](CMBLean/EnergyRatio.lean) concern Paper 1 **arXiv v5 (manuscript v1.2.5)**, App. I, [V5-204](evidence/programme-ii/v1.2.5-claims.csv#L205), lines 2277–2286, Eq. (I3). The calculation compares two measurements of one photon. The Programme I results used here retain their original Paper 1 v4 (v1.1.6) references. No group or claim changes status.
+
+**1. Corresponding directions.** With signature $(-,+,+,+)$ let $p$ be the affine null momentum and $u_i$ the unit observer for $i=C,N$. Both readings $E_i=-g(p,u_i)$ are positive. The [CDM label](CMBLean/EnergyRatio.lean#L55) suffices to reconstruct the Newtonian direction. Read the representative of unit CDM energy in the other frame.
+
+```math
+X_C=u_C+e_C=\frac{p}{E_C},\qquad
+B=-g(X_C,u_N)=\frac{E_N}{E_C},\qquad
+\mathcal D=B^{-1},\qquad e_N=\mathcal D X_C-u_N .
+```
+
+Thus [the two normalised tangents](CMBLean/EnergyRatio.lean#L66) satisfy $X_N=\mathcal D X_C$ by [SpatialSlots](#spatial-projection-and-the-redshift-coefficient). The pullback $\mathcal U_0$ evaluates a Newtonian quantity at this $e_N$. In the [finite boost](CMBLean/EnergyRatio.lean#L81) from T07, spatial subluminal velocity and the nonnegative rest metric give $\mathcal D=\gamma(1-v\cdot e_N)>0$. The reconstruction returns the original Newtonian direction.
+
+**2. Energy independence.** At a fixed event, scaling $p$ by $a>0$ [scales both readings](CMBLean/EnergyRatio.lean#L30) by $a$ and preserves [each direction](CMBLean/EnergyRatio.lean#L34) and [their energy ratio](CMBLean/EnergyRatio.lean#L41). Differentiation along this positive half-ray gives a [zero vertical derivative](CMBLean/EnergyRatio.lean#L47) of the logarithm. Hence the energy term in $\mathcal L_C=\mathcal T_C-\mathcal Z_C E_C\partial_{E_C}$ contributes zero on this field. The direction can still vary along the geodesic.
+
+**3. Two observer gradients.** The [measured-ray theorem](CMBLean/EnergyRatio.lean#L176) uses a differentiable metric, momentum and observer fields along the supplied path. At the event the metric is symmetric, the connection is compatible, $\nabla_p p=0$ and the two covariant observer derivatives are evaluations of their respective T00 threading gradients on $p$. The T00 energy law applies twice. The [affine derivative](CMBLean/EnergyRatio.lean#L109) then follows from the quotient and logarithm rules.
+
+```math
+\begin{aligned}
+\mathcal Z_i&=\tfrac13\Theta_i+A_a^{(i)}e_i^a+
+ \sigma_{ab}^{(i)}e_i^ae_i^b, &
+\frac{dE_i}{d\lambda}&=-E_i^2\mathcal Z_i,\\
+\frac{d}{d\lambda}\ln\frac{E_C}{E_N}
+&=-E_C\mathcal Z_C+E_N\mathcal U_0\mathcal Z_N .
+\end{aligned}
+```
+
+**4. Common parameter.** The local [change of parameter](CMBLean/EnergyRatio.lean#L126) needs only $d\lambda/ds_C=1/E_C$ at the evaluation point. Dividing both terms by $E_C$ gives the [inverse factor](CMBLean/EnergyRatio.lean#L118) of [NormalisedFlow](CMBLean/NormalisedFlow.lean). The [logarithmic](CMBLean/EnergyRatio.lean#L135) and [ordinary](CMBLean/EnergyRatio.lean#L144) derivatives are
+
+```math
+\begin{aligned}
+\mathcal T_C\ln\mathcal D
+ &= -\mathcal Z_C+\mathcal D^{-1}\mathcal U_0\mathcal Z_N,\\
+\mathcal T_C\mathcal D
+ &= -\mathcal D\mathcal Z_C+\mathcal U_0\mathcal Z_N .
+\end{aligned}
+```
+
+The first line is Eq. (I3). The second supplies the product rule for the next calculation. The [chart statement](CMBLean/EnergyRatio.lean#L157) takes a differentiable directional field whose restriction to the projected path agrees locally with the logarithmic ratio. Its differential acts on the full projected tangent divided by $E_C$, including the drift of direction. This is a local result on a supplied ray. Constructing the horizontal lift and varying the threading in T28 remain separate tasks.
+
+**5. Limiting cases and counterexamples.** [Identical energy histories](CMBLean/EnergyRatio.lean#L221) give zero. At an event the [balance condition](CMBLean/EnergyRatio.lean#L229) is $\mathcal U_0\mathcal Z_N=\mathcal D\mathcal Z_C$. Equal energies alone are insufficient. The [crossing test](CMBLean/EnergyRatio.lean#L237) takes $E_C=1-2s_C$ and $E_N=1-3s_C$. At zero the ratio is one and its logarithmic derivative is one. The [unequal-rate test](CMBLean/EnergyRatio.lean#L246) takes $E_C=2-6s_C$ and $E_N=4-8s_C$. The rates at zero are $3$ and $1$. Eq. (I3) gives $-1$, omission of the inverse factor gives $-2$ and reversal gives $-5/2$.
+
+**6. Independent calculation.** The [exact rational check](scripts/test-proof-order.py) uses a constant momentum of inertial energy $E$ and direction cosine $\mu$ in Minkowski space. Let the collinear observer rapidities be $r_i(t)$ and write $w_i=\cosh r_i-\mu\sinh r_i$. One calculation differentiates $E_i=Ew_i$ with $dt/d\lambda=E$. The other differentiates the relative boost at the changing Newtonian direction cosine $m_N$, with $ds_C/dt=w_C$.
+
+```math
+m_N=\frac{\mu\cosh r_N-\sinh r_N}{w_N},\qquad
+\frac{dm_N}{dt}=-\frac{dr_N}{dt}(1-m_N^2),\qquad
+\mathcal D=\cosh(r_C-r_N)-m_N\sinh(r_C-r_N).
+```
+
+The 1,008 combinations use four choices of exponential rapidity and three rapidity derivatives per observer, and seven directions. All 3,024 comparisons at three energies agree. The sample includes 84 identical observer data pairs, 166 unit ratios with nonzero derivative and 434 nonunit ratios with unequal rates and nonzero Newtonian rate. Omission and reversal each fail in 438 cases. Freezing the Newtonian direction fails in 360 cases. These counts overlap. The export checks also reject a changed statement or axiom set for the measured-ray theorem.
+
+**7. Verification and scope.** [Run 52777950810](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52777950810) at [7856f5c6](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7856f5c62f0ec8fb0ce2a4118c0822d614f66711) restored 660 files and checked 814 exports among 2,392 compiled project constants. The proof archive has SHA-256 `583349b6ebe90f4ac995ce6c9351abe82be2aa984d2b41681873a18ce8ae2901`. All 796 earlier printed statements and transitive axiom sets agree, including the 563 released Programme I results. [Build and proof inputs](evidence/energy-ratio/verification.json) · [Printed statements](evidence/energy-ratio/exported-types.json) · [Transitive axioms](evidence/energy-ratio/axioms.json). The evidence and documentation commit has its own archive digest and the same Lean inputs.
+
+[Eq. (I4)](evidence/programme-ii/v1.2.5-claims.csv#L206) still requires a justified energy integral, the vanishing boundary term and the transformation of the brightness residual on arbitrary inputs. [T27](CONTRACTS.md#t27) and [C9](README.md#v5-c9) remain PARTIAL. [T28](CONTRACTS.md#t28) remains OPEN.
+
+## Programme II audit index
+
+Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
+
+The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test. Step 5 groups those records without adding comparisons.
+
+| Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
+|---|---|---:|---:|---:|---:|---:|
+| [v2.3.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52777950810) | [T27 logarithmic energy ratio](#the-logarithmic-energy-ratio) | — | — | — | — | — |
+| [v2.3.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52722497596) | [T27 spatial projection and redshift](#spatial-projection-and-the-redshift-coefficient) | — | — | — | — | — |
+| [v2.3.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52680511201) | [T26 common incoming data and certification](#common-incoming-data-at-one-receiver) | — | — | — | — | — |
+| [v2.3.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52617743354) | [T26 energy normalisation and the source](#energy-normalisation-and-the-source) | — | — | — | — | — |
+| [v2.3.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475) | [T26 affine transport on one null shell](#affine-transport-on-one-null-shell) | — | — | — | — | — |
+| [v2.2.6](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52506308081) | [T25 coherent power and C10 review](#coherent-power-at-fixed-geometry) | — | — | — | — | — |
+| [v2.2.5](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52455770614) | [T25 distributed sky](#remapping-a-distributed-source) | — | — | — | — | — |
+| [v2.2.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52354270086) | [T24 signed potential difference](#the-signed-difference-of-lensing-potentials) | — | — | — | — | — |
+| [v2.2.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52300280677) | [T24 foreground efficiencies](#foreground-efficiencies-and-distance-moments) | — | — | — | — | — |
+| [v2.2.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52249684620) | [T24 observer endpoint](#the-observer-endpoint-in-the-lensing-potential) | — | — | — | — | — |
+| [v2.2.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52212725613) | [T23 bounds on the observation map](#bounds-on-the-observation-map) | — | — | — | — | — |
+| [v2.2.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170) | [T23 time and energy at observation](#time-and-energy-at-observation) | — | — | — | — | — |
+| [v2.1.6](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251) | [T22 high ranks and group review](#high-rank-thomson-scattering) | — | — | — | — | — |
+| [v2.1.5](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) | [T22 electron density modulation](#electron-density-modulation) | — | — | — | — | — |
+| [v2.1.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) | [T22 Thomson gain and loss](#thomson-gain-and-loss) | — | — | — | — | — |
+| [v2.1.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) | [T22 brightness and temperature](#brightness-and-the-temperature-mean) | — | — | — | — | — |
+| [v2.1.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) | [T22 sky tails and projection](#sky-tails-and-projection) | — | — | — | — | — |
+| [v2.1.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) | [T21 dipole and velocity square](#dipole-and-velocity-square) | — | — | — | — | — |
+| [v2.1.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) | [T21 finite angular projection](#finite-velocity-projection) | — | — | — | — | — |
+| [v2.0.44](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51971315216) | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
+| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
+| [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
+| [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
+| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
+| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
+| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
+| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
+| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
+| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
+| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
+| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
+| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
+| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
+| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
+| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
+| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
+| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
+| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
+| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
+
+At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Spatial projection and the redshift coefficient
 
@@ -105,55 +212,6 @@ All 720 cases pass. Dropping the connection from the direction derivative change
 **8. Scope and verification.** [T27](CONTRACTS.md#t27) now has the single-frame calculation. EnergyRatio must compare the two redshift rates in the CDM parameter for Eq. (I3). TransportMoment must control differentiation under the integral and the boundary term for Eq. (I4). [C9](README.md#v5-c9) also requires T28. The figure retains its partial C9 outline.
 
 [Run 52722497596](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52722497596) at [a4336f7a](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/a4336f7afc0f9f1d4c96d9acba4317cfce01b9e6) restored 656 files and checked 796 exports among 2,365 compiled project constants. The proof archive has SHA-256 `5f594db62a54971566db66998a95127331f26292cdb5a63b469c998825615a3d`. All 775 earlier printed statements and transitive axiom sets agree, including the 563 released Programme I results. [Build and proof inputs](evidence/spatial-slots/verification.json) · [Printed statements](evidence/spatial-slots/exported-types.json) · [Transitive axioms](evidence/spatial-slots/axioms.json). The evidence and documentation commit has its own archive digest and the same Lean inputs.
-
-## Programme II audit index
-
-Each entry records the evidence available at that version. The two independent readings cover [164 observations in v1.1.6](evidence/programme-ii/v1.1.6-claims.csv) and [229 in v1.2.5](evidence/programme-ii/v1.2.5-claims.csv). For the earlier edition, follow the [review index](#v4-review-index) to the [assessments](evidence/programme-ii/v1.1.6-evidence.csv), [declaration links](evidence/programme-ii/v1.1.6-links.csv), [export register](evidence/programme-ii/v1.1.6-exports.csv) and [compiled dependencies](evidence/programme-ii/v1.1.6-dependencies.csv).
-
-The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of observation keys and classification once. The four status columns therefore sum to 404 comparisons. The 1,127 original links refer to 357 distinct declarations. A comparison can have several links or none. The 232 conditional or open evidence rows record the missing argument and next test. Step 5 groups those records without adding comparisons.
-
-| Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
-|---|---|---:|---:|---:|---:|---:|
-| [v2.3.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52722497596) | [T27 spatial projection and redshift](#spatial-projection-and-the-redshift-coefficient) | — | — | — | — | — |
-| [v2.3.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52680511201) | [T26 common incoming data and certification](#common-incoming-data-at-one-receiver) | — | — | — | — | — |
-| [v2.3.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52617743354) | [T26 energy normalisation and the source](#energy-normalisation-and-the-source) | — | — | — | — | — |
-| [v2.3.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475) | [T26 affine transport on one null shell](#affine-transport-on-one-null-shell) | — | — | — | — | — |
-| [v2.2.6](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52506308081) | [T25 coherent power and C10 review](#coherent-power-at-fixed-geometry) | — | — | — | — | — |
-| [v2.2.5](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52455770614) | [T25 distributed sky](#remapping-a-distributed-source) | — | — | — | — | — |
-| [v2.2.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52354270086) | [T24 signed potential difference](#the-signed-difference-of-lensing-potentials) | — | — | — | — | — |
-| [v2.2.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52300280677) | [T24 foreground efficiencies](#foreground-efficiencies-and-distance-moments) | — | — | — | — | — |
-| [v2.2.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52249684620) | [T24 observer endpoint](#the-observer-endpoint-in-the-lensing-potential) | — | — | — | — | — |
-| [v2.2.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52212725613) | [T23 bounds on the observation map](#bounds-on-the-observation-map) | — | — | — | — | — |
-| [v2.2.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52138406170) | [T23 time and energy at observation](#time-and-energy-at-observation) | — | — | — | — | — |
-| [v2.1.6](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52133221251) | [T22 high ranks and group review](#high-rank-thomson-scattering) | — | — | — | — | — |
-| [v2.1.5](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52119525190) | [T22 electron density modulation](#electron-density-modulation) | — | — | — | — | — |
-| [v2.1.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52115475300) | [T22 Thomson gain and loss](#thomson-gain-and-loss) | — | — | — | — | — |
-| [v2.1.3](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52063227486) | [T22 brightness and temperature](#brightness-and-the-temperature-mean) | — | — | — | — | — |
-| [v2.1.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52056954148) | [T22 sky tails and projection](#sky-tails-and-projection) | — | — | — | — | — |
-| [v2.1.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51978924008) | [T21 dipole and velocity square](#dipole-and-velocity-square) | — | — | — | — | — |
-| [v2.1.0](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51973190485) | [T21 finite angular projection](#finite-velocity-projection) | — | — | — | — | — |
-| [v2.0.44](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51971315216) | [Reuse and new certificate groups](#reuse-and-new-certificate-groups) | — | — | — | — | — |
-| [v2.0.43](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51969297340) | [Accepted scope and edition references](#paper-1-editions-and-accepted-proof-order) | — | — | — | — | — |
-| [v2.0.42](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51964610476) | [Step 5 proposal](#proof-order-across-editions) | — | — | — | — | — |
-| [v2.0.41](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51922833828) | [App. I](#collisionless-transport-across-editions) | 12 | 9 | 5 | 0 | 0 |
-| [v2.0.40](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51919331383) | [App. H](#source-distance-and-remapping-across-editions) | 4 | 4 | 5 | 0 | 0 |
-| [v2.0.39](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/51907561058) | [App. G](#emission-and-observer-maps-across-editions) | 11 | 2 | 2 | 2 | 38 |
-| [v2.0.38](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50941214423) | [App. F](#signed-bending-and-source-displacement-across-editions) | 4 | 1 | 1 | 1 | 20 |
-| [v2.0.37](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50869857305) | [App. E](#tensor-shear-and-intrinsic-curvature-across-editions) | 5 | 0 | 4 | 1 | 26 |
-| [v2.0.36](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50865586357) | [App. D](#the-moving-projector-across-editions) | 6 | 0 | 1 | 1 | 28 |
-| [v2.0.35](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50859053881) | [App. C](#quartic-remainder-across-editions) | 6 | 0 | 4 | 1 | 44 |
-| [v2.0.34](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50852365609) | [Apps. A and B](#harmonic-conventions-and-trace-counting-across-editions) | 13 | 4 | 1 | 3 | 98 |
-| [v2.0.33](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50842892568) | [Sec. VIII and end matter](#conclusions-across-editions) | 5 | 6 | 3 | 3 | 41 |
-| [v2.0.32](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50820364132) | [Sec. VII](#quartic-lensing-across-editions) | 19 | 3 | 7 | 3 | 115 |
-| [v2.0.31](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50797452492) | [Sec. VI](#frame-covariance-across-editions) | 24 | 3 | 9 | 3 | 102 |
-| [v2.0.30](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50787641963) | [Sec. V](#lensing-and-aberration-across-editions) | 38 | 3 | 13 | 1 | 193 |
-| [v2.0.29](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50733601022) | [Sec. IV and App. J](#weakly-nonlinear-transport-across-editions) | 14 | 6 | 11 | 3 | 45 |
-| [v2.0.28](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50731064198) | [Sec. III](#radiation-hierarchy-across-editions) | 36 | 1 | 15 | 3 | 153 |
-| [v2.0.27](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50728656415) | [Sec. II](#conventions-across-editions) | 13 | 4 | 11 | 4 | 122 |
-| [v2.0.26](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/50655934162) | [Abstract and Sec. I](#opening-claims-across-editions) | 15 | 3 | 5 | 4 | 102 |
-| **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
-
-At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
 
 ## Common incoming data at one receiver
 

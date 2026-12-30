@@ -426,6 +426,25 @@ def main():
                 "Spatial record disagrees with the inspected build " + n)
     types.update(spatial)
     ax.update(spatial_ax)
+    folder = ROOT / "evidence/energy-ratio"
+    record = json.loads((folder / "verification.json").read_bytes())
+    ratio = json.loads((folder / "exported-types.json").read_bytes())
+    ratio_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(ratio) == 18 and ratio.keys() == ratio_ax.keys() == set(record["new_exports"])
+            and not ratio.keys() & types.keys() and ratio.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T27"
+            and record["claim"] == "C9" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(ratio), "Missing or altered ratio evidence")
+    for n in ratio:
+        r = active[n]
+        require(r["module"] == "CMBLean.EnergyRatio" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == ("eq:thread-doppler-rate", "I3")
+                and r["claim_id"] == "C9" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/energy-ratio/axioms.json"
+                and dict(declaration=n, group="T27", claim="C9") in links,
+                "Ratio record disagrees with the inspected build " + n)
+    types.update(ratio)
+    ax.update(ratio_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -488,7 +507,10 @@ def main():
     changed = "CMBLean.slot_measured_ray"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 52 rejections.")
+    changed = "CMBLean.ratio_transport"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 54 rejections.")
 
 
 if __name__ == "__main__":
