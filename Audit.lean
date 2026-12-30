@@ -2340,3 +2340,45 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.ratio_mixed_test
 #print axioms CMBLean.ratio_mixed_test
+
+#print CMBLean.moment_derivative
+#print axioms CMBLean.moment_derivative
+
+#print CMBLean.moment_boundary
+#print axioms CMBLean.moment_boundary
+
+#print CMBLean.moment_split
+#print axioms CMBLean.moment_split
+
+#print CMBLean.moment_integrable
+#print axioms CMBLean.moment_integrable
+
+#print CMBLean.moment_balance
+#print axioms CMBLean.moment_balance
+
+#print CMBLean.moment_reading
+#print axioms CMBLean.moment_reading
+
+#print CMBLean.moment_boost
+#print axioms CMBLean.moment_boost
+
+#print CMBLean.moment_stream
+#print axioms CMBLean.moment_stream
+
+#print CMBLean.moment_cancellation
+#print axioms CMBLean.moment_cancellation
+
+#print CMBLean.moment_transport
+#print axioms CMBLean.moment_transport
+
+#print CMBLean.moment_identity
+#print axioms CMBLean.moment_identity
+
+#print CMBLean.moment_integrated
+#print axioms CMBLean.moment_integrated
+
+#print CMBLean.moment_vanish
+#print axioms CMBLean.moment_vanish
+
+#print CMBLean.moment_constant_test
+#print axioms CMBLean.moment_constant_test

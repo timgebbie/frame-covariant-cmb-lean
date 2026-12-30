@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.5 · build pending.** Fourteen [TransportMoment](CMBLean/TransportMoment.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, Eq. (I4). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.3.4 · development.** [EnergyRatio](CMBLean/EnergyRatio.lean) proves the logarithmic derivative in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eq. (I3). [Audit](AUDIT.md#the-logarithmic-energy-ratio). [T27](CONTRACTS.md#t27) and [C9](README.md#v5-c9) are PARTIAL. Eq. (I4) remains open. T28 is OPEN. T21–T26 and C10 are CERTIFIED under their recorded hypotheses. The 814 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46 and 39 in T21–T27 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52777950810](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52777950810) at [7856f5c6](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7856f5c62f0ec8fb0ce2a4118c0822d614f66711) restored 660 files. [Build record](evidence/energy-ratio/verification.json) · [Printed types](evidence/energy-ratio/exported-types.json) · [Axioms](evidence/energy-ratio/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

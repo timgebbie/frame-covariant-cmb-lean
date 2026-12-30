@@ -250,3 +250,17 @@ CMBLean.ratio_zero_tilt,T27,C9
 CMBLean.ratio_constant_iff,T27,C9
 CMBLean.ratio_crossing_test,T27,C9
 CMBLean.ratio_mixed_test,T27,C9
+CMBLean.moment_derivative,T27,C9
+CMBLean.moment_boundary,T27,C9
+CMBLean.moment_split,T27,C9
+CMBLean.moment_integrable,T27,C9
+CMBLean.moment_balance,T27,C9
+CMBLean.moment_reading,T27,C9
+CMBLean.moment_boost,T27,C9
+CMBLean.moment_stream,T27,C9
+CMBLean.moment_cancellation,T27,C9
+CMBLean.moment_transport,T27,C9
+CMBLean.moment_identity,T27,C9
+CMBLean.moment_integrated,T27,C9
+CMBLean.moment_vanish,T27,C9
+CMBLean.moment_constant_test,T27,C9

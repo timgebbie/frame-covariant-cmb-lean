@@ -1,5 +1,5 @@
 name = "cmbLean"
-version = "2.3.4"
+version = "2.3.5"
 defaultTargets = ["CMBLean"]
 
 [[require]]

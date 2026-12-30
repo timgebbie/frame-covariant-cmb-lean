@@ -115,3 +115,4 @@ import CMBLean.NormalisedFlow
 import CMBLean.IncomingSky
 import CMBLean.SpatialSlots
 import CMBLean.EnergyRatio
+import CMBLean.TransportMoment
