@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport, energy normalisation and the incoming sky."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport, energy normalisation, the incoming sky and spatial projection."""
 import csv
 import json
 import re
@@ -92,7 +92,8 @@ def plan(doc, routes, coverage):
           and {"FiniteVelocity", "BoostProjection"} <= route("V5-213")
           and all({"TimeEnergy", "ObservationBounds"} <= route(n) for n in ("V5-188", "V5-191"))
           and "DistributedSky" in route("V5-199")
-          and "IncomingSky" in route("V5-202") and "NormalisedFlow" in route("V5-203"), "extension routes")
+          and "IncomingSky" in route("V5-202") and "NormalisedFlow" in route("V5-203")
+          and all("SpatialSlots" in route(v) for v in ("V5-012", "V5-176", "V5-207")), "extension routes")
     return sum(len(d) for d in graph.values())
 
 
@@ -1082,6 +1083,90 @@ def incoming_sky():
     print("PASS: incoming checks", dict(counts))
 
 
+def spatial_slots():
+    """Exact tests in a boosted frame with metric diag(-1,1,1)."""
+    from itertools import product
+    from math import prod
+
+    def add(*xs):
+        return tuple(sum(col) for col in zip(*xs))
+
+    def scale(a, x):
+        return tuple(a*z for z in x)
+
+    def dot(x, y):
+        return -x[0]*y[0]+x[1]*y[1]+x[2]*y[2]
+
+    # Frame columns vary as I + lambda Gamma at the event.
+    def gamma(x):
+        return (x[0]+2*x[1], x[2]-x[0], 2*x[2]+x[1])
+
+    def dg(x, y):
+        return dot(gamma(x), y)+dot(x, gamma(y))
+
+    counts = Counter()
+    zero = (0, 0, 0)
+    for q in (Q(1, 2), Q(1), Q(2), Q(3)):
+        c, s = (q+1/q)/2, (q-1/q)/2
+        u, r, b = (c, s, 0), (s, c, 0), (0, 0, 1)
+
+        def project(x):
+            return add(x, scale(dot(u, x), u))
+
+        check(dot(u, u) == -1 and project(u) == zero, "timelike sign")
+        for w in product((-1, 0, 1), repeat=3):
+            y = project(w)
+            check(dot(u, y) == 0 and project(y) == y, "spatial output")
+            check(dot(y, y) == dot(w, w)+dot(u, w)**2 and
+                  (dot(y, y) > 0) == (y != zero), "rest metric")
+            # Derivative with respect to rapidity, with w held fixed.
+            delta = add(scale(dot(r, w), u), scale(dot(u, w), r))
+            check(project(delta) == scale(dot(u, w), r), "observer variation")
+            counts["vectors"] += 1
+            counts["frozen"] += project(delta) != zero
+        # A separable tensor nonzero on u and r before projection.
+        # Put u in the derivative slot and then in each free slot.
+        for rank in range(1, 7):
+            for i in range(rank):
+                args = [r]*rank
+                args[i] = u
+                vals = [dot(add(u, r), project(x)) for x in args]
+                check(prod(vals) == 0, "temporal argument in projected tensor")
+                vals[i] = dot(add(u, r), args[i])
+                check(prod(vals) != 0, "omitted slot went undetected")
+                counts["slots"] += 1
+
+        for (mu, nu), E, H, (A, S, R) in product(
+                ((Q(1), Q(0)), (Q(0), Q(1)), (Q(3, 5), Q(4, 5)), (Q(-4, 5), Q(3, 5))),
+                (Q(1, 2), Q(1), Q(3)), (Q(-1), Q(0), Q(2)),
+                ((0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 2), (1, -1, 2))):
+            e = add(scale(mu, r), scale(nu, b))
+            X = add(u, e)
+            p = scale(E, X)
+            # Spatial gradient with diagonal shear (S,-S) and skew rotation R.
+            K = scale(E, add(scale(A+H*mu+S*mu-R*nu, r), scale(H*nu-S*nu+R*mu, b)))
+            du, dp = add(K, scale(-1, gamma(u))), scale(-1, gamma(p))
+            dE = -(dg(u, p)+dot(du, p)+dot(u, dp))
+            Z = H+A*mu+S*(mu**2-nu**2)
+            check(dot(u, K) == dot(p, p) == 0 and dE == -E**2*Z, "measured energy")
+            # Quotient rule for X=p/E, then e=X-u, in this varying frame.
+            dX = add(scale(1/E, dp), scale(-dE/E**2, p))
+            de = add(dX, scale(-1, du))
+            check(dg(u, e)+dot(du, e)+dot(u, de) == 0, "differentiated orthogonality")
+            cov = add(de, gamma(e))
+            check(dot(u, cov) == -dot(K, e) == dE/E, "affine D4 coefficient")
+            check(dot(u, project(cov)) == 0, "temporal output survived")
+            normal = scale(1/E, add(dX, gamma(X)))
+            check(normal == scale(Z, X) and dot(u, normal) == -Z, "normalised tangent")
+            counts["rays"] += 1
+            counts["lost_connection"] += dot(u, de) != dE/E
+            counts["lost_energy"] += dE/E != -Z
+            counts["lost_sign"] += Z != 0
+    check(counts == dict(vectors=108, frozen=90, slots=84, rays=720, lost_connection=675,
+                         lost_energy=376, lost_sign=564), "spatial projection controls")
+    print("PASS: spatial checks", dict(counts))
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -1189,7 +1274,7 @@ def references(readme, audit):
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
-                  "T25": "CERTIFIED", "T26": "CERTIFIED"}.get(g, "OPEN")
+                  "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "PARTIAL"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
@@ -1208,7 +1293,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1229,9 +1314,13 @@ def references(readme, audit):
                   and "IncomingSky" in entry and "normalised source" in entry
                   and "**Proved — T26 · IncomingSky." in entry
                   and "CMBLean/IncomingSky.lean#L" in entry
-                  and "T26 is CERTIFIED" in current and "T21–T26 are CERTIFIED" in readme and "T27 and T28 are OPEN" in readme
-                  and "from C2 (partial)" in readme and entry.count("```math") >= 5,
-                  "C9 affine proof, normalisation, common data and open brightness transport")
+                  and "T26 is CERTIFIED" in current and "T21–T26 are CERTIFIED" in readme
+                  and "**Proved — T27 · SpatialSlots." in entry
+                  and "CMBLean/SpatialSlots.lean#L" in entry
+                  and "(D4)" in entry and "(I3)" in entry
+                  and "T27 is PARTIAL" in current and "T28 is OPEN" in readme
+                  and "from C2 (partial)" in readme and entry.count("```math") >= 6,
+                  "C9 affine proof, normalisation, common data, spatial projection and open brightness transport")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
@@ -1265,7 +1354,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 6 newly certified, 0 partial and 2 open groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 6 newly certified, 1 partial and 1 open group, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1293,6 +1382,7 @@ if __name__ == "__main__":
     shell_charts()
     normalised_flow()
     incoming_sky()
+    spatial_slots()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

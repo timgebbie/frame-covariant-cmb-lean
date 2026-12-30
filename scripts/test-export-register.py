@@ -398,6 +398,34 @@ def main():
                 "Incoming record disagrees with the inspected build " + n)
     types.update(incoming)
     ax.update(incoming_ax)
+    folder = ROOT / "evidence/spatial-slots"
+    record = json.loads((folder / "verification.json").read_bytes())
+    spatial = json.loads((folder / "exported-types.json").read_bytes())
+    spatial_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(spatial) == 21 and spatial.keys() == spatial_ax.keys() == set(record["new_exports"])
+            and not spatial.keys() & types.keys() and spatial.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T27"
+            and record["claim"] == "C9" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(spatial), "Missing or altered spatial evidence")
+    refs = {
+        "slot_orthogonality": ("sec:conv-kin eq:redshiftcoef", "II A; D4"),
+        "slot_unit_rate": ("sec:conv-kin eq:redshiftcoef", "II A; D4"),
+        "slot_corresponding": ("eq:thread-doppler-rate", "I3"),
+    }
+    for theorem in ("redshift", "energy", "normalised_ray", "normalised_contraction",
+                    "measured_ray", "tilt"):
+        refs["slot_" + theorem] = ("eq:dE eq:redshiftcoef", "17; D4")
+    for n in spatial:
+        r = active[n]
+        expected = refs.get(n.removeprefix("CMBLean."), ("sec:conv-kin", "II A"))
+        require(r["module"] == "CMBLean.SpatialSlots" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == expected
+                and r["claim_id"] == "C9" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/spatial-slots/axioms.json"
+                and dict(declaration=n, group="T27", claim="C9") in links,
+                "Spatial record disagrees with the inspected build " + n)
+    types.update(spatial)
+    ax.update(spatial_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -457,7 +485,10 @@ def main():
     changed = "CMBLean.incoming_distribution"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 50 rejections.")
+    changed = "CMBLean.slot_measured_ray"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 52 rejections.")
 
 
 if __name__ == "__main__":

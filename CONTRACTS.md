@@ -248,7 +248,7 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21–T26 are CERTIFIED. T27 and T28 are OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21–T26 are CERTIFIED. T27 is PARTIAL. T28 is OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
@@ -320,7 +320,11 @@ For the continuous scalar Born example the T24 kernel and first moment give the 
 
 #### T27
 
-**Brightness transport · OPEN.** Derive the energy ratio rate and the D³ transport factor for a D⁴ brightness law. Use integrable moment derivatives and a vanishing energy boundary. A constant nonunit ratio with a nonzero residual distinguishes D³ from D⁴. Requires T26. The modules are `SpatialSlots`, `EnergyRatio`, `TransportMoment`.
+**Brightness transport · PARTIAL.** Derive the energy ratio rate and the D³ transport factor for a D⁴ brightness law. Use integrable moment derivatives and a vanishing energy boundary. A constant nonunit ratio with a nonzero residual distinguishes D³ from D⁴. Requires T26. The modules are `SpatialSlots`, `EnergyRatio`, `TransportMoment`.
+
+**Proved at v2.3.3.** [SpatialSlots](CMBLean/SpatialSlots.lean) establishes the spatial derivative convention in Paper 1 v5 Sec. II A and the affine observer contraction in Eq. (D4). Projection removes the observer in any covariant slot and projects both indices of a vector gradient. Strict rest positivity uses a nondegenerate pairing and the Euclidean rest representation of T00. Along the ray, the fields are differentiable, the connection is metric compatible and the observer remains unit and orthogonal to the measured direction. With positive measured energy, the null split and the T00 gradient decomposition, the [affine coefficient](CMBLean/SpatialSlots.lean#L147) is minus the energy times the redshift rate. For an affine geodesic the [energy derivative](CMBLean/SpatialSlots.lean#L173) identifies that coefficient with the fractional rate in Eq. (17). The [normalised contraction](CMBLean/SpatialSlots.lean#L226) divides by one further energy. The [tilt variation](CMBLean/SpatialSlots.lean#L255) uses vanishing background tilt. The [observer variation](CMBLean/SpatialSlots.lean#L98) reuses T08 at fixed input. [Statements](evidence/spatial-slots/exported-types.json) · [Axioms](evidence/spatial-slots/axioms.json) · [Audit](AUDIT.md#spatial-projection-and-the-redshift-coefficient)
+
+**Remaining.** EnergyRatio must compare the two normalised derivatives to obtain Eq. (I3). TransportMoment must establish Eq. (I4) with its energy boundary and integrability hypotheses. The common tangent relation alone does not construct the horizontal lift required by T28.
 
 #### T28
 
