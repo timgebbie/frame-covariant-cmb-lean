@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power and affine transport."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport and energy normalisation."""
 import csv
 import json
 import re
@@ -988,6 +988,46 @@ def shell_charts():
     print("PASS: shell chart checks", dict(counts))
 
 
+def normalised_flow():
+    """Differentiate in C labels before comparing with the N source in v5 I2."""
+    from itertools import product
+    counts = Counter()
+    # q = exp(rapidity). On a flat ray the N energy E and cosine mu are constant.
+    # The test field is (t + 2x)(E + p_x). Evaluate at t + 2x = 3.
+    for q, mu, E, a in product((Q(1, 2), Q(1), Q(2), Q(3)),
+                              (Q(-4, 5), Q(-1, 2), Q(-1, 3), Q(0), Q(1, 3), Q(1, 2), Q(4, 5)),
+                              (Q(1, 3), Q(1), Q(2), Q(7, 2)), (Q(-2), Q(0), Q(3, 2))):
+        c, s = (q+1/q)/2, (q-1/q)/2
+        W, P = (c-mu*s)*E, (c*mu-s)*E
+        y, D = P/W, W/E
+        check(W > 0 and E*(1+mu) == q*W*(1+y), "energy and momentum pullback")
+        # C-normalised rates, with a the rapidity rate in that parameter.
+        dt, dx = c+s*y, s+c*y
+        dq, dW, dy = a*q, -a*y*W, -a*(1-y*y)
+        local = (dt+2*dx)*q*W*(1+y)
+        local += 3*((dq*W+q*dW)*(1+y)+q*W*dy)
+        source = (1+2*mu)*E*(1+mu)
+        check(W*local == E*source and local == source/D, "normalised source")
+        check((local == 0) == (source == 0), "homogeneous equation")
+        hidden = D == 1 or source == 0
+        check((local == source) == hidden, "omitted ratio")
+        check((local == D*source) == hidden, "reversed ratio")
+        check((local == source/(D*D)) == hidden, "second energy division")
+        # Test both implications with a deliberately perturbed supplied source.
+        for offset in (-1, 0, 2):
+            given = source+offset
+            check((local == given/D) == (given == source), "source equivalence")
+            counts["supplied"] += 1
+        counts["rates"] += 1
+        counts["diagnostic"] += not hidden
+        counts["zero"] += source == 0
+        counts["equal"] += D == 1
+        counts["equal_tilted"] += D == 1 and q != 1
+    check(counts == dict(supplied=1008, rates=336, diagnostic=180, zero=48,
+                         equal=120, equal_tilted=36), "normalised source controls")
+    print("PASS: normalised checks", dict(counts))
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -1114,7 +1154,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1130,8 +1170,11 @@ def references(readme, audit):
         if claim == "C9":
             check("**Proved — T26 · ShellCharts." in entry
                   and "CMBLean/ShellCharts.lean#L" in entry
+                  and "**Proved — T26 · NormalisedFlow." in entry
+                  and "CMBLean/NormalisedFlow.lean#L" in entry
+                  and "IncomingSky" in entry and "normalised source" in entry
                   and "T26 is PARTIAL" in readme and "T27 and T28 are OPEN" in readme
-                  and "from C2 (partial)" in readme and entry.count("```math") >= 3,
+                  and "from C2 (partial)" in readme and entry.count("```math") >= 4,
                   "C9 affine proof, normalisation and open brightness transport")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
@@ -1192,6 +1235,7 @@ if __name__ == "__main__":
     distributed_sky()
     coherent_power()
     shell_charts()
+    normalised_flow()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

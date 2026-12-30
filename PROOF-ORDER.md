@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.0 affine transport in T26.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.1 energy-normalised transport in T26.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -21,7 +21,7 @@ Retain the eight claims in their [released form](claim-coverage.csv). The second
 | C7 | T19 | Sec. VII. Keep common moments and independent sampling. Require absolute integrability for the integrated power identity. |
 | C8 | T03 T10 T20 | Tab. II and App. E. T20 reuses T03 through sky_shear_operator and T10 through sky_frame_variation. Test the nonzero-mode obstruction to scalar representation. No tensor amplitude follows. |
 
-The two additional primary claims are C9 and C10. C9 is PARTIAL. The affine operator identity holds locally in v5 Eq. (I1). C10 is CERTIFIED under the T24 and T25 hypotheses. The scattering and aligned estimates build on C1. T23 builds on C5. None needs a separate primary claim at present.
+The two additional primary claims are C9 and C10. C9 is PARTIAL. Both local operator identities hold in v5 Eqs. (I1)–(I2). C10 is CERTIFIED under the T24 and T25 hypotheses. The scattering and aligned estimates build on C1. T23 builds on C5. None needs a separate primary claim at present.
 
 * **C9, collisionless transport** (V5-201–213, App. I). Derive the operator identities on the common shell for arbitrary fields. Deduce equality for common incoming data at fixed physical endpoints. At first order compare the lifts and the retained multipoles at fixed rank. Agreement on one solution in C2 alone cannot determine an operator on test fields.
 * **C10, source-distance bias** (V5-193–200, App. H). Determine the signed difference of potentials, evaluate the geometrical ratios and decide when a common remapping is valid. A continuous counterexample and the coherent cross term distinguish this from C4 and from the independent primary power in C6.
@@ -30,7 +30,7 @@ The two additional primary claims are C9 and C10. C9 is PARTIAL. The affine oper
 
 Each T identifies a group of results. The five obligations below retain the completed T24 and T25 calculations for comparison with the open C9 work. The module names refer to the ordered tables below. T24 and T25 are CERTIFIED. T26 is PARTIAL. T27 and T28 are OPEN. T28 also depends on the shared finite projection T21.
 
-* **T26 · C9 · Common flow and incoming data, v5 Eqs. (I1)–(I2).** ShellCharts proves the change of affine spray on arbitrary differentiable fields. Derive the inverse energy factor, then obtain the fixed-receiver result for common incoming data. ShellCharts, NormalisedFlow and IncomingSky extend the use of T00, T06 and T10. Test a nonzero residual, since an equality between zero residuals hides the factor.
+* **T26 · C9 · Common flow and incoming data, v5 Eqs. (I1)–(I2).** ShellCharts proves the change of affine spray on arbitrary differentiable fields. NormalisedFlow gives the inverse energy factor and the corresponding source transformation. IncomingSky must establish the fixed-receiver consequence of common incoming data. ShellCharts, NormalisedFlow and IncomingSky extend the use of T00, T06 and T10. Test a nonzero residual, since an equality between zero residuals hides the factor.
 * **T27 · C9 · Brightness transport, v5 Eqs. (I3)–(I4).** EnergyRatio and TransportMoment use the two redshift rates, energy domination and the vanishing boundary term. T07 gives the D⁴ brightness transformation. Prove the D³ factor on its transported value and test a constant nonunit Doppler factor.
 * **T28 · C9 · First variation and projection, v5 Eqs. (I5)–(I10).** TiltDerivative, HorizontalLift, LiftCancellation and BoostProjection use the fixed-rank tests shared with C1 and C2. Derive the streaming compensation, then project with the Newtonian inputs. Require one cancellation of the vertical shift and exhibit a cutoff that loses a neighbouring mode. No uniform rank limit follows.
 * **T24 · C10 · Distance dependence, v5 Eqs. (H1)–(H4).** ObserverKernel, ForegroundWeights and PotentialSplit start with the T14 weight from C4. The [T24 review](AUDIT.md#the-signed-difference-of-lensing-potentials) establishes the observer prescription, foreground ratios and signed difference. Equal distances give zero difference without division by a vanishing efficiency.
@@ -140,4 +140,6 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 
 **v2.2.6.** [CoherentPower](AUDIT.md#coherent-power-at-fixed-geometry) determines the signed mode-power change, including the coherent cross term. The T25 and C10 reviews are complete within the stated hypotheses.
 
-**v2.3.0.** [ShellCharts](AUDIT.md#affine-transport-on-one-null-shell) proves Paper 1 v5 App. I, Eq. (I1) and tests both terms in a mixed position and energy derivative. T26 and C9 are PARTIAL. Next, [NormalisedFlow](#v23--transport-and-change-of-threading) addresses the positive energy factors and source transformation in Eq. (I2). Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+**v2.3.0.** [ShellCharts](AUDIT.md#affine-transport-on-one-null-shell) proves Paper 1 v5 App. I, Eq. (I1) and tests both terms in a mixed position and energy derivative. T26 and C9 are PARTIAL.
+
+**v2.3.1.** [NormalisedFlow](AUDIT.md#energy-normalisation-and-the-source) gives the two-way source transformation and homogeneous equivalence in Paper 1 v5 Eq. (I2). T26 and C9 remain PARTIAL. Next, [IncomingSky](#v23--transport-and-change-of-threading) addresses V5-202, the common-data argument between Eqs. (I1) and (I2). Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.

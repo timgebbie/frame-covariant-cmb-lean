@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.3.0 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.3.1 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -24,7 +24,7 @@
 
 ## Current situation
 
-The [v2.3.0 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52559948475) checks **744 Lean declarations**. Programme I retains its 563 released results. The [181 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, and affine transport in T26. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+The [v2.3.1 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52617743354) checks **759 Lean declarations**. Programme I retains its 563 released results. The [196 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, and affine and energy-normalised transport in T26. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -153,24 +153,26 @@ Does a larger lensing weight mean more power? Two source planes viewed through t
 
 Does a change of threading preserve transport for a field that varies along the ray? On the overlap of two differentiable charts of the same future null shell, the affine derivative agrees for every differentiable scalar field. Both descriptions must follow the same physical momentum. Paper 1 v5 App. I, Eq. (I1). [ShellCharts](CMBLean/ShellCharts.lean) · [C9](#v5-c9) · [Audit](AUDIT.md#affine-transport-on-one-null-shell)
 
+What changes when the two observers divide by their own photon energies? A zero transport residual stays zero. A nonzero source acquires the inverse energy ratio. For example, the same affine derivative of 12 gives rates of 4 and 2 at energies of 3 and 6. Paper 1 v5 App. I, Eq. (I2). [NormalisedFlow](CMBLean/NormalisedFlow.lean) · [C9](#v5-c9) · [Audit](AUDIT.md#energy-normalisation-and-the-source)
+
 The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certificate-identifiers). The groups listed for C1–C8 retain their released hypotheses. The final column records the additional v5 evidence and open questions.
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
 | [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 gives the finite projection. T22 gives the fixed-rank limit, brightness conversion, mean subtraction and Thomson source with density modulation and both velocity products in Eq. (40). The aligned estimates remain open. |
-| [C2](#v5-c2) | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | **CERTIFIED** under the original hypotheses. T21 fixes the sign of the quadrupole correction. T26 proves the affine part of C9. T28 remains open. |
+| [C2](#v5-c2) | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | **CERTIFIED** under the original hypotheses. T21 fixes the sign of the quadrupole correction. T26 proves both local operator identities in C9. T28 remains open. |
 | [C3](#v5-c3) | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | **CERTIFIED** under the original hypotheses. The finite-path primitive and field inputs require separate checks. |
 | [C4](#v5-c4) | Source-distance efficiency | T14 T15 | **CERTIFIED** under the original hypotheses. T24 recovers the T14 weight and compares two source planes on their common foreground. |
 | [C5](#v5-c5) | Conditional exhaustion of angularly enhanced terms | T20 | **CERTIFIED** under the original hypotheses. T23 separates the background response and bounds the five residual map components under uniform hypotheses. |
 | [C6](#v5-c6) | Quartic power and squeezed cancellation | T17 T18 | **CERTIFIED** under the original hypotheses. Joint sign symmetry and Taylor bounds require further proofs. |
 | [C7](#v5-c7) | Independent homogeneous-remapping ensemble variance | T19 | **CERTIFIED** under the original hypotheses. Check integrability for the v5 spectral application. |
 | [C8](#v5-c8) | General operator reuse for tensor shear; scalar connection excluded | T03 T10 T20 | **CERTIFIED** under the original hypotheses. The nonzero-mode divergence argument remains open. |
-| [C9](#v5-c9) | Covariance of collisionless transport | T26 T27 T28 | **PARTIAL** · T26 gives the affine operator identity on arbitrary differentiable fields. Energy normalisation, common incoming data, brightness transport and the projected tilt remain open. |
+| [C9](#v5-c9) | Covariance of collisionless transport | T26 T27 T28 | **PARTIAL** · T26 gives both operator laws and the source transformation. Common incoming data, brightness transport and the projected tilt remain open. |
 | [C10](#v5-c10) | Source-distance bias | T24 T25 | **CERTIFIED** · T24 gives the signed potential difference. T25 establishes when a common remapping suffices, how it can fail and why geometry alone cannot fix the sign of the power bias. |
 
 ## Future situation
 
-The next [T26 calculation](CONTRACTS.md#t26) concerns Paper 1 v5 App. I, Eq. (I2). Dividing each affine derivative by its observer’s photon energy introduces the inverse energy ratio. A test with a nonzero transport residual can distinguish this factor from unity. [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
+The next [T26 calculation](CONTRACTS.md#t26) concerns the paragraph between Eqs. (I1) and (I2) in Paper 1 v5 App. I. When do common incoming data determine the same sky at a fixed physical receiver? Each ray must meet the incoming surface transversely at a unique selected event. [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading) · [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the validity of the large-rank estimates, the statistical assumptions needed for spectral predictions and the effect of truncation on a change of threading. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -587,7 +589,7 @@ At fixed positive energy, [the spectral estimate](CMBLean/ObservationBounds.lean
 \end{aligned}
 ```
 
-The second identity must hold on arbitrary differentiable test fields. A collisionless solution makes both sides zero and cannot distinguish the inverse factor from unity.
+Both identities hold for arbitrary differentiable scalar fields. The energy ratio compares the readings of the same photon at corresponding labels.
 
 **Proved — T07 and T10.** At one event the bolometric brightness acquires four powers of $\mathcal D$. Along a selected ray with common emission data and prescribed scalar source, the arrival value is independent of the intermediate observers. The receiver must be the same physical observer in both descriptions. [Brightness proof](CMBLean/BrightnessBoost.lean#L62) · [Arrival proof](CMBLean/FixedEndpoint.lean#L116)
 
@@ -601,7 +603,18 @@ d\phi\,X_C=dr_N\,dq_C\,dr_C\,Y=X_N .
 
 Applying the derivative of the test field gives [Eq. (I1)](CMBLean/ShellCharts.lean#L118) before any solution is chosen. In a [coordinate example](CMBLean/ShellCharts.lean#L157), use $W=xE$ and test $f(x,W)=xW$. At $(x,E)=(2,3)$ the derivative with respect to $x$ at fixed $E$ is 12. Holding $W$ fixed instead gives 6. [Statements](evidence/shell-charts/exported-types.json) · [Axioms](evidence/shell-charts/axioms.json) · [Audit](AUDIT.md#affine-transport-on-one-null-shell)
 
-**Open — T26–T28.** For T26, derive the energy-normalised identity (I2) and the fixed-receiver consequence from common incoming data on a surface transverse to the rays. For T27, the inverse energy factor removes one power of $\mathcal D$ when the brightness is transported. With $\mathcal U_0$ the direction pullback, the target in v5 Eq. (I4) is
+**Proved — T26 · NormalisedFlow.** Each observer divides the same affine derivative by a positive photon energy. For a prescribed normalised source $S_N$, [Eq. (I2)](CMBLean/NormalisedFlow.lean#L68) gives the [equivalence](CMBLean/NormalisedFlow.lean#L90)
+
+```math
+\mathcal L_N f_N=S_N
+\quad\Longleftrightarrow\quad
+\mathcal L_C(\mathcal U_{CN}f_N)
+=\mathcal D^{-1}\mathcal U_{CN}S_N .
+```
+
+In the mixed example above the [two rates](CMBLean/NormalisedFlow.lean#L162) are $12/3=4$ and $12/6=2$. Here $\mathcal D=1/2$. Omitting the factor gives 2, while reversing it gives 1. The [uncorrected rates agree](CMBLean/NormalisedFlow.lean#L124) precisely when the affine residual vanishes or the energies coincide. [Statements](evidence/normalised-flow/exported-types.json) · [Axioms](evidence/normalised-flow/axioms.json) · [Audit](AUDIT.md#energy-normalisation-and-the-source)
+
+**Open — T26–T28.** For T26, IncomingSky must show that common incoming data on a transverse surface determine the same distribution along the selected characteristic at a fixed physical receiver. For T27, the inverse energy factor removes one power of $\mathcal D$ when the brightness is transported. With $\mathcal U_0$ the direction pullback, the target in v5 Eq. (I4) is
 
 ```math
 (\mathcal T_C+4\mathcal Z_C)(\mathcal D^4\mathcal U_0\Pi_N)
@@ -714,7 +727,7 @@ At $s=1$, $b=2$, $u=2\pi$ and $A=1$, changing $B$ from $1$ to $-1$ changes the [
 
 **Programme I.** The released [printed types](evidence/sky-observation/exported-types.json) and [transitive axioms](evidence/sky-observation/axioms.json) cover all 563 original declarations.
 
-**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [DistributedSky](evidence/distributed-sky/verification.json) · [CoherentPower](evidence/coherent-power/verification.json) · [ShellCharts](evidence/shell-charts/verification.json) · [Fidelity audit](AUDIT.md)
+**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [DistributedSky](evidence/distributed-sky/verification.json) · [CoherentPower](evidence/coherent-power/verification.json) · [ShellCharts](evidence/shell-charts/verification.json) · [NormalisedFlow](evidence/normalised-flow/verification.json) · [Fidelity audit](AUDIT.md)
 
 ## Full certificate-group map
 
