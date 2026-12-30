@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.4 · build pending.** Eighteen [EnergyRatio](CMBLean/EnergyRatio.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, Eq. (I3). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.3.3 · development.** [SpatialSlots](CMBLean/SpatialSlots.lean) establishes the projection and redshift results for Paper 1 arXiv v5 (manuscript v1.2.5), Sec. II A, Eqs. (17) and (D4). [Audit](AUDIT.md#spatial-projection-and-the-redshift-coefficient). [T27](CONTRACTS.md#t27) and [C9](README.md#v5-c9) are PARTIAL. Eqs. (I3) and (I4) remain open. T28 is OPEN. T21–T26 and C10 are CERTIFIED under their recorded hypotheses. The 796 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46 and 21 in T21–T27 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52722497596](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52722497596) at [a4336f7a](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/a4336f7afc0f9f1d4c96d9acba4317cfce01b9e6) restored 656 files. [Build record](evidence/spatial-slots/verification.json) · [Printed types](evidence/spatial-slots/exported-types.json) · [Axioms](evidence/spatial-slots/axioms.json). The follow-up adds evidence, tests, group status and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

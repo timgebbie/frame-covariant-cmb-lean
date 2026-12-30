@@ -2286,3 +2286,57 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.slot_corresponding
 #print axioms CMBLean.slot_corresponding
+
+#print CMBLean.ratio_scale_energy
+#print axioms CMBLean.ratio_scale_energy
+
+#print CMBLean.ratio_scale_direction
+#print axioms CMBLean.ratio_scale_direction
+
+#print CMBLean.ratio_scale
+#print axioms CMBLean.ratio_scale
+
+#print CMBLean.ratio_vertical
+#print axioms CMBLean.ratio_vertical
+
+#print CMBLean.ratio_from_c
+#print axioms CMBLean.ratio_from_c
+
+#print CMBLean.ratio_tangents
+#print axioms CMBLean.ratio_tangents
+
+#print CMBLean.ratio_boost
+#print axioms CMBLean.ratio_boost
+
+#print CMBLean.ratio_affine
+#print axioms CMBLean.ratio_affine
+
+#print CMBLean.ratio_parameter
+#print axioms CMBLean.ratio_parameter
+
+#print CMBLean.ratio_reparam
+#print axioms CMBLean.ratio_reparam
+
+#print CMBLean.ratio_log_rate
+#print axioms CMBLean.ratio_log_rate
+
+#print CMBLean.ratio_rate
+#print axioms CMBLean.ratio_rate
+
+#print CMBLean.ratio_chart
+#print axioms CMBLean.ratio_chart
+
+#print CMBLean.ratio_transport
+#print axioms CMBLean.ratio_transport
+
+#print CMBLean.ratio_zero_tilt
+#print axioms CMBLean.ratio_zero_tilt
+
+#print CMBLean.ratio_constant_iff
+#print axioms CMBLean.ratio_constant_iff
+
+#print CMBLean.ratio_crossing_test
+#print axioms CMBLean.ratio_crossing_test
+
+#print CMBLean.ratio_mixed_test
+#print axioms CMBLean.ratio_mixed_test
