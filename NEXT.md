@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.6 · build pending.** Sixteen [TiltDerivative](CMBLean/TiltDerivative.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, Eq. (I5). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.3.5 · development.** [TransportMoment](CMBLean/TransportMoment.lean) proves the brightness identity in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eq. (I4). [Audit](AUDIT.md#transport-of-the-brightness-moment). [T27](CONTRACTS.md#t27) is CERTIFIED. [C9](README.md#v5-c9) remains PARTIAL pending [T28](CONTRACTS.md#t28), which is OPEN. T21–T26 and C10 remain CERTIFIED under their recorded hypotheses. The 828 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46 and 53 in T21–T27 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52852763556](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52852763556) at [f60b7d9f](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f60b7d9f852c703d18d5c38ef9f6bf6aae170733) restored 664 files. [Build record](evidence/transport-moment/verification.json) · [Printed types](evidence/transport-moment/exported-types.json) · [Axioms](evidence/transport-moment/axioms.json). The follow-up adds evidence, tests, group status and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

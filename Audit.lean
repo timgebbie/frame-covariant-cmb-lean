@@ -2382,3 +2382,51 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.moment_constant_test
 #print axioms CMBLean.moment_constant_test
+
+#print CMBLean.tilt_photon
+#print axioms CMBLean.tilt_photon
+
+#print CMBLean.tilt_ray_weights
+#print axioms CMBLean.tilt_ray_weights
+
+#print CMBLean.tilt_power
+#print axioms CMBLean.tilt_power
+
+#print CMBLean.tilt_fixed
+#print axioms CMBLean.tilt_fixed
+
+#print CMBLean.tilt_brightness
+#print axioms CMBLean.tilt_brightness
+
+#print CMBLean.tilt_residual
+#print axioms CMBLean.tilt_residual
+
+#print CMBLean.tilt_input
+#print axioms CMBLean.tilt_input
+
+#print CMBLean.tilt_readings
+#print axioms CMBLean.tilt_readings
+
+#print CMBLean.tilt_order
+#print axioms CMBLean.tilt_order
+
+#print CMBLean.tilt_product
+#print axioms CMBLean.tilt_product
+
+#print CMBLean.tilt_transport
+#print axioms CMBLean.tilt_transport
+
+#print CMBLean.tilt_remainder
+#print axioms CMBLean.tilt_remainder
+
+#print CMBLean.tilt_bound
+#print axioms CMBLean.tilt_bound
+
+#print CMBLean.tilt_omission
+#print axioms CMBLean.tilt_omission
+
+#print CMBLean.tilt_sign_test
+#print axioms CMBLean.tilt_sign_test
+
+#print CMBLean.tilt_normalisation_test
+#print axioms CMBLean.tilt_normalisation_test
