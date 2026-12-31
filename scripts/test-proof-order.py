@@ -93,6 +93,7 @@ def plan(doc, routes, coverage):
           and all({"TimeEnergy", "ObservationBounds"} <= route(n) for n in ("V5-188", "V5-191"))
           and "DistributedSky" in route("V5-199")
           and "IncomingSky" in route("V5-202") and "NormalisedFlow" in route("V5-203")
+          and "TiltDerivative" in route("V5-206")
           and "TransportMoment" in route("V5-205")
           and "EnergyRatio" in route("V5-204")
           and all("SpatialSlots" in route(v) for v in ("V5-012", "V5-176", "V5-207")), "extension routes")
@@ -1262,6 +1263,77 @@ def transport_moment():
     print("PASS: transport moment checks", dict(counts))
 
 
+def tilt_derivative():
+    """Compare the derivative to exact finite transformations before projecting."""
+    from itertools import product
+    from math import comb
+
+    def mul(A, B):
+        return [[sum(A[i][k]*B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+
+    def power(a, b, n):
+        return [comb(n, j)*a**(n-j)*b**j for j in range(n+1)]
+
+    def conv(p, q):
+        r = [0]*(len(p)+len(q)-1)
+        for i, a in enumerate(p):
+            for j, b in enumerate(q):
+                r[i+j] += a*b
+        return r
+
+    counts = Counter()
+    # Inverse aberration fixes the C direction mu. With exp(rapidity)=1+t,
+    # the transformed monomial is [2(1+t)]^k P^n / Q^(n+k).
+    for mu, n, k in product((Q(-1), Q(-3, 5), Q(-1, 3), Q(0), Q(1, 3), Q(3, 5), Q(1)),
+                            range(7), (3, 4)):
+        def poly_pow(p, m):
+            v = [1]
+            for _ in range(m):
+                v = conv(v, p)
+            return v
+        p = [2*mu, 2*(1+mu), 1+mu]
+        q = [Q(2), 2*(1+mu), 1+mu]
+        top = conv(power(2, 2, k), poly_pow(p, n))
+        bottom = poly_pow(q, n+k)
+        rate = (top[1]*bottom[0]-top[0]*bottom[1])/bottom[0]**2
+        angle = n*mu**(n-1)*(1-mu**2) if n else Q(0)
+        check(top[0] == mu**n*bottom[0] and rate == angle-k*mu**(n+1), "inverse aberration")
+        counts["labels"] += 1
+        counts["forward_sign"] += rate != -angle-k*mu**(n+1)
+
+    # U=I+tG with G^2=0. D is diagonal. Form each exact rational entry of
+    # D^3 U H U^-1 D^-4 and remove its constant and linear Taylor polynomial.
+    for w, H, G in product(product((-1, 0, 1), repeat=2),
+                           ([[1, 0], [0, 1]], [[0, 1], [0, 0]], [[0, 0], [1, 0]],
+                            [[1, -2], [3, 1]], [[2, 1], [-1, 0]]),
+                           ([[0, 0], [0, 0]], [[0, 1], [0, 0]], [[0, 0], [-2, 0]],
+                            [[1, -1], [1, -1]])):
+        check(mul(G, G) == [[0, 0], [0, 0]], "inverse pullback")
+        B = [[G[i][j] - (4*w[i] if i == j else 0) for j in range(2)] for i in range(2)]
+        for i, j in product(range(2), repeat=2):
+            hij = H[i][j]
+            bracket = mul(B, H)[i][j]-mul(H, B)[i][j]
+            predicted = bracket+w[i]*hij
+            middle = [hij, mul(G, H)[i][j]-mul(H, G)[i][j], -mul(mul(G, H), G)[i][j]]
+            top = conv(power(1, -w[i], 3), middle)
+            bottom = power(1, -w[j], 4)
+            delta = [a-b for a, b in zip(top, conv([hij, predicted], bottom))]
+            check(delta[:2] == [0, 0], "linear commutator coefficient")
+            counts["entries"] += 1
+            counts["reversed"] += bracket != 0
+            counts["omitted"] += w[i]*hij != 0
+            counts["wrong_side"] += w[i]*hij != hij*w[j]
+            # |1-t*w_j| >= 3/4 throughout this interval.
+            bound = sum(abs(x) for x in delta[2:])*Q(4, 3)**4
+            for t in (Q(-1, 4), Q(-1, 16), Q(1, 16), Q(1, 4)):
+                exact = sum(a*t**k for k, a in enumerate(top))/(1-t*w[j])**4
+                check(abs(exact-hij-t*predicted) <= bound*t*t, "fixed component remainder")
+                counts["remainders"] += 1
+    check(counts == dict(labels=98, forward_sign=50, entries=720, reversed=324, omitted=264,
+                         wrong_side=144, remainders=2880), "fixed-rank tilt checks")
+    print("PASS: tilt derivative checks", dict(counts))
+
+
 def figure():
     from xml.etree import ElementTree
     released = (ROOT / "history/Programme-I-figure.md").read_text(encoding="utf-8")
@@ -1369,7 +1441,8 @@ def references(readme, audit):
     for row in register:
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
-                  "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "CERTIFIED"}.get(g, "OPEN")
+                  "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "CERTIFIED",
+                  "T28": "PARTIAL"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
@@ -1388,7 +1461,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1416,11 +1489,13 @@ def references(readme, audit):
                   and "CMBLean/EnergyRatio.lean#L" in entry
                   and "**Proved — T27 · TransportMoment." in entry
                   and "CMBLean/TransportMoment.lean#L" in entry
+                  and "**Proved — T28 · TiltDerivative." in entry
+                  and "CMBLean/TiltDerivative.lean#L" in entry and "(I5)" in entry
                   and "**Open — T28." in entry
                   and "(D4)" in entry and "(I3)" in entry
-                  and "T27 is CERTIFIED" in current and "T28 is OPEN" in readme
-                  and "from C2 (partial)" in readme and entry.count("```math") >= 8,
-                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio, brightness transport and open tilt")
+                  and "T27 is CERTIFIED" in current and "T28 is PARTIAL" in readme
+                  and "from C2 (partial)" in readme and entry.count("```math") >= 9,
+                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio, brightness transport and first variation")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
@@ -1454,7 +1529,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 7 newly certified and 1 open group, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 7 newly certified and 1 partial group, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1485,6 +1560,7 @@ if __name__ == "__main__":
     spatial_slots()
     energy_ratio()
     transport_moment()
+    tilt_derivative()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

@@ -464,6 +464,25 @@ def main():
                 "Moment record disagrees with the inspected build " + n)
     types.update(moment)
     ax.update(moment_ax)
+    folder = ROOT / "evidence/tilt-derivative"
+    record = json.loads((folder / "verification.json").read_bytes())
+    tilt = json.loads((folder / "exported-types.json").read_bytes())
+    tilt_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(tilt) == 16 and tilt.keys() == tilt_ax.keys() == set(record["new_exports"])
+            and not tilt.keys() & types.keys() and tilt.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T28"
+            and record["claim"] == "C9" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(tilt), "Missing or altered tilt evidence")
+    for n in tilt:
+        r = active[n]
+        require(r["module"] == "CMBLean.TiltDerivative" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == ("eq:thread-commutator", "I5")
+                and r["claim_id"] == "C9" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/tilt-derivative/axioms.json"
+                and dict(declaration=n, group="T28", claim="C9") in links,
+                "Tilt record disagrees with the inspected build " + n)
+    types.update(tilt)
+    ax.update(tilt_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -532,7 +551,10 @@ def main():
     changed = "CMBLean.moment_integrated"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 56 rejections.")
+    changed = "CMBLean.tilt_transport"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 58 rejections.")
 
 
 if __name__ == "__main__":

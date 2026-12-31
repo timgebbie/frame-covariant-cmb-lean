@@ -248,7 +248,7 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21–T27 are CERTIFIED. T28 is OPEN. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21–T27 are CERTIFIED. T28 is PARTIAL. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
@@ -330,7 +330,11 @@ For the continuous scalar Born example the T24 kernel and first moment give the 
 
 #### T28
 
-**Tilt and angular projection · OPEN.** Derive the first variation, lift compensation and fixed-rank projection. Test loss under truncation. Work at fixed rank with differentiable tilt and separate bounds for finite remainders. Test a varying tilt, the expansion term and the rank-four contribution lost at cutoff three. Requires T21 T26 T27. The modules are `TiltDerivative`, `HorizontalLift`, `LiftCancellation`, `BoostProjection`.
+**Tilt and angular projection · PARTIAL.** Derive the first variation, lift compensation and fixed-rank projection. Test loss under truncation. Work at fixed rank with differentiable tilt and separate bounds for finite remainders. Test a varying tilt, the expansion term and the rank-four contribution lost at cutoff three. Requires T21 T26 T27. The modules are `TiltDerivative`, `HorizontalLift`, `LiftCancellation`, `BoostProjection`.
+
+**Proved at v2.3.6.** [TiltDerivative](CMBLean/TiltDerivative.lean) gives the [first variation](CMBLean/TiltDerivative.lean#L162) in Paper 1 v5 App. I, Eq. (I5), for a fixed Newtonian input and one output component. The T06 boost gives the Doppler and label tangents. T09 changes from the moving label to a fixed direction. T07 and T27 supply the fourth and third powers along the common ray. The two directional readings are jointly differentiable. The transformed brightness has a strong derivative in the chosen field space, identifiable from [separating readings](CMBLean/TiltDerivative.lean#L119). The output component of the transport operator is a differentiable family of continuous linear functionals on that space. The [error bound](CMBLean/TiltDerivative.lean#L194) additionally requires a twice continuously differentiable component difference with bounded second derivative on the tilt segment. [Statements](evidence/tilt-derivative/exported-types.json) · [Axioms](evidence/tilt-derivative/axioms.json) · [Audit](AUDIT.md#first-variation-of-the-brightness-operator)
+
+**Remaining.** HorizontalLift, LiftCancellation and BoostProjection must establish Eqs. (I6)–(I10). The field space must retain the required neighbours. Eq. (I5) alone gives neither closure at a finite cutoff nor a rank-independent remainder.
 
 ### Sequential Lean work after reconciliation
 

@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.5 brightness transport and certification of T27.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.6 first variation of the brightness operator in T28.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -21,14 +21,14 @@ Retain the eight claims in their [released form](claim-coverage.csv). The second
 | C7 | T19 | Sec. VII. Keep common moments and independent sampling. Require absolute integrability for the integrated power identity. |
 | C8 | T03 T10 T20 | Tab. II and App. E. T20 reuses T03 through sky_shear_operator and T10 through sky_frame_variation. Test the nonzero-mode obstruction to scalar representation. No tensor amplitude follows. |
 
-The two additional primary claims are C9 and C10. C9 is PARTIAL. T26 establishes v5 Eqs. (I1)–(I2) and the common-data consequence between them. T27 compares the two redshift rates in Eq. (I3) and transports brightness in Eq. (I4). T28 remains open. C10 is CERTIFIED under the T24 and T25 hypotheses. The scattering and aligned estimates build on C1. T23 builds on C5. None needs a separate primary claim at present.
+The two additional primary claims are C9 and C10. C9 is PARTIAL. T26 establishes v5 Eqs. (I1)–(I2) and the common-data consequence between them. T27 compares the two redshift rates in Eq. (I3) and transports brightness in Eq. (I4). T28 gives the commutator and energy normalisation in Eq. (I5). Eqs. (I6)–(I10) remain open. C10 is CERTIFIED under the T24 and T25 hypotheses. The scattering and aligned estimates build on C1. T23 builds on C5. None needs a separate primary claim at present.
 
 * **C9, collisionless transport** (V5-201–213, App. I). Derive the operator identities on the common shell for arbitrary fields. Deduce equality for common incoming data at fixed physical endpoints. At first order compare the lifts and the retained multipoles at fixed rank. Agreement on one solution in C2 alone cannot determine an operator on test fields.
 * **C10, source-distance bias** (V5-193–200, App. H). Determine the signed difference of potentials, evaluate the geometrical ratios and decide when a common remapping is valid. A continuous counterexample and the coherent cross term distinguish this from C4 and from the independent primary power in C6.
 
 ### Proof obligations for C9 and C10
 
-Each T identifies a group of results. The five obligations below retain the completed T24 and T25 calculations for comparison with the open C9 work. The module names refer to the ordered tables below. T24–T27 are CERTIFIED. T28 is OPEN. T28 also depends on the shared finite projection T21.
+Each T identifies a group of results. The five obligations below retain the completed T24 and T25 calculations for comparison with the open C9 work. The module names refer to the ordered tables below. T24–T27 are CERTIFIED. T28 is PARTIAL. T28 also depends on the shared finite projection T21.
 
 * **T26 · C9 · Common flow and incoming data, v5 Eqs. (I1)–(I2).** ShellCharts proves the change of affine spray on arbitrary differentiable fields. NormalisedFlow gives the inverse energy factor and the corresponding source transformation. IncomingSky derives the common distribution and fixed-receiver moments from a unique transverse hit and common incoming data. ShellCharts, NormalisedFlow and IncomingSky extend the use of T00, T06 and T10. The changed-receiver control uses T07. Test a nonzero residual, since an equality between zero residuals hides the factor.
 * **T27 · C9 · Brightness transport, v5 Eqs. (I3)–(I4).** SpatialSlots proves the projection rules of Sec. II A and the local coefficient in Eqs. (17) and (D4). EnergyRatio derives Eq. (I3) in the CDM parameter. TransportMoment uses energy domination, vanishing boundary terms and the T07 brightness transformation to derive the D³ transport factor. A constant nonunit Doppler factor with nonzero residual distinguishes the two weights.
@@ -150,4 +150,6 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 
 **v2.3.4.** [EnergyRatio](AUDIT.md#the-logarithmic-energy-ratio) proves v5 Eq. (I3) using [NormalisedFlow](CMBLean/NormalisedFlow.lean), [SpatialSlots](CMBLean/SpatialSlots.lean), T00 and T07.
 
-**v2.3.5.** [TransportMoment](AUDIT.md#transport-of-the-brightness-moment) establishes v5 Eq. (I4) and completes T27. C9 remains PARTIAL. Next, TiltDerivative opens T28 with the first variation of the brightness operator in Eq. (I5). Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+**v2.3.5.** [TransportMoment](AUDIT.md#transport-of-the-brightness-moment) establishes v5 Eq. (I4) and completes T27. C9 remains PARTIAL.
+
+**v2.3.6.** [TiltDerivative](AUDIT.md#first-variation-of-the-brightness-operator) derives v5 Eq. (I5) at fixed input and bounds the remainder at fixed rank. T28 and C9 are PARTIAL. Next, HorizontalLift must construct the horizontal streaming comparison and retain the moving-projector term in Eqs. (I6)–(I7). Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
