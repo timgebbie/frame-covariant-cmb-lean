@@ -8,20 +8,20 @@
 
 **v2.3.7 · T28 and C9 · PARTIAL.** The 16 [HorizontalLift results](CMBLean/HorizontalLift.lean) concern Paper 1 **arXiv v5 (manuscript v1.2.5)**, App. I, [V5-207–209](evidence/programme-ii/v1.2.5-claims.csv#L208), lines 2308–2338, Eqs. (I6)–(I7). A direction transported horizontally for one observer generally moves on the other observer's sky. The sign and the expansion term matter because this motion must later be combined with the kinematic direction rate.
 
-**1. Construct the horizontal tangent.** Use signature $(-,+,+,+)$, a unit timelike observer $u$, a unit direction $e$ orthogonal to $u$, and the positive-energy tangent $X=u+e$. Write $k=\nabla_X u$, $q=\nabla_X e$. Along the base curve, ordinary differentiation of the metric supplies the two connection terms in [SpatialSlots](CMBLean/SpatialSlots.lean#L123). Metric compatibility and projected parallel transport give
+**1. Construct the horizontal tangent.** Use signature (−, +, +, +), a unit timelike observer *u*, a unit direction *e* orthogonal to *u*, and the positive-energy tangent X = u + e. Write $k=\nabla_X u$, $q=\nabla_X e$. Along the base curve, ordinary differentiation of the metric supplies the two connection terms in [SpatialSlots](CMBLean/SpatialSlots.lean#L123). Metric compatibility and projected parallel transport give
 
 ```math
 g(u,q)=-g(k,e),\qquad h_u q=q+g(u,q)u=0,
 \qquad q=g(k,e)u .
 ```
 
-The [ordinary direction velocity](CMBLean/HorizontalLift.lean#L22) is therefore $g(k,e)u-\Gamma_X e$. It preserves orthogonality and unit length to first order. The [uniqueness proof](CMBLean/HorizontalLift.lean#L29) differentiates local orthogonality. It determines a tangent at an event without requiring a global horizontal section. At the [FLRW member](CMBLean/HorizontalLift.lean#L41), $k=He$ gives both background rates,
+The [ordinary direction velocity](CMBLean/HorizontalLift.lean#L22) is therefore $g(k,e)u-\Gamma_X e$. It preserves orthogonality and unit length to first order. The [uniqueness proof](CMBLean/HorizontalLift.lean#L29) differentiates local orthogonality. It determines a tangent at an event without requiring a global horizontal section. At the [FLRW member](CMBLean/HorizontalLift.lean#L41), k = He gives both background rates,
 
 ```math
 \nabla_X e=Hu,\qquad \nabla_X X=He+Hu=HX .
 ```
 
-**2. Follow the same momentum.** The [corresponding tangents](CMBLean/SpatialSlots.lean#L263) obey $X=X_N=\mathcal D X_C$ with $\mathcal D=E_C/E_N>0$. The energy is divided out as in [NormalisedFlow](CMBLean/NormalisedFlow.lean). Write $U=u_C$, $E=e_C$ in the Lean chart arguments, $r=1/\mathcal D$, $b=X(r)$ and $A=\nabla_X X$. Here $E$ denotes a vector. [Differentiating the direction map](CMBLean/HorizontalLift.lean#L49) along the Newtonian lift gives
+**2. Follow the same momentum.** The [corresponding tangents](CMBLean/SpatialSlots.lean#L263) obey $X=X_N=\mathcal D X_C$ with $\mathcal D=E_C/E_N>0$. The energy is divided out as in [NormalisedFlow](CMBLean/NormalisedFlow.lean). Write $U=u_C$, $E=e_C$ in the Lean chart arguments, $r=1/\mathcal D$, b = X(r) and $A=\nabla_X X$. Here *E* denotes a vector. [Differentiating the direction map](CMBLean/HorizontalLift.lean#L49) along the Newtonian lift gives
 
 ```math
 e_C=rX-U,\qquad R=\nabla_X e_C=bX+rA-\nabla_X U .
@@ -39,7 +39,7 @@ For $k_C=\nabla_{X_C}U$, differentiated orthogonality gives $g(U,R)=-g(\mathcal 
 
 The last vector is spatial for a unit observer and transverse for a unit direction along the curve. Applying the [differential of a scalar probe](CMBLean/HorizontalLift.lean#L77) gives the corresponding split of streaming. A physical derivative requires a differentiable probe in the chosen chart.
 
-**3. Isolate the moving projector.** Set $N=u_N$, $K=\nabla_X N$, $a=g(K,e_N)$, $B=U-N$ and $W=\nabla_X U-K$. Then $A=K+aN$. The [exact subtraction](CMBLean/HorizontalLift.lean#L84) uses $h_U U=0$ before taking any variation. It is the change of the observer slot that contributes the last term,
+**3. Isolate the moving projector.** Set $N=u_N$, $K=\nabla_X N$, $a=g(K,e_N)$, B = U − N and $W=\nabla_X U-K$. Then A = K + aN. The [exact subtraction](CMBLean/HorizontalLift.lean#L84) uses $h_U U=0$ before taking any variation. It is the change of the observer slot that contributes the last term,
 
 ```math
 h_U R=h_U(R-aU)=h_U\bigl[bX+(r-1)A-W-aB\bigr].
@@ -47,7 +47,7 @@ h_U R=h_U(R-aU)=h_U\bigl[bX+(r-1)A-W-aB\bigr].
 
 The [chart identity](CMBLean/HorizontalLift.lean#L147) combines this algebra with the preceding split. All rates here are taken along the same Newtonian lift. In particular, the derivative of the observer difference includes the connection. The derivation uses the screen of [T08](CMBLean/MovingScreen.lean) and keeps its original sign convention.
 
-**4. Vary the threading.** From this point $t$ denotes tilt amplitude, distinct from differentiation along $X$. The frame identifies the tangent spaces at the event. The differentiable family has $U(0)=u$, $X(0)=u+e$, $A(0)=HX(0)$, $a(0)=H$, $r(0)=1$ and $b(0)=0$. Both differences vanish at zero. Their derivatives are $v=B'(0)$ and $L=W'(0)$, identified with the covariant tilt derivative $\nabla_X v$ for a compatible smooth family. The [residual vanishes](CMBLean/HorizontalLift.lean#L165) at coincidence, so the remaining differentiation of its projector multiplies zero. The [product rule](CMBLean/HorizontalLift.lean#L170) and [full vertical derivative](CMBLean/HorizontalLift.lean#L180) give
+**4. Vary the threading.** From this point *t* denotes tilt amplitude, distinct from differentiation along *X*. The frame identifies the tangent spaces at the event. The differentiable family has U(0) = u, X(0) = u + e, A(0) = HX(0), a(0) = H, r(0) = 1 and b(0) = 0. Both differences vanish at zero. Their derivatives are $v=B'(0)$ and $L=W'(0)$, identified with the covariant tilt derivative $\nabla_X v$ for a compatible smooth family. The [residual vanishes](CMBLean/HorizontalLift.lean#L165) at coincidence, so the remaining differentiation of its projector multiplies zero. The [product rule](CMBLean/HorizontalLift.lean#L170) and [full vertical derivative](CMBLean/HorizontalLift.lean#L180) give
 
 ```math
 \left.\frac{d}{dt}h_U R\right|_{0}
@@ -61,24 +61,24 @@ The original screen [annihilates both longitudinal slots](CMBLean/HorizontalLift
 = -P L-H P v,\qquad P=h_u-e\otimes e^\flat .
 ```
 
-Freezing the projector on the original $R$ would discard the contribution from $R(0)=Hu$. The [failure test](CMBLean/HorizontalLift.lean#L231) separates the two derivatives whenever $H\ne 0$ and $Pv\ne 0$.
+Freezing the projector on the original *R* would discard the contribution from R(0) = Hu. The [failure test](CMBLean/HorizontalLift.lean#L231) separates the two derivatives whenever $H\ne 0$ and $Pv\ne 0$.
 
-**5. Act on the angular variable.** Let $S$ be the pushed Newtonian streaming action, $T$ the CDM horizontal action and $J_t$ the angular differential in the target chart. The chart comparison gives $S-\mathcal D T=J_t(h_U R)$ near zero. The [Eq. (I7) proof](CMBLean/HorizontalLift.lean#L210) takes this exact split as input. For differentiable $J_t$ with $J_0P=J_0$, the derivative of the probe multiplies the zero background vertical velocity. Thus
+**5. Act on the angular variable.** Let *S* be the pushed Newtonian streaming action, *T* the CDM horizontal action and $J_t$ the angular differential in the target chart. The chart comparison gives $S-\mathcal D T=J_t(h_U R)$ near zero. The [Eq. (I7) proof](CMBLean/HorizontalLift.lean#L210) takes this exact split as input. For differentiable $J_t$ with $J_0P=J_0$, the derivative of the probe multiplies the zero background vertical velocity. Thus
 
 ```math
 \left.\frac{d}{dt}(S-\mathcal D T)\right|_{0}
 =-J_0\left(P\nabla_Xv+Hv_\perp\right),\qquad v_\perp=Pv .
 ```
 
-For one component $f$ of the difference with $f(0)=0$ and $f'(0)=-c$, the [finite bound](CMBLean/HorizontalLift.lean#L224) reuses the Taylor estimate from Eq. (I5). On a segment $[0,d]$ with $d>0$, two continuous derivatives and a second derivative bounded in magnitude by $M$ give $|f(t)+tc|\le Mt^2$. The derivative alone supplies no such bound. There is no uniform statement in multipole rank.
+For one component *f* of the difference with f(0) = 0 and $f'(0)=-c$, the [finite bound](CMBLean/HorizontalLift.lean#L224) reuses the Taylor estimate from Eq. (I5). On a segment $[0,d]$ with d > 0, two continuous derivatives and a second derivative bounded in magnitude by *M* give $|f(t)+tc|\le Mt^2$. The derivative alone supplies no such bound. There is no uniform statement in multipole rank.
 
-**6. Independent checks.** The [rational test](scripts/test-proof-order.py) uses a Minkowski frame with one transverse direction $y$. For four unit boost axes $n=\mu e+\nu y$, choose $H$ from −2, 0, 3, tilt slope $m$ from −1, 0, 1 and rapidity derivative along the ray equal to $t\ell$ for $\ell$ from −3, 0, 2. With $q=tm/2$, use an exact finite boost,
+**6. Independent checks.** The [rational test](scripts/test-proof-order.py) uses a Minkowski frame with one transverse direction *y*. For four unit boost axes $n=\mu e+\nu y$, choose *H* from −2, 0, 3, tilt slope *m* from −1, 0, 1 and rapidity derivative along the ray equal to $t\ell$ for $\ell$ from −3, 0, 2. With q = tm/2, use an exact finite boost,
 
 ```math
 U=c u+s n,\qquad c=\frac{1+q^2}{1-q^2},\qquad s=\frac{2q}{1-q^2}.
 ```
 
-The test uses $\nabla_X n=H\mu u$, computes the energy ratio from the metric, differentiates it along the source curve and projects the resulting direction rate directly. A spatial rotation in the connection tests the ordinary chart velocities. Multiplying the transverse component by a varying probe $1+t$ and clearing $(1-q^2)^2\mathcal D$ gives a polynomial of degree at most six. The clearing factor is one at coincidence and the component vanishes there. Exact interpolation at seven points spaced by $1/8$ therefore recovers the derivative without a small-step approximation.
+The test uses $\nabla_X n=H\mu u$, computes the energy ratio from the metric, differentiates it along the source curve and projects the resulting direction rate directly. A spatial rotation in the connection tests the ordinary chart velocities. Multiplying the transverse component by a varying probe 1 + t and clearing $(1-q^2)^2\mathcal D$ gives a polynomial of degree at most six. The clearing factor is one at coincidence and the component vanishes there. Exact interpolation at seven points spaced by 1/8 therefore recovers the derivative without a small-step approximation.
 
 All 756 samples in 108 families satisfy the frame constraints and tangent split. Dropping the connection changes 756 readings and dropping the tangent rescaling changes 432. The recovered slope is $-(\ell+Hm)\nu$. Reversing its sign changes 60 families. Holding the projector fixed gives $-\ell\nu$ and fails in 36 families, including 12 with zero rapidity derivative along the ray. The counts overlap. The export checks reject a changed statement or axiom set for Eq. (I7).
 
@@ -86,20 +86,22 @@ All 756 samples in 108 families satisfy the frame constraints and tangent split.
 
 [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) remain PARTIAL. Eqs. (I8)–(I9) still require a single cancellation against the transformed direction rate, a varying tilt and the longitudinal expansion term in the redshift. Eq. (I10) still requires the Newtonian neighbours and a failing truncation test. T21–T27, C10 and Programme I retain their previous status.
 
+**Presentation check.** At [89bf14ae](https://github.com/timgebbie/frame-covariant-cmb-lean/commit/89bf14aef69ab5a8d1bb4eb24ffa7ddf1b79e8a5) all 1,344 expressions passed locally. Two GitHub previews failed on the final 47. This revision sets 141 short Programme II quantities in ordinary text. All displayed equations, the complete Programme I audit and the Lean inputs are unchanged.
+
 ## First variation of the brightness operator
 
 **v2.3.6 · T28 and C9 · PARTIAL.** The 16 [TiltDerivative results](CMBLean/TiltDerivative.lean) address Paper 1 **arXiv v5 (manuscript v1.2.5)**, App. I, [V5-206](evidence/programme-ii/v1.2.5-claims.csv#L207), lines 2298–2308, Eq. (I5). The quantity held fixed is the Newtonian input. The transport residual is allowed to be nonzero. This distinction determines whether the term outside the commutator is visible.
 
-**1. Two parameters and two weights.** Write $s$ for the affine ray parameter and $t$ for the amplitude of a spatial tilt $t v^a$. The Newtonian field and operator are fixed along the tilt family. At each tilt, T07 supplies the brightness transformation and T27 [compares the residuals](CMBLean/TransportMoment.lean#L140) on the common ray. The [paired weights](CMBLean/TiltDerivative.lean#L60) use positive energies, their two affine derivatives and local equality of the brightness histories. With $\mathcal H_i=\mathcal T_i+4\mathcal Z_i$ the resulting Eq. (I4) reads
+**1. Two parameters and two weights.** Write *s* for the affine ray parameter and *t* for the amplitude of a spatial tilt $t v^a$. The Newtonian field and operator are fixed along the tilt family. At each tilt, T07 supplies the brightness transformation and T27 [compares the residuals](CMBLean/TransportMoment.lean#L140) on the common ray. The [paired weights](CMBLean/TiltDerivative.lean#L60) use positive energies, their two affine derivatives and local equality of the brightness histories. With $\mathcal H_i=\mathcal T_i+4\mathcal Z_i$ the resulting Eq. (I4) reads
 
 ```math
 \mathcal H_C(t) A_t x=B_t\mathcal H_N x,\qquad
 A_t=\mathcal D_t^4\mathcal U_t,\qquad B_t=\mathcal D_t^3\mathcal U_t .
 ```
 
-Here $\mathcal U_t$ denotes the directional pullback called $\mathcal U_0$ in App. I, evaluated at tilt $t v^a$. This extra parameter distinguishes the different boosts. The derivative below is with respect to $t$ at zero. The [preceding calculation](#transport-of-the-brightness-moment) supplies the energy integral and its boundary assumptions when the input is obtained from a distribution.
+Here $\mathcal U_t$ denotes the directional pullback called $\mathcal U_0$ in App. I, evaluated at tilt $t v^a$. This extra parameter distinguishes the different boosts. The derivative below is with respect to *t* at zero. The [preceding calculation](#transport-of-the-brightness-moment) supplies the energy integral and its boundary assumptions when the input is obtained from a distribution.
 
-**2. Direction sign.** Set $w=v_a e^a$ and $g=v_\perp^a\partial_{e^a}$. For a unit-energy photon the [forward map](CMBLean/TiltDerivative.lean#L30) uses the released T06 [boost derivative](CMBLean/PhotonBoost.lean#L75), a spatial tilt and a rest projection preserving the relevant pairing. Its Doppler derivative is $-w$ and its forward direction derivative is $-v_\perp$. The [power rule](CMBLean/TiltDerivative.lean#L73) acts along this moving direction. To differentiate at the original direction apply the T09 [fixed-label rule](CMBLean/MultipoleRelabelling.lean#L75) to a jointly differentiable reading. Both released references retain their Paper 1 v4 (v1.1.6) meaning.
+**2. Direction sign.** Set $w=v_a e^a$ and $g=v_\perp^a\partial_{e^a}$. For a unit-energy photon the [forward map](CMBLean/TiltDerivative.lean#L30) uses the released T06 [boost derivative](CMBLean/PhotonBoost.lean#L75), a spatial tilt and a rest projection preserving the relevant pairing. Its Doppler derivative is −w and its forward direction derivative is $-v_\perp$. The [power rule](CMBLean/TiltDerivative.lean#L73) acts along this moving direction. To differentiate at the original direction apply the T09 [fixed-label rule](CMBLean/MultipoleRelabelling.lean#L75) to a jointly differentiable reading. Both released references retain their Paper 1 v4 (v1.1.6) meaning.
 
 ```math
 F(t,e_C(t))=\mathcal D_t^k a
@@ -107,11 +109,11 @@ F(t,e_C(t))=\mathcal D_t^k a
 \partial_t F(0,e)=gF(0,e)-k w a .
 ```
 
-The [sign change](CMBLean/TiltDerivative.lean#L80) follows from subtracting the forward motion in the chain rule. At a common direction the [brightness](CMBLean/TiltDerivative.lean#L90) and [residual](CMBLean/TiltDerivative.lean#L96) derivatives therefore use $g-4w$ and $g-3w$ respectively.
+The [sign change](CMBLean/TiltDerivative.lean#L80) follows from subtracting the forward motion in the chain rule. At a common direction the [brightness](CMBLean/TiltDerivative.lean#L90) and [residual](CMBLean/TiltDerivative.lean#L96) derivatives therefore use g − 4w and g − 3w respectively.
 
-**3. The field and its readings.** Choose a normed input space on which the required operations are defined. Let $K(t)$ be the chosen output component of $\mathcal H_C(t)$, acting as a continuous linear functional. At zero it is the corresponding component of $\mathcal H_N$. Assume differentiability in operator norm and strong differentiability of the transformed input $A_t x$. A family of continuous linear readings separates inputs if equality of all readings implies equality of the inputs. [Uniqueness of the derivative](CMBLean/TiltDerivative.lean#L104) then lets the [fourth-power readings](CMBLean/TiltDerivative.lean#L119) identify the strong derivative with $(g-4w)x$. This argument requires the angular and multiplication fields to lie in the chosen space. Pointwise differentiability alone does not supply the strong derivative. The input retains all neighbours required by the calculation.
+**3. The field and its readings.** Choose a normed input space on which the required operations are defined. Let K(t) be the chosen output component of $\mathcal H_C(t)$, acting as a continuous linear functional. At zero it is the corresponding component of $\mathcal H_N$. Assume differentiability in operator norm and strong differentiability of the transformed input $A_t x$. A family of continuous linear readings separates inputs if equality of all readings implies equality of the inputs. [Uniqueness of the derivative](CMBLean/TiltDerivative.lean#L104) then lets the [fourth-power readings](CMBLean/TiltDerivative.lean#L119) identify the strong derivative with (g − 4w)x. This argument requires the angular and multiplication fields to lie in the chosen space. Pointwise differentiability alone does not supply the strong derivative. The input retains all neighbours required by the calculation.
 
-**4. Fixed input.** Differentiate the left side of Eq. (I4) by the [operator product rule](CMBLean/TiltDerivative.lean#L148). The derivative acting on the transformed input must be subtracted once to recover the derivative acting on $x$. At a fixed output component $g\mathcal H_N x$ is the angular derivative of the zero-tilt residual field. The [order of operations](CMBLean/TiltDerivative.lean#L140) gives
+**4. Fixed input.** Differentiate the left side of Eq. (I4) by the [operator product rule](CMBLean/TiltDerivative.lean#L148). The derivative acting on the transformed input must be subtracted once to recover the derivative acting on *x*. At a fixed output component $g\mathcal H_N x$ is the angular derivative of the zero-tilt residual field. The [order of operations](CMBLean/TiltDerivative.lean#L140) gives
 
 ```math
 \begin{aligned}
@@ -121,9 +123,9 @@ The [sign change](CMBLean/TiltDerivative.lean#L80) follows from subtracting the 
 \end{aligned}
 ```
 
-The [transport theorem](CMBLean/TiltDerivative.lean#L162) takes the input derivative and the cubic law along the forward direction as hypotheses. Its conclusion is the derivative at fixed input. The previous steps identify those hypotheses from the common-ray transformations with the stated regularity. Multiplication by $w$ on the last term is applied **after** transport. For the chosen component this term can be [omitted exactly when](CMBLean/TiltDerivative.lean#L210) $w=0$ or the Newtonian residual vanishes.
+The [transport theorem](CMBLean/TiltDerivative.lean#L162) takes the input derivative and the cubic law along the forward direction as hypotheses. Its conclusion is the derivative at fixed input. The previous steps identify those hypotheses from the common-ray transformations with the stated regularity. Multiplication by *w* on the last term is applied **after** transport. For the chosen component this term can be [omitted exactly when](CMBLean/TiltDerivative.lean#L210) w = 0 or the Newtonian residual vanishes.
 
-**5. Finite tilt.** For $f(t)=K(t)x-K(0)x$ on $[0,d]$, take $d>0$, continuous differentiability through order two and a bound $M$ on the norm of the second derivative on that segment. The [Taylor estimate](CMBLean/TiltDerivative.lean#L178) gives the [remainder for Eq. (I5)](CMBLean/TiltDerivative.lean#L194),
+**5. Finite tilt.** For $f(t)=K(t)x-K(0)x$ on $[0,d]$, take d > 0, continuous differentiability through order two and a bound *M* on the norm of the second derivative on that segment. The [Taylor estimate](CMBLean/TiltDerivative.lean#L178) gives the [remainder for Eq. (I5)](CMBLean/TiltDerivative.lean#L194),
 
 ```math
 |f(t)-t f'(0)|\le M t^2,\qquad 0\le t\le d .
@@ -131,11 +133,11 @@ The [transport theorem](CMBLean/TiltDerivative.lean#L162) takes the input deriva
 
 The constant may depend on the input, component and retained rank. Reversing the velocity gives the other segment under the corresponding bound. There is no uniform high-rank estimate here.
 
-**6. Tests of sign, ordering and normalisation.** The [two-coordinate test](CMBLean/TiltDerivative.lean#L218) uses $g(a,b)=(b,0)$ and $H(a,b)=(0,a)$. On $(1,0)$ the first component of the bracket is $1$ and that of the reversed bracket is $-1$. The [scalar test](CMBLean/TiltDerivative.lean#L227) has $\mathcal D_t=1-t$ and unit Newtonian residual. The bracket vanishes. The transformed scalar operator is $1/(1-t)$ and its derivative at zero is one.
+**6. Tests of sign, ordering and normalisation.** The [two-coordinate test](CMBLean/TiltDerivative.lean#L218) uses g(a, b) = (b, 0) and H(a, b) = (0, a). On (1, 0) the first component of the bracket is 1 and that of the reversed bracket is −1. The [scalar test](CMBLean/TiltDerivative.lean#L227) has $\mathcal D_t=1-t$ and unit Newtonian residual. The bracket vanishes. The transformed scalar operator is 1/(1 − t) and its derivative at zero is one.
 
-The [independent rational calculation](scripts/test-proof-order.py) first uses the exact inverse aberration law for a collinear boost with exponential rapidity $1+t$. For seven CDM direction cosines, monomial degrees zero through six and both weights, it differentiates the numerator and denominator at zero. All 98 readings agree. Using the forward angular sign fails in 50 cases.
+The [independent rational calculation](scripts/test-proof-order.py) first uses the exact inverse aberration law for a collinear boost with exponential rapidity 1 + t. For seven CDM direction cosines, monomial degrees zero through six and both weights, it differentiates the numerator and denominator at zero. All 98 readings agree. Using the forward angular sign fails in 50 cases.
 
-A second calculation takes a diagonal $D=I-tW$ and $U=I+tG$ with $G^2=0$, so $U^{-1}=I-tG$ exactly. These are finite algebraic tests of operator order. For each entry of $D^3 U H U^{-1}D^{-4}$, clear the denominator after subtracting the predicted linear polynomial. The constant and linear coefficients both vanish in all 720 entries. Reversing the bracket changes 324, dropping the normalisation changes 264 and replacing $WH$ by $HW$ changes 144. The counts overlap. On $|t|\le 1/4$ each diagonal factor is at least $3/4$. Bounding the remaining polynomial by the sum of the absolute coefficients and dividing by this lower bound to the fourth power verifies 2,880 finite remainders. The export tests also reject a changed statement or axiom set for the transport derivative.
+A second calculation takes a diagonal D = I − tW and U = I + tG with $G^2=0$, so $U^{-1}=I-tG$ exactly. These are finite algebraic tests of operator order. For each entry of $D^3 U H U^{-1}D^{-4}$, clear the denominator after subtracting the predicted linear polynomial. The constant and linear coefficients both vanish in all 720 entries. Reversing the bracket changes 324, dropping the normalisation changes 264 and replacing WH by HW changes 144. The counts overlap. On $|t|\le 1/4$ each diagonal factor is at least 3/4. Bounding the remaining polynomial by the sum of the absolute coefficients and dividing by this lower bound to the fourth power verifies 2,880 finite remainders. The export tests also reject a changed statement or axiom set for the transport derivative.
 
 **7. Verification and scope.** [Run 52908001374](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52908001374) at [c5f3c3b8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/c5f3c3b83c68b1984f4253ebf4d4fc22debb430b) restored 668 files and checked 844 exports among 2,498 compiled project constants. The proof archive has SHA-256 `725ff08ca5182a1d03beec817d3d49b3a979caa45470e38c7af510abfafdba77`. All 828 earlier printed statements and transitive axiom sets agree, including the 563 released Programme I results. [Build and proof inputs](evidence/tilt-derivative/verification.json) · [Printed statements](evidence/tilt-derivative/exported-types.json) · [Transitive axioms](evidence/tilt-derivative/axioms.json). The evidence and documentation commit has its own archive digest and the same Lean inputs.
 
@@ -198,7 +200,7 @@ At v2.0.41 both readings have been compared in full, including App. J with Sec. 
 
 **v2.3.5 · T27 CERTIFIED · C9 PARTIAL.** The 14 [TransportMoment results](CMBLean/TransportMoment.lean) address Paper 1 **arXiv v5 (manuscript v1.2.5)**, App. I, [V5-205](evidence/programme-ii/v1.2.5-claims.csv#L206), lines 2287–2296, Eq. (I4). The issue is the weight of a nonzero transport residual. On a solution any positive multiplier preserves zero, so comparing solutions alone cannot determine that weight.
 
-**1. Directional and energy variables.** Use the same projected ray as in [Eq. (I3)](#the-logarithmic-energy-ratio). Let $t$ denote its affine parameter and $E_i(t)>0$ the energy of a reference photon. In each frame pull the distribution back to the moving directional label, writing $F_i(t,a)$ for its value at spectral energy $a$. At fixed $a$ the derivative follows the entire projected path, including angular drift. The two energies have different roles. The reference energy converts the affine derivative into $\mathcal T_i$, while $a$ ranges over the positive energy fibre.
+**1. Directional and energy variables.** Use the same projected ray as in [Eq. (I3)](#the-logarithmic-energy-ratio). Let *t* denote its affine parameter and $E_i(t)>0$ the energy of a reference photon. In each frame pull the distribution back to the moving directional label, writing $F_i(t,a)$ for its value at spectral energy *a*. At fixed *a* the derivative follows the entire projected path, including angular drift. The two energies have different roles. The reference energy converts the affine derivative into $\mathcal T_i$, while *a* ranges over the positive energy fibre.
 
 ```math
 \Pi_i(t)=\int_0^\infty a^3 F_i(t,a)\,da,\qquad
@@ -242,16 +244,16 @@ The [split](CMBLean/TransportMoment.lean#L49), [integrability](CMBLean/Transport
 
 This is Eq. (I4) along the supplied paths. Uniqueness of the derivative converts the [local relation between brightness fields](CMBLean/TransportMoment.lean#L140) into an identity for their residuals. The [integrated theorem](CMBLean/TransportMoment.lean#L159) derives that relation from the two spectra, then compares their microscopic residual integrals. Positivity gives [equivalence of the two zero sets](CMBLean/TransportMoment.lean#L172).
 
-**5. Distinguishing the weights.** The [Lean test](CMBLean/TransportMoment.lean#L178) takes constant readings $E_C=2$, $E_N=1$, both redshifts zero and Newtonian brightness $t$. With $t=s_C/2$ the CDM brightness is $16(s_C/2)$ and its derivative is $8$. Using the brightness weight on the unit residual would predict $16$.
+**5. Distinguishing the weights.** The [Lean test](CMBLean/TransportMoment.lean#L178) takes constant readings $E_C=2$, $E_N=1$, both redshifts zero and Newtonian brightness *t*. With $t=s_C/2$ the CDM brightness is $16(s_C/2)$ and its derivative is 8. Using the brightness weight on the unit residual would predict 16.
 
-**6. Independent spectral test.** The [rational calculation](scripts/test-proof-order.py) expands compact spectra in powers of energy and integrates the microscopic residual term by term. Take $x=a/R$ and $F=A x^k(1-x)^m$ on the unit interval in $x$, zero outside. At the event $A=1$. The independent beta integral and its normalised derivative give
+**6. Independent spectral test.** The [rational calculation](scripts/test-proof-order.py) expands compact spectra in powers of energy and integrates the microscopic residual term by term. Take x = a/R and $F=A x^k(1-x)^m$ on the unit interval in *x*, zero outside. At the event A = 1. The independent beta integral and its normalised derivative give
 
 ```math
 \Pi=AR^4\frac{(k+3)!\,m!}{(k+m+4)!},\qquad
 \mathcal H\Pi=(b+4r+4\mathcal Z)\Pi ,
 ```
 
-where $b$ and $r$ are the rates of $A$ and $\ln R$ in the frame parameter at the event. Set $R_C=\mathcal D R_N$, $b_C=b_N/\mathcal D$ and $r_C=(r_N+\mathcal Z_N)/\mathcal D-\mathcal Z_C$. Among 1,296 pairs, 216 have zero residual. The quartic residual weight fails in 720 cases, including 240 with constant nonunit ratio and nonzero residual. Omitting the Doppler derivative fails in 936. Cutting the CDM integral at half its instantaneous support radius and holding the endpoint fixed gives 864 nonzero boundary corrections. These counts overlap. The register tests reject changes to the integrated statement and its transitive axiom set.
+where *b* and *r* are the rates of *A* and $\ln R$ in the frame parameter at the event. Set $R_C=\mathcal D R_N$, $b_C=b_N/\mathcal D$ and $r_C=(r_N+\mathcal Z_N)/\mathcal D-\mathcal Z_C$. Among 1,296 pairs, 216 have zero residual. The quartic residual weight fails in 720 cases, including 240 with constant nonunit ratio and nonzero residual. Omitting the Doppler derivative fails in 936. Cutting the CDM integral at half its instantaneous support radius and holding the endpoint fixed gives 864 nonzero boundary corrections. These counts overlap. The register tests reject changes to the integrated statement and its transitive axiom set.
 
 **7. Verification and decision.** [Run 52852763556](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52852763556) at [f60b7d9f](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/f60b7d9f852c703d18d5c38ef9f6bf6aae170733) restored 664 files and checked 828 exports among 2,453 compiled project constants. The proof archive has SHA-256 `b6aa94c7dd03eefb3a974fa9331700c749db4eb0e13cf284a51f1ee657358405`. All 814 earlier printed statements and transitive axiom sets agree, including the 563 released Programme I results. [Build and proof inputs](evidence/transport-moment/verification.json) · [Printed statements](evidence/transport-moment/exported-types.json) · [Transitive axioms](evidence/transport-moment/axioms.json). The evidence and documentation commit has its own archive digest and the same Lean inputs.
 
@@ -261,7 +263,7 @@ The [T27 contract](CONTRACTS.md#t27) now has 53 exports across SpatialSlots, Ene
 
 **v2.3.4 · T27 and C9 · PARTIAL.** The 18 [EnergyRatio results](CMBLean/EnergyRatio.lean) concern Paper 1 **arXiv v5 (manuscript v1.2.5)**, App. I, [V5-204](evidence/programme-ii/v1.2.5-claims.csv#L205), lines 2277–2286, Eq. (I3). The calculation compares two measurements of one photon. The Programme I results used here retain their original Paper 1 v4 (v1.1.6) references. No group or claim changes status.
 
-**1. Corresponding directions.** With signature $(-,+,+,+)$ let $p$ be the affine null momentum and $u_i$ the unit observer for $i=C,N$. Both readings $E_i=-g(p,u_i)$ are positive. The [CDM label](CMBLean/EnergyRatio.lean#L55) suffices to reconstruct the Newtonian direction. Read the representative of unit CDM energy in the other frame.
+**1. Corresponding directions.** With signature (−, +, +, +) let *p* be the affine null momentum and $u_i$ the unit observer for i = C, N. Both readings $E_i=-g(p,u_i)$ are positive. The [CDM label](CMBLean/EnergyRatio.lean#L55) suffices to reconstruct the Newtonian direction. Read the representative of unit CDM energy in the other frame.
 
 ```math
 X_C=u_C+e_C=\frac{p}{E_C},\qquad
@@ -271,9 +273,9 @@ B=-g(X_C,u_N)=\frac{E_N}{E_C},\qquad
 
 Thus [the two normalised tangents](CMBLean/EnergyRatio.lean#L66) satisfy $X_N=\mathcal D X_C$ by [SpatialSlots](#spatial-projection-and-the-redshift-coefficient). The pullback $\mathcal U_0$ evaluates a Newtonian quantity at this $e_N$. In the [finite boost](CMBLean/EnergyRatio.lean#L81) from T07, spatial subluminal velocity and the nonnegative rest metric give $\mathcal D=\gamma(1-v\cdot e_N)>0$. The reconstruction returns the original Newtonian direction.
 
-**2. Energy independence.** At a fixed event, scaling $p$ by $a>0$ [scales both readings](CMBLean/EnergyRatio.lean#L30) by $a$ and preserves [each direction](CMBLean/EnergyRatio.lean#L34) and [their energy ratio](CMBLean/EnergyRatio.lean#L41). Differentiation along this positive half-ray gives a [zero vertical derivative](CMBLean/EnergyRatio.lean#L47) of the logarithm. Hence the energy term in $\mathcal L_C=\mathcal T_C-\mathcal Z_C E_C\partial_{E_C}$ contributes zero on this field. The direction can still vary along the geodesic.
+**2. Energy independence.** At a fixed event, scaling *p* by a > 0 [scales both readings](CMBLean/EnergyRatio.lean#L30) by *a* and preserves [each direction](CMBLean/EnergyRatio.lean#L34) and [their energy ratio](CMBLean/EnergyRatio.lean#L41). Differentiation along this positive half-ray gives a [zero vertical derivative](CMBLean/EnergyRatio.lean#L47) of the logarithm. Hence the energy term in $\mathcal L_C=\mathcal T_C-\mathcal Z_C E_C\partial_{E_C}$ contributes zero on this field. The direction can still vary along the geodesic.
 
-**3. Two observer gradients.** The [measured-ray theorem](CMBLean/EnergyRatio.lean#L176) uses a differentiable metric, momentum and observer fields along the supplied path. At the event the metric is symmetric, the connection is compatible, $\nabla_p p=0$ and the two covariant observer derivatives are evaluations of their respective T00 threading gradients on $p$. The T00 energy law applies twice. The [affine derivative](CMBLean/EnergyRatio.lean#L109) then follows from the quotient and logarithm rules.
+**3. Two observer gradients.** The [measured-ray theorem](CMBLean/EnergyRatio.lean#L176) uses a differentiable metric, momentum and observer fields along the supplied path. At the event the metric is symmetric, the connection is compatible, $\nabla_p p=0$ and the two covariant observer derivatives are evaluations of their respective T00 threading gradients on *p*. The T00 energy law applies twice. The [affine derivative](CMBLean/EnergyRatio.lean#L109) then follows from the quotient and logarithm rules.
 
 ```math
 \begin{aligned}
@@ -298,9 +300,9 @@ Thus [the two normalised tangents](CMBLean/EnergyRatio.lean#L66) satisfy $X_N=\m
 
 The first line is Eq. (I3). The second supplies the product rule for the next calculation. The [chart statement](CMBLean/EnergyRatio.lean#L157) takes a differentiable directional field whose restriction to the projected path agrees locally with the logarithmic ratio. Its differential acts on the full projected tangent divided by $E_C$, including the drift of direction. This is a local result on a supplied ray. Constructing the horizontal lift and varying the threading in T28 remain separate tasks.
 
-**5. Limiting cases and counterexamples.** [Identical energy histories](CMBLean/EnergyRatio.lean#L221) give zero. At an event the [balance condition](CMBLean/EnergyRatio.lean#L229) is $\mathcal U_0\mathcal Z_N=\mathcal D\mathcal Z_C$. Equal energies alone are insufficient. The [crossing test](CMBLean/EnergyRatio.lean#L237) takes $E_C=1-2s_C$ and $E_N=1-3s_C$. At zero the ratio is one and its logarithmic derivative is one. The [unequal-rate test](CMBLean/EnergyRatio.lean#L246) takes $E_C=2-6s_C$ and $E_N=4-8s_C$. The rates at zero are $3$ and $1$. Eq. (I3) gives $-1$, omission of the inverse factor gives $-2$ and reversal gives $-5/2$.
+**5. Limiting cases and counterexamples.** [Identical energy histories](CMBLean/EnergyRatio.lean#L221) give zero. At an event the [balance condition](CMBLean/EnergyRatio.lean#L229) is $\mathcal U_0\mathcal Z_N=\mathcal D\mathcal Z_C$. Equal energies alone are insufficient. The [crossing test](CMBLean/EnergyRatio.lean#L237) takes $E_C=1-2s_C$ and $E_N=1-3s_C$. At zero the ratio is one and its logarithmic derivative is one. The [unequal-rate test](CMBLean/EnergyRatio.lean#L246) takes $E_C=2-6s_C$ and $E_N=4-8s_C$. The rates at zero are 3 and 1. Eq. (I3) gives −1, omission of the inverse factor gives −2 and reversal gives −5/2.
 
-**6. Independent calculation.** The [exact rational check](scripts/test-proof-order.py) uses a constant momentum of inertial energy $E$ and direction cosine $\mu$ in Minkowski space. Let the collinear observer rapidities be $r_i(t)$ and write $w_i=\cosh r_i-\mu\sinh r_i$. One calculation differentiates $E_i=Ew_i$ with $dt/d\lambda=E$. The other differentiates the relative boost at the changing Newtonian direction cosine $m_N$, with $ds_C/dt=w_C$.
+**6. Independent calculation.** The [exact rational check](scripts/test-proof-order.py) uses a constant momentum of inertial energy *E* and direction cosine $\mu$ in Minkowski space. Let the collinear observer rapidities be $r_i(t)$ and write $w_i=\cosh r_i-\mu\sinh r_i$. One calculation differentiates $E_i=Ew_i$ with $dt/d\lambda=E$. The other differentiates the relative boost at the changing Newtonian direction cosine $m_N$, with $ds_C/dt=w_C$.
 
 ```math
 m_N=\frac{\mu\cosh r_N-\sinh r_N}{w_N},\qquad
@@ -318,7 +320,7 @@ The 1,008 combinations use four choices of exponential rapidity and three rapidi
 
 **v2.3.3 · T27 and C9 · PARTIAL.** The 21 [SpatialSlots results](CMBLean/SpatialSlots.lean) concern Paper 1 **arXiv v5 (manuscript v1.2.5)**. Sec. II A fixes the projection convention. Eqs. (17) and (D4) give the energy rate and the corresponding observer contraction. These results prepare the comparison in App. I. The two-frame logarithmic derivative in Eq. (I3) and the bolometric transport identity in Eq. (I4) remain open.
 
-**1. Derivative and free indices.** [V5-012](evidence/programme-ii/v1.2.5-claims.csv#L13), lines 156–173. At an event use a symmetric spacetime pairing with $g(u,u)=-1$. The plus sign in the rest-space projector follows from the signature,
+**1. Derivative and free indices.** [V5-012](evidence/programme-ii/v1.2.5-claims.csv#L13), lines 156–173. At an event use a symmetric spacetime pairing with g(u, u) = −1. The plus sign in the rest-space projector follows from the signature,
 
 ```math
 h(x)=x+g(u,x)u,\qquad h(u)=0,\qquad g(u,h(x))=0,\qquad h^2=h .
@@ -326,26 +328,26 @@ h(x)=x+g(u,x)u,\qquad h(u)=0,\qquad g(u,h(x))=0,\qquad h^2=h .
 
 The [pairing](CMBLean/SpatialSlots.lean#L36) is $g(hx,hy)=g(x,y)+g(x,u)g(y,u)$. For a nonzero rest vector the [positivity proof](CMBLean/SpatialSlots.lean#L45) uses a nondegenerate spacetime pairing and the Euclidean rest representation supplied by T00. A rest vector with zero Euclidean representative would pair to zero against every spacetime vector. The norm used to define differentiability supplies no signature assumption.
 
-Apply the projection to the derivative tensor after taking the covariant derivative. For a covariant field of rank $n$, evaluate the result on any tuple,
+Apply the projection to the derivative tensor after taking the covariant derivative. For a covariant field of rank *n*, evaluate the result on any tuple,
 
 ```math
 (\mathrm D T)(w,x_1,\ldots,x_n)
 =(\nabla T)(hw,hx_1,\ldots,hx_n).
 ```
 
-Slot zero carries the derivative direction. At rank zero it is the only slot. An observer in [any slot](CMBLean/SpatialSlots.lean#L64) gives zero and [spatial tuples](CMBLean/SpatialSlots.lean#L72) are unchanged. For a [vector gradient](CMBLean/SpatialSlots.lean#L80) the corresponding map is $hAh$. For a unit rest direction $e$, the [screen identity](CMBLean/SpatialSlots.lean#L88) follows because the original T08 screen kills the observer,
+Slot zero carries the derivative direction. At rank zero it is the only slot. An observer in [any slot](CMBLean/SpatialSlots.lean#L64) gives zero and [spatial tuples](CMBLean/SpatialSlots.lean#L72) are unchanged. For a [vector gradient](CMBLean/SpatialSlots.lean#L80) the corresponding map is hAh. For a unit rest direction *e*, the [screen identity](CMBLean/SpatialSlots.lean#L88) follows because the original T08 screen kills the observer,
 
 ```math
 P=h-e\otimes e^\flat,\qquad P(hA(he))=P(Ae).
 ```
 
-**2. Variation of the projector.** At a fixed event hold the metric and derivative argument $w$ fixed. Vary the observer through $u$ with spatial variation $v$. Applying the [T08 product rule](CMBLean/MovingScreen.lean#L44) and projecting onto the initial rest space gives
+**2. Variation of the projector.** At a fixed event hold the metric and derivative argument *w* fixed. Vary the observer through *u* with spatial variation *v*. Applying the [T08 product rule](CMBLean/MovingScreen.lean#L44) and projecting onto the initial rest space gives
 
 ```math
 \delta h(w)=g(v,w)u+g(u,w)v,\qquad h\,\delta h(w)=g(u,w)v.
 ```
 
-The [fixed-input test](CMBLean/SpatialSlots.lean#L108) uses the original observer as the fixed argument. The result is $-v$, even though the initial projection of that argument vanishes. Freezing the projector gives zero. The observer variation here is distinct from differentiation along the photon path.
+The [fixed-input test](CMBLean/SpatialSlots.lean#L108) uses the original observer as the fixed argument. The result is −v, even though the initial projection of that argument vanishes. Freezing the projector gives zero. The observer variation here is distinct from differentiation along the photon path.
 
 **3. Differentiated orthogonality.** [V5-176](evidence/programme-ii/v1.2.5-claims.csv#L177), App. D, lines 1995–2008. Use a differentiable moving frame along the ray. The connection matrix acts on vector components and the metric varies at fixed components according to
 
@@ -363,14 +365,14 @@ g(u,\nabla_p e)=-g(e,\nabla_p u).
 
 A spatial direction can therefore have a derivative with a temporal component. Projecting first would erase the coefficient needed in Eq. (D4).
 
-**4. Affine energy and sign.** [V5-043](evidence/programme-ii/v1.2.5-claims.csv#L44), Sec. III, lines 513–522. Let $p=E(u+e)$ be future null with $E=-g(p,u)>0$. The [null diagonal](CMBLean/PhotonEnergyRate.lean#L52) in T00 retains the full velocity gradient. Its skew part vanishes on the repeated argument,
+**4. Affine energy and sign.** [V5-043](evidence/programme-ii/v1.2.5-claims.csv#L44), Sec. III, lines 513–522. Let p = E(u + e) be future null with E = −g(p, u) > 0. The [null diagonal](CMBLean/PhotonEnergyRate.lean#L52) in T00 retains the full velocity gradient. Its skew part vanishes on the repeated argument,
 
 ```math
 \mathcal Z=\frac{\Theta}{3}+A_a e^a+\sigma_{ab}e^ae^b,
 \qquad g(p,\nabla_p u)=E^2\mathcal Z .
 ```
 
-Since $g(u,\nabla_p u)=0$, the same diagonal is $E\,g(e,\nabla_p u)$. This gives the [exact coefficient](CMBLean/SpatialSlots.lean#L147). Independently, differentiate the measured energy and use affine parallel transport of $p$. The [product form](CMBLean/SpatialSlots.lean#L173) reads
+Since $g(u,\nabla_p u)=0$, the same diagonal is $E\,g(e,\nabla_p u)$. This gives the [exact coefficient](CMBLean/SpatialSlots.lean#L147). Independently, differentiate the measured energy and use affine parallel transport of *p*. The [product form](CMBLean/SpatialSlots.lean#L173) reads
 
 ```math
 \frac{dE}{d\lambda}=-g(p,\nabla_p u)
@@ -379,7 +381,7 @@ Since $g(u,\nabla_p u)=0$, the same diagonal is $E\,g(e,\nabla_p u)$. This gives
 
 Dividing by one positive energy yields Eq. (D4). Only the contraction eliminates the rotation term. The direction equation can still depend on rotation.
 
-**5. Change of derivative direction.** Write $X=p/E$. The [inverse energy derivative](CMBLean/SpatialSlots.lean#L200) follows by the quotient rule. The [measured-ray result](CMBLean/SpatialSlots.lean#L226) uses [T00](CMBLean/PhotonEnergyRate.lean#L86) directly and gives
+**5. Change of derivative direction.** Write X = p/E. The [inverse energy derivative](CMBLean/SpatialSlots.lean#L200) follows by the quotient rule. The [measured-ray result](CMBLean/SpatialSlots.lean#L226) uses [T00](CMBLean/PhotonEnergyRate.lean#L86) directly and gives
 
 ```math
 \begin{aligned}
@@ -392,7 +394,7 @@ The factor of energy disappears when the derivative direction changes. The two c
 
 For [V5-207](evidence/programme-ii/v1.2.5-claims.csv#L208), App. I, lines 2308–2316, the same momentum $p=E_N X_N=E_C X_C$ gives the [tangent relation](CMBLean/SpatialSlots.lean#L263) $X_N=\mathcal D X_C$ with $\mathcal D=E_C/E_N>0$. This is the algebraic identification in the unnumbered paragraph. The I3 register reference identifies the ratio used there. Its derivative and the horizontal lift are separate obligations.
 
-**6. Retained order.** In the FLRW background the redshift rate is $H$ and the transverse tilt vanishes. The [first variation](CMBLean/SpatialSlots.lean#L255) of the product is
+**6. Retained order.** In the FLRW background the redshift rate is *H* and the transverse tilt vanishes. The [first variation](CMBLean/SpatialSlots.lean#L255) of the product is
 
 ```math
 \left.\frac{d}{d\epsilon}
@@ -400,7 +402,7 @@ For [V5-207](evidence/programme-ii/v1.2.5-claims.csv#L208), App. I, lines 2308�
 =-E(0)H\,v_\perp'(0).
 ```
 
-The coefficient variation multiplies the zero background tilt. This recovers the sign and energy factor in the projector term of v5 App. D before division by $-E$. The v4 result in Programme I, T08, and its hypotheses remain unchanged. No finite-tilt truncation is asserted.
+The coefficient variation multiplies the zero background tilt. This recovers the sign and energy factor in the projector term of v5 App. D before division by −E. The v4 result in Programme I, T08, and its hypotheses remain unchanged. No finite-tilt truncation is asserted.
 
 **7. Independent checks.** The [rational tests](scripts/test-proof-order.py) use a time direction and two spatial directions, sufficient to distinguish expansion, trace-free shear and skew rotation on the test plane. Four exact boosts give 108 fixed vector inputs. Freezing the projector loses 90 nonzero variations. For one through six total covariant slots, put the observer in one slot at a time. Each of the 84 tests vanishes with all projections and becomes nonzero if the selected projection is omitted.
 
@@ -420,7 +422,7 @@ All 720 cases pass. Dropping the connection from the direction derivative change
 
 **v2.3.2 · T26 CERTIFIED · C9 PARTIAL.** The 16 [IncomingSky results](CMBLean/IncomingSky.lean) address [V5-202](evidence/programme-ii/v1.2.5-claims.csv#L203), Paper 1 **arXiv v5 (manuscript v1.2.5)**, App. I, lines 2262–2267. The paragraph is unnumbered. The two [register anchors](evidence/programme-ii/v1.2.5-groups.csv) are the surrounding Eqs. (I1) and (I2). The new question is whether two independently specified solutions agree. Operator covariance alone allows solutions with different initial values.
 
-**1. Common domain.** Fix a terminal point in the common domain of dependence and supply its selected affine characteristic $\gamma$ in a shared shell chart. Its tangent is the given spray along the segment. Write the incoming section locally as the zero set of a function restricted to this ray. If $b$ is the reception parameter and $a$ starts the search, the selection rule is
+**1. Common domain.** Fix a terminal point in the common domain of dependence and supply its selected affine characteristic $\gamma$ in a shared shell chart. Its tangent is the given spray along the segment. Write the incoming section locally as the zero set of a function restricted to this ray. If *b* is the reception parameter and *a* starts the search, the selection rule is
 
 ```math
 h(t)=\sigma(\gamma(t)),\qquad
@@ -435,7 +437,7 @@ f_C(z_C(s))=f_{\mathrm{in}}(\gamma(s))=f_N(z_N(s)).
 
 The [initial equality](CMBLean/IncomingSky.lean#L113) uses the two data assignments separately. One common path and its physical interpretation are inputs. There is no assertion of global geodesic existence, uniqueness across multiple images or automatic coverage of the sky by a single chart.
 
-**2. From the equation to the trace.** Along the selected segment assume differentiable overlapping chart pairs, positive local energies and differentiable fields satisfying their respective zero normalised rates. Write $Y$ for the affine tangent. The chain rule and positivity give the [trace derivative](CMBLean/IncomingSky.lean#L52) for the local field,
+**2. From the equation to the trace.** Along the selected segment assume differentiable overlapping chart pairs, positive local energies and differentiable fields satisfying their respective zero normalised rates. Write *Y* for the affine tangent. The chain rule and positivity give the [trace derivative](CMBLean/IncomingSky.lean#L52) for the local field,
 
 ```math
 \frac{d}{dt}f_C(z_C(t))
@@ -462,14 +464,14 @@ f_C(z_C(b)) &= f_C(z_C(s)) = f_N(z_N(s))\\
 
 This proves the [distribution identity](CMBLean/IncomingSky.lean#L141) at every terminal point with those hypotheses. [Undoing the chart transition](CMBLean/IncomingSky.lean#L151) gives the same result at the two corresponding endpoint labels. The uniqueness proved here is along the supplied characteristic. Uniqueness of the selected intersection was assumed.
 
-**3. Reception and integration.** Keep the event, physical observer, direction embedding and energy scale fixed. At each positive energy and unit direction supply one such beam ending at the common shell point for $p=E(u+e)$. The two terminal identifications attach the physical distributions $F$ and $G$ to their respective traces. This family permits different local charts for different samples. Its physical receiver interpretation is supplied separately from the scalar trace calculation. [Equality at each sample](CMBLean/IncomingSky.lean#L181) implies [almost-everywhere equality](CMBLean/IncomingSky.lean#L188) of the weighted integrands on positive energies. A finite moment for one field suffices for both,
+**3. Reception and integration.** Keep the event, physical observer, direction embedding and energy scale fixed. At each positive energy and unit direction supply one such beam ending at the common shell point for p = E(u + e). The two terminal identifications attach the physical distributions *F* and *G* to their respective traces. This family permits different local charts for different samples. Its physical receiver interpretation is supplied separately from the scalar trace calculation. [Equality at each sample](CMBLean/IncomingSky.lean#L181) implies [almost-everywhere equality](CMBLean/IncomingSky.lean#L188) of the weighted integrands on positive energies. A finite moment for one field suffices for both,
 
 ```math
 \Pi_F(e)=\int_0^\infty E^3 F(E(u+e))\,dE
 =\int_0^\infty E^3 G(E(u+e))\,dE=\Pi_G(e).
 ```
 
-The [brightness proof](CMBLean/IncomingSky.lean#L194) transfers integrability before identifying the integrals. For each rank and receiver test tensor $U$, assume integrability of the angular product for one sky. The [angular proof](CMBLean/IncomingSky.lean#L202) transfers that property to the other and applies [T10](CMBLean/FixedEndpoint.lean#L182) with the same normalisation,
+The [brightness proof](CMBLean/IncomingSky.lean#L194) transfers integrability before identifying the integrals. For each rank and receiver test tensor *U*, assume integrability of the angular product for one sky. The [angular proof](CMBLean/IncomingSky.lean#L202) transfers that property to the other and applies [T10](CMBLean/FixedEndpoint.lean#L182) with the same normalisation,
 
 ```math
 \frac{1}{\Delta_\ell}\int_{S^2}\Pi_F(e)\,U_{A_\ell}e^{A_\ell}\,d\Omega
@@ -487,7 +489,7 @@ E'=D E,\qquad \Pi'(e')=D^4\Pi(e).
 
 For nonzero finite brightness and a positive nonunit Doppler factor, the [changed receiver](CMBLean/IncomingSky.lean#L224) sees a different directional brightness. Here D compares physical receivers. The transport calculation above ultimately compares the fields in a single receiver frame.
 
-**5. Independent calculation.** The [exact rational test](scripts/test-proof-order.py) follows flat null rays with longitudinal direction cosine $\mu$ to the event $(T,X)$. The emission plane is $t=0$ in the Newtonian chart. In a boosted chart let $c$ and $s$ be the hyperbolic cosine and sine of the rapidity. The primed event is $(T',X')$. With $m$ the boosted direction cosine and $W$ the boosted energy, solve for the intersection in the boosted chart,
+**5. Independent calculation.** The [exact rational test](scripts/test-proof-order.py) follows flat null rays with longitudinal direction cosine $\mu$ to the event (T, X). The emission plane is t = 0 in the Newtonian chart. In a boosted chart let *c* and *s* be the hyperbolic cosine and sine of the rapidity. The primed event is $(T',X')$. With *m* the boosted direction cosine and *W* the boosted energy, solve for the intersection in the boosted chart,
 
 ```math
 \begin{aligned}
@@ -497,7 +499,7 @@ x_0&=c x'_0+s t'_0=X-\mu T,\qquad c+s m=D^{-1}>0 .
 \end{aligned}
 ```
 
-Of 168 rays, 117 have nonzero primed emission time. All recover the same emission point. The incoming spectrum is $(2+x_0^2)(1+\mu/2)(1+E)$ on $0<E\le1$ and zero above the cutoff. At five positive energies per ray all 840 samples agree after relabelling. Substitution of W for E without conversion changes 426. Integrating the cubic weight on the physical support gives a spectral factor of $1/4+1/5$. Integrating in the changed receiver frame moves the cutoff to D and changes the brightness in 126 cases. All recover the common brightness after conversion. Six further controls distinguish a miss, tangency, a hit at reception, two eligible hits, a hit at the start and a second root outside the interval.
+Of 168 rays, 117 have nonzero primed emission time. All recover the same emission point. The incoming spectrum is $(2+x_0^2)(1+\mu/2)(1+E)$ on $0<E\le1$ and zero above the cutoff. At five positive energies per ray all 840 samples agree after relabelling. Substitution of W for E without conversion changes 426. Integrating the cubic weight on the physical support gives a spectral factor of 1/4 + 1/5. Integrating in the changed receiver frame moves the cutoff to D and changes the brightness in 126 cases. All recover the common brightness after conversion. Six further controls distinguish a miss, tangency, a hit at reception, two eligible hits, a hit at the start and a second root outside the interval.
 
 **6. T26 review.** [ShellCharts](#affine-transport-on-one-null-shell) proves Eq. (I1) for arbitrary differentiable scalar tests. [NormalisedFlow](#energy-normalisation-and-the-source) proves Eq. (I2), including the nonzero residual and source checks that the homogeneous equation cannot distinguish. IncomingSky proves V5-202 under the preceding hypotheses. These results close the [T26 contract](CONTRACTS.md#t26) with 46 exports. [C9](README.md#v5-c9) still requires T27 on the transported brightness and T28 on tilt and angular projection. The additional results leave Programme I, its edition references, T21–T25 and C10 unchanged.
 
@@ -1787,7 +1789,7 @@ At nonzero wavevector *k* the divergence symbol is $`-2i\,k_b |k|^2/3`$. Transve
 
 ### Shear and curvature on one slice
 
-Combining the [shear propagation equation](https://arxiv.org/pdf/gr-qc/9812046#page=10) with the [Gauss equation](https://arxiv.org/pdf/gr-qc/9812046#page=13) gives a shear coefficient $`2\Theta/3-\Theta=-H`$ and a stress coefficient $1-1/2=1/2$. T13 takes these field relations as premises. For a supplied linear sector projection and fixed $`\Theta=3H`$, the term quadratic in shear is retained separately. The linear term is
+Combining the [shear propagation equation](https://arxiv.org/pdf/gr-qc/9812046#page=10) with the [Gauss equation](https://arxiv.org/pdf/gr-qc/9812046#page=13) gives a shear coefficient $`2\Theta/3-\Theta=-H`$ and a stress coefficient 1 − 1/2 = 1/2. T13 takes these field relations as premises. For a supplied linear sector projection and fixed $`\Theta=3H`$, the term quadratic in shear is retained separately. The linear term is
 
 ```math
 {}^{(3)}R^T_{ab}=E^T_{ab}+\tfrac12\pi^T_{ab}-H\sigma^T_{ab}.
@@ -1877,14 +1879,14 @@ Set ℓ₀ = 1, t = L/r, $W(t)=(t-1/2)^2(1-t)^2$ on $`[1/2,1]`$ and $`D=1+L^2-2L
 \frac{\langle(\mu-L)^2 D^{-n/2}\rangle-1/2}{L^2}.
 ```
 
-The [independent calculation](scripts/test-coverage.py) pairs opposite angles before subtraction. For $`0<L<1`$, writing $`2L(\mu-L)=1-L^2-D`$ and using $`\langle D^{-1}\rangle=(1-L^2)^{-1}`$ and $`\langle D^{-2}\rangle=(1+L^2)/(1-L^2)^3`$ gives exact controls $`1,0,1/[2(1-L^2)]`$ for n = 0,2,4. Thus the zero at *n* = 2 holds throughout this band. The other root 8/3 of the leading bracket has no such implication. Only radii in $`[0.6,1.4]`$ are sampled. A singular power law at zero would require a bounded continuous extension before applying the global source bound.
+The [independent calculation](scripts/test-coverage.py) pairs opposite angles before subtraction. For 0 < L < 1, writing $`2L(\mu-L)=1-L^2-D`$ and using $`\langle D^{-1}\rangle=(1-L^2)^{-1}`$ and $`\langle D^{-2}\rangle=(1+L^2)/(1-L^2)^3`$ gives exact controls $`1,0,1/[2(1-L^2)]`$ for n = 0,2,4. Thus the zero at *n* = 2 holds throughout this band. The other root 8/3 of the leading bracket has no such implication. Only radii in $`[0.6,1.4]`$ are sampled. A singular power law at zero would require a bounded continuous extension before applying the global source bound.
 
 | *r* | *n* = 0 | *n* = 1 | *n* = 2 | *n* = 3 | *n* = 4 |
 |---|---:|---:|---:|---:|---:|
 | 0.025 | 1 | 0.312510 | 0 | 0.062510 | 0.500205 |
 | 0.4 | 1 | 0.315035 | 0 | 0.065110 | 0.558941 |
 
-For the five radii $0.025,0.05,0.1,0.2,0.4$, the maximum change over 25 cases between $`80\times512`$ and $`160\times1024`$ was $`1.11\times10^{-16}`$ locally. The [frozen calculation](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/scripts/independent-results_v1.2.5.json) records $`2.62\times10^{-14}`$. Both meet the reported threshold. Neither is an absolute quadrature error bound.
+For the five radii 0.025, 0.05, 0.1, 0.2, 0.4, the maximum change over 25 cases between $`80\times512`$ and $`160\times1024`$ was $`1.11\times10^{-16}`$ locally. The [frozen calculation](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/scripts/independent-results_v1.2.5.json) records $`2.62\times10^{-14}`$. Both meet the reported threshold. Neither is an absolute quadrature error bound.
 
 For the Gaussian centred on unity the derivative prediction is $1-3/(16s^2)$. At r = 0.1, dividing the absolute discrepancy by the magnitude of this prediction gives **0.91966%** for s = 0.6 and **29.08380%** for s = 0.06. The same lens band therefore spans very different fractions of the feature width. At a zero of the prediction an absolute comparison is required.
 
@@ -1991,7 +1993,7 @@ The [cited supplement](https://github.com/timgebbie/frame-covariant-cmb-reproduc
 
 | Check | Calculation repeated | Result and scope |
 |---|---|---|
-| [C13b](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82/tests/frame/c13_endpoint_and_late_support.py) | Apply the boost and inverse at $`\beta=0.002`$ on 20,001 directions for the specified $`P_2,P_3,P_4`$ temperature. Project the unmatched skies with 64 Gauss–Legendre nodes. | Maximum return error $`4.44\times10^{-16}`$ in mean-temperature units. The dipole and quadrupole shifts are $-0.00199952039$ and $`3.17938\times10^{-6}`$. |
+| [C13b](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82/tests/frame/c13_endpoint_and_late_support.py) | Apply the boost and inverse at $`\beta=0.002`$ on 20,001 directions for the specified $`P_2,P_3,P_4`$ temperature. Project the unmatched skies with 64 Gauss–Legendre nodes. | Maximum return error $`4.44\times10^{-16}`$ in mean-temperature units. The dipole and quadrupole shifts are −0.00199952039 and $`3.17938\times10^{-6}`$. |
 | [D44](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82/diagnostics/d44-line-of-sight-invariant-slots.csv) | For each background take the maximum absolute difference between the Newtonian and CDM three-slot spectra divided pointwise by the absolute Newtonian value, over 88 sampled ranks. | Einstein–de Sitter gives $`2.309\times10^{-14}`$ at ℓ = 1125, ΛCDM $`4.949\times10^{-15}`$ at 10 and Planck $`5.470\times10^{-15}`$ at 840. The quoted value rounds the largest of these. The frames use one linear solution per background. |
 | [D45](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/d1067b8b67a9e157ecda2cd54ea192d11a5f1b82/diagnostics/d45-the-slots-sum-back-per-mode.csv) | Compare coarse and fine maxima of the normalised residual in each of the three bands with boundaries 2, 100, 400 and 1500. The 118 modes cover ΛCDM and Planck in both frames. | Differentiating the stored coefficient gives factors 3.999–4.004 to three decimals with the original weights. Reconstructing it by integration gives 3.995–4.603, with the larger factors in the highest Newtonian band. The decrease supports the quadrature interpretation. |
 
@@ -2028,7 +2030,7 @@ The [frozen manuscript script](https://github.com/timgebbie/frame-covariant-cmb-
 
 The revised opening states the centring assumption before drawing a conclusion about the leading power correction. A centred deflection independent of the source and its derivatives kills the cubic expectation when the products are integrable. The quartic calculation uses independence of the tuples at both positions. It retains the two Hessian terms, one on each leg. The polynomial identity by itself gives no error bound for Taylor expansion of the sky.
 
-Centred joint Gaussianity is another reason for odd moments to vanish. For independent standard normals X,Y set $A=m+rX+sY$. Then $`\mathbb E[X^2A]=m`$ and $`\mathbb E[X^2A^2]-\mathbb E[X^2]\mathbb E[A^2]=2r^2`$. Thus even at *m* = 0 a correlation can enter fourth order. This example checks the moment logic. The revised discussion distinguishes the lensing potential–integrated Sachs–Wolfe cross-spectrum from a bispectrum generated by remapping. The independent model does not calculate that correlated sky.
+Centred joint Gaussianity is another reason for odd moments to vanish. For independent standard normals X,Y set A = m + rX + sY. Then $`\mathbb E[X^2A]=m`$ and $`\mathbb E[X^2A^2]-\mathbb E[X^2]\mathbb E[A^2]=2r^2`$. Thus even at *m* = 0 a correlation can enter fourth order. This example checks the moment logic. The revised discussion distinguishes the lensing potential–integrated Sachs–Wolfe cross-spectrum from a bispectrum generated by remapping. The independent model does not calculate that correlated sky.
 
 **Fourier normalisation and cancellation.** For isotropic deflection each component has second moment *R*. The radial measure gives $`R=\int_0^\infty L^3 C^\psi_L\,dL/(4\pi)`$. In Eq. (78) the gradient pair produces a positive convolution. Each Hessian leg gives half of the subtraction $`-\ell^2 R C_\ell`$. Under the stated covariance differentiation, independence and integrability hypotheses the representing spectrum is unique almost everywhere.
 
@@ -2040,7 +2042,7 @@ C_\ell+\frac{17}{16}\ell C'_\ell+\frac{3}{16}\ell^2 C''_\ell
 
 against $`L^5 C^\psi_L\,dL/(2\pi)`$. For a local power law of slope −n the multiplier is $(n-2)(3n-8)/16$. The roots 2 and 8/3 concern this bracket alone. The [released limit](evidence/sky-observation/exported-types.json) fixes positive rank and concentrates a family of lens spectra with uniform local derivative control and a bound on the weighted tail. It does not establish a uniform large-rank result across sharp features.
 
-**Independent integral check.** Choose the integrable spectra $`C_\ell=\exp(-a\ell^2)`$ and $`C^\psi_L=\exp(-bL^2)`$ with $`a,b>0`$. Write x = ℓ², w = a+b, h = ab/w and p = ab/w². Completing the square around $`\mathbf L=(a/w)\mathbf{\ell}`$ gives the gain
+**Independent integral check.** Choose the integrable spectra $`C_\ell=\exp(-a\ell^2)`$ and $`C^\psi_L=\exp(-bL^2)`$ with a, b > 0. Write x = ℓ², w = a+b, h = ab/w and p = ab/w². Completing the square around $`\mathbf L=(a/w)\mathbf{\ell}`$ gives the gain
 
 ```math
 G(x)=\frac{e^{-hx}}{4\pi w}
@@ -2093,7 +2095,7 @@ N-C-P =
 
 Multiplication by ℓ² gives a limit of −1/2. Panel (b) plots N−C and *P*. Its inset takes P−(N−C), hence the positive sign. Both editions use the same order in the inset. The revised caption specifies it.
 
-The graph starts at ℓ = 3. Direct projection of $`\mu(1-\mu^2)P'_1(\mu)`$ gives $`(2/5)(P_1-P_3)`$, so the dipole contributes −2/5 to the octupole. Including inputs three and five gives P = 4/15 and $N-C=104/495$. Their plotted difference is 28/495. The combined Lean theorem starts at target four. The direct calculation at three is an independent check, with the low-rank formal assembly still open.
+The graph starts at ℓ = 3. Direct projection of $`\mu(1-\mu^2)P'_1(\mu)`$ gives $`(2/5)(P_1-P_3)`$, so the dipole contributes −2/5 to the octupole. Including inputs three and five gives P = 4/15 and N − C = 104/495. Their plotted difference is 28/495. The combined Lean theorem starts at target four. The direct calculation at three is an independent check, with the low-rank formal assembly still open.
 
 For offsets n = 1,2, Eq. (71) omits the term
 
@@ -2181,9 +2183,9 @@ In Einstein–de Sitter the fraction of this local weight at *z* < 1 is $`1/[2(1
 
 **What survives in Sec. III.** The [comparison](evidence/programme-ii/coverage.csv) follows V4-027–060 and V5-032–066 and brings V4-077–079 forward to meet V5-067–069 at Tab. II. Eqs. (12)–(35) retain their numbers and mathematical content. Eq. (16) is rebroken, the nonlinear subscript in Eqs. (21) and (22) is typeset upright and Eq. (33) explicitly excludes the contracted index from symmetrisation. Eqs. (34) and (35) still have no labels. The revised Tab. I is a separate TeX input. Its six rows have the same coefficients.
 
-**Brightness and temperature.** The first three angular normalisations are 4π, 4π/3 and 8π/15. The fourth root in Eq. (14) then gives 3/4 and 15/8 for the first-order flux and stress contributions relative to the density. The distinction between the means matters already for two equal areas at temperatures 1+s and 1−s, with $`0<s<1`$. The mean temperature is one while the mean fourth power is $1+6s^2+s^4$. Eq. (15) is a linear conversion. Application to an infinite sky still requires control of the projections and the remainder.
+**Brightness and temperature.** The first three angular normalisations are 4π, 4π/3 and 8π/15. The fourth root in Eq. (14) then gives 3/4 and 15/8 for the first-order flux and stress contributions relative to the density. The distinction between the means matters already for two equal areas at temperatures 1+s and 1−s, with 0 < s < 1. The mean temperature is one while the mean fourth power is $1+6s^2+s^4$. Eq. (15) is a linear conversion. Application to an infinite sky still requires control of the projections and the remainder.
 
-**From the geodesic to Tab. I.** The isotropic expansion in the direction equation is parallel to the ray and disappears under screen projection. In the energy equation it contributes the dilution term. With both energy boundaries zero the integrated derivative supplies the four in the left-hand redshift weight 4r. Differentiating a direction polynomial of input rank *n* gives the angular weight nr+t after transposition to the left. Both raised terms have *r* = 1 and *t* = 0, so acceleration from ℓ − 1 and shear from ℓ − 2 give +ℓ+3 and +ℓ+2. The rotation row has *r* = 0 and the chosen orientation gives −ℓ. After transposition to the source the five growing weights divided by rank tend to $-1,+1/2,-1,+1/4,+1$ in the order of the acceleration pair, shear pair and rotation. These limits alone imply no stability result for the coupled evolution.
+**From the geodesic to Tab. I.** The isotropic expansion in the direction equation is parallel to the ray and disappears under screen projection. In the energy equation it contributes the dilution term. With both energy boundaries zero the integrated derivative supplies the four in the left-hand redshift weight 4r. Differentiating a direction polynomial of input rank *n* gives the angular weight nr+t after transposition to the left. Both raised terms have *r* = 1 and *t* = 0, so acceleration from ℓ − 1 and shear from ℓ − 2 give +ℓ+3 and +ℓ+2. The rotation row has *r* = 0 and the chosen orientation gives −ℓ. After transposition to the source the five growing weights divided by rank tend to −1, +1/2, −1, +1/4, +1 in the order of the acceleration pair, shear pair and rotation. These limits alone imply no stability result for the coupled evolution.
 
 **An independent quadrupole projection.** The complete table assumes ℓ > 3. The printed type of [the mixed shear row](evidence/sky-observation/exported-types.json) uses ℓ = m+2 and allows *m* = 0. Take symmetric trace-free matrices S,T,U for the shear, input and test. Put $`s=e^\top S e`$, $`t=e^\top T e`$, $`u=e^\top U e`$ and $P=(ST):U$. For the uniform angular mean, the test of a quadrupole is normalised by 15/2. Direct integration gives
 
@@ -2249,7 +2251,7 @@ The [exact rational checks](scripts/test-coverage.py) construct the trace-free p
 
 **Where the proofs stop.** [T10](CMBLean/FixedEndpoint.lean) compares supplied solutions on the same selected characteristics. App. I, Eqs. (I1)–(I4), requires a pullback acting on arbitrary test functions. With $`D=E_C/E_N`$, normalising by photon energy introduces $D^{-1}$. This is why D⁴ in the brightness transformation gives D³ on the transformed transport equation. Checking solutions alone would hide this factor because the collisionless residual vanishes.
 
-[T14](CMBLean/LineOfSight.lean) exchanges two integrals over the same foreground triangle. In Eq. (H5) the integrand changes. For example, take sources at distances 2 and 4 with unit transverse slopes and a unit lens kick at distance 1. The sum of the two efficiencies is $1/2+3/4=5/4$. Using the farther source for both gives 3/2. A kick at distance 3 reaches only the farther source. These comparisons give no sign for a spectral bias.
+[T14](CMBLean/LineOfSight.lean) exchanges two integrals over the same foreground triangle. In Eq. (H5) the integrand changes. For example, take sources at distances 2 and 4 with unit transverse slopes and a unit lens kick at distance 1. The sum of the two efficiencies is 1/2 + 3/4 = 5/4. Using the farther source for both gives 3/2. A kick at distance 3 reaches only the farther source. These comparisons give no sign for a spectral bias.
 
 **Reading the ledger.** The 27 comparisons occupy 111 rows. There are 97 original opening links and five further links from V4-105, 108 and 111. These 102 links reach 71 distinct declarations in 17 groups. The other nine rows record changes, inputs or missing arguments with no direct declaration. A dash marks an absent counterpart, unavailable evidence or an inapplicable field. Follow each local key to the [earlier](evidence/programme-ii/v1.1.6-claims.csv) or [revised](evidence/programme-ii/v1.2.5-claims.csv) text coordinates. The derivation columns give supporting keys. Use the qualified declaration to look up the [printed type](evidence/sky-observation/exported-types.json), [transitive axioms](evidence/sky-observation/axioms.json) and [dependencies](evidence/programme-ii/v1.1.6-dependencies.csv). The original role distinguishes a result, support or a limit of applicability. “Within scope” refers only to the listed implication under the recorded hypotheses. [Classification](VERSION_POLICY.md#91-intake-and-gap-analysis) assigns no new certificate.
 
@@ -2343,7 +2345,7 @@ The [v1.1.6 source reading](#programme-i-manuscript-reading) numbers the observa
 
 **v2.0.23 · V4-021–026.** Secs. II E–F, lines 398–523 of [v1.1.6](evidence/programme-ii/v1.1.6-claims.csv), complete the observation list. Three comparisons require different data. A tilt at one event changes the observed photon labels. Its gradient affects the local rate. To compare observed skies one must also specify the ray, source and physical endpoints.
 
-**V4-021 · Kinematics · input.** Write $`L_{ij}=D_j v_i`$ in an oriented orthonormal triad. Eq. (8) supplies $`\delta A=\dot v+Hv`$, $`\delta\sigma=\mathrm{PSTF}\,L`$ and $`\delta\omega=-\mathrm{curl}\,v/2`$. See [Maartens, Gebbie and Ellis](https://arxiv.org/pdf/astro-ph/9808163#page=6) after Eq. (18) and App. A. The [kinematic calculation](CMBLean/MovingScreen.lean) takes the acceleration, symmetric trace-free part and oriented curl pairing as hypotheses. The [rotation sign](CMBLean/Rotation.lean) matters. For $L(x,y,z)=(-y,x,0)$ the shear vanishes, yet for $e=(1,0,0)$ the rotation term gives (0,1,0).
+**V4-021 · Kinematics · input.** Write $`L_{ij}=D_j v_i`$ in an oriented orthonormal triad. Eq. (8) supplies $`\delta A=\dot v+Hv`$, $`\delta\sigma=\mathrm{PSTF}\,L`$ and $`\delta\omega=-\mathrm{curl}\,v/2`$. See [Maartens, Gebbie and Ellis](https://arxiv.org/pdf/astro-ph/9808163#page=6) after Eq. (18) and App. A. The [kinematic calculation](CMBLean/MovingScreen.lean) takes the acceleration, symmetric trace-free part and oriented curl pairing as hypotheses. The [rotation sign](CMBLean/Rotation.lean) matters. For $L(x,y,z)=(-y,x,0)$ the shear vanishes, yet for e = (1, 0, 0) the rotation term gives (0,1,0).
 
 **V4-022 · Direction rate and endpoint data · proved within scope.** Before screening, the shear and rotation increments sum to $`Le-(\mathrm{tr}\,L)e/3`$. The radial term drops out under $`P=I-e\otimes e`$. At the common FLRW member the [two T08 calculations](CMBLean/MovingScreen.lean) give
 
@@ -2357,7 +2359,7 @@ Varying the screen contributes +H Pv to the rate after division by −E. This te
 
 **V4-024 · Electric and magnetic parts · input.** Eq. (11) defines both projections using a specified observer. Rotating the spatial basis at fixed observer and changing the observer are distinct operations. The [local direction law](CMBLean/PhotonDirectionRate.lean) contains acceleration, shear and rotation. In the [irrotational Gauss reduction](CMBLean/CurvaturePotential.lean), eliminating the shear rate using the supplied propagation equation gives the trace-free spatial Ricci tensor E+π/2 at zero shear. This identifies where electric curvature enters that calculation. The general Weyl decomposition and Bianchi evolution are outside these exports.
 
-**V4-025 · Magnetic order · input.** For a direct check of the order statement, take purely electric diagonal data with eigenvalues $`E_1+E_2+E_3=0`$. Use the oriented bivectors $(10,20,30,23,31,12)$ with diagonal Weyl components $`(E_1,E_2,E_3,-E_1,-E_2,-E_3)`$. Boost the tetrad along its first spatial axis with $`u'=\gamma(u+v e_1)`$. Contracting Eq. (11) in that tetrad gives
+**V4-025 · Magnetic order · input.** For a direct check of the order statement, take purely electric diagonal data with eigenvalues $`E_1+E_2+E_3=0`$. Use the oriented bivectors (10, 20, 30, 23, 31, 12) with diagonal Weyl components $`(E_1,E_2,E_3,-E_1,-E_2,-E_3)`$. Boost the tetrad along its first spatial axis with $`u'=\gamma(u+v e_1)`$. Contracting Eq. (11) in that tetrad gives
 
 ```math
 H'_{23}=H'_{32}=\gamma^2 v(E_3-E_2).
@@ -2423,7 +2425,7 @@ The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) now covers 158 of 164 
 
 **V4-011 · Choice of threading · proved within scope.** In the [upper and lower shear rows](CMBLean/ShearHierarchy.lean) both pairings contain the shear tensor. Setting it to zero removes both rank shifts. For axial shear the product $`(3z^2-1)s P_n(z)`$ has outer Legendre coefficients $`3s(n+1)(n+2)/[(2n+1)(2n+3)]`$ and $`3sn(n-1)/[(2n+1)(2n-1)]`$ for n ≥ 2. This checks the algebra of the shear factor. A receiver at rest at one event fixes a velocity there. Vanishing shear also constrains the spatial gradient of the congruence. The latter is a hypothesis of the specialisation. Priority and the comparison with other treatments lie outside the result.
 
-**V4-012 · Spatial sign · input.** With the adopted signature and rest pairing, $h(x,x)=g(x,x)+g(u,x)^2$ is non-negative. In four dimensions the mixed trace of *h* is $4+g(u,u)=3$ and subtracting $`e\otimes e`$ removes one further unit. The [moving screen](CMBLean/MovingScreen.lean) proves the kernel and the rest-component formula under the supplied hypotheses. The trace calculation is a direct contraction here. A spatial contraction contributes no extra minus sign. The phase of a differentiated harmonic still needs its own convention.
+**V4-012 · Spatial sign · input.** With the adopted signature and rest pairing, $h(x,x)=g(x,x)+g(u,x)^2$ is non-negative. In four dimensions the mixed trace of *h* is 4 + g(u, u) = 3 and subtracting $`e\otimes e`$ removes one further unit. The [moving screen](CMBLean/MovingScreen.lean) proves the kernel and the rest-component formula under the supplied hypotheses. The trace calculation is a direct contraction here. A spatial contraction contributes no extra minus sign. The phase of a differentiated harmonic still needs its own convention.
 
 The [exact checks](scripts/test-introduction.py) cover 20 pullbacks, 32 rank tests, 24 remappings, 48 shear projections and 35 boosted screens. Reversing the screen subtraction gives trace four and fails idempotence. The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) now covers 153 of 164 observations, with 90 proved within scope, 45 partial and 18 inputs. The 1,022 [links](evidence/programme-ii/v1.1.6-links.csv) name 336 exports directly. The [dependency table](evidence/programme-ii/v1.1.6-dependencies.csv) reaches 453 of 563 including the roots. V4-014–018 and V4-021–026 remain.
 
@@ -2466,7 +2468,7 @@ The nonzero residual is compatible with the cancellation. The [plane limit](CMBL
 
 **V4-006 · Variance.** [Independent measurable sampling](CMBLean/SkyEnsemble.lean) preserves the one-point ensemble variance when the field has common finite first and second moments across positions. No inverse map or Taylor expansion is required. [Equal spectral integrals](CMBLean/SkyIntegratedPower.lean) follow when integrable spectra represent those variances at zero separation. The integrated fourth-order correction also vanishes under the separate spectral moment hypotheses.
 
-For the four equally likely cyclic shifts of $(-3,-1,1,3)$, every site has mean zero and variance five. All 256 fixed maps from four sites to four sites preserve those moments. Of these, 248 change the ensemble Fourier powers. A constant map sends all power to the zero mode and removes spatial variation on each realisation. Selecting the maximum of each field instead returns three with probability one and violates independence.
+For the four equally likely cyclic shifts of (−3, −1, 1, 3), every site has mean zero and variance five. All 256 fixed maps from four sites to four sites preserve those moments. Of these, 248 change the ensemble Fourier powers. A constant map sends all power to the zero mode and removes spatial variation on each realisation. Selecting the maximum of each field instead returns three with probability one and violates independence.
 
 **Independent checks.** The [opening tests](scripts/test-opening.py) cover 96 angular variations, 48 receiver comparisons, 75 scalar rays, 36 quartic coefficients, 36 angular kernel checks and the 256 maps. The [65 links](evidence/programme-ii/v1.1.6-links.csv) refer to 61 declarations.
 
@@ -2508,7 +2510,7 @@ Thus the remainder divided by ℓ tends to zero. The two transverse pairs can ca
 
 **V4-163 · Background.** At fixed time the background is assumed to factor through the energy coordinate. Its derivative in direction *w* is $`B'(x_5)w_5`$. The zero entries for spatial and angular variations leave this energy response intact. For example, B(E) = E² at $E=3+ta+t^2b$ has quadratic coefficient a²+6b. The derivative along the second-order shift accounts for 6b alone. The square term is an independent Taylor check. A change of emission time requires an explicit time dependence.
 
-**V4-164 · Source of the direction rate.** The [direction law](CMBLean/PhotonDirectionRate.lean) combines acceleration, shear and rotation before projection. [General PSTF shear](CMBLean/SkyShear.lean) enters the same angular operator. A second-order change of the ray acts on the first-order field only beyond the mixed coefficient. In a two-plane example with symmetric lens matrices A,B, the composed map is $I-t(A+B)+t^2BA$. Noncommuting matrices give an antisymmetric part $(BA-AB)/2$ in the quadratic coefficient. Acting on a linear field of amplitude *t*, this contribution is cubic. The example does not establish a general scalar post-Born curl theorem or calculate a tensor curl at Born order. These qualifications keep V4-164 partial.
+**V4-164 · Source of the direction rate.** The [direction law](CMBLean/PhotonDirectionRate.lean) combines acceleration, shear and rotation before projection. [General PSTF shear](CMBLean/SkyShear.lean) enters the same angular operator. A second-order change of the ray acts on the first-order field only beyond the mixed coefficient. In a two-plane example with symmetric lens matrices A,B, the composed map is $I-t(A+B)+t^2BA$. Noncommuting matrices give an antisymmetric part (BA − AB)/2 in the quadratic coefficient. Acting on a linear field of amplitude *t*, this contribution is cubic. The example does not establish a general scalar post-Born curl theorem or calculate a tensor curl at Born order. These qualifications keep V4-164 partial.
 
 **Independent checks.** The [App. G tests](scripts/test-appendix-g.py) extract the mixed coefficient in 144 coupled quadratic examples and check 60 distance configurations, 200 intrinsic slopes, 25 cases with a missing bound, 81 background pairs and 12 ordered lens examples. The [38 links](evidence/programme-ii/v1.1.6-links.csv) refer to 26 declarations.
 
@@ -2535,7 +2537,7 @@ The equality holds on any common segment under this gradient relation. The [poin
 =\frac{2GM}{b}.
 ```
 
-T15 proves absolute integrability. Each signed contribution is −2GM/b. The sum is inward for $`GM>0`$ and its magnitude is 4GM/b for GM ≥ 0. This calculation assumes the supplied point-mass force and the opposite curvature gradient. It excludes a ray through the mass.
+T15 proves absolute integrability. Each signed contribution is −2GM/b. The sum is inward for GM > 0 and its magnitude is 4GM/b for GM ≥ 0. This calculation assumes the supplied point-mass force and the opposite curvature gradient. It excludes a ray through the mass.
 
 **Finite endpoints.** Let *s* > 0 be the distance to the emitter, $`F=F_A-F_H`$ continuous on the segment and $`d(x)=-\int_0^x F(r)\,dr`$. T14 gives
 
@@ -2721,7 +2723,7 @@ The Taylor product gives the same fourth-order term but only $`2\ell^2 L^6`$ at 
 
 **v2.0.14 · V4-138–144.** [App. A and App. B](evidence/programme-ii/v1.1.6-claims.csv) of v1.1.6 occupy lines 2606–2705. App. C starts at line 2706. The C0–C6 labels below refer to rows of Tab. III. The [comparison](evidence/programme-ii/v1.1.6-evidence.csv) records three results proved within scope, two partial results and two inputs.
 
-**V4-138 · C0 and C1.** The distinction between exact equality, almost-FLRW order and a further smallness assumption is part of the manuscript convention. With $g(u,u)=-1$, null *p* and $`E=-g(p,u)>0`$, the [direction split](CMBLean/PhotonEnergyRate.lean) gives e = p/E−u, g(e,u) = 0 and g(e,e) = 1. The projected metric annihilates *u* and restricts to the positive spatial metric on the rest space. The [tensor pairing](CMBLean/IntrinsicPSTF.lean) uses the corresponding Euclidean inner product in orthonormal components. There is no extra sign from contracting two spatial slots.
+**V4-138 · C0 and C1.** The distinction between exact equality, almost-FLRW order and a further smallness assumption is part of the manuscript convention. With g(u, u) = −1, null *p* and E = −g(p, u) > 0, the [direction split](CMBLean/PhotonEnergyRate.lean) gives e = p/E−u, g(e,u) = 0 and g(e,e) = 1. The projected metric annihilates *u* and restricts to the positive spatial metric on the rest space. The [tensor pairing](CMBLean/IntrinsicPSTF.lean) uses the corresponding Euclidean inner product in orthonormal components. There is no extra sign from contracting two spatial slots.
 
 **V4-139 · C2.** T00 takes the decomposition of the velocity gradient as a hypothesis. The [spatial projection](CMBLean/PhotonDirectionRate.lean) needs the rest-space identification of the rotation term. The definitions of the Weyl components and the Riemann sign remain supplied conventions. T13 starts from the irrotational Gauss and shear equations. Eliminating the shear rate and acceleration gradient cancels the acceleration square. At zero shear the [PSTF Ricci identity](CMBLean/CurvaturePotential.lean) is exact under these hypotheses,
 
@@ -2940,7 +2942,7 @@ P_e(\sigma_C e)=P_e(Le).
 
 The trace term is longitudinal. The geodesic CDM assumption removes acceleration and negligible vorticity removes the rotation term at this order. A pure rotation in the first two coordinates sends the first unit vector into the second while its shear vanishes. This provides a control for the symmetry hypothesis. Coverage is partial. [T08](CMBLean/MovingScreen.lean) proves the general projected rate shift given the kinematic variations. The scalar CDM identification in Eq. (71) uses those physical inputs and the screen projection.
 
-**V4-108 · Eq. (72).** The [shear mode tests](CMBLean/ShearHierarchy.lean) assign weights *a* to multiplication by $`\sigma_{ab}e^ae^b`$ and *d* to angular differentiation. Eq. (72) uses $(a,d)=(0,1)$. The complete brightness hierarchy on the left uses (4,−1). With $`c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]`$ and common target rank ℓ ≥ 4, the signed multipliers are
+**V4-108 · Eq. (72).** The [shear mode tests](CMBLean/ShearHierarchy.lean) assign weights *a* to multiplication by $`\sigma_{ab}e^ae^b`$ and *d* to angular differentiation. Eq. (72) uses (a, d) = (0, 1). The complete brightness hierarchy on the left uses (4,−1). With $`c_2=(\ell+1)(\ell+2)/[(2\ell+3)(2\ell+5)]`$ and common target rank ℓ ≥ 4, the signed multipliers are
 
 | Input rank | Angular term on right | Redshift on left | Total on left |
 |---|---:|---:|---:|
@@ -3017,13 +3019,13 @@ The bound on the endpoint requires further information. With the local baryon-fr
 \int_0^s\Delta e(x)\,dx=-\int_0^s(s-r)F(r)\,dr .
 ```
 
-Lean obtains the identity by differentiating $`(s-r)\Delta e(r)`$ and using the endpoint values. The triangular integral gives the same weight. Taking $`F=\nabla_\perp\Phi_A`$ gives Eq. (69). Division by the distance of this source introduces the angular efficiency (s−r)/s. For $F(r)=2r-s$ one finds $`\Delta e(r)=r(s-r)`$. The ray has zero final rotation and displacement s³/6. This identity alone supplies neither a spectral cancellation nor a common efficiency for several source planes.
+Lean obtains the identity by differentiating $`(s-r)\Delta e(r)`$ and using the endpoint values. The triangular integral gives the same weight. Taking $`F=\nabla_\perp\Phi_A`$ gives Eq. (69). Division by the distance of this source introduces the angular efficiency (s−r)/s. For F(r) = 2r − s one finds $`\Delta e(r)=r(s-r)`$. The ray has zero final rotation and displacement s³/6. This identity alone supplies neither a spectral cancellation nor a common efficiency for several source planes.
 
 **V4-102 · Eq. (70).** At either endpoint let $`c=\exp(\Phi_C)`$. The upper basis and lower coefficients have reciprocal factors $`c^{-\ell}`$ and $`c^\ell`$. Raising all coefficient indices contributes $`c^{-2\ell}`$. The derivative of the raised coefficient cancels the temporal and longitudinal connection actions under the [T12 hypotheses](CMBLean/ConformalNormalisation.lean) described in the [connection review](AUDIT.md#spatial-connection-and-bending). The finite weight of the screen derivative is $c^{-1}$. When the gradient and potential vary together, $`\epsilon\exp(-\epsilon\Phi_C)`$ has derivative one at zero. The first-order screen action therefore survives. The two local endpoint scales can differ.
 
 **V4-103 · Physical receiver.** For a future null momentum and a prescribed receiver with $`E_R=-g(p_R,u_R)>0`$, the unit spatial direction is $`e_R=p_R/E_R-u_R`$. [T10](CMBLean/FixedEndpoint.lean) proves that each intermediate observer reconstructs the same momentum. Given two solutions on the same selected characteristic with common emission data and scalar source, the terminal photon label and scalar arrival value agree. The receiver brightness, temperature and well-defined multipole integrals then agree in the common frame. Existence of the solutions and a common branch at a caustic are inputs.
 
-The redshift integral cited in the manuscript concerns energy. In signature $(-,+,+,+)$, the two momenta $`(5,3,\pm4,0)`$ both have energy 5 at rest and energy 4 for $u=(5/4,3/4,0,0)$. Each observer distinguishes their directions. Changing the physical receiver invokes the [boost](CMBLean/PhotonBoost.lean). The [moving-screen rate](CMBLean/MovingScreen.lean) is a local first variation and does not establish an all-orders statement about multipole mixing.
+The redshift integral cited in the manuscript concerns energy. In signature (−, +, +, +), the two momenta $`(5,3,\pm4,0)`$ both have energy 5 at rest and energy 4 for $u=(5/4,3/4,0,0)$. Each observer distinguishes their directions. Changing the physical receiver invokes the [boost](CMBLean/PhotonBoost.lean). The [moving-screen rate](CMBLean/MovingScreen.lean) is a local first variation and does not establish an all-orders statement about multipole mixing.
 
 **Checks.** The [rational tests](scripts/test-endpoints.py) cover 84 endpoint and bulk pairings, 54 rank and scale combinations, 36 fixed receiver comparisons and the equal-energy controls. The [41 additional links](evidence/programme-ii/v1.1.6-links.csv) bring the total to 419. Of 89 observations, 49 have proofs within scope, 30 have partial evidence and ten are inputs. The 205 named declarations reach 361 exports through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv).
 
@@ -3104,7 +3106,7 @@ Coverage is partial. The first variation of the Born source gives the difference
 
 The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) for V4-086–090 concerns manuscript v1.1.6, lines 1508–1604. Eqs. (53)–(56) have proofs for the scopes below. The two comparisons in Fig. 2 have partial formal coverage.
 
-**V4-086 · Eq. (53).** The Newtonian scalar assumptions give a direction-independent vector *A*. In the [single-mode tests](CMBLean/AccelerationHierarchy.lean) take the multiplication and screened derivative weights $(a,d)=(0,1)$ for the angular source. T03 reduces the longitudinal product. Its subtraction supplies the full lower coefficient $`-(\ell-1)`$. The upper coefficient combines the direct term and the subtraction,
+**V4-086 · Eq. (53).** The Newtonian scalar assumptions give a direction-independent vector *A*. In the [single-mode tests](CMBLean/AccelerationHierarchy.lean) take the multiplication and screened derivative weights (a, d) = (0, 1) for the angular source. T03 reduces the longitudinal product. Its subtraction supplies the full lower coefficient $`-(\ell-1)`$. The upper coefficient combines the direct term and the subtraction,
 
 ```math
 (\ell+1)-\frac{(\ell+1)^2}{2\ell+3}
@@ -3113,7 +3115,7 @@ The [evidence](evidence/programme-ii/v1.1.6-evidence.csv) for V4-086–090 conce
 
 [T09](CMBLean/MultipoleRelabelling.lean) sums these tests over the available modes of a finite PSTF sky against an arbitrary target of rank ℓ ≥ 2. At rank four the tensor weights are −3 and 30/11. Ordinary Legendre projection gives −12/7 and 30/11 before conversion to the PSTF basis and removal of the aligned upper contraction. The dipole has a separate test. These coefficients describe the angular part alone.
 
-**V4-087–088 · Eqs. (54)–(55).** Write *s* for the primary source distance and *r* for the lens distance. At fixed *x*, differentiation of the arguments $(x-(s-r)e,e)$ along a sky curve with tangent *v* gives $(-(s-r)v,v)$. The [emission chain rule](CMBLean/LineOfSight.lean) therefore gives $-(s-r)X(v)+B(v)$ for the position and intrinsic direction differentials X,B. At r = s the intrinsic derivative survives.
+**V4-087–088 · Eqs. (54)–(55).** Write *s* for the primary source distance and *r* for the lens distance. At fixed *x*, differentiation of the arguments (x − (s − r)e, e) along a sky curve with tangent *v* gives (−(s − r)v, v). The [emission chain rule](CMBLean/LineOfSight.lean) therefore gives $-(s-r)X(v)+B(v)$ for the position and intrinsic direction differentials X,B. At r = s the intrinsic derivative survives.
 
 With $`F=aK_\perp`$ continuous, define the signed rotation $`\Delta e(x)=-\int_0^x F(r)\,dr`$. The primary integral is
 
@@ -3131,7 +3133,7 @@ The minus sign before *B* compensates for the sign in the rotation. For *s* = 1 
 \frac{W(r;b)}{W(r;s)}=\frac{s(b-r)}{b(s-r)}.
 ```
 
-At r = s the denominator vanishes. The near source receives no contribution from $`s<r<b`$. For the inset the two areas on $`[0,s]`$ are s/2 and $s(1-s/(2b))$. Their ratio, inserted over own, is 2−s/b. It equals the pointwise ratio at r = s/2 because each kernel is affine on this interval. The inset compares the areas, without integrating their quotient.
+At r = s the denominator vanishes. The near source receives no contribution from s < r < b. For the inset the two areas on $`[0,s]`$ are s/2 and s(1 − s/(2b)). Their ratio, inserted over own, is 2−s/b. It equals the pointwise ratio at r = s/2 because each kernel is affine on this interval. The inset compares the areas, without integrating their quotient.
 
 | Source fraction s/b | Area ratio | Ratio with both integrands weighted by *r* |
 |---|---|---|
@@ -3174,7 +3176,7 @@ The residual divided by *n* tends to zero. The two screen pairs can cancel. For 
 
 **V4-081 and V4-083 · Fig. 1 and Eq. (52).** For the Newtonian scalar specialisation take $`aK_\perp=\nabla_\perp\Phi_A`$. Propagation from emission to reception has $`\chi:s\to0`$ and $`dt=-a\,d\chi`$. Integrating $`-K_\perp\,dt`$ thus gives $`-\int_0^s\nabla_\perp\Phi_A\,d\chi`$. T00 supplies the projected local rate. [T14](CMBLean/LineOfSight.lean) fixes the zero and derivative of the signed integral for a continuous force. Identifying the screen along the ray and supplying the time and distance convention are required. A constant force *F* gives rotation −sF and displacement −s² F/2.
 
-For *b* > 0 and $`\Phi_H=-\Phi_A`$, [T15](CMBLean/PointMass.lean) gives the signed sum −4GM/b. For $`GM>0`$ the normalised cumulative profile of either half is $`(1+z/\sqrt{b^2+z^2})/2`$. Thus half accrues before closest approach and $`1/\sqrt{2}`$ within $`|z|<b`$. These fractions follow from the primitive used in the proof. The public integral theorems give the whole-line totals.
+For *b* > 0 and $`\Phi_H=-\Phi_A`$, [T15](CMBLean/PointMass.lean) gives the signed sum −4GM/b. For GM > 0 the normalised cumulative profile of either half is $`(1+z/\sqrt{b^2+z^2})/2`$. Thus half accrues before closest approach and $`1/\sqrt{2}`$ within $`|z|<b`$. These fractions follow from the primitive used in the proof. The public integral theorems give the whole-line totals.
 
 **V4-082 · A full sky and an ensemble.** [T09](CMBLean/MultipoleRelabelling.lean) projects the angular variation of a finite PSTF sky onto the adjacent ranks. Consider just this angular term, with generator $`(1-\mu^2)\partial_\mu`$ along the boost axis. In ordinary Legendre normalisation,
 
@@ -3188,7 +3190,7 @@ For $`P_2\pm P_3`$ the fractional first variations of the sample quadrupole powe
 
 In [T08](CMBLean/MovingScreen.lean) the original screen projection annihilates *u* and *e*. Differentiating the observer projector on the FLRW ray contributes −EH Pv before division by −E. This gives the positive expansion term in $`P(\nabla_u v+\nabla_e v+Hv)`$. The independent kinematic route assumes the acceleration, shear and rotation variations. The compiled path for the moving screen uses the differentiated projector. Differentiating only the direction label omits the projector term.
 
-[T10](CMBLean/FixedEndpoint.lean) takes two solutions on a common selected ray with the same physical endpoints, emission and scalar source. The arrival equality follows by integrating each supplied law. The [receiver hierarchy](CMBLean/ReceiverHierarchy.lean) uses the local brightness equation in a receiver chart and a finite sky expansion. To infer equivalence of the transport operators one must still transform the streaming and energy derivatives, the screen and the parameter along the flow. Two traces 2+3t and $2+3t+t(t-4)$ coincide at both ends of $`[0,4]`$ but have different derivatives. They illustrate why the common law matters and do not satisfy T10 with the same source.
+[T10](CMBLean/FixedEndpoint.lean) takes two solutions on a common selected ray with the same physical endpoints, emission and scalar source. The arrival equality follows by integrating each supplied law. The [receiver hierarchy](CMBLean/ReceiverHierarchy.lean) uses the local brightness equation in a receiver chart and a finite sky expansion. To infer equivalence of the transport operators one must still transform the streaming and energy derivatives, the screen and the parameter along the flow. Two traces 2+3t and 2 + 3t + t(t − 4) coincide at both ends of $`[0,4]`$ but have different derivatives. They illustrate why the common law matters and do not satisfy T10 with the same source.
 
 **Checks.** The [observation tests](scripts/test-observation.py) examine 2,048 signed variations, violation of the radial and emission bounds, neighbouring Legendre modes, the point-mass profile, the sign of Eq. (52), photon reconstruction and the moving projector. The [links](evidence/programme-ii/v1.1.6-links.csv) add 81 relations to the 214 in the hierarchy review. Across 71 observations, 36 have proofs within their stated scope, 27 have partial evidence and eight record inputs. The 159 named exports reach 322 of 563 through the [compiled references](evidence/programme-ii/v1.1.6-dependencies.csv). These counts measure evidence coverage. Programme I retains its released scope.
 
@@ -3231,9 +3233,9 @@ For (31), [the first split](CMBLean/ShearLongitudinal.lean) retains the directio
 
 **The quadrupole.** In `shear_mixed_hierarchy_row`, *m* = 0 means ℓ = 2. The redshift, angular and total multipliers are 16/7, −6/7 and 10/7. This uses the separate mixed projection. It establishes neither the full quadrupole equation nor the historical claim about 2/7. At input rank zero the angular derivative vanishes, and the two longitudinal products have only their raised branches. At input rank one longitudinal shear gives ranks three and one with weights 1 and 2/5. Transverse shear and rotation retain only the dipole. The [low-rank reductions](evidence/angular-reductions/verification.json) should be used before any rank shift.
 
-**Sign and order.** The raised shear test gives $`+(\ell+2)`$ on the left and $`-(\ell+2)`$ on the right. The source slope is −1. In table order the six source slopes are $-1,1/2,-1,1/4,0,1$. The redshift bounds are uniform in rank. Passing to temperature uses the positive first-order factor $`\pi/\rho_R`$ in (15). These are coefficient statements. A bound on the temperature remainder, projection of the spatial streaming terms and the collision calculation in (16) remain separate obligations. The aligned calculation below imposes further restrictions.
+**Sign and order.** The raised shear test gives $`+(\ell+2)`$ on the left and $`-(\ell+2)`$ on the right. The source slope is −1. In table order the six source slopes are −1, 1/2, −1, 1/4, 0, 1. The redshift bounds are uniform in rank. Passing to temperature uses the positive first-order factor $`\pi/\rho_R`$ in (15). These are coefficient statements. A bound on the temperature remainder, projection of the spatial streaming terms and the collision calculation in (16) remain separate obligations. The aligned calculation below imposes further restrictions.
 
-**Retained order, Eqs. (36)–(40).** At ℓ = 4 the raised shear factor 6 contains 4 from redshift and 2 from aberration. Both products are lost on linearising about FLRW. Only the rank-enhanced gravitational part can be identified with a single angular derivative. For the velocity terms in (16) the two acceleration tests at $(a,d)=(1,0)$ give 1 and $`(\ell+1)/(2\ell+3)`$. The deficit from the 1/2 used in (40) is $`1/(4\ell+6)`$, or 1/22 at rank four. This tests the angular multiplication alone.
+**Retained order, Eqs. (36)–(40).** At ℓ = 4 the raised shear factor 6 contains 4 from redshift and 2 from aberration. Both products are lost on linearising about FLRW. Only the rank-enhanced gravitational part can be identified with a single angular derivative. For the velocity terms in (16) the two acceleration tests at (a, d) = (1, 0) give 1 and $`(\ell+1)/(2\ell+3)`$. The deficit from the 1/2 used in (40) is $`1/(4\ell+6)`$, or 1/22 at rank four. This tests the angular multiplication alone.
 
 The two barred gains in (38) are supplied. If $`n_e=\bar n_e(1+\delta_E)`$, the density correction multiplies the entire first-order scattering bracket. Its velocity part is the displayed Ostriker–Vishniac term. Using the full density in (38) and adding that part again would count it twice. A comparison must specify the density used, retain or explicitly discard the other modulation terms and separate the order of the brightness conversion from the scattering approximation.
 
