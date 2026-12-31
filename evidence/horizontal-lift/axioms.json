@@ -1,0 +1,82 @@
+{
+  "CMBLean.horizontal_constraints": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_flrw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_direction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_split": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_action": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_residual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_chart": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_variation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_vertical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_screen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_i6": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_i7": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_remainder": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.horizontal_frozen_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

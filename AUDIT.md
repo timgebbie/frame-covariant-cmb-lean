@@ -1,8 +1,90 @@
-# Programme II · v2.3.6 development
+# Programme II · v2.3.7 development
 
 ## Programme II source review
 
-[Latest review](#first-variation-of-the-brightness-operator) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest review](#horizontal-transport-and-the-moving-screen) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+
+## Horizontal transport and the moving screen
+
+**v2.3.7 · T28 and C9 · PARTIAL.** The 16 [HorizontalLift results](CMBLean/HorizontalLift.lean) concern Paper 1 **arXiv v5 (manuscript v1.2.5)**, App. I, [V5-207–209](evidence/programme-ii/v1.2.5-claims.csv#L208), lines 2308–2338, Eqs. (I6)–(I7). A direction transported horizontally for one observer generally moves on the other observer's sky. The sign and the expansion term matter because this motion must later be combined with the kinematic direction rate.
+
+**1. Construct the horizontal tangent.** Use signature $(-,+,+,+)$, a unit timelike observer $u$, a unit direction $e$ orthogonal to $u$, and the positive-energy tangent $X=u+e$. Write $k=\nabla_X u$, $q=\nabla_X e$. Along the base curve, ordinary differentiation of the metric supplies the two connection terms in [SpatialSlots](CMBLean/SpatialSlots.lean#L123). Metric compatibility and projected parallel transport give
+
+```math
+g(u,q)=-g(k,e),\qquad h_u q=q+g(u,q)u=0,
+\qquad q=g(k,e)u .
+```
+
+The [ordinary direction velocity](CMBLean/HorizontalLift.lean#L22) is therefore $g(k,e)u-\Gamma_X e$. It preserves orthogonality and unit length to first order. The [uniqueness proof](CMBLean/HorizontalLift.lean#L29) differentiates local orthogonality. It determines a tangent at an event without requiring a global horizontal section. At the [FLRW member](CMBLean/HorizontalLift.lean#L41), $k=He$ gives both background rates,
+
+```math
+\nabla_X e=Hu,\qquad \nabla_X X=He+Hu=HX .
+```
+
+**2. Follow the same momentum.** The [corresponding tangents](CMBLean/SpatialSlots.lean#L263) obey $X=X_N=\mathcal D X_C$ with $\mathcal D=E_C/E_N>0$. The energy is divided out as in [NormalisedFlow](CMBLean/NormalisedFlow.lean). Write $U=u_C$, $E=e_C$ in the Lean chart arguments, $r=1/\mathcal D$, $b=X(r)$ and $A=\nabla_X X$. Here $E$ denotes a vector. [Differentiating the direction map](CMBLean/HorizontalLift.lean#L49) along the Newtonian lift gives
+
+```math
+e_C=rX-U,\qquad R=\nabla_X e_C=bX+rA-\nabla_X U .
+```
+
+For $k_C=\nabla_{X_C}U$, differentiated orthogonality gives $g(U,R)=-g(\mathcal D k_C,e_C)$. The [chart decomposition](CMBLean/HorizontalLift.lean#L62) uses linearity of the connection in its base argument,
+
+```math
+\begin{aligned}
+(X,R-\Gamma_X e_C)
+&=\mathcal D\left(X_C,g(k_C,e_C)U-\Gamma_{X_C}e_C\right)\\
+&\quad +(0,h_U R).
+\end{aligned}
+```
+
+The last vector is spatial for a unit observer and transverse for a unit direction along the curve. Applying the [differential of a scalar probe](CMBLean/HorizontalLift.lean#L77) gives the corresponding split of streaming. A physical derivative requires a differentiable probe in the chosen chart.
+
+**3. Isolate the moving projector.** Set $N=u_N$, $K=\nabla_X N$, $a=g(K,e_N)$, $B=U-N$ and $W=\nabla_X U-K$. Then $A=K+aN$. The [exact subtraction](CMBLean/HorizontalLift.lean#L84) uses $h_U U=0$ before taking any variation. It is the change of the observer slot that contributes the last term,
+
+```math
+h_U R=h_U(R-aU)=h_U\bigl[bX+(r-1)A-W-aB\bigr].
+```
+
+The [chart identity](CMBLean/HorizontalLift.lean#L147) combines this algebra with the preceding split. All rates here are taken along the same Newtonian lift. In particular, the derivative of the observer difference includes the connection. The derivation uses the screen of [T08](CMBLean/MovingScreen.lean) and keeps its original sign convention.
+
+**4. Vary the threading.** From this point $t$ denotes tilt amplitude, distinct from differentiation along $X$. The frame identifies the tangent spaces at the event. The differentiable family has $U(0)=u$, $X(0)=u+e$, $A(0)=HX(0)$, $a(0)=H$, $r(0)=1$ and $b(0)=0$. Both differences vanish at zero. Their derivatives are $v=B'(0)$ and $L=W'(0)$, identified with the covariant tilt derivative $\nabla_X v$ for a compatible smooth family. The [residual vanishes](CMBLean/HorizontalLift.lean#L165) at coincidence, so the remaining differentiation of its projector multiplies zero. The [product rule](CMBLean/HorizontalLift.lean#L170) and [full vertical derivative](CMBLean/HorizontalLift.lean#L180) give
+
+```math
+\left.\frac{d}{dt}h_U R\right|_{0}
+=h_u\left[(b'(0)+Hr'(0))X(0)-L-Hv\right].
+```
+
+The original screen [annihilates both longitudinal slots](CMBLean/HorizontalLift.lean#L189). Consequently [Eq. (I6)](CMBLean/HorizontalLift.lean#L198) reads
+
+```math
+\left.\frac{d}{dt}P h_U R\right|_{0}
+= -P L-H P v,\qquad P=h_u-e\otimes e^\flat .
+```
+
+Freezing the projector on the original $R$ would discard the contribution from $R(0)=Hu$. The [failure test](CMBLean/HorizontalLift.lean#L231) separates the two derivatives whenever $H\ne 0$ and $Pv\ne 0$.
+
+**5. Act on the angular variable.** Let $S$ be the pushed Newtonian streaming action, $T$ the CDM horizontal action and $J_t$ the angular differential in the target chart. The chart comparison gives $S-\mathcal D T=J_t(h_U R)$ near zero. The [Eq. (I7) proof](CMBLean/HorizontalLift.lean#L210) takes this exact split as input. For differentiable $J_t$ with $J_0P=J_0$, the derivative of the probe multiplies the zero background vertical velocity. Thus
+
+```math
+\left.\frac{d}{dt}(S-\mathcal D T)\right|_{0}
+=-J_0\left(P\nabla_Xv+Hv_\perp\right),\qquad v_\perp=Pv .
+```
+
+For one component $f$ of the difference with $f(0)=0$ and $f'(0)=-c$, the [finite bound](CMBLean/HorizontalLift.lean#L224) reuses the Taylor estimate from Eq. (I5). On a segment $[0,d]$ with $d>0$, two continuous derivatives and a second derivative bounded in magnitude by $M$ give $|f(t)+tc|\le Mt^2$. The derivative alone supplies no such bound. There is no uniform statement in multipole rank.
+
+**6. Independent checks.** The [rational test](scripts/test-proof-order.py) uses a Minkowski frame with one transverse direction $y$. For four unit boost axes $n=\mu e+\nu y$, choose $H$ from −2, 0, 3, tilt slope $m$ from −1, 0, 1 and rapidity derivative along the ray equal to $t\ell$ for $\ell$ from −3, 0, 2. With $q=tm/2$, use an exact finite boost,
+
+```math
+U=c u+s n,\qquad c=\frac{1+q^2}{1-q^2},\qquad s=\frac{2q}{1-q^2}.
+```
+
+The test uses $\nabla_X n=H\mu u$, computes the energy ratio from the metric, differentiates it along the source curve and projects the resulting direction rate directly. A spatial rotation in the connection tests the ordinary chart velocities. Multiplying the transverse component by a varying probe $1+t$ and clearing $(1-q^2)^2\mathcal D$ gives a polynomial of degree at most six. The clearing factor is one at coincidence and the component vanishes there. Exact interpolation at seven points spaced by $1/8$ therefore recovers the derivative without a small-step approximation.
+
+All 756 samples in 108 families satisfy the frame constraints and tangent split. Dropping the connection changes 756 readings and dropping the tangent rescaling changes 432. The recovered slope is $-(\ell+Hm)\nu$. Reversing its sign changes 60 families. Holding the projector fixed gives $-\ell\nu$ and fails in 36 families, including 12 with zero rapidity derivative along the ray. The counts overlap. The export checks reject a changed statement or axiom set for Eq. (I7).
+
+**7. Verification and limits.** [Run 52947849738](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52947849738) at [1ea44115](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/1ea44115e591a519107babfb884c00a4bf1aa1d4) restored 672 files and checked 860 exports among 2,583 compiled project constants. The proof archive has SHA-256 `0e0c7c55e4010bb4c31c9e6972bbb8b9b691e74d76f9b077338ab567d4422a3b`. The 844 earlier statements and transitive axiom sets agree, including the 563 released Programme I results. [Build and proof inputs](evidence/horizontal-lift/verification.json) · [Printed statements](evidence/horizontal-lift/exported-types.json) · [Transitive axioms](evidence/horizontal-lift/axioms.json). The documentation and test update retains the Lean inputs and has its own archive digest.
+
+[T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) remain PARTIAL. Eqs. (I8)–(I9) still require a single cancellation against the transformed direction rate, a varying tilt and the longitudinal expansion term in the redshift. Eq. (I10) still requires the Newtonian neighbours and a failing truncation test. T21–T27, C10 and Programme I retain their previous status.
 
 ## First variation of the brightness operator
 
@@ -67,6 +149,7 @@ The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of 
 
 | Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
 |---|---|---:|---:|---:|---:|---:|
+| [v2.3.7](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52947849738) | [T28 horizontal lift](#horizontal-transport-and-the-moving-screen) | — | — | — | — | — |
 | [v2.3.6](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52908001374) | [T28 first variation](#first-variation-of-the-brightness-operator) | — | — | — | — | — |
 | [v2.3.5](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52852763556) | [T27 brightness transport and certification](#transport-of-the-brightness-moment) | — | — | — | — | — |
 | [v2.3.4](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52777950810) | [T27 logarithmic energy ratio](#the-logarithmic-energy-ratio) | — | — | — | — | — |

@@ -483,6 +483,28 @@ def main():
                 "Tilt record disagrees with the inspected build " + n)
     types.update(tilt)
     ax.update(tilt_ax)
+    folder = ROOT / "evidence/horizontal-lift"
+    record = json.loads((folder / "verification.json").read_bytes())
+    lift = json.loads((folder / "exported-types.json").read_bytes())
+    lift_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(lift) == 16 and lift.keys() == lift_ax.keys() == set(record["new_exports"])
+            and not lift.keys() & types.keys() and lift.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T28"
+            and record["claim"] == "C9" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(lift), "Missing or altered lift evidence")
+    for n in lift:
+        anchor = (("eq:thread-horizontal", "I7") if n.removeprefix("CMBLean.horizontal_")
+                  in {"split", "action", "chart", "i7", "remainder"}
+                  else ("eq:thread-horizontal-screen", "I6"))
+        r = active[n]
+        require(r["module"] == "CMBLean.HorizontalLift" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C9" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/horizontal-lift/axioms.json"
+                and dict(declaration=n, group="T28", claim="C9") in links,
+                "Horizontal lift record disagrees with the inspected build " + n)
+    types.update(lift)
+    ax.update(lift_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -554,7 +576,10 @@ def main():
     changed = "CMBLean.tilt_transport"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 58 rejections.")
+    changed = "CMBLean.horizontal_i7"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 60 rejections.")
 
 
 if __name__ == "__main__":
