@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.7 · HorizontalLift pending verification.** Check the compatible connection and moving projector in v5 Eqs. (I6)–(I7). Retain the accepted baseline below until the restored build and export review pass.
+
 **Programme II · Lean v2.3.6 · development.** [TiltDerivative](CMBLean/TiltDerivative.lean) establishes the first variation of the brightness operator in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eq. (I5). [Audit](AUDIT.md#first-variation-of-the-brightness-operator). [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) are PARTIAL. Eqs. (I6)–(I10) remain open. T21–T27 and C10 are CERTIFIED under their recorded hypotheses. The 844 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46, 53 and 16 in T21–T28 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52908001374](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52908001374) at [c5f3c3b8](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/c5f3c3b83c68b1984f4253ebf4d4fc22debb430b) restored 668 files. [Build record](evidence/tilt-derivative/verification.json) · [Printed types](evidence/tilt-derivative/exported-types.json) · [Axioms](evidence/tilt-derivative/axioms.json). The follow-up adds evidence, tests, group status and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

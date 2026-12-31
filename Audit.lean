@@ -2430,3 +2430,51 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.tilt_normalisation_test
 #print axioms CMBLean.tilt_normalisation_test
+
+#print CMBLean.horizontal_constraints
+#print axioms CMBLean.horizontal_constraints
+
+#print CMBLean.horizontal_unique
+#print axioms CMBLean.horizontal_unique
+
+#print CMBLean.horizontal_flrw
+#print axioms CMBLean.horizontal_flrw
+
+#print CMBLean.horizontal_direction
+#print axioms CMBLean.horizontal_direction
+
+#print CMBLean.horizontal_split
+#print axioms CMBLean.horizontal_split
+
+#print CMBLean.horizontal_action
+#print axioms CMBLean.horizontal_action
+
+#print CMBLean.horizontal_residual
+#print axioms CMBLean.horizontal_residual
+
+#print CMBLean.horizontal_chart
+#print axioms CMBLean.horizontal_chart
+
+#print CMBLean.horizontal_zero
+#print axioms CMBLean.horizontal_zero
+
+#print CMBLean.horizontal_variation
+#print axioms CMBLean.horizontal_variation
+
+#print CMBLean.horizontal_vertical
+#print axioms CMBLean.horizontal_vertical
+
+#print CMBLean.horizontal_screen
+#print axioms CMBLean.horizontal_screen
+
+#print CMBLean.horizontal_i6
+#print axioms CMBLean.horizontal_i6
+
+#print CMBLean.horizontal_i7
+#print axioms CMBLean.horizontal_i7
+
+#print CMBLean.horizontal_remainder
+#print axioms CMBLean.horizontal_remainder
+
+#print CMBLean.horizontal_frozen_test
+#print axioms CMBLean.horizontal_frozen_test
