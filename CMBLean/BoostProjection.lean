@@ -140,7 +140,8 @@ theorem boost_series (b : OrthonormalBasis (Fin 3) ℝ V)
       (by
         intro i _ hn
         simp only [Finset.mem_insert, Finset.mem_singleton] at hn
-        rw [hf]
+        change skyModeTest U (f i) = 0
+        rw [hf i]
         exact acceleration_other_mode_test b i v (T i) U (hT i) hU (by omega) (by omega) a 1)
     simpa [show m ≠ m+2 by omega] using q
   exact tendsto_nhds_unique (show Tendsto (fun s : Finset ℕ =>
@@ -175,7 +176,7 @@ theorem boost_cut_difference (b : OrthonormalBasis (Fin 3) ℝ V)
   dsimp only [f]
   rw [boost_bolometric b _ T (fun i _ => hT i) c v 1 U hU,
     boost_bolometric b _ T (fun i _ => hT i) c v 1 U hU]
-  norm_num [Finset.mem_range] <;> ring
+  norm_num [Finset.mem_range]
 
 /-- Axial Legendre modes, unit at the pole. -/
 def boostP3 (x : ℝ) : ℝ := (5*x^3 - 3*x)/2
@@ -191,7 +192,8 @@ theorem boost_axis_derivative (x : ℝ) :
   have d := hasDerivAt_id' x
   have h := ((((d.pow 4).const_mul 35).sub ((d.pow 2).const_mul 30)).add_const 3).div_const 8
   convert h using 1
-  norm_num <;> ring
+  norm_num
+  ring
 
 theorem boost_axis_modes (x : ℝ) :
     boostAxis 0 boostP4 x = (20/9)*boostP3 x - (20/9)*boostP5 x ∧
