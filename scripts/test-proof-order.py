@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport, energy normalisation, the incoming sky and spatial projection."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport, energy normalisation, the incoming sky, spatial projection, energy ratio, brightness transport and tilt through the lift cancellation."""
 import csv
 import json
 import re
@@ -94,6 +94,7 @@ def plan(doc, routes, coverage):
           and "DistributedSky" in route("V5-199")
           and "IncomingSky" in route("V5-202") and "NormalisedFlow" in route("V5-203")
           and "TiltDerivative" in route("V5-206")
+          and all("LiftCancellation" in route(v) for v in ("V5-209", "V5-210", "V5-211"))
           and all("HorizontalLift" in route(v) for v in ("V5-207", "V5-208", "V5-209"))
           and "TransportMoment" in route("V5-205")
           and "EnergyRatio" in route("V5-204")
@@ -1264,6 +1265,88 @@ def transport_moment():
     print("PASS: transport moment checks", dict(counts))
 
 
+def lift_cancellation():
+    # Exact boosts in a time, radial and transverse triad. In the N frame
+    # the ray has a nonzero angular rate t*a and redshift H. Rapidities
+    # vary independently along X at rate t*l. Derivatives below vary t.
+    from itertools import product
+
+    def dot(x, y):
+        return -x[0]*y[0] + x[1]*y[1] + x[2]*y[2]
+
+    def scale(a, x):
+        return tuple(a*z for z in x)
+
+    def add(*xs):
+        return tuple(map(sum, zip(*xs)))
+
+    def slope(v):
+        # Seven equally spaced nodes, exact through degree six.
+        return Q(8, 60)*sum(w*(v[i]-v[-i]) for i, w in enumerate((0, 45, -9, 1)))
+
+    u, e, y, X = (1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0)
+    axes = [(1, 0), (0, 1), (Q(3, 5), Q(4, 5)), (Q(-4, 5), Q(3, 5))]
+    counts = Counter()
+    for (mu, nu), H, m, l, a in product(axes, (-2, 0, 3), (-1, 0, 1), (-3, 0, 2), (-1, 0, 2)):
+        n = (0, mu, nu)
+        lift, vertical, red, log_rate = {}, {}, {}, {}
+        for i in range(-3, 4):
+            t = Q(i, 8)
+            q = t*m/2
+            B = 1-q*q
+            c, s = (1+q*q)/B, 2*q/B
+            U = add(scale(c, u), scale(s, n))
+            KN = scale(t*a, y)
+            k = add(scale(H, e), KN)
+            # L = covariant derivative of U along the N-normalised tangent.
+            L = add(scale(c, k), scale(s*dot(k, n), u), scale(t*l*s, u), scale(t*l*c, n))
+            D = -dot(X, U)
+            E = add(scale(1/D, X), scale(-1, U))
+            check(D > 0 and dot(U, L) == dot(U, E) == 0, "boosted direction")
+            ZC = dot(E, L)/D
+            KC = add(scale(1/D, L), scale(-ZC, E))
+            check(dot(U, KC) == dot(E, KC) == 0, "target screen")
+            # Horizontal X rate and finite vertical Jacobian, computed separately.
+            A = add(k, scale(H, u))
+            dD = -dot(A, U)-dot(X, L)
+            R = add(scale(1/D, A), scale(-dD/D**2, X), scale(-1, L))
+            Z = add(R, scale(dot(U, R), U))
+            push = add(scale(1/D, KN), scale(dot(KN, U)/D**2, X))
+            check(add(Z, scale(-1, push), scale(D, KC)) == (0, 0, 0), "full angular balance")
+            counts["samples"] += 1
+            counts["fibre"] += push != KN
+            # D >= 1/3, |D-1| <= 2|t| and |sinh(rapidity)| <= 2|t|.
+            # Apply these bounds to each term in the vertical Jacobian.
+            check(D >= Q(1, 3) and abs(D-1) <= 2*abs(t) and abs(s) <= 2*abs(t),
+                  "finite boost bounds")
+            error = max(abs(r-k0) for r, k0 in zip(push, KN))
+            check(error <= 24*abs(a)*t**2 and abs(t)*error <= 24*abs(a)*abs(t)**3,
+                  "fibre error and first-order anisotropy")
+            counts["double"] += Z != (0, 0, 0)
+            # Along the geodesic the tangent rate is H X instead of A.
+            rd = (H*D - dot(X, L))/D
+            check(rd == H-D*ZC, "logarithmic Doppler rate")
+            counts["wrong_path"] += rd != dD/D
+            # Clear the rational denominators. At t=0 all four readings
+            # vanish and each clearing factor equals one.
+            lift[i] = B**2*D*Z[2]
+            vertical[i] = B**2*D*(D*KC[2]-push[2])
+            red[i] = B**2*D**2*(ZC-H)
+            log_rate[i] = B*D*rd
+        change = l+H*m
+        check(slope(lift) == -change*nu and slope(vertical) == change*nu, "one shift")
+        check(slope(red) == change*mu and slope(log_rate) == -l*mu, "redshift and Doppler")
+        counts["families"] += 1
+        counts["double_linear"] += slope(lift) != 0
+        counts["missing_Hw"] += slope(red) != l*mu
+        counts["constant"] += l == 0 and slope(red) != 0
+        counts["varying"] += slope(log_rate) != 0
+    check(counts == dict(samples=2268, fibre=864, double=1452, wrong_path=648, families=324,
+                         double_linear=180, missing_Hw=108, constant=36, varying=162),
+          "lift cancellation controls")
+    print("PASS: lift cancellation checks", dict(counts))
+
+
 def horizontal_lift():
     # Minkowski frame (u,e,y), with the boost axis n = mu e + nu y.
     # Differentiate the rapidity along X at rate t*l. t varies the tilt.
@@ -1530,7 +1613,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1563,11 +1646,13 @@ def references(readme, audit):
                   and "**Proved — T28 · HorizontalLift." in entry
                   and "CMBLean/HorizontalLift.lean#L" in entry
                   and all(r in entry for r in ("(I6)", "(I7)", "(I8)", "(I10)"))
+                  and "**Proved — T28 · LiftCancellation." in entry
+                  and "CMBLean/LiftCancellation.lean#L" in entry and "(I9)" in entry
                   and "**Open — T28." in entry
                   and "(D4)" in entry and "(I3)" in entry
                   and "T27 is CERTIFIED" in current and "T28 is PARTIAL" in readme
-                  and "from C2 (partial)" in readme and entry.count("```math") >= 11,
-                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio, brightness transport, first variation and horizontal lifts")
+                  and "from C2 (partial)" in readme and entry.count("```math") >= 13,
+                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio, brightness transport, first variation, horizontal lifts and compensation")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
@@ -1634,6 +1719,7 @@ if __name__ == "__main__":
     transport_moment()
     tilt_derivative()
     horizontal_lift()
+    lift_cancellation()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

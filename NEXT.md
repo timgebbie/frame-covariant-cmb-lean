@@ -2,11 +2,11 @@
 
 ## Current situation
 
-**v2.3.8 · build pending.** Twenty [LiftCancellation](CMBLean/LiftCancellation.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, Eqs. (I8)–(I9). The last accepted checkpoint follows.
+**Programme II · Lean v2.3.8 · development.** [LiftCancellation](CMBLean/LiftCancellation.lean) derives the angular cancellation and relative redshift in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eqs. (I8)–(I9). [Audit](AUDIT.md#angular-cancellation-and-the-redshift-shift). [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) are PARTIAL. Eq. (I10) and the adjoining bolometric calculation remain open. T21–T27 and C10 are CERTIFIED under their recorded hypotheses. The 880 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46, 53 and 52 in T21–T28 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
-**Programme II · Lean v2.3.7 · development.** [HorizontalLift](CMBLean/HorizontalLift.lean) derives the change of horizontal lift in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eqs. (I6)–(I7). [Audit](AUDIT.md#horizontal-transport-and-the-moving-screen). [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) are PARTIAL. Eqs. (I8)–(I10) remain open. T21–T27 and C10 are CERTIFIED under their recorded hypotheses. The 860 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46, 53 and 32 in T21–T28 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
+**Proof checkpoint.** [Run 53097875177](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53097875177) at [1ae9cbda](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/1ae9cbdac2040e08e4d5869f01fd92c08c0effb6) restored 676 files. [Build record](evidence/lift-cancellation/verification.json) · [Printed types](evidence/lift-cancellation/exported-types.json) · [Axioms](evidence/lift-cancellation/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
 
-**Proof checkpoint.** [Run 52947849738](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52947849738) at [1ea44115](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/1ea44115e591a519107babfb884c00a4bf1aa1d4) restored 672 files. [Build record](evidence/horizontal-lift/verification.json) · [Printed types](evidence/horizontal-lift/exported-types.json) · [Axioms](evidence/horizontal-lift/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
+**Accepted v2.3.7 baseline.** [Run 52990072824](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52990072824) at [d88838ae](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/d88838aead816f66be21ec3ecbbeabcaae0b092d) restored 675 files and checked 860 exports. [HorizontalLift](evidence/horizontal-lift/verification.json)
 
 **Accepted v2.3.6 baseline.** [Run 52910143352](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52910143352) at [84cc949d](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/84cc949d296b3cb6dc1fdcb01c54d6641c48f5ba) restored 671 files and checked 844 exports. [TiltDerivative](evidence/tilt-derivative/verification.json)
 
@@ -103,7 +103,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 released exports, 860 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
+| Release and evidence | 563 released exports, 880 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -126,7 +126,7 @@ Expected results for the restored source
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
 | Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, seven newly certified groups and one partial group, 24 allocated modules and ten v5 claim links. |
-| Export register | 563 preserved, 860 active, one temporary extension and 60 rejected mutations. |
+| Export register | 563 preserved, 880 active, one temporary extension and 64 rejected mutations. |
 | Density modulation | 600 reconstructions, 360 detected duplications and 360 omissions, 360 cubic residual checks. |
 | Thomson gain | 1,210 exact angular tests through rank ten, 40 mixed-sky evaluations and 30 finite tilt checks. |
 | Brightness and mean | 45 exact cap tests at ranks 0–8, six streaming balances with zero and nonzero collision means. |
@@ -147,6 +147,7 @@ Expected results for the restored source
 | Brightness transport | 1,296 spectral pairs, 216 zero residuals, 720 quartic errors, 240 constant nonunit comparisons with nonzero residuals, 936 missing Doppler derivatives and 864 nonzero boundary corrections |
 | Tilt derivative | 98 inverse aberration checks, 50 forward-sign failures, 720 matrix entries, 324 bracket reversals, 264 omitted and 144 misplaced normalisations detected, 2,880 finite remainders |
 | Horizontal lift | 108 families, 756 exact samples, 36 frozen-projector failures including 12 from expansion alone, 60 sign reversals, 756 connection and 432 energy-ratio omissions detected |
+| Lift cancellation | 324 families, 2,268 exact samples, 864 changed vertical tangents, 1,452 doubled shifts, 648 wrong ray derivatives, 180 doubled first variations, 108 missing expansion terms including 36 constant longitudinal cases, 162 varying longitudinal cases |
 | Accepted proof order | 26 original claim links, 146 outstanding comparisons, 40 planned modules, 42 direct dependencies, 2,080 exact angular projections and 864 further sparse cases. |
 | Low ranks | 1,400 dipoles, 175 quadrupole shifts (95 nonzero) and three octupole orders. |
 | Complete comparison | 404 comparisons in 1,303 rows, 1,127 original links, 60 cross-references and 357 distinct exports. For v5 App. I expect 160 shell and brightness cases, 90 commutators, 96 lift variations and 510 angular coefficients. |
@@ -158,7 +159,7 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v2.3.8 · T28.** LiftCancellation for [C9](README.md#v5-c9). Read Paper 1 arXiv v5 (manuscript v1.2.5), App. I, [V5-210–211](evidence/programme-ii/v1.2.5-claims.csv#L211), lines 2337–2358, Eqs. (I8)–(I9). Use HorizontalLift, EnergyRatio, TiltDerivative and T08. Identify the base and fibre differentials, cancel the vertical mismatch once and derive X(w)+Hw. Test a varying tilt and a constant longitudinal tilt. Reject double counting and bound the discarded terms at fixed rank. Keep Eq. (I10) for BoostProjection. [Contract](CONTRACTS.md#t28) · [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading). Preserve Programme I and the approved figure. No tag or release.
+**Next task · v2.3.9 · T28.** BoostProjection for [C9](README.md#v5-c9). Read Paper 1 arXiv v5 (manuscript v1.2.5), App. I, [V5-212–213](evidence/programme-ii/v1.2.5-claims.csv#L213), lines 2360–2376, Eq. (I10) and the following paragraph. Use LiftCancellation, IncomingSky, LowVelocity and T03, T04, T09 and T10. Derive the angular and bolometric coefficients separately with Newtonian inputs. Check the dipole at rank two and the vanishing upper bolometric weight there. Exhibit the missing 4/9 from rank four at cutoff three. Keep the fixed-rank and common-endpoint qualifications. Review T28 and C9 against the complete contract before changing their status. [Contract](CONTRACTS.md#t28) · [Proof order](PROOF-ORDER.md#v23--transport-and-change-of-threading). Preserve Programme I and the approved figure geometry. No tag or release.
 
 **Audit order and rendering.** Prepend each new review directly below the [source review navigation](AUDIT.md#programme-ii-source-review). Keep its derivation, hypotheses, counterexamples, outstanding tests and build evidence together. Update the [audit index](AUDIT.md#programme-ii-audit-index) in descending version order. Retain earlier qualifications and failed checks. Inspect the GitHub preview in both programmes, including the last equations of Programme I. The repaired v2.0.42 GitHub preview rendered all 1,065 expressions through the final Programme I equation. Earlier failures occurred at different counts. Use plain type for simple quantities, protect inline subscripts and stars, and separate displays from lists.
 

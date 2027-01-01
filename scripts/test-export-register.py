@@ -505,6 +505,28 @@ def main():
                 "Horizontal lift record disagrees with the inspected build " + n)
     types.update(lift)
     ax.update(lift_ax)
+    folder = ROOT / "evidence/lift-cancellation"
+    record = json.loads((folder / "verification.json").read_bytes())
+    cancel = json.loads((folder / "exported-types.json").read_bytes())
+    cancel_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(cancel) == 20 and cancel.keys() == cancel_ax.keys() == set(record["new_exports"])
+            and not cancel.keys() & types.keys() and cancel.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T28"
+            and record["claim"] == "C9" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(cancel), "Missing or altered cancel evidence")
+    for n in cancel:
+        anchor = (("eq:thread-direction-transport", "I8") if n.removeprefix("CMBLean.lift_")
+                  in {"chart", "fibre", "identity", "pushed_rate", "scaled_rate", "zero", "shift",
+                      "i8", "count_test", "bound", "anisotropy"} else ("eq:thread-redshift", "I9"))
+        r = active[n]
+        require(r["module"] == "CMBLean.LiftCancellation" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C9" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/lift-cancellation/axioms.json"
+                and dict(declaration=n, group="T28", claim="C9") in links,
+                "Lift cancellation record disagrees with the inspected build " + n)
+    types.update(cancel)
+    ax.update(cancel_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -579,7 +601,13 @@ def main():
     changed = "CMBLean.horizontal_i7"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 60 rejections.")
+    changed = "CMBLean.lift_i8"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.lift_i9"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 64 rejections.")
 
 
 if __name__ == "__main__":
