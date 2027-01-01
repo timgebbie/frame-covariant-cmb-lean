@@ -527,6 +527,26 @@ def main():
                 "Lift cancellation record disagrees with the inspected build " + n)
     types.update(cancel)
     ax.update(cancel_ax)
+    folder = ROOT / "evidence/boost-projection"
+    record = json.loads((folder / "verification.json").read_bytes())
+    boost = json.loads((folder / "exported-types.json").read_bytes())
+    boost_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(boost) == 15 and boost.keys() == boost_ax.keys() == set(record["new_exports"])
+            and not boost.keys() & types.keys() and boost.keys() <= active.keys()
+            and record["group_status"] == "CERTIFIED" and record["group"] == "T28"
+            and record["claim"] == "C9" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(boost), "Missing or altered boost evidence")
+    for n in boost:
+        anchor = ("eq:thread-pstf", "I10")
+        r = active[n]
+        require(r["module"] == "CMBLean.BoostProjection" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C9" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/boost-projection/axioms.json"
+                and dict(declaration=n, group="T28", claim="C9") in links,
+                "Boost projection record disagrees with the inspected build " + n)
+    types.update(boost)
+    ax.update(boost_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -607,7 +627,16 @@ def main():
     changed = "CMBLean.lift_i9"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 64 rejections.")
+    changed = "CMBLean.boost_i10"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.boost_bolometric"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.boost_cutoff_test"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 70 rejections.")
 
 
 if __name__ == "__main__":

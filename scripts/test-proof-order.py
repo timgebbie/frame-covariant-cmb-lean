@@ -1,4 +1,4 @@
-"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport, energy normalisation, the incoming sky, spatial projection, energy ratio, brightness transport and tilt through the lift cancellation."""
+"""Reconcile the accepted order with both readings and test projections, sky tails, brightness, scattering, density modulation, velocity products, background shifts, observation bounds, the observer endpoint, foreground weights, the potential split, distributed remapping, coherent power, affine transport, energy normalisation, the incoming sky, spatial projection, energy ratio, brightness transport and tilt through fixed-rank angular and bolometric projection."""
 import csv
 import json
 import re
@@ -94,6 +94,7 @@ def plan(doc, routes, coverage):
           and "DistributedSky" in route("V5-199")
           and "IncomingSky" in route("V5-202") and "NormalisedFlow" in route("V5-203")
           and "TiltDerivative" in route("V5-206")
+          and all("BoostProjection" in route(v) for v in ("V5-212", "V5-213"))
           and all("LiftCancellation" in route(v) for v in ("V5-209", "V5-210", "V5-211"))
           and all("HorizontalLift" in route(v) for v in ("V5-207", "V5-208", "V5-209"))
           and "TransportMoment" in route("V5-205")
@@ -1265,6 +1266,60 @@ def transport_moment():
     print("PASS: transport moment checks", dict(counts))
 
 
+def boost_projection():
+    # Independent axial calculation. Build Legendre polynomials in powers
+    # of the direction cosine, differentiate and integrate their products.
+    from math import factorial
+
+    @cache
+    def mode(n):
+        return {n-2*i: Q((-1)**i*factorial(2*n-2*i),
+                         2**n*factorial(i)*factorial(n-i)*factorial(n-2*i))
+                for i in range(n//2+1)}
+
+    @cache
+    def project(n, l, k):
+        response = defaultdict(Q)
+        for j, value in mode(n).items():
+            if j:
+                response[j-1] += j*value
+            response[j+1] -= (j+k)*value
+        return (2*l+1)*sum(x*y/Q(i+j+1) for i, x in response.items()
+                           for j, y in mode(l).items() if (i+j) % 2 == 0)
+
+    counts = Counter()
+    for n in range(13):
+        for l in range(14):
+            for k in (0, 4):
+                # Unit-pole raising has the additional factor l/(2l-1).
+                expected = (-(l-1+k)*Q(l, 2*l-1) if l == n+1 else
+                            (l+2-k)*Q(l+1, 2*l+3) if n == l+1 else 0)
+                check(project(n, l, k) == expected, "angular and bolometric neighbours")
+                counts["readings"] += 1
+                counts["non_neighbours"] += abs(l-n) != 1
+                counts["modulated"] += k == 4 and project(n, l, k) != project(n, l, 0)
+    check(project(0, 1, 0) == 0 and project(0, 1, 4) == -4
+          and project(2, 1, 0) == Q(6, 5) and project(2, 1, 4) == Q(-2, 5), "dipoles")
+    check(project(3, 2, 0) == Q(12, 7) and project(3, 2, 4) == 0, "octupole cancellation")
+    for v in map(Q, (-2, -1, 0, 1, 2)):
+        for d in (Q(-3, 7), Q(0), Q(5, 9)):
+            difference = v*((d-v)*project(1, 2, 0)-d*project(1, 2, 0))
+            check(difference == Q(2, 3)*v**2, "positive velocity-square quadrupole")
+            counts["changed_dipoles"] += difference != 0
+    for cutoff in range(1, 12):
+        for k in (0, 4):
+            for l in range(cutoff+1):
+                full = sum((-1)**n*project(n, l, k) for n in range(13))
+                cut = sum((-1)**n*project(n, l, k) for n in range(cutoff+1))
+                check(full-cut == (-1)**(cutoff+1)*project(cutoff+1, l, k), "cutoff loss")
+                counts["cutoffs"] += 1
+                counts["lost"] += full != cut
+    check(project(4, 3, 0) == Q(20, 9) and project(4, 3, 4) == Q(4, 9), "rank four to three")
+    check(counts == dict(readings=364, non_neighbours=314, modulated=25, changed_dipoles=12,
+                         cutoffs=154, lost=21), "boost projection controls")
+    print("PASS: boost projection checks", dict(counts))
+
+
 def lift_cancellation():
     # Exact boosts in a time, radial and transverse triad. In the N frame
     # the ray has a nonzero angular rate t*a and redshift H. Rapidities
@@ -1502,14 +1557,10 @@ def figure():
         if i <= 8:
             check(box.get("stroke") == "#18713c" and box.get("stroke-dasharray") is None,
                   "Certified claim")
-        elif i == 9:
-            check(box.get("stroke") == "#2563eb" and box.get("stroke-width") == "1"
-                  and box.get("stroke-dasharray") is None
-                  and node.find("{*}title").text.endswith("· partial"), "Partial transport claim")
         else:
             check(box.get("stroke") == "#18713c" and box.get("stroke-width") == "2"
                   and box.get("stroke-dasharray") is None
-                  and node.find("{*}title").text.endswith("· certified"), "Certified distance claim")
+                  and node.find("{*}title").text.endswith("· certified"), f"Certified claim C{i}")
 
 
 def equation_numbers(field):
@@ -1594,7 +1645,7 @@ def references(readme, audit):
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
                   "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "CERTIFIED",
-                  "T28": "PARTIAL"}.get(g, "OPEN")
+                  "T28": "CERTIFIED"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
@@ -1613,7 +1664,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation", "BoostProjection"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
@@ -1624,7 +1675,7 @@ def references(readme, audit):
         entry = readme.split("#### v5 " + claim + "\n")[1].split("\n#### ")[0].split("\n---")[0]
         check(entry.count("```math") >= 2 and all(r in entry for r in refs)
               and "**Physics." in entry and "**Proved" in entry
-              and ("**Open" in entry if claim == "C9" else "**Scope." in entry),
+              and "**Scope." in entry,
               claim + " physics, equations and proof scope")
         if claim == "C9":
             check("**Proved — T26 · ShellCharts." in entry
@@ -1634,7 +1685,7 @@ def references(readme, audit):
                   and "IncomingSky" in entry and "normalised source" in entry
                   and "**Proved — T26 · IncomingSky." in entry
                   and "CMBLean/IncomingSky.lean#L" in entry
-                  and "T26 is CERTIFIED" in current and "T21–T27 are CERTIFIED" in readme
+                  and "T26 is CERTIFIED" in current and "T21–T28 are CERTIFIED" in readme
                   and "**Proved — T27 · SpatialSlots." in entry
                   and "CMBLean/SpatialSlots.lean#L" in entry
                   and "**Proved — T27 · EnergyRatio." in entry
@@ -1648,11 +1699,13 @@ def references(readme, audit):
                   and all(r in entry for r in ("(I6)", "(I7)", "(I8)", "(I10)"))
                   and "**Proved — T28 · LiftCancellation." in entry
                   and "CMBLean/LiftCancellation.lean#L" in entry and "(I9)" in entry
-                  and "**Open — T28." in entry
+                  and "**Certified — T28 · BoostProjection." in entry
+                  and "CMBLean/BoostProjection.lean#L" in entry and "4/9" in entry
+                  and "Newtonian input" in entry and "**Open — T28." not in entry
                   and "(D4)" in entry and "(I3)" in entry
-                  and "T27 is CERTIFIED" in current and "T28 is PARTIAL" in readme
-                  and "from C2 (partial)" in readme and entry.count("```math") >= 13,
-                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio, brightness transport, first variation, horizontal lifts and compensation")
+                  and "T27 is CERTIFIED" in current and "T28 is CERTIFIED" in readme
+                  and "from C2 (certified)" in readme and entry.count("```math") >= 15,
+                  "C9 affine proof, normalisation, common data, spatial projection, energy ratio, brightness transport, first variation, horizontal lifts, compensation and fixed-rank projection")
         if claim == "C10":
             check("**Proved — T24 · ObserverKernel." in entry and "CMBLean/ObserverKernel.lean#L" in entry
                   and all(r in entry for r in ("(H1)", "(H2)", "(H3)"))
@@ -1682,11 +1735,11 @@ def references(readme, audit):
                   claim + " scope")
         else:
             direct = "T26 T27 T28" if number == 9 else "T24 T25"
-            state = "PARTIAL" if number == 9 else "CERTIFIED"
+            state = "CERTIFIED"
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 7 newly certified and 1 partial group, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 8 newly certified groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1720,6 +1773,7 @@ if __name__ == "__main__":
     tilt_derivative()
     horizontal_lift()
     lift_cancellation()
+    boost_projection()
     figure()
     print(f"PASS: {sparse_velocity()} exact sparse projections, four neighbour patterns.")
     print(f"PASS: 26 claim links, 232 rows, 146 comparisons, 40 planned modules, "

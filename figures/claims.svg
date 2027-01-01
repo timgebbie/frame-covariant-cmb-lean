@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1328" height="960" viewBox="186 21 664 480" role="img" aria-labelledby="title desc">
 <title id="title">Frame-covariant CMBR lensing · Programmes I and II</title>
-<desc id="desc">The inner solid frame encloses eight certified claims. The outer dashed frame also encloses C9 (partial) and C10 (certified). A single vertical arrow connects C2, frame covariance, to C9, collisionless transport. C4, source efficiency, connects to C10, source-distance bias, around the left of C7.</desc>
+<desc id="desc">The inner solid frame encloses eight certified claims. The outer dashed frame also encloses C9 (certified) and C10 (certified). A single vertical arrow connects C2, frame covariance, to C9, collisionless transport. C4, source efficiency, connects to C10, source-distance bias, around the left of C7.</desc>
 <defs><marker id="tip" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="7" refX="5.2" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 0 7 Z" fill="#ced2d6"/></marker></defs>
 <rect x="186" y="21" width="664" height="480" fill="#0d1117"/>
 <g fill="none" stroke="#8796a8" stroke-width="0.85" stroke-linejoin="miter">
@@ -66,8 +66,8 @@
 <text y="-4">C8 · Tensor</text><text y="10">shear</text>
 </g>
 <g id="C9" transform="translate(634.5 427)">
-<title>C9 · Collisionless transport · partial</title>
-<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#2563eb" stroke-width="1"/>
+<title>C9 · Collisionless transport · certified</title>
+<rect x="-46" y="-22" width="92" height="44" fill="#222222" stroke="#18713c" stroke-width="2"/>
 <text y="-4">C9 · Collisionless</text><text y="10">transport</text>
 </g>
 <g id="C10" transform="translate(279 427)">
