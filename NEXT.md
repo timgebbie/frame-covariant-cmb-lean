@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.8 · build pending.** Twenty [LiftCancellation](CMBLean/LiftCancellation.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, Eqs. (I8)–(I9). The last accepted checkpoint follows.
+
 **Programme II · Lean v2.3.7 · development.** [HorizontalLift](CMBLean/HorizontalLift.lean) derives the change of horizontal lift in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eqs. (I6)–(I7). [Audit](AUDIT.md#horizontal-transport-and-the-moving-screen). [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) are PARTIAL. Eqs. (I8)–(I10) remain open. T21–T27 and C10 are CERTIFIED under their recorded hypotheses. The 860 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46, 53 and 32 in T21–T28 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 52947849738](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/52947849738) at [1ea44115](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/1ea44115e591a519107babfb884c00a4bf1aa1d4) restored 672 files. [Build record](evidence/horizontal-lift/verification.json) · [Printed types](evidence/horizontal-lift/exported-types.json) · [Axioms](evidence/horizontal-lift/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

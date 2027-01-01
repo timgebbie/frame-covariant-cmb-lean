@@ -2478,3 +2478,63 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.horizontal_frozen_test
 #print axioms CMBLean.horizontal_frozen_test
+
+#print CMBLean.lift_chart
+#print axioms CMBLean.lift_chart
+
+#print CMBLean.lift_fibre
+#print axioms CMBLean.lift_fibre
+
+#print CMBLean.lift_identity
+#print axioms CMBLean.lift_identity
+
+#print CMBLean.lift_pushed_rate
+#print axioms CMBLean.lift_pushed_rate
+
+#print CMBLean.lift_scaled_rate
+#print axioms CMBLean.lift_scaled_rate
+
+#print CMBLean.lift_zero
+#print axioms CMBLean.lift_zero
+
+#print CMBLean.lift_shift
+#print axioms CMBLean.lift_shift
+
+#print CMBLean.lift_i8
+#print axioms CMBLean.lift_i8
+
+#print CMBLean.lift_count_test
+#print axioms CMBLean.lift_count_test
+
+#print CMBLean.lift_bound
+#print axioms CMBLean.lift_bound
+
+#print CMBLean.lift_anisotropy
+#print axioms CMBLean.lift_anisotropy
+
+#print CMBLean.lift_log_rate
+#print axioms CMBLean.lift_log_rate
+
+#print CMBLean.lift_metric_rate
+#print axioms CMBLean.lift_metric_rate
+
+#print CMBLean.lift_rate_bridge
+#print axioms CMBLean.lift_rate_bridge
+
+#print CMBLean.lift_pair
+#print axioms CMBLean.lift_pair
+
+#print CMBLean.lift_longitudinal
+#print axioms CMBLean.lift_longitudinal
+
+#print CMBLean.lift_redshift
+#print axioms CMBLean.lift_redshift
+
+#print CMBLean.lift_i9
+#print axioms CMBLean.lift_i9
+
+#print CMBLean.lift_split_gradient
+#print axioms CMBLean.lift_split_gradient
+
+#print CMBLean.lift_constant_test
+#print axioms CMBLean.lift_constant_test
