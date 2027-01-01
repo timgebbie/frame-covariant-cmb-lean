@@ -342,9 +342,13 @@ For the continuous scalar Born example the T24 kernel and first moment give the 
 
 **C9 · CERTIFIED.** T26 supplies the arbitrary-field operator identity and the common-data consequence at the receiver. T27 supplies the energy and brightness laws. T28 supplies the first variation, cancellation and projection with T21 support. The combined statement uses the common domain of these results and retains their endpoint, regularity and rank restrictions. [Claim and equations](README.md#v5-c9)
 
+#### T29
+
+**Low CDM ranks · OPEN.** Project the constant and dipole directly, assemble the aligned quadrupole and octupole and recover the signed inset at rank three. Paper 1 v5 (v1.2.5), Sec. VI, Fig. 3 and Eqs. (69)–(70), (72)–(74). Work per unit aligned amplitude with a common unit axis and arbitrary PSTF tests. T16 retains its original domain. Only the angular terms enter.
+
 ### Remaining Programme II contracts
 
-**v2.4.0 · Proposed.** Each item below states what would extend a certified result. The [module and observation table](PROOF-ORDER.md#contract-review-at-v240) gives the proof order, and the [audit](AUDIT.md#low-ranks-and-the-remaining-contracts) derives the low-rank and sampling tests. References here use Paper 1 arXiv v5 (manuscript v1.2.5). C1–C10 retain their existing scope. Assign new T numbers on agreement of the relevant contracts. Use the original T number for a repeated application with all its hypotheses.
+**v2.4.0 · Accepted work programme.** Each item below states what would extend a certified result. The [module and observation table](PROOF-ORDER.md#contract-review-at-v240) gives the proof order, and the [audit](AUDIT.md#low-ranks-and-the-remaining-contracts) derives the low-rank and sampling tests. References here use Paper 1 arXiv v5 (manuscript v1.2.5). C1–C10 retain their existing scope. Allocate each extension its own T number when opened. Use the original T number for a repeated application with all its hypotheses.
 
 #### Aligned local sources
 

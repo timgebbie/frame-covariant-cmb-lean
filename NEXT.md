@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.4.1 · T29 open.** Eight [SmallRanks](CMBLean/SmallRanks.lean) declarations await the pinned Lean build. The last accepted checkpoint follows.
+
 **Programme II · Lean v2.4.0 · development.** The [contract review](PROOF-ORDER.md#contract-review-at-v240) covers all 16 remaining modules and their 48 distinct comparisons. The eleven [proposed contracts](CONTRACTS.md#remaining-programme-ii-contracts) await agreement. The low-rank calculation and normalisation tests are independent checks. No new Lean declarations, numbers or certifications. [Audit](AUDIT.md#low-ranks-and-the-remaining-contracts)
 
 **Accepted v2.3.9 baseline.** [Run 53131806795](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53131806795) at [7362ef1a](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7362ef1a8c66402ff3dbb2fcfdc043b771a1cfe8) restored 683 files. [BoostProjection](CMBLean/BoostProjection.lean) establishes Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eq. (I10) and the adjacent bolometric weights. [Audit](AUDIT.md#fixed-rank-projection-and-the-cutoff-at-three). [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) are CERTIFIED under their fixed-rank and common-ray hypotheses. T21–T28 and C10 are CERTIFIED within their stated domains. The 895 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46, 53 and 67 in T21–T28 respectively. C1–C8, T00–T20 and their 26 links are unchanged. The 24 allocated modules are complete. Sixteen of the 40 planned modules remain unallocated.

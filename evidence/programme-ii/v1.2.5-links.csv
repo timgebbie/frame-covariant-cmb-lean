@@ -331,3 +331,11 @@ CMBLean.boost_axis_derivative,T28,C9
 CMBLean.boost_axis_modes,T28,C9
 CMBLean.boost_axis_read,T28,C9
 CMBLean.boost_cutoff_test,T28,C9
+CMBLean.small_cdm_monopole,T29,C1
+CMBLean.small_cdm_dipole,T29,C1
+CMBLean.small_cdm_dipole_test,T29,C1
+CMBLean.small_cdm_quadrupole,T29,C1
+CMBLean.small_cdm_octupole,T29,C1
+CMBLean.small_cdm_beta,T29,C1
+CMBLean.small_cdm_inset,T29,C1
+CMBLean.small_cdm_figure,T29,C1

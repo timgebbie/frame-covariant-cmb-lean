@@ -2583,3 +2583,27 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.boost_cutoff_test
 #print axioms CMBLean.boost_cutoff_test
+
+#print CMBLean.small_cdm_monopole
+#print axioms CMBLean.small_cdm_monopole
+
+#print CMBLean.small_cdm_dipole
+#print axioms CMBLean.small_cdm_dipole
+
+#print CMBLean.small_cdm_dipole_test
+#print axioms CMBLean.small_cdm_dipole_test
+
+#print CMBLean.small_cdm_quadrupole
+#print axioms CMBLean.small_cdm_quadrupole
+
+#print CMBLean.small_cdm_octupole
+#print axioms CMBLean.small_cdm_octupole
+
+#print CMBLean.small_cdm_beta
+#print axioms CMBLean.small_cdm_beta
+
+#print CMBLean.small_cdm_inset
+#print axioms CMBLean.small_cdm_inset
+
+#print CMBLean.small_cdm_figure
+#print axioms CMBLean.small_cdm_figure
