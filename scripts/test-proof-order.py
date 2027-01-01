@@ -103,6 +103,81 @@ def plan(doc, routes, coverage):
     return sum(len(d) for d in graph.values())
 
 
+def remaining_contracts(doc, routes):
+    # The v2.4.0 review is a snapshot. Subsequent allocations must preserve its anchors.
+    rows = list(table(doc.split("## Contract review at v2.4.0\n", 1)[1].split("\n## ", 1)[0], 6))[1:]
+    register = read(DATA / "v1.2.5-groups.csv")
+    previous = {m for g in register if int(g["group"][1:]) <= 28 for m in words(g["modules"])}
+    graph = {name: words(needs) for name, needs, *_ in table(doc, 5)}
+    keys = {r["key"] for r in read(DATA / "v1.2.5-claims.csv")}
+    seen = set(previous)
+    touched = set()
+    for stage, contract, modules, anchors, comparisons, records in rows:
+        group = modules.split()
+        for name in group:
+            check(name not in seen and name in graph and graph[name] <= seen, name + " review order")
+            seen.add(name)
+        selected = [r for r in routes if words(r["proofs"]).intersection(group)]
+        matches = {r["v5"] for r in selected}
+        check(matches <= keys and anchors == " ".join(sorted(k[3:] for k in matches)),
+              contract + " v5 observation keys")
+        indices = {i for r in selected for i in words(r["records"])}
+        check((int(comparisons), int(records)) == (len(selected), len(indices)), contract + " totals")
+        touched.update(indices)
+    check(len(previous) == 24 and seen == graph.keys() and len(rows) == 11 and len(touched) == 93,
+          "v2.4.0 contract partition")
+    remaining = seen - previous
+    kinds = Counter((bool(previous & words(r["proofs"])), bool(remaining & words(r["proofs"])))
+                    for r in routes)
+    check(kinds == {(True, False): 67, (False, True): 45, (True, True): 3, (False, False): 31},
+          "v2.4.0 comparison partition")
+    check([r["v5"] for r in routes if previous & words(r["proofs"]) and
+           remaining & words(r["proofs"])] == ["V5-018", "V5-039", "V5-153"], "mixed comparisons")
+    check(graph["AxisProducts"] == {"SmallRanks", "TracePairs"} and
+          graph["SampleWeights"] == {"IntegratedAxis"}, "prerequisites for the aligned estimate")
+    print("PASS: v2.4.0 review, 16 modules, 11 proposed contracts, 48 comparisons, 93 records")
+
+
+def aligned_inputs():
+    # Apply the two generators separately in the Legendre basis, then change basis.
+    # beta_n is the reciprocal leading coefficient of P_n in the monic PSTF basis.
+    def beta(n):
+        return 1 / mode(n, 0)[n]
+
+    def entry(l, n, shear):
+        out = project(0, {n: beta(n)}, 0, 1)
+        if shear:
+            out = project(0, out, 1, 0)
+        return out.get(l, Q(0)) / beta(l)
+
+    check([entry(2, n, True) for n in range(5)] == [0, 0, Q(2, 7), 0, Q(16, 49)],
+          "monopole angular derivative and quadrupole row")
+    check([entry(3, n, True) for n in range(6)] == [0, -1, 0, Q(4, 15), 0, Q(800, 2079)],
+          "dipole and octupole row")
+    def normal(n, shear):
+        return entry(3, n, shear) * beta(3) / beta(n)
+    gap = normal(4, False) + normal(2, False) - normal(5, True) - normal(1, True)
+    inset = normal(3, True) - gap
+    no_dipole = normal(3, True) + normal(5, True) - normal(4, False) - normal(2, False)
+    check((gap, inset, no_dipole) == (Q(104, 495), Q(28, 495), Q(226, 495))
+          and no_dipole - inset == Q(2, 5),
+          "Fig. 3 at rank three and omitted dipole control")
+
+    # Divide each magnitude by sqrt(l), square and compare with an independent
+    # two-step reduction. The shear bracket is the paragraph AFTER Eq. (J12).
+    for l in range(3, 67):
+        def square(j, factor):
+            return ((2*j+1) * beta(l) * factor / beta(j))**2 / (j*l)
+        lo, hi = square(l-2, 1), square(l+2, Q(1, 16))
+        check(lo == Q(l*(l-1)**2, (2*l-1)**2*(l-2)) and
+              hi == Q(((2*l+5)*(2*l+3)*(2*l+1))**2, 256*l*(l+1)**2*(l+2)**3),
+              "shear weights in the leading bracket")
+        check(max(abs(lo-Q(1, 4)), abs(hi-Q(1, 4))) <= Q(2, l), "shear scale check")
+        check(square(l+2, Q(1, 4)) == 16*hi and square(l+2, Q(1, 4)) > 1,
+              "one-step coefficient used for shear")
+    print("PASS: direct CDM rows at two and three, signed Fig. 3 inset, 64 two-step weight pairs")
+
+
 def witnesses():
     base = ROOT / "evidence/sky-observation"
     types = json.loads((base / "exported-types.json").read_text())
@@ -1750,6 +1825,8 @@ if __name__ == "__main__":
     routes = read(DATA / "gap-routing.csv")
     coverage = read(DATA / "coverage.csv")
     edges = plan(doc, routes, coverage)
+    remaining_contracts(doc, routes)
+    aligned_inputs()
     witnesses()
     low_velocity()
     sky_tails()

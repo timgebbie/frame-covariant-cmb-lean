@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.9 fixed-rank projection and certification of T28 and C9.** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.9 fixed-rank projection and certification of T28 and C9 · v2.4.0 [remaining contracts](#contract-review-at-v240).** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -44,6 +44,28 @@ The [routing table](evidence/programme-ii/gap-routing.csv) gives one row per ope
 * **limit** records what the proposed proof leaves outside its scope. **source** specifies an attribution, convention, figure or numerical check. Neither closes a proof. Where proofs is empty the substantive issue stays in the comparison ledger.
 
 Read down the tables. Each name abbreviates a planned flat file under CMBLean with extension .lean. Needs lists direct predecessors. Reuse lists existing groups to consult with the hypotheses in the linked contracts and ledger. The agreed order records mathematical prerequisites. Compiled imports will be checked independently. The last column gives a falsification test. A failed test stops the affected inference. Passing a test leaves the proof open.
+
+## Contract review at v2.4.0
+
+**24 of 40 modules complete.** The remaining 16 are grouped into eleven [proposed contracts](CONTRACTS.md#remaining-programme-ii-contracts) for review. The first five cover the aligned calculation, including the deferred App. B trace count. The other six cover the deferred App. F calculation and the joint review. This is a proposed sequence. The original module tables below retain the source order. No new identifiers have been assigned. [Audit](AUDIT.md#low-ranks-and-the-remaining-contracts)
+
+Each observation number below has prefix V5- in the [v1.2.5 reading](evidence/programme-ii/v1.2.5-claims.csv). The last two columns count distinct [comparisons](evidence/programme-ii/gap-routing.csv) and [evidence records](evidence/programme-ii/coverage.csv) within each contract. Across contracts there are 48 comparisons and 93 records after removing overlaps. Preserved evidence can support a new proof without adding a gap row. For example, V5-228 records the two acceleration weights in Eq. (J12). V5-227 and V5-229 record the extra assumptions for sampling and cancellation.
+
+| Stage | Proposed contract | Modules in order | V5 observations | Comparisons | Records |
+|---|---|---|---|---:|---:|
+| v2.4.x | Low CDM ranks | SmallRanks | 113 131 | 2 | 3 |
+| v2.4.x | Aligned contractions | TracePairs AxisProducts | 131 162 214 222 | 4 | 5 |
+| v2.4.x | Integrated stencil | StencilBounds IntegratedAxis | 133 221 222 227 | 4 | 4 |
+| v2.4.x | Growth weighting | MatterFlux GrowthWeight | 223 224 225 226 | 5 | 5 |
+| v2.4.x | Sample cancellation | SampleWeights | 227 229 | 2 | 2 |
+| v2.5.x | Signed finite ray | FiniteLens | 082 184 185 | 3 | 3 |
+| v2.5.x | Scalar modes and kernel | ScalarModes ScalarKernel | 016 017 018 019 024 039 068 098 099 100 103 154 155 158 159 160 | 16 | 44 |
+| v2.5.x | Tensor exclusion | TensorExclusion | 181 | 2 | 4 |
+| v2.5.x | Scalar Born curl | ScalarCurl | 069 192 | 2 | 3 |
+| v2.5.x | Taylor remainders | TaylorSky | 141 165 | 2 | 2 |
+| v2.5.x | Moments and translation | OddMoments TranslatedPower | 004 083 125 142 145 148 150 153 | 9 | 21 |
+
+**Before release.** Check the external inputs, source comparisons and exclusions even for the 31 comparisons with no proof module. Reconcile the two editions and the actual compiled dependencies. Reproduce the accepted scope from a clean pinned checkout, verify recovery and distribution digests, then submit the exact revision and release notes for [maintainer approval](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging).
 
 ## v2.1 · Finite hierarchy and scattering
 
@@ -96,7 +118,7 @@ Read down the tables. Each name abbreviates a planned flat file under CMBLean wi
 | IntegratedAxis | StencilBounds | T16 | Given an integrable envelope for the scaled amplitude and remainder with pointwise decay of the latter, pass J7–J8 through the indicated time and radial integrals. | Concentration of height n on width 1/n defeats pointwise decay alone. |
 | MatterFlux | - | T00 | In the linear energy frame solve the two-fluid flux balance for positive matter density. Bound the velocity discrepancy by the radiation fraction times the radiation velocity bound. | Removing radiation gives zero. Reject exact coincidence at nonzero flux. |
 | GrowthWeight | MatterFlux | T16 | With the stated shear, Poisson, growth and no-slip inputs at fixed comoving label, derive aσ dη=−Δ dD and the finite emission fraction in J9–J11. | At emission scale factor 1/4 require 2/3 for nonzero total weight. Reject reversed limits. |
-| SampleWeights | IntegratedAxis | T16 | Derive the J12 limits after division by √ℓ. Bound the residual by coefficient errors, differences of damped source samples and the supplied Bessel tail error. | Limits 1 for acceleration and 1/2 for the two-step shear pair. Halving one sample defeats cancellation. |
+| SampleWeights | IntegratedAxis | T16 | Derive the two acceleration limits in J12 and both shear limits in the adjoining text after division by √ℓ. Bound the residual by coefficient errors, differences of damped source samples and the supplied Bessel tail error. | Each acceleration magnitude tends to 1 and each shear magnitude to 1/2. Halving one sample defeats cancellation. |
 
 ## v2.5 · Joint review
 
@@ -155,3 +177,5 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 **v2.3.8.** [LiftCancellation](AUDIT.md#angular-cancellation-and-the-redshift-shift) cancels the transverse shift once and recovers the longitudinal expansion term in v5 Eqs. (I8)–(I9). [HorizontalLift](AUDIT.md#horizontal-transport-and-the-moving-screen) gives the moving-screen derivative and the horizontal streaming comparison in v5 Eqs. (I6)–(I7). [TiltDerivative](AUDIT.md#first-variation-of-the-brightness-operator) derives v5 Eq. (I5) at fixed input and bounds the remainder at fixed rank. T28 and C9 were PARTIAL at that checkpoint.
 
 **v2.3.9.** [BoostProjection](AUDIT.md#fixed-rank-projection-and-the-cutoff-at-three) establishes Eq. (I10) and the adjoining bolometric weights. The rank-four example loses 4/9 at cutoff three. T28 and C9 are CERTIFIED at fixed rank under the recorded hypotheses. The 24 modules assigned to T21–T28 are complete. Review the remaining 16 module contracts before extending the group register, including TracePairs before AxisProducts and the separate FiniteLens calculation. Revisit the [joint review](CONTRACTS.md#v25x--joint-review) after all required branches. A qualification or an external input still missing at that point keeps the corresponding conclusion partial.
+
+**v2.4.0.** The [review](#contract-review-at-v240) separates reuse under T16 from low-rank projection and new analytical hypotheses. Begin with SmallRanks on approval of the first contract. [Audit](AUDIT.md#low-ranks-and-the-remaining-contracts)

@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.3.9 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.4.0 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -24,7 +24,7 @@
 
 ## Current situation
 
-The [v2.3.9 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53129044767) checks **895 Lean declarations**. Programme I retains its 563 released results. The [332 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, collisionless transport to a fixed receiver in T26, relative redshift and brightness transport in T27, and the first variation of transport and fixed-rank angular and bolometric projections in T28. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+The [accepted v2.3.9 build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53131806795) checks **895 Lean declarations**. Programme I retains its 563 released results. The v2.4.0 [contract review](PROOF-ORDER.md#contract-review-at-v240) adds no Lean declarations. The [332 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, collisionless transport to a fixed receiver in T26, relative redshift and brightness transport in T27, and the first variation of transport and fixed-rank angular and bolometric projections in T28. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -188,7 +188,7 @@ The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certifi
 
 ## Future situation
 
-The next [aligned estimates](PROOF-ORDER.md#v24--aligned-estimates) ask when the angular hierarchy reduces to a calculation about a common axis. The low ranks require direct projection. The large-rank estimates in Paper 1 v5 App. J also need bounds on the radial and time integrals. [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
+The next [aligned estimates](PROOF-ORDER.md#v24--aligned-estimates) ask when the angular hierarchy reduces to a calculation about a common axis. The first step is the CDM octupole in Paper 1 v5 Fig. 3 and Eq. (69). It receives a dipole contribution below the range of the combined T16 proof. The [independent calculation](AUDIT.md#low-ranks-and-the-remaining-contracts) recovers the inset value 28/495. The low ranks still require direct proof in Lean. The large-rank estimates in Paper 1 v5 App. J also need bounds on the radial and time integrals. [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the signed finite-path bend, the validity of the large-rank estimates and the statistical assumptions needed for spectral predictions. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -917,7 +917,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | T27 | C9 | Sec. II A, 17, D4, I3–I4 | **CERTIFIED** · [Brightness transport](CONTRACTS.md#t27) |
 | T28 | C2 C9 | I5–I10 | **CERTIFIED** · [Tilt and angular projection](CONTRACTS.md#t28) |
 
-The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. Further groups can be allocated once their contracts are agreed.
+The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. The 24 completed modules cover T21–T28. The 16 remaining modules have eleven [proposed contracts](CONTRACTS.md#remaining-programme-ii-contracts) awaiting agreement before numbering.
 
 In the equations column, C1–C4 refer to v5 App. C. In the claims column they identify physical claims. [Edition correspondence](evidence/programme-ii/equations.csv) · [Remaining implications](evidence/programme-ii/gap-routing.csv)
 
