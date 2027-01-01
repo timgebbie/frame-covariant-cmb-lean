@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.3.9 · build pending.** Fifteen [BoostProjection](CMBLean/BoostProjection.lean) declarations await review against Paper 1 v5 (v1.2.5), App. I, Eq. (I10) and the following paragraph. The last accepted checkpoint follows.
+
 **Programme II · Lean v2.3.8 · development.** [LiftCancellation](CMBLean/LiftCancellation.lean) derives the angular cancellation and relative redshift in Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eqs. (I8)–(I9). [Audit](AUDIT.md#angular-cancellation-and-the-redshift-shift). [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) are PARTIAL. Eq. (I10) and the adjoining bolometric calculation remain open. T21–T27 and C10 are CERTIFIED under their recorded hypotheses. The 880 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46, 53 and 52 in T21–T28 respectively. C1–C8, T00–T20 and their 26 links are unchanged.
 
 **Proof checkpoint.** [Run 53097875177](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53097875177) at [1ae9cbda](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/1ae9cbdac2040e08e4d5869f01fd92c08c0effb6) restored 676 files. [Build record](evidence/lift-cancellation/verification.json) · [Printed types](evidence/lift-cancellation/exported-types.json) · [Axioms](evidence/lift-cancellation/axioms.json). The follow-up adds evidence, tests and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.

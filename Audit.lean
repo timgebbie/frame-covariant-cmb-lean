@@ -2538,3 +2538,48 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.lift_constant_test
 #print axioms CMBLean.lift_constant_test
+
+#print CMBLean.boost_fixed_reading
+#print axioms CMBLean.boost_fixed_reading
+
+#print CMBLean.boost_readings
+#print axioms CMBLean.boost_readings
+
+#print CMBLean.boost_i10
+#print axioms CMBLean.boost_i10
+
+#print CMBLean.boost_weights
+#print axioms CMBLean.boost_weights
+
+#print CMBLean.boost_bolometric
+#print axioms CMBLean.boost_bolometric
+
+#print CMBLean.boost_dipoles
+#print axioms CMBLean.boost_dipoles
+
+#print CMBLean.boost_input_dipole
+#print axioms CMBLean.boost_input_dipole
+
+#print CMBLean.boost_quadrupole
+#print axioms CMBLean.boost_quadrupole
+
+#print CMBLean.boost_series
+#print axioms CMBLean.boost_series
+
+#print CMBLean.boost_receiver
+#print axioms CMBLean.boost_receiver
+
+#print CMBLean.boost_cut_difference
+#print axioms CMBLean.boost_cut_difference
+
+#print CMBLean.boost_axis_derivative
+#print axioms CMBLean.boost_axis_derivative
+
+#print CMBLean.boost_axis_modes
+#print axioms CMBLean.boost_axis_modes
+
+#print CMBLean.boost_axis_read
+#print axioms CMBLean.boost_axis_read
+
+#print CMBLean.boost_cutoff_test
+#print axioms CMBLean.boost_cutoff_test
