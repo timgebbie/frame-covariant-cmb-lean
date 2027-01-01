@@ -2,11 +2,13 @@
 
 ## Current situation
 
-**v2.4.1 · T29 open.** Eight [SmallRanks](CMBLean/SmallRanks.lean) declarations await the pinned Lean build. The last accepted checkpoint follows.
+**Programme II · Lean v2.4.1 · development.** All ten primary claims C1–C10 are certified within their stated domains. The wider v5 work programme is still open. [SmallRanks](CMBLean/SmallRanks.lean) completes [T29](CONTRACTS.md#t29) for Paper 1 arXiv v5 (manuscript v1.2.5), Sec. VI, Fig. 3 and Eqs. (69)–(70), (72)–(74). The inset is +28/495 at rank three. Dropping the dipole gives +226/495. [Audit](AUDIT.md#the-cdm-quadrupole-and-octupole). The 903 declarations comprise 563 released and 340 Programme II results. C1–C8 and T00–T20 retain their original scope. No claim was reopened.
 
-**Programme II · Lean v2.4.0 · development.** The [contract review](PROOF-ORDER.md#contract-review-at-v240) covers all 16 remaining modules and their 48 distinct comparisons. The eleven [proposed contracts](CONTRACTS.md#remaining-programme-ii-contracts) await agreement. The low-rank calculation and normalisation tests are independent checks. No new Lean declarations, numbers or certifications. [Audit](AUDIT.md#low-ranks-and-the-remaining-contracts)
+**Proof checkpoint.** [Run 53173013772](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772) at [5aaec1ba](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5aaec1ba36353f1a6e597a31f36be8c0bf7e1d74) restored 684 files and checked all 903 declarations. [Build record](evidence/small-ranks/verification.json) · [Printed types](evidence/small-ranks/exported-types.json) · [Axioms](evidence/small-ranks/axioms.json). Use the separate build of the exact documentation and evidence checkout for its archive digest.
 
-**Accepted v2.3.9 baseline.** [Run 53131806795](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53131806795) at [7362ef1a](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7362ef1a8c66402ff3dbb2fcfdc043b771a1cfe8) restored 683 files. [BoostProjection](CMBLean/BoostProjection.lean) establishes Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eq. (I10) and the adjacent bolometric weights. [Audit](AUDIT.md#fixed-rank-projection-and-the-cutoff-at-three). [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) are CERTIFIED under their fixed-rank and common-ray hypotheses. T21–T28 and C10 are CERTIFIED within their stated domains. The 895 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46, 53 and 67 in T21–T28 respectively. C1–C8, T00–T20 and their 26 links are unchanged. The 24 allocated modules are complete. Sixteen of the 40 planned modules remain unallocated.
+**Accepted v2.4.0 baseline.** [Run 53164499860](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53164499860) at [d9d50571](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/d9d50571b45c912ccf2ac1a296c11dd8762c08d5) restored 683 files and checked 895 exports. The [contract review](PROOF-ORDER.md#contract-review-at-v240) then recorded 16 modules, 48 comparisons and 93 records.
+
+**Accepted v2.3.9 baseline.** [Run 53131806795](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53131806795) at [7362ef1a](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/7362ef1a8c66402ff3dbb2fcfdc043b771a1cfe8) restored 683 files. [BoostProjection](CMBLean/BoostProjection.lean) establishes Paper 1 arXiv v5 (manuscript v1.2.5), App. I, Eq. (I10) and the adjacent bolometric weights. [Audit](AUDIT.md#fixed-rank-projection-and-the-cutoff-at-three). [T28](CONTRACTS.md#t28) and [C9](README.md#v5-c9) are CERTIFIED under their fixed-rank and common-ray hypotheses. T21–T28 and C10 are CERTIFIED within their stated domains. The 895 exports comprise 563 Programme I results and 12, 49, 23, 46, 36, 46, 53 and 67 in T21–T28 respectively. C1–C8, T00–T20 and their 26 links are unchanged. At that checkpoint 24 modules were complete and 16 were unallocated.
 
 **Proof checkpoint.** [Run 53129044767](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53129044767) at [5454a937](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5454a937549d509d73e5040a6134eb4fa93fc484) restored 680 files. [Build record](evidence/boost-projection/verification.json) · [Printed types](evidence/boost-projection/exported-types.json) · [Axioms](evidence/boost-projection/axioms.json). The follow-up records certification and updates evidence, tests, the C9 outline and documentation with identical Lean inputs. Use the build for the exact checkout when comparing source digests.
 
@@ -109,7 +111,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 released exports, 895 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
+| Release and evidence | 563 released exports, 903 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -131,8 +133,8 @@ Expected results for the restored source
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
-| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, eight newly certified groups, 24 allocated modules and ten v5 claim links. |
-| Export register | 563 preserved, 895 active, one temporary extension and 70 rejected mutations. |
+| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, nine newly certified groups, 25 allocated modules and ten v5 claim links. |
+| Export register | 563 preserved, 903 active, one temporary extension and 76 rejected mutations. |
 | Density modulation | 600 reconstructions, 360 detected duplications and 360 omissions, 360 cubic residual checks. |
 | Thomson gain | 1,210 exact angular tests through rank ten, 40 mixed-sky evaluations and 30 finite tilt checks. |
 | Brightness and mean | 45 exact cap tests at ranks 0–8, six streaming balances with zero and nonzero collision means. |
@@ -156,7 +158,8 @@ Expected results for the restored source
 | Lift cancellation | 324 families, 2,268 exact samples, 864 changed vertical tangents, 1,452 doubled shifts, 648 wrong ray derivatives, 180 doubled first variations, 108 missing expansion terms including 36 constant longitudinal cases, 162 varying longitudinal cases |
 | Boost projection | 364 exact axial projections including 314 non-neighbours, 25 changed weights, 12 nonzero dipole corrections, 154 cutoff comparisons including 21 lost contributions |
 | Accepted proof order | 26 original claim links, 146 original routed comparisons, 40 planned modules, 42 direct dependencies, 2,080 exact angular projections and 864 further sparse cases. |
-| Contract review | 16 modules, 11 proposed contracts, 48 comparisons and 93 records. Direct CDM rows at two and three, the signed inset and 64 pairs of shear weights. |
+| Contract review at v2.4.0 | 16 modules, 11 contracts, 48 comparisons and 93 records. Direct CDM rows at two and three, the signed inset and 64 pairs of shear weights. |
+| Low CDM ranks | 54 exact superpositions, both low rows and the full and truncated first inset values. |
 | Low ranks | 1,400 dipoles, 175 quadrupole shifts (95 nonzero) and three octupole orders. |
 | Complete comparison | 404 comparisons in 1,303 rows, 1,127 original links, 60 cross-references and 357 distinct exports. For v5 App. I expect 160 shell and brightness cases, 90 commutators, 96 lift variations and 510 angular coefficients. |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
@@ -167,9 +170,9 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v2.4.1 · SmallRanks.** On acceptance of the [low-rank contract](CONTRACTS.md#aligned-local-sources) allocate the next free group for the extension, retaining T16 and all existing C numbers. Use Paper 1 arXiv v5 (manuscript v1.2.5), Fig. 3 and Eqs. (69), (74), observations V5-113 and V5-131. Project the constant and dipole modes directly against arbitrary PSTF tests in the common-axis model. Reuse the single-mode proof for higher inputs. Recover the signed CDM rows and the inset +28/495. Omitting the dipole gives +226/495. Keep this separate from general shear and from a full second-order law. Update the register, evidence and README together.
+**Next task · v2.4.2 · TracePairs.** Open the [aligned contractions contract](CONTRACTS.md#aligned-local-sources) with the count in Paper 1 v5 App. B, [V5-162](evidence/programme-ii/v1.2.5-claims.csv#L163), lines 1852–1865. Identify exactly what T01 and T03 already prove. For the remaining statement count unordered metric insertions, the traced pair and the mixed placements against a trace-free tensor. Include the two shear slots. Test the first admissible ranks and internal traces. AxisProducts requires both this step and SmallRanks. Use one new group for the agreed extension, with no change to existing claims.
 
-**Release path.** Eight modules in the proposed aligned sequence, including TracePairs before AxisProducts, then eight in the joint review, including FiniteLens. Review all qualifications, independently recover the sources and run the [release checks](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging) at the exact accepted revision. The closing family is provisionally v2.5.x. No tag or publication is authorised by this checkpoint.
+**Release path.** Seven modules remain in the aligned sequence, with TracePairs before AxisProducts. Eight more, including FiniteLens, belong to the joint review. Review all qualifications, independently recover the sources and run the [release checks](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging) at the exact accepted revision. The closing family is provisionally v2.5.x. No tag or publication is authorised by this checkpoint.
 
 **Audit order and rendering.** Prepend each new review directly below the [source review navigation](AUDIT.md#programme-ii-source-review). Keep its derivation, hypotheses, counterexamples, outstanding tests and build evidence together. Update the [audit index](AUDIT.md#programme-ii-audit-index) in descending version order. Retain earlier qualifications and failed checks. Inspect the GitHub preview in both programmes, including the last equations of Programme I. The repaired v2.0.42 GitHub preview rendered all 1,065 expressions through the final Programme I equation. Earlier failures occurred at different counts. Use plain type for simple quantities, protect inline subscripts and stars, and separate displays from lists.
 

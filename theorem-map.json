@@ -15226,8 +15226,8 @@
     "explicit_hypotheses": "Arbitrary axis, three-dimensional rest space",
     "definition_restrictions": "Pointwise, angular derivative only",
     "normalisation_bridge": "Paper 1 v5 Sec. VI, V5-113 and V5-131–137. Unit aligned amplitudes of the angular operators. Legendre coefficient equals the PSTF amplitude times the squared axis norm.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772",
     "axiom_report": "evidence/small-ranks/axioms.json",
     "coverage_limits": "T29. Common-axis low ranks, no general shear evolution or radial approximation."
   },
@@ -15243,8 +15243,8 @@
     "explicit_hypotheses": "Unit axis and unit sky direction",
     "definition_restrictions": "Rank one and rank three outputs",
     "normalisation_bridge": "Paper 1 v5 Sec. VI, V5-113 and V5-131–137. Unit aligned amplitudes of the angular operators. Legendre coefficient equals the PSTF amplitude times the squared axis norm.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772",
     "axiom_report": "evidence/small-ranks/axioms.json",
     "coverage_limits": "T29. Common-axis low ranks, no general shear evolution or radial approximation."
   },
@@ -15260,8 +15260,8 @@
     "explicit_hypotheses": "Unit axis, normalised sphere measure",
     "definition_restrictions": "Test of the angular term at any rank",
     "normalisation_bridge": "Paper 1 v5 Sec. VI, V5-113 and V5-131–137. Unit aligned amplitudes of the angular operators. Legendre coefficient equals the PSTF amplitude times the squared axis norm.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772",
     "axiom_report": "evidence/small-ranks/axioms.json",
     "coverage_limits": "T29. Common-axis low ranks, no general shear evolution or radial approximation."
   },
@@ -15277,8 +15277,8 @@
     "explicit_hypotheses": "Common unit axis, arbitrary PSTF quadrupole test, independent inputs",
     "definition_restrictions": "No radial or redshift contribution",
     "normalisation_bridge": "Paper 1 v5 Sec. VI, V5-113 and V5-131–137. Unit aligned amplitudes of the angular operators. Legendre coefficient equals the PSTF amplitude times the squared axis norm.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772",
     "axiom_report": "evidence/small-ranks/axioms.json",
     "coverage_limits": "T29. Common-axis low ranks, no general shear evolution or radial approximation."
   },
@@ -15294,8 +15294,8 @@
     "explicit_hypotheses": "Common unit axis, arbitrary PSTF octupole test, independent inputs",
     "definition_restrictions": "Inputs one, three and five",
     "normalisation_bridge": "Paper 1 v5 Sec. VI, V5-113 and V5-131–137. Unit aligned amplitudes of the angular operators. Legendre coefficient equals the PSTF amplitude times the squared axis norm.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772",
     "axiom_report": "evidence/small-ranks/axioms.json",
     "coverage_limits": "T29. Common-axis low ranks, no general shear evolution or radial approximation."
   },
@@ -15311,8 +15311,8 @@
     "explicit_hypotheses": "Common unit axis, arbitrary PSTF octupole test, T01 norm recurrence",
     "definition_restrictions": "Unit-pole normalisation",
     "normalisation_bridge": "Paper 1 v5 Sec. VI, V5-113 and V5-131–137. Unit aligned amplitudes of the angular operators. Legendre coefficient equals the PSTF amplitude times the squared axis norm.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772",
     "axiom_report": "evidence/small-ranks/axioms.json",
     "coverage_limits": "T29. Common-axis low ranks, no general shear evolution or radial approximation."
   },
@@ -15328,8 +15328,8 @@
     "explicit_hypotheses": "Common unit axis, arbitrary PSTF octupole test and unit Legendre input amplitudes except for the stated omission",
     "definition_restrictions": "Signed difference times the target pairing",
     "normalisation_bridge": "Paper 1 v5 Sec. VI, V5-113 and V5-131–137. Unit aligned amplitudes of the angular operators. Legendre coefficient equals the PSTF amplitude times the squared axis norm.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772",
     "axiom_report": "evidence/small-ranks/axioms.json",
     "coverage_limits": "T29. Common-axis low ranks, no general shear evolution or radial approximation."
   },
@@ -15345,8 +15345,8 @@
     "explicit_hypotheses": "Finite coefficient definitions at rank three",
     "definition_restrictions": "CDM less Newtonian, no asymptotic approximation",
     "normalisation_bridge": "Paper 1 v5 Sec. VI, V5-113 and V5-131–137. Unit aligned amplitudes of the angular operators. Legendre coefficient equals the PSTF amplitude times the squared axis norm.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772",
     "axiom_report": "evidence/small-ranks/axioms.json",
     "coverage_limits": "T29. Common-axis low ranks, no general shear evolution or radial approximation."
   }

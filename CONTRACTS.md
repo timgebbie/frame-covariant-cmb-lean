@@ -248,7 +248,7 @@ The [claim inventory and proof order](PROOF-ORDER.md) retain the [26 v4 links](e
 
 **One register for both programmes.** Each C number identifies one physical claim. Each T number identifies one certificate group with a fixed statement, domain and hypotheses. A different equation number changes the reference only. A stronger conclusion or wider domain requires a new contract and a new T number. A distinct primary physical conclusion also requires a new C number.
 
-T21–T28 are CERTIFIED within their recorded domains. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
+T21–T29 are CERTIFIED within their recorded domains. The [group register](evidence/programme-ii/v1.2.5-groups.csv) records v5 labels, module ownership and dependencies on new groups. [Module contracts](PROOF-ORDER.md#reading-the-order) give the detailed hypotheses, older inputs and failure tests. Links to C1–C8 denote related work. The original 26 links remain unchanged. The following references use Paper 1 v5 (v1.2.5).
 
 #### T21
 
@@ -344,7 +344,9 @@ For the continuous scalar Born example the T24 kernel and first moment give the 
 
 #### T29
 
-**Low CDM ranks · OPEN.** Project the constant and dipole directly, assemble the aligned quadrupole and octupole and recover the signed inset at rank three. Paper 1 v5 (v1.2.5), Sec. VI, Fig. 3 and Eqs. (69)–(70), (72)–(74). Work per unit aligned amplitude with a common unit axis and arbitrary PSTF tests. T16 retains its original domain. Only the angular terms enter.
+**Low CDM ranks · CERTIFIED.** Project the constant and dipole directly, assemble the aligned quadrupole and octupole and recover the signed inset at rank three. Paper 1 v5 (v1.2.5), Sec. VI, Fig. 3 and Eqs. (69)–(70), (72)–(74). Work per unit aligned amplitude with a common unit axis and arbitrary PSTF tests. T16 retains its original domain. Only the angular terms enter.
+
+**Certified at v2.4.1.** [SmallRanks](CMBLean/SmallRanks.lean) uses the [dipole projection](CMBLean/SmallRanks.lean#L41) and T16 for inputs of rank at least two. Against arbitrary PSTF tests the constant angular derivative vanishes and the dipole enters the octupole with coefficient −1. The [normalised comparison](CMBLean/SmallRanks.lean#L125) uses T01 and the Newtonian T16 row. Repeat the CDM projection with the dipole absent to check the first ordinate. [Statements](evidence/small-ranks/exported-types.json) · [Axioms](evidence/small-ranks/axioms.json) · [Audit](AUDIT.md#the-cdm-quadrupole-and-octupole)
 
 ### Remaining Programme II contracts
 
@@ -352,7 +354,7 @@ For the continuous scalar Born example the T24 kernel and first moment give the 
 
 #### Aligned local sources
 
-1. **Low CDM ranks · C1, C2.** Extend the angular calculation of T16 to outputs two and three using T03 and T04. For a common unit axis, independently specified inputs and an arbitrary PSTF test, project the monopole and dipole directly. Recover both rows of Eq. (69) with the diagonal of Eq. (74). Establish the sign and value of the first inset point in Fig. 3. A scalar evaluation at one pole would leave the projection open.
+1. **Low CDM ranks · C1, C2 · [T29 certified](#t29).** Extend the angular calculation of T16 to outputs two and three using T03 and T04. For a common unit axis, independently specified inputs and an arbitrary PSTF test, project the monopole and dipole directly. Recover both rows of Eq. (69) with the diagonal of Eq. (74). Establish the sign and value of the first inset point in Fig. 3. A scalar evaluation at one pole would leave the projection open.
 2. **Aligned contractions · C1.** Count the surviving labelled traces in App. B, including both shear slots. For a metric insertion of rank m ≥ 2 retain the traced pair with weight three, the 2(m − 2) mixed pairs with unit weight and no internal traces in a trace-free input. Apply the T01 contractions and T04 and T16 projections on one common axis under the radial measure in Eqs. (J1)–(J6). Retain the diagonal at finite rank. Distinct axes need an angular convolution.
 3. **Integrated stencil · C1.** Use the T16 split in Eq. (71) with steps one and two. For a C³ interpolation on the four-rank interval bound the second difference by the squared step times the second derivative bound, and the centred slope error by the squared step times the third derivative bound divided by six. Require the scaled errors, including the local term, to decay with an integrable majorant for Eqs. (J7)–(J8). Specify the radial domain, time interval and measure before passing to a limit.
 4. **Growth weighting · C1.** Bound the linear energy-frame velocity of CDM by four thirds of the radiation-to-matter density ratio times the radiation speed. Control gradients separately. In Eqs. (J9)–(J11) use the stated matter-era, no-slip, Poisson and growth inputs at fixed comoving label. Keep the minus sign and the present-day density contrast in the growth measure. For nonzero total weight and emission scale factor 1/4 the Einstein–de Sitter fraction below redshift one is 2/3. This is a local source fraction.

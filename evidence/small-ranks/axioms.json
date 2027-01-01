@@ -1,0 +1,42 @@
+{
+  "CMBLean.small_cdm_monopole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.small_cdm_dipole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.small_cdm_dipole_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.small_cdm_quadrupole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.small_cdm_octupole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.small_cdm_beta": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.small_cdm_inset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.small_cdm_figure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

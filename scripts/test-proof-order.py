@@ -175,6 +175,19 @@ def aligned_inputs():
         check(max(abs(lo-Q(1, 4)), abs(hi-Q(1, 4))) <= Q(2, l), "shear scale check")
         check(square(l+2, Q(1, 4)) == 16*hi and square(l+2, Q(1, 4)) > 1,
               "one-step coefficient used for shear")
+    # Superpose three monic inputs before either action. Check the full row
+    # on a grid of signed amplitudes, including a nonzero monopole.
+    count = 0
+    for a in (-2, 0, 3):
+        for b in (-1, 0, 2):
+            for c in (-3, 0, 1):
+                for l, value in [(2, Q(2, 7)*b + Q(16, 49)*c),
+                                 (3, -a + Q(4, 15)*b + Q(800, 2079)*c)]:
+                    sky = {n: t*beta(n) for n, t in zip([l-2, l, l+2], [a, b, c])}
+                    shifted = project(0, project(0, sky, 0, 1), 1, 0)
+                    check(shifted[l] == beta(l)*value, "low-rank superposition")
+                    count += 1
+    print(f"PASS: {count} superposed low CDM rows")
     print("PASS: direct CDM rows at two and three, signed Fig. 3 inset, 64 two-step weight pairs")
 
 
@@ -1720,7 +1733,7 @@ def references(readme, audit):
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
                   "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "CERTIFIED",
-                  "T28": "CERTIFIED"}.get(g, "OPEN")
+                  "T28": "CERTIFIED", "T29": "CERTIFIED"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
@@ -1739,8 +1752,13 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation", "BoostProjection"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation", "BoostProjection", "SmallRanks"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
+    c1 = readme.split("#### v5 C1\n")[1].split("\n#### ")[0]
+    check("**Certified — T29 · Low CDM ranks.**" in c1 and "CMBLean/SmallRanks.lean#L" in c1
+          and "28/495" in c1 and "226/495" in c1 and "T29 is CERTIFIED" in current
+          and "**Programme II remains in development.**" in current,
+          "Low CDM ranks and programme status")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
           and "CMBLean/TimeEnergy.lean#L" in c5 and "CMBLean/ObservationBounds.lean#L" in c5
@@ -1760,7 +1778,7 @@ def references(readme, audit):
                   and "IncomingSky" in entry and "normalised source" in entry
                   and "**Proved — T26 · IncomingSky." in entry
                   and "CMBLean/IncomingSky.lean#L" in entry
-                  and "T26 is CERTIFIED" in current and "T21–T28 are CERTIFIED" in readme
+                  and "T26 is CERTIFIED" in current and "T21–T29 are CERTIFIED" in readme
                   and "**Proved — T27 · SpatialSlots." in entry
                   and "CMBLean/SpatialSlots.lean#L" in entry
                   and "**Proved — T27 · EnergyRatio." in entry
@@ -1814,7 +1832,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 8 newly certified groups and one open group, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 9 newly certified groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 

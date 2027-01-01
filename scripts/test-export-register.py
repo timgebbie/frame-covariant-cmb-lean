@@ -547,6 +547,35 @@ def main():
                 "Boost projection record disagrees with the inspected build " + n)
     types.update(boost)
     ax.update(boost_ax)
+    folder = ROOT / "evidence/small-ranks"
+    record = json.loads((folder / "verification.json").read_bytes())
+    small = json.loads((folder / "exported-types.json").read_bytes())
+    small_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(small) == 8 and small.keys() == small_ax.keys() == set(record["new_exports"])
+            and not small.keys() & types.keys() and small.keys() <= active.keys()
+            and record["group_status"] == "CERTIFIED" and record["group"] == "T29"
+            and record["claim"] == "C1" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(small), "Missing or altered small evidence")
+    for n in small:
+        anchor = {
+            "monopole": ("eq:alignC", "69"),
+            "dipole": ("eq:alignC", "69"),
+            "dipole_test": ("eq:alignC", "69"),
+            "quadrupole": ("eq:alignC eq:rankpres", "69; 74"),
+            "octupole": ("eq:alignC eq:rankpres", "69; 74"),
+            "beta": ("eq:aligndiff eq:rankpres", "70; 74"),
+            "inset": ("fig:threadings eq:aligndiff eq:rankpres", "3; 70; 74"),
+            "figure": ("fig:threadings eq:resN eq:resC eq:rankpres", "3; 72; 73; 74"),
+        }[n.removeprefix("CMBLean.small_cdm_")]
+        r = active[n]
+        require(r["module"] == "CMBLean.SmallRanks" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C1" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/small-ranks/axioms.json"
+                and dict(declaration=n, group="T29", claim="C1") in links,
+                "Small ranks record disagrees with the inspected build " + n)
+    types.update(small)
+    ax.update(small_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -636,7 +665,16 @@ def main():
     changed = "CMBLean.boost_cutoff_test"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 70 rejections.")
+    changed = "CMBLean.small_cdm_quadrupole"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.small_cdm_octupole"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.small_cdm_inset"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 76 rejections.")
 
 
 if __name__ == "__main__":
