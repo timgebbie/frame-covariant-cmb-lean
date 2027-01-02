@@ -15,7 +15,7 @@
 **3. Metric insertion.** In [v5 Eq. (32)](evidence/programme-ii/v1.2.5-claims.csv#L60), write m for the rank after insertion. Let x denote one evaluation of the remaining symmetric tensor. In three spatial dimensions the traced pair gives 3x. Symmetry gives x for each of the m − 2 partners of either traced slot. Every other pair leaves an internal trace. The [sum](CMBLean/TracePairs.lean#L38) and the [comparison with T01](CMBLean/TracePairs.lean#L50) give
 
 ```math
-\sum_{i<j} w_{ij}=[3+2(m-2)]x,\qquad
+\sum_{i\lt j} w_{ij}=[3+2(m-2)]x,\qquad
 \frac{3+2(m-2)}{\binom{m}{2}}=\frac{2(2m-1)}{m(m-1)},\qquad m\ge 2 .
 ```
 
