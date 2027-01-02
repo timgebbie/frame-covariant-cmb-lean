@@ -26,7 +26,7 @@
 
 **Programme II remains in development.** All ten primary claims (C1–C10) are certified under their stated hypotheses. The claim diagram reports those ten results. The [wider review of Paper 1 v5](PROOF-ORDER.md#contract-review-at-v240) still includes aligned source estimates, finite-path bending and checks on the scalar, tensor and statistical arguments.
 
-The [v2.4.2 proof build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005) checks **910 Lean declarations**. Programme I retains its 563 released results. The [347 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, collisionless transport to a fixed receiver in T26, relative redshift and brightness transport in T27, and the first variation of transport and fixed-rank angular and bolometric projections in T28. T29 gives the two low CDM rows in Fig. 3. T30 now covers the trace count in App. B. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
+The [v2.4.3 proof build](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53319124146) checks **921 Lean declarations**. Programme I retains its 563 released results. The [358 Programme II results](#programme-ii--primary-claims) cover finite velocity projection in T21, unpolarised Thomson scattering in T22, the observation map in T23, the distance dependence of the lensing potential in T24, distributed remapping and mode power in T25, collisionless transport to a fixed receiver in T26, relative redshift and brightness transport in T27, and the first variation of transport and fixed-rank angular and bolometric projections in T28. T29 gives the two low CDM rows in Fig. 3. T30 gives the trace count in App. B and the common-axis products in App. J. [Edition comparison](AUDIT.md#step-4-reconciliation) · [Proof order](PROOF-ORDER.md)
 
 The table below summarises the [review of the v4 evidence](AUDIT.md#reconciliation-of-exports-and-claim-links).
 
@@ -123,7 +123,7 @@ The [shear proof](CMBLean/SkyShear.lean) gives the same rank weights for general
 
 ### Programme II — Primary claims
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** [T21](CONTRACTS.md#t21) is certified for a finite sky. [T22](CONTRACTS.md#t22) is certified under the stated kernel, frame and expansion hypotheses. [T23](CONTRACTS.md#t23) is certified under the stated response bounds. T24 is CERTIFIED for the flat scalar Born calculation with a common observer prescription. T25 is CERTIFIED for the source and mode comparisons below. T26 is CERTIFIED on the common domain of the selected rays. T27 is CERTIFIED for the positive energies and integrable spectra specified below. T28 is CERTIFIED at fixed rank under the differentiability and mode hypotheses below. T29 is CERTIFIED for the aligned angular response at ranks two and three. T30 is PARTIAL. TracePairs proves the count in App. B. AxisProducts remains open. The following results use the v5 equation numbers. [Proof details](#programme-ii--physics-and-proofs) · [Group map](#programme-ii--certificate-groups)
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** [T21](CONTRACTS.md#t21) is certified for a finite sky. [T22](CONTRACTS.md#t22) is certified under the stated kernel, frame and expansion hypotheses. [T23](CONTRACTS.md#t23) is certified under the stated response bounds. T24 is CERTIFIED for the flat scalar Born calculation with a common observer prescription. T25 is CERTIFIED for the source and mode comparisons below. T26 is CERTIFIED on the common domain of the selected rays. T27 is CERTIFIED for the positive energies and integrable spectra specified below. T28 is CERTIFIED at fixed rank under the differentiability and mode hypotheses below. T29 is CERTIFIED for the aligned angular response at ranks two and three. T30 is CERTIFIED for the labelled contractions and local common-axis products. The following results use the v5 equation numbers. [Proof details](#programme-ii--physics-and-proofs) · [Group map](#programme-ii--certificate-groups)
 
 For a finite sky, multiplication by the radial velocity couples rank $\ell$ to its two neighbours. In Eq. (40) the lower weight is one and the upper weight is $(\ell+1)/(2\ell+3)$. At rank four this gives $5/11$. The limiting value $1/2$ used in Paper 1 v4 Eq. (40) would overstate that contribution by $1/22$ times the contracted input. [Finite projection](CMBLean/FiniteVelocity.lean) · [Rank-four proof](CMBLean/FiniteVelocity.lean#L31)
 
@@ -177,11 +177,13 @@ How does the dipole affect the first point of Fig. 3? The CDM octupole receives 
 
 Which terms survive the trace in App. B? The traced metric contributes three. Each mixed pair contributes one. Internal pairs vanish because the input is trace-free. The same count recovers the mixed shear coefficient in Eq. (28) from Eq. (33). [TracePairs](CMBLean/TracePairs.lean) · [C1](#v5-c1) · [Audit](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient)
 
+How do the upper weights arise in the aligned source? Each hierarchy weight multiplies a contraction of the common unit axis. Dividing the resulting weights by the target rank gives limits of 1/4 for acceleration and 1/16 for shear. At finite rank the CDM row retains a diagonal contribution. Paper 1 v5, Eqs. (68)–(69), (74) and (J1)–(J6). [AxisProducts](CMBLean/AxisProducts.lean) · [C1](#v5-c1) · [Audit](AUDIT.md#common-axis-products-at-finite-rank)
+
 The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certificate-identifiers). The groups listed for C1–C8 retain their released hypotheses. The final column records the additional v5 evidence and open questions.
 
 | Claim | Target | Groups | Current evidence |
 |---|---|---|---|
-| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 gives the finite projection. T22 gives the fixed-rank limit, brightness conversion, mean subtraction and Thomson source with density modulation and both velocity products in Eq. (40). T29 gives the two low CDM rows. T30 gives the trace count. The integrated estimates remain open. |
+| [C1](#v5-c1) | General angular operator and rank couplings | T00 T01 T02 T03 T04 T05 T16 | **CERTIFIED** under the original hypotheses. T21 gives the finite projection. T22 gives the fixed-rank limit, brightness conversion, mean subtraction and Thomson source with density modulation and both velocity products in Eq. (40). T29 gives the two low CDM rows. T30 gives the trace count and the common-axis radial products. Bounds for the large-rank approximation remain open. |
 | [C2](#v5-c2) | Threading change and fixed-endpoint sky | T06 T07 T08 T09 T10 T16 | **CERTIFIED** under the original hypotheses. T21 fixes the sign of the quadrupole correction. T26 gives the same collisionless sky at one receiver under its common-data hypotheses. T28 gives the angular cancellation, relative redshift and fixed-rank projection. T29 compares the two angular responses at rank three. |
 | [C3](#v5-c3) | Scalar acceleration plus spatial connection bending | T11 T12 T13 T15 | **CERTIFIED** under the original hypotheses. The finite-path primitive and field inputs require separate checks. |
 | [C4](#v5-c4) | Source-distance efficiency | T14 T15 | **CERTIFIED** under the original hypotheses. T24 recovers the T14 weight and compares two source planes on their common foreground. |
@@ -194,7 +196,7 @@ The [identifiers are project-wide](VERSION_POLICY.md#universal-claim-and-certifi
 
 ## Future situation
 
-The next step in [T30](CONTRACTS.md#t30) is to derive the products in App. J, Eqs. (J1)–(J6), for a common axis. The [aligned estimates](PROOF-ORDER.md#v24--aligned-estimates) also require bounds on the radial and time integrals. [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
+The [aligned estimates](PROOF-ORDER.md#v24--aligned-estimates) next require error bounds for the centred differences in Eq. (71). A separate bound is needed to pass the approximation through the radial and time integrals in Eqs. (J7)–(J8). [Reproduction checks](NEXT.md#resume-from-a-fresh-checkout)
 
 The [remaining questions](evidence/programme-ii/gap-routing.csv) include the signed finite-path bend, the validity of the large-rank estimates and the statistical assumptions needed for spectral predictions. The [cumulative figure](#from-the-physics-to-the-formal-proofs) connects C2 to the transport question in C9 and C4 to the distance comparison in C10.
 
@@ -439,7 +441,7 @@ The [polar reduction](CMBLean/SkyPolar.lean) identifies the convolution in (C1) 
 
 ### Programme II — Physics and proofs
 
-**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. The [new groups](CONTRACTS.md#programme-ii-certificate-groups) T21–T29 are CERTIFIED under their stated hypotheses. T30 is PARTIAL.
+**Paper 1 · arXiv v5 · manuscript v1.2.5.** The [comparison ledger](evidence/programme-ii/coverage.csv) links both readings to the printed Lean statements. For C1–C8, certification applies only to the statements given above. Each paragraph distinguishes the additional v5 obligation. The [new groups](CONTRACTS.md#programme-ii-certificate-groups) T21–T30 are CERTIFIED under their stated hypotheses.
 
 #### v5 C1
 
@@ -535,7 +537,23 @@ After [conversion to Legendre amplitudes](CMBLean/SmallRanks.lean#L105), the [Fi
 \frac{3+2(m-2)}{\binom{m}{2}}=\frac{2(2m-1)}{m(m-1)} .
 ```
 
-In Eq. (33) the [shear trace](CMBLean/TracePairs.lean#L68) and [internal brightness traces](CMBLean/TracePairs.lean#L76) vanish. Each term retains n mixed contractions. With their different normalisations, the two branches give the [coefficient](CMBLean/TracePairs.lean#L85) $2n/(2n+3)$ in Eq. (28) for n ≥ 1. The products in App. J remain open. [Contract](CONTRACTS.md#t30) · [Statements](evidence/trace-pairs/exported-types.json) · [Axioms](evidence/trace-pairs/axioms.json) · [Audit](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient)
+In Eq. (33) the [shear trace](CMBLean/TracePairs.lean#L68) and [internal brightness traces](CMBLean/TracePairs.lean#L76) vanish. Each term retains n mixed contractions. With their different normalisations, the two branches give the [coefficient](CMBLean/TracePairs.lean#L85) $2n/(2n+3)$ in Eq. (28) for n ≥ 1. [Contract](CONTRACTS.md#t30) · [Statements](evidence/trace-pairs/exported-types.json) · [Axioms](evidence/trace-pairs/axioms.json) · [Audit](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient)
+
+**Certified — T30 · Aligned contractions.** For one unit axis, let X denote the acceleration or shear amplitude. Paper 1 v5, App. J uses the [common-ray shift](CMBLean/AxisProducts.lean#L31) in the radial moment
+
+```math
+M_j[X]=\int_0^\infty \frac{4\pi r^2}{(2\pi)^3}
+X(r)\,\tau_j\!\left(\left|k^\ast-r\right|\right)\,dr .
+```
+
+The raising weights are unity in [Eq. (J2)](CMBLean/AxisProducts.lean#L165) and [Eq. (J4)](CMBLean/AxisProducts.lean#L188). One contraction in [Eq. (J3)](CMBLean/AxisProducts.lean#L179) and two in [Eq. (J5)](CMBLean/AxisProducts.lean#L204) give the factors in Eq. (J1). Multiplying by the hierarchy weights in [Eq. (J6)](CMBLean/AxisProducts.lean#L219) gives the [Newtonian](CMBLean/AxisProducts.lean#L250) and [CDM](CMBLean/AxisProducts.lean#L263) rows of Eqs. (68)–(69) for target rank two and above. The CDM row retains the diagonal of Eq. (74).
+
+```math
+C_\ell=s_\ell M_{\ell+2}[\sigma]-(\ell-2)M_{\ell-2}[\sigma]
++\frac{\ell(\ell+1)}{(2\ell-1)(2\ell+3)}M_\ell[\sigma] .
+```
+
+Here the upper shear weight is $s_\ell$. Per unit target rank, the upper acceleration and shear weights [tend to 1/4 and 1/16](CMBLean/AxisProducts.lean#L289). The moments must exist at each rank. Two [perpendicular axes](CMBLean/AxisProducts.lean#L36) with equal radii give a nonzero shift, so the radial expression cannot represent a general convolution. [Contract](CONTRACTS.md#t30) · [Statements](evidence/axis-products/exported-types.json) · [Axioms](evidence/axis-products/axioms.json) · [Audit](AUDIT.md#common-axis-products-at-finite-rank)
 
 **Open — Aligned estimates.** The common-axis calculation in v4 Eqs. (41)–(51) and (86) moves to v5 Eqs. (J1)–(J12), where the source and damping require bounds. [Hierarchy contract](PROOF-ORDER.md#v21--finite-hierarchy-and-scattering) · [Aligned estimates](PROOF-ORDER.md#v24--aligned-estimates)
 
@@ -865,7 +883,7 @@ At $s=1$, $b=2$, $u=2\pi$ and $A=1$, changing $B$ from $1$ to $-1$ changes the [
 
 **Programme I.** The released [printed types](evidence/sky-observation/exported-types.json) and [transitive axioms](evidence/sky-observation/axioms.json) cover all 563 original declarations.
 
-**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [DistributedSky](evidence/distributed-sky/verification.json) · [CoherentPower](evidence/coherent-power/verification.json) · [ShellCharts](evidence/shell-charts/verification.json) · [NormalisedFlow](evidence/normalised-flow/verification.json) · [IncomingSky](evidence/incoming-sky/verification.json) · [SpatialSlots](evidence/spatial-slots/verification.json) · [EnergyRatio](evidence/energy-ratio/verification.json) · [TransportMoment](evidence/transport-moment/verification.json) · [TiltDerivative](evidence/tilt-derivative/verification.json) · [HorizontalLift](evidence/horizontal-lift/verification.json) · [LiftCancellation](evidence/lift-cancellation/verification.json) · [BoostProjection](evidence/boost-projection/verification.json) · [SmallRanks](evidence/small-ranks/verification.json) · [TracePairs](evidence/trace-pairs/verification.json) · [Fidelity audit](AUDIT.md)
+**Programme II.** The [declaration register](evidence/programme-ii/v1.2.5-links.csv) links each extension to its group and primary claim. Each module has its own record of the tested source, printed types and transitive axioms. [FiniteVelocity](evidence/finite-velocity/verification.json) · [LowVelocity](evidence/low-velocity/verification.json) · [SkyTails](evidence/sky-tails/verification.json) · [BrightnessMean](evidence/brightness-mean/verification.json) · [ThomsonGain](evidence/thomson-gain/verification.json) · [DensitySource](evidence/density-source/verification.json) · [CollisionRanks](evidence/collision-ranks/verification.json) · [TimeEnergy](evidence/time-energy/verification.json) · [ObservationBounds](evidence/observation-bounds/verification.json) · [ObserverKernel](evidence/observer-kernel/verification.json) · [ForegroundWeights](evidence/foreground-weights/verification.json) · [PotentialSplit](evidence/potential-split/verification.json) · [DistributedSky](evidence/distributed-sky/verification.json) · [CoherentPower](evidence/coherent-power/verification.json) · [ShellCharts](evidence/shell-charts/verification.json) · [NormalisedFlow](evidence/normalised-flow/verification.json) · [IncomingSky](evidence/incoming-sky/verification.json) · [SpatialSlots](evidence/spatial-slots/verification.json) · [EnergyRatio](evidence/energy-ratio/verification.json) · [TransportMoment](evidence/transport-moment/verification.json) · [TiltDerivative](evidence/tilt-derivative/verification.json) · [HorizontalLift](evidence/horizontal-lift/verification.json) · [LiftCancellation](evidence/lift-cancellation/verification.json) · [BoostProjection](evidence/boost-projection/verification.json) · [SmallRanks](evidence/small-ranks/verification.json) · [TracePairs](evidence/trace-pairs/verification.json) · [AxisProducts](evidence/axis-products/verification.json) · [Fidelity audit](AUDIT.md)
 
 ## Full certificate-group map
 
@@ -940,7 +958,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | T27 | C9 | Sec. II A, 17, D4, I3–I4 | **CERTIFIED** · [Brightness transport](CONTRACTS.md#t27) |
 | T28 | C2 C9 | I5–I10 | **CERTIFIED** · [Tilt and angular projection](CONTRACTS.md#t28) |
 | T29 | C1 C2 | Fig. 3, 69–70, 72–74 | **CERTIFIED** · [Low CDM ranks](CONTRACTS.md#t29) |
-| T30 | C1 | 28, 32–33, 68–69, 74, App. B, App. J, J1–J2, J5–J6 | **PARTIAL** · [Aligned contractions](CONTRACTS.md#t30) |
+| T30 | C1 | 28, 32–33, 68–69, 74, App. B, App. J, J1–J6 | **CERTIFIED** · [Aligned contractions](CONTRACTS.md#t30) |
 
 The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. The [extension contracts](CONTRACTS.md#remaining-programme-ii-contracts) distinguish each new result from the original claim.
 

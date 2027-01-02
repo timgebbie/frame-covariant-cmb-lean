@@ -604,6 +604,38 @@ def main():
                 "Trace pairs record disagrees with the inspected build " + n)
     types.update(pairs)
     ax.update(pairs_ax)
+    folder = ROOT / "evidence/axis-products"
+    record = json.loads((folder / "verification.json").read_bytes())
+    products = json.loads((folder / "exported-types.json").read_bytes())
+    products_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(products) == 11 and products.keys() == products_ax.keys() == set(record["new_exports"])
+            and not products.keys() & types.keys() and products.keys() <= active.keys()
+            and record["group_status"] == "CERTIFIED" and record["group"] == "T30"
+            and record["claim"] == "C1" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(products), "Missing or altered products evidence")
+    for n in products:
+        anchor = {
+            "shift": ("app:aligned-estimates", "J"),
+            "perpendicular": ("app:aligned-estimates", "J"),
+            "accel_up": ("eq:c1", "J2"),
+            "accel_down": ("eq:kcontr eq:c1 eq:c4", "J1; J2; J5"),
+            "shear_up": ("eq:c1 eq:c4", "J2; J5"),
+            "shear_down": ("eq:kcontr eq:c4", "J1; J5"),
+            "factorise": ("eq:factorise", "J6"),
+            "mixed": ("eq:red-s app:longer", "28; B"),
+            "newtonian": ("eq:alignN eq:factorise", "68; J6"),
+            "cdm": ("eq:alignC eq:rankpres eq:factorise", "69; 74; J6"),
+            "limits": ("eq:kcontr eq:factorise", "J1; J6"),
+        }[n.removeprefix("CMBLean.axis_product_")]
+        r = active[n]
+        require(r["module"] == "CMBLean.AxisProducts" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C1" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/axis-products/axioms.json"
+                and dict(declaration=n, group="T30", claim="C1") in links,
+                "Axis products record disagrees with the inspected build " + n)
+    types.update(products)
+    ax.update(products_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -711,7 +743,19 @@ def main():
     changed = "CMBLean.trace_pair_shear_weight"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 82 rejections.")
+    changed = "CMBLean.axis_product_accel_down"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.axis_product_shear_up"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.axis_product_cdm"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.axis_product_limits"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 90 rejections.")
 
 
 if __name__ == "__main__":

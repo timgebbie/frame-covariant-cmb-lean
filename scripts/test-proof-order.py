@@ -200,6 +200,61 @@ def trace_pairs():
     print(f"PASS: {placements} labelled contractions and three nonzero trace controls")
 
 
+def axis_products():
+    """Integrate projected angular polynomials and compare with factored moments."""
+    # Target radius 1 and source support [0,2]. Strip the common 1/(2*pi^2).
+    # Boole's rule is exact on each side of the kink at r=1.
+    def integrate(f):
+        return sum(w*f(j + Q(i, 4)) for j in (0, 1)
+                   for i, w in enumerate((7, 32, 12, 32, 7))) / 90
+
+    def sky(n, r):
+        return (-1)**n * (n+1 + (n+2)*abs(1-r))
+
+    def source(shear, r):
+        return 2*r-1 if shear else 3-r
+
+    def moment(n, shear):
+        # Integrate r^p and r^p |1-r| analytically on the two intervals.
+        def part(p):
+            plain = Q(2**(p+1), p+1)
+            kink = Q(2, (p+1)*(p+2)) + Q(2**(p+2), p+2) - plain
+            return (-1)**n * ((n+1)*plain + (n+2)*kink)
+        return 2*part(3)-part(2) if shear else 3*part(2)-part(3)
+
+    def beta(n):
+        return 1 / mode(n, 0)[n]
+
+    def projected(l, shear, r):
+        sky_in = {n: beta(n)*sky(n, r) for n in range(l-2, l+3)}
+        out = project(0, sky_in, 0, 1)
+        if shear:
+            out = project(0, out, 1, 0)
+        return r*r*source(shear, r)*out[l]/beta(l)
+
+    for l in range(2, 18):
+        one = Q(l+1, 2*l+1)
+        two = one * Q(l+2, 2*l+3)
+        check((one, two) == (beta(l+1)/beta(l), beta(l+2)/beta(l)), "J1 norm ratios")
+        a = Q((l+1)*(l+2), 2*l+3)*one
+        s = Q((l+1)*(l+2)*(l+3), (2*l+3)*(2*l+5))*two
+        d = Q(l*(l+1), (2*l-1)*(2*l+3))
+        newton = a*moment(l+1, False) - (l-1)*moment(l-1, False)
+        cdm = s*moment(l+2, True) - (l-2)*moment(l-2, True) + d*moment(l, True)
+        check(integrate(lambda r: projected(l, False, r)) == newton, "radial Newtonian row")
+        check(integrate(lambda r: projected(l, True, r)) == cdm, "radial CDM row")
+        check(cdm != cdm-d*moment(l, True), "lost finite-rank diagonal")
+    for l in (10, 100, 1000, 10000):
+        a = Q((l+1)**2*(l+2), l*(2*l+1)*(2*l+3))
+        s = Q((l+1)**2*(l+2)**2*(l+3), l*(2*l+1)*(2*l+3)**2*(2*l+5))
+        check(max(abs(a-Q(1, 4)), abs(s-Q(1, 16))) <= Q(1, l), "upper weights per rank")
+    def separation(p, q):
+        return sum((x-y)**2 for x, y in zip(p, q))
+    e, f = (1, 0, 0), (0, 1, 0)
+    check(separation(e, e) == 0 and separation(e, f) == 2, "perpendicular shift")
+    print("PASS: 32 integrated axis rows, 16 diagonal controls, four limit samples and perpendicular shift")
+
+
 def aligned_inputs():
     # Apply the two generators separately in the Legendre basis, then change basis.
     # beta_n is the reciprocal leading coefficient of P_n in the monic PSTF basis.
@@ -1795,13 +1850,21 @@ def references(readme, audit):
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
                   "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "CERTIFIED",
-                  "T28": "CERTIFIED", "T29": "CERTIFIED", "T30": "PARTIAL"}.get(g, "OPEN")
+                  "T28": "CERTIFIED", "T29": "CERTIFIED", "T30": "CERTIFIED"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
               f"#### {g}\n\n**{title} · {status}.** " + row["obligation"] in contracts, g + " contract")
         other = {s.split(". ")[1] for s in refs.split(", ") if ". " in s}
-        check({labels[k][1] for k in words(row["labels"])} == equation_numbers(refs) | other,
+        anchors = {labels[k][1] for k in words(row["labels"])}
+        if g == "T30":
+            # J3 and J4 share the align environment with J2 and J5.
+            block = [(q["v4 equation"], q["v5 equation"], q["v5 labels"]) for q in eqs
+                     if q["v5 opening line"] == "2403"]
+            check(block == [("42", "J2", "eq:c1"), ("43", "J3", ""),
+                            ("44", "J4", ""), ("45", "J5", "eq:c4")], "App. J aligned rows")
+            anchors.update(number for _, number, key in block if not key)
+        check(anchors == equation_numbers(refs) | other,
               g + " v5 anchors")
         for m in words(row["modules"]):
             check(m in graph and m not in owner, m + " ownership")
@@ -1814,7 +1877,7 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation", "BoostProjection", "SmallRanks", "TracePairs"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation", "BoostProjection", "SmallRanks", "TracePairs", "AxisProducts"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c1 = readme.split("#### v5 C1\n")[1].split("\n#### ")[0]
     check("**Certified — T29 · Low CDM ranks.**" in c1 and "CMBLean/SmallRanks.lean#L" in c1
@@ -1822,8 +1885,10 @@ def references(readme, audit):
           and "**Programme II remains in development.**" in current,
           "Low CDM ranks and programme status")
     check("**Proved — T30 · TracePairs.**" in c1 and "CMBLean/TracePairs.lean#L" in c1
-          and "2(2m-1)" in c1 and "2n+3" in c1 and "T30 is PARTIAL" in current
-          and "AxisProducts" in current, "Trace count and remaining aligned products")
+          and "2(2m-1)" in c1 and "2n+3" in c1 and "T30 is CERTIFIED" in current
+          and "AxisProducts" in current and "**Certified — T30 · Aligned contractions.**" in c1
+          and "CMBLean/AxisProducts.lean#L" in c1 and "(J3)" in c1 and "(J4)" in c1
+          and "1/16" in c1 and "perpendicular" in c1, "Trace count and aligned products")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
           and "CMBLean/TimeEnergy.lean#L" in c5 and "CMBLean/ObservationBounds.lean#L" in c5
@@ -1843,7 +1908,7 @@ def references(readme, audit):
                   and "IncomingSky" in entry and "normalised source" in entry
                   and "**Proved — T26 · IncomingSky." in entry
                   and "CMBLean/IncomingSky.lean#L" in entry
-                  and "T26 is CERTIFIED" in current and "T21–T29 are CERTIFIED" in readme
+                  and "T26 is CERTIFIED" in current and "T21–T30 are CERTIFIED" in readme
                   and "**Proved — T27 · SpatialSlots." in entry
                   and "CMBLean/SpatialSlots.lean#L" in entry
                   and "**Proved — T27 · EnergyRatio." in entry
@@ -1897,7 +1962,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 9 newly certified groups and one partial group, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 10 newly certified groups, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1911,6 +1976,7 @@ if __name__ == "__main__":
     remaining_contracts(doc, routes)
     aligned_inputs()
     trace_pairs()
+    axis_products()
     witnesses()
     low_velocity()
     sky_tails()

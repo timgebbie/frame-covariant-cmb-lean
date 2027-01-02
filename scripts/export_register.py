@@ -53,7 +53,7 @@ def reports(active, types, axioms):
         require(previous[name].split() == types[name].split(), "Changed type " + name)
         require(prior_axioms[name] == sorted(axioms[name]), "Changed axioms " + name)
     # Compare each accepted v5 module with its own inspected evidence.
-    for module in ("finite-velocity", "low-velocity", "sky-tails", "brightness-mean", "thomson-gain", "density-source", "collision-ranks", "time-energy", "observation-bounds", "observer-kernel", "foreground-weights", "potential-split", "distributed-sky", "coherent-power", "shell-charts", "normalised-flow", "incoming-sky", "spatial-slots", "energy-ratio", "transport-moment", "tilt-derivative", "horizontal-lift", "lift-cancellation", "boost-projection", "small-ranks", "trace-pairs"):
+    for module in ("finite-velocity", "low-velocity", "sky-tails", "brightness-mean", "thomson-gain", "density-source", "collision-ranks", "time-energy", "observation-bounds", "observer-kernel", "foreground-weights", "potential-split", "distributed-sky", "coherent-power", "shell-charts", "normalised-flow", "incoming-sky", "spatial-slots", "energy-ratio", "transport-moment", "tilt-derivative", "horizontal-lift", "lift-cancellation", "boost-projection", "small-ranks", "trace-pairs", "axis-products"):
         folder = ROOT / "evidence" / module
         accepted = json.loads((folder / "exported-types.json").read_bytes())
         used = json.loads((folder / "axioms.json").read_bytes())

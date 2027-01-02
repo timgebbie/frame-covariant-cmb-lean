@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.9 fixed-rank projection and certification of T28 and C9 · v2.4.0 [contract review](#contract-review-at-v240) · v2.4.1 [low CDM ranks](AUDIT.md#the-cdm-quadrupole-and-octupole) · v2.4.2 [trace count](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient).** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.9 fixed-rank projection and certification of T28 and C9 · v2.4.0 [contract review](#contract-review-at-v240) · v2.4.1 [low CDM ranks](AUDIT.md#the-cdm-quadrupole-and-octupole) · v2.4.2 [trace count](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient) · v2.4.3 [axis products](AUDIT.md#common-axis-products-at-finite-rank).** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -47,7 +47,7 @@ Read down the tables. Each name abbreviates a planned flat file under CMBLean wi
 
 ## Contract review at v2.4.0
 
-**v2.4.2.** All ten primary claims are certified. [T29](CONTRACTS.md#t29) is complete. [T30](CONTRACTS.md#t30) is partial, with TracePairs proved and AxisProducts open. Of the 40 planned modules, 26 are complete. Six remain in the aligned calculation and eight in the joint review.
+**v2.4.3.** All ten primary claims are certified. [T29](CONTRACTS.md#t29) and [T30](CONTRACTS.md#t30) are complete. Of the 40 planned modules, 27 are complete. Five remain in the aligned calculation and eight in the joint review.
 
 **Review at v2.4.0.** The table records the 16 modules then outstanding, grouped into eleven [contracts](CONTRACTS.md#remaining-programme-ii-contracts). The first five cover the aligned calculation, including the deferred App. B trace count. The other six cover the deferred App. F calculation and the joint review. The original module tables below retain the source order. [Audit](AUDIT.md#low-ranks-and-the-remaining-contracts)
 
@@ -185,3 +185,5 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 **v2.4.1.** [SmallRanks](CMBLean/SmallRanks.lean) proves the two missing aligned rows against arbitrary PSTF tests. The first Fig. 3 inset value is +28/495. The [App. B trace count](#v21--finite-hierarchy-and-scattering) precedes the App. J axis products. [Audit](AUDIT.md#the-cdm-quadrupole-and-octupole)
 
 **v2.4.2.** [TracePairs](CMBLean/TracePairs.lean) counts unordered placements and both shear terms in App. B. T30 still requires the common-axis products in App. J. [Audit](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient)
+
+**v2.4.3.** [AxisProducts](CMBLean/AxisProducts.lean) completes T30 under the common-axis and radial integrability hypotheses. The next calculation bounds the errors in the centred differences of v5 Eq. (71). [Audit](AUDIT.md#common-axis-products-at-finite-rank)

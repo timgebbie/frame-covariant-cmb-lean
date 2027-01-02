@@ -2,11 +2,11 @@
 
 ## Current situation
 
-**v2.4.3 · T30 partial.** Eleven [AxisProducts](CMBLean/AxisProducts.lean) declarations await the pinned Lean build. The last accepted checkpoint follows.
+**Programme II · Lean v2.4.3 · development.** All ten primary claims C1–C10 and T00–T30 are certified under their stated hypotheses. [AxisProducts](CMBLean/AxisProducts.lean) completes [T30](CONTRACTS.md#t30) for Paper 1 arXiv v5 (manuscript v1.2.5), Eqs. (J1)–(J6), (68)–(69) and (74). The common-axis products retain the finite-rank diagonal. The coefficient limits leave the integrated error estimates open. [Audit](AUDIT.md#common-axis-products-at-finite-rank). The 921 declarations comprise 563 Programme I and 358 Programme II results. The wider v5 programme has completed 27 of 40 modules.
 
-**Programme II · Lean v2.4.2 · development.** All ten primary claims C1–C10 are certified under their stated hypotheses. T00–T29 retain their certified statements. [T30](CONTRACTS.md#t30) is PARTIAL. [TracePairs](CMBLean/TracePairs.lean) proves the count in App. B of Paper 1 arXiv v5 (manuscript v1.2.5) and recovers the mixed shear coefficient in Eq. (28). AxisProducts remains open. [Audit](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient). The 910 declarations comprise 563 Programme I and 347 Programme II results. The wider v5 programme has completed 26 of 40 modules.
+**Proof checkpoint.** [Run 53319124146](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53319124146) at [3b958422](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/3b958422c2294185c37c431317f54dc8f0e3cff4) restored 692 files and checked all 921 declarations. [Build record](evidence/axis-products/verification.json) · [Printed types](evidence/axis-products/exported-types.json) · [Axioms](evidence/axis-products/axioms.json). Use the build of the exact evidence and documentation checkout for its archive digest.
 
-**Proof checkpoint.** [Run 53250119005](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005) at [62db8bb9](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/62db8bb94c6aad610cea78c60bd2a7e1350897f6) restored 688 files and checked all 910 declarations. [Build record](evidence/trace-pairs/verification.json) · [Printed types](evidence/trace-pairs/exported-types.json) · [Axioms](evidence/trace-pairs/axioms.json). Use the build of the exact evidence and documentation checkout for its archive digest.
+**Accepted v2.4.2 baseline.** [Run 53282248884](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53282248884) at [1f2faee4](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/1f2faee42ef57c1f73bf76539fd091079a79267c) restored 691 files and checked 910 exports. [TracePairs](evidence/trace-pairs/verification.json) supplied the App. B count in T30.
 
 **Accepted v2.4.1 baseline.** [Run 53175690434](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53175690434) at [14f03438](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/14f034384ab995fe0117dccc6a3aeaf4bc45a4ea) restored 687 files and checked 903 exports. [SmallRanks](evidence/small-ranks/verification.json) completed [T29](CONTRACTS.md#t29).
 
@@ -115,7 +115,7 @@ Expected results for the restored source
 
 | Check | Expected result |
 |---|---|
-| Release and evidence | 563 released exports, 910 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
+| Release and evidence | 563 released exports, 921 active, 21 released groups, 26 claim links, 164 observations and 1,127 evidence links |
 | Hierarchy and alignment | 37 exact sphere tests and 90 Legendre projections |
 | Observation and efficiency | 2,048 signed map variations, 121 angular projections, 36 emission integrals and 60 pointwise comparisons |
 | Connection and curvature | 243 normalisation checks, nine signed integrals, 72 Gauss reductions, 12 kernel profiles, 124 nonzero modes and nine point-mass cases |
@@ -137,8 +137,8 @@ Expected results for the restored source
 | Threading and Weyl projections | 165 rate shifts, 48 endpoint paths, 75 scalar cases, 27 Weyl projections and 240 tensor derivatives |
 | Reconciliation | 357 named exports, 139 dependencies, 42 separate results and 25 auxiliaries. Of 26 relations, 22 are direct, two reuse an existing proof, one compares coefficients and one checks normalisation. |
 | Independent reading | 229 observations for v1.2.5, 116 numbered rows, 164 labels, three figures and four tables. The source option checks all 11 members. |
-| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, nine newly certified groups, one partial group, 27 allocated modules and ten v5 claim links. |
-| Export register | 563 preserved, 910 active, one temporary extension and 82 rejected mutations. |
+| Edition checks | 101 v4 and 116 v5 numbered rows, 21 inherited groups, ten newly certified groups, 27 allocated modules and ten v5 claim links. |
+| Export register | 563 preserved, 921 active, one temporary extension and 90 rejected mutations. |
 | Density modulation | 600 reconstructions, 360 detected duplications and 360 omissions, 360 cubic residual checks. |
 | Thomson gain | 1,210 exact angular tests through rank ten, 40 mixed-sky evaluations and 30 finite tilt checks. |
 | Brightness and mean | 45 exact cap tests at ranks 0–8, six streaming balances with zero and nonzero collision means. |
@@ -165,6 +165,7 @@ Expected results for the restored source
 | Contract review at v2.4.0 | 16 modules, 11 contracts, 48 comparisons and 93 records. Direct CDM rows at two and three, the signed inset and 64 pairs of shear weights. |
 | Low CDM ranks | 54 exact superpositions, both low rows and the full and truncated first inset values. |
 | Trace pairs | 203 component placements and three nonzero trace controls. |
+| Axis products | 32 exact radial projections, 16 diagonal controls, four limit samples and the perpendicular shift. |
 | Low ranks | 1,400 dipoles, 175 quadrupole shifts (95 nonzero) and three octupole orders. |
 | Complete comparison | 404 comparisons in 1,303 rows, 1,127 original links, 60 cross-references and 357 distinct exports. For v5 App. I expect 160 shell and brightness cases, 90 commutators, 96 lift variations and 510 angular coefficients. |
 | Source recovery | Eight source files in three manifests. For v1.1.6 expect 101 numbered rows and 146 labels. For v1.2.5 expect 116 rows and 164 labels. |
@@ -175,9 +176,9 @@ Choose a fresh extraction path on a second run. [Offline recovery and exact dige
 
 ## Future situation
 
-**Next task · v2.4.3 · AxisProducts.** Complete [T30](CONTRACTS.md#t30) using SmallRanks, TracePairs and the existing T01, T04 and T16 projections. In Paper 1 v5 (v1.2.5), [App. J](evidence/programme-ii/v1.2.5-claims.csv#L215), derive Eqs. (J1)–(J6) on one common unit axis. Keep the radial measure, shifted amplitudes and finite-rank diagonal of Eq. (69). Include the unlabelled (J3) and (J4). Check the upper weights divided by rank against 1/4 and 1/16 and test the distinct-axis obstruction on perpendicular modes.
+**Next task · v2.4.4 · StencilBounds.** Open the [integrated stencil contract](CONTRACTS.md#aligned-local-sources) with the T16 split in Paper 1 v5 (v1.2.5), [Eq. (71)](evidence/programme-ii/v1.2.5-claims.csv#L134). For a C³ interpolation on the four-rank interval, bound the second difference and centred slope error for steps one and two. Test linear data and alternating samples. Reserve the integral limit in Eqs. (J7)–(J8) for IntegratedAxis in the same group.
 
-**Release path.** Six modules remain in the aligned sequence, starting with AxisProducts. Eight more, including FiniteLens, belong to the joint review. Review all qualifications, independently recover the sources and run the [release checks](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging) at the exact accepted revision. The closing family is provisionally v2.5.x. No tag or publication is authorised by this checkpoint.
+**Release path.** Five modules remain in the aligned sequence, starting with StencilBounds. Eight more, including FiniteLens, belong to the joint review. Review all qualifications, independently recover the sources and run the [release checks](VERSION_POLICY.md#12-reproducibility-release-integrity-and-tagging) at the exact accepted revision. The closing family is provisionally v2.5.x. No tag or publication is authorised by this checkpoint.
 
 **Audit order and rendering.** Prepend each new review directly below the [source review navigation](AUDIT.md#programme-ii-source-review). Keep its derivation, hypotheses, counterexamples, outstanding tests and build evidence together. Update the [audit index](AUDIT.md#programme-ii-audit-index) in descending version order. Retain earlier qualifications and failed checks. Inspect the GitHub preview in both programmes, including the last equations of Programme I. The repaired v2.0.42 GitHub preview rendered all 1,065 expressions through the final Programme I equation. Earlier failures occurred at different counts. Use plain type for simple quantities, protect inline subscripts and stars, and separate displays from lists.
 
