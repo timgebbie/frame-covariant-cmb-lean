@@ -113,7 +113,8 @@ private theorem axis_top {n : ℕ} (b : OrthonormalBasis (Fin 3) ℝ V)
       inner_sub_right, inner_smul_right, inner_smul_right, show inner (𝕜 := ℝ) x k = inner (𝕜 := ℝ) k x from real_inner_comm _ _,
       rank_two_bilinear_apply] at h
     have hv : (fun _ : Fin 2 => x) = Fin.cons x (fun _ : Fin 1 => x) := by
-      funext i; fin_cases i; rfl
+      funext i
+      exact Fin.cases rfl (fun _ => rfl) i
     have hd : diagonal σ x = inner (𝕜 := ℝ) k x * inner (𝕜 := ℝ) k x -
         (1/3 : ℝ) * inner (𝕜 := ℝ) x x := by
       rw [diagonal, hv, ← h]
@@ -207,7 +208,7 @@ theorem axis_product_shear_down (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (
       p.density (n+2) r) = (((n:ℝ)+1)*(n+2)/((2*n+1)*(2*n+3))) *
         tensorPairing b (angularPSTF b n k) U * p.moment (n+2) := by
   unfold AxisProfile.moment
-  rw [integral_const_mul, axis_bottom b k hk _ (tensor_pstf_in_idempotent b _),
+  rw [integral_const_mul, axis_bottom b k hk (angularPSTF b (n+2) k) (tensor_pstf_in_idempotent b _),
     angular_double_contraction b n k hk, axis_scale]
 
 def axisAccelWeight (l : ℝ) := (l+1)*(l+2)/(2*l+3) * ((l+1)/(2*l+1))
@@ -220,6 +221,8 @@ theorem axis_product_factorise (l : ℝ) :
     axisShearWeight l = (l+1)^2*(l+2)^2*(l+3)/((2*l+1)*(2*l+3)^2*(2*l+5)) := by
   simp only [axisAccelWeight, axisShearWeight, div_eq_mul_inv, mul_inv_rev, pow_two]
   constructor <;> ring
+
+variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
 
 /-- Check the longitudinal mixed contribution directly against the App. B
 count. The angular source below uses the full screened combination. -/
@@ -238,7 +241,8 @@ theorem axis_product_mixed (b : OrthonormalBasis (Fin 3) ℝ V) (n : ℕ) (k : V
           (tracePairSum (n+2+1) w / tracePairSum (n+2+1) (fun _ _ => 1))) := by
   dsimp only
   rw [hu, trace_pair_shear_weight (n := n+2) (by omega) u w _ hs hu
-    (fun j => (hw j).trans (hu j)) ht, shear_mixed_mode_test b n _ _ U
+    (fun j => (hw j).trans (hu j)) ht, shear_mixed_mode_test b n
+    (angularPSTF b 2 k) (angularPSTF b (n+2) k) U
     (tensor_pstf_in_idempotent b _) (tensor_pstf_in_idempotent b _) hU 1 0]
   norm_num
 
