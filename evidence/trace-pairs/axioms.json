@@ -1,0 +1,37 @@
+{
+  "CMBLean.trace_pair_card": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.trace_pair_internal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.trace_pair_metric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.trace_pair_tensor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.trace_pair_shear_first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.trace_pair_shear_second": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CMBLean.trace_pair_shear_weight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -15362,8 +15362,8 @@
     "explicit_hypotheses": "Finite labelled slots",
     "definition_restrictions": "Upper triangle, each pair counted once",
     "normalisation_bridge": "Paper 1 v5 App. B, V5-162. Count every pair once, average before applying the detracing weight.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005",
     "axiom_report": "evidence/trace-pairs/axioms.json",
     "coverage_limits": "T30. Labelled contractions at fixed rank. Axis products and radial integration are separate."
   },
@@ -15379,8 +15379,8 @@
     "explicit_hypotheses": "All strictly increasing pairs vanish",
     "definition_restrictions": "No diagonal or reversed slots tested",
     "normalisation_bridge": "Paper 1 v5 App. B, V5-162. Count every pair once, average before applying the detracing weight.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005",
     "axiom_report": "evidence/trace-pairs/axioms.json",
     "coverage_limits": "T30. Labelled contractions at fixed rank. Axis products and radial integration are separate."
   },
@@ -15396,8 +15396,8 @@
     "explicit_hypotheses": "Traced pair has weight three, each mixed pair has unit weight, internal traces vanish",
     "definition_restrictions": "Rank m = n + 2",
     "normalisation_bridge": "Paper 1 v5 App. B, V5-162. Count every pair once, average before applying the detracing weight.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005",
     "axiom_report": "evidence/trace-pairs/axioms.json",
     "coverage_limits": "T30. Labelled contractions at fixed rank. Axis products and radial integration are separate."
   },
@@ -15413,8 +15413,8 @@
     "explicit_hypotheses": "Three-dimensional basis and PSTF input, explicit pair weights",
     "definition_restrictions": "Rank m = n + 2, unit weights for mixed pairs",
     "normalisation_bridge": "Paper 1 v5 App. B, V5-162. Count every pair once, average before applying the detracing weight.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005",
     "axiom_report": "evidence/trace-pairs/axioms.json",
     "coverage_limits": "T30. Labelled contractions at fixed rank. Axis products and radial integration are separate."
   },
@@ -15430,8 +15430,8 @@
     "explicit_hypotheses": "Vanishing shear trace and equal mixed contractions",
     "definition_restrictions": "One distinguished slot",
     "normalisation_bridge": "Paper 1 v5 App. B, V5-162. Count every pair once, average before applying the detracing weight.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005",
     "axiom_report": "evidence/trace-pairs/axioms.json",
     "coverage_limits": "T30. Labelled contractions at fixed rank. Axis products and radial integration are separate."
   },
@@ -15447,8 +15447,8 @@
     "explicit_hypotheses": "Equal mixed contractions and vanishing internal brightness traces",
     "definition_restrictions": "Unordered pairs",
     "normalisation_bridge": "Paper 1 v5 App. B, V5-162. Count every pair once, average before applying the detracing weight.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005",
     "axiom_report": "evidence/trace-pairs/axioms.json",
     "coverage_limits": "T30. Labelled contractions at fixed rank. Axis products and radial integration are separate."
   },
@@ -15464,8 +15464,8 @@
     "explicit_hypotheses": "Positive rank, equal cross contractions and zero shear and brightness traces",
     "definition_restrictions": "Includes the other angular branch at fixed rank",
     "normalisation_bridge": "Paper 1 v5 App. B, V5-162. Count every pair once, average before applying the detracing weight.",
-    "proof_status": "Pending pinned Lean build",
-    "build_log": "Pending",
+    "proof_status": "LEAN BUILD PASS · printed type and transitive axioms checked",
+    "build_log": "https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005",
     "axiom_report": "evidence/trace-pairs/axioms.json",
     "coverage_limits": "T30. Labelled contractions at fixed rank. Axis products and radial integration are separate."
   }

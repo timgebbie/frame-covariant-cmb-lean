@@ -138,6 +138,68 @@ def remaining_contracts(doc, routes):
     print("PASS: v2.4.0 review, 16 modules, 11 proposed contracts, 48 comparisons, 93 records")
 
 
+def trace_pairs():
+    """Contract components directly, before grouping equivalent placements."""
+    from itertools import combinations, product
+    from math import prod
+
+    v = (2, 1, -1)
+
+    def pstf(indices):
+        # Real part of (1,i,0) tensor-powered. Its self-contraction vanishes.
+        return 0 if 2 in indices else (1, 0, -1, 0)[indices.count(1) % 4]
+
+    def test(indices):
+        return prod(v[a] for a in indices)
+
+    def metric(m, tensor):
+        totals = {}
+        for i, j in combinations(range(m), 2):
+            others = [k for k in range(m) if k not in (i, j)]
+            totals[i, j] = sum(tensor([s[k] for k in others])*test(s[2:])
+                               for s in product(range(3), repeat=m)
+                               if s[0] == s[1] and s[i] == s[j])
+        return totals
+
+    def shear(n, tensor, diagonal):
+        # s = (d,A_n). A diagonal shear sets c = d in both terms.
+        u = [0]*(n+1)
+        w = dict.fromkeys(combinations(range(n+1), 2), 0)
+        for s in product(range(3), repeat=n+1):
+            c = s[0]
+            value = diagonal[c]*tensor(s[1:])
+            for i in range(n+1):
+                if s[i] == c:
+                    u[i] += value*test(s[:i] + s[i+1:])
+            for i, j in w:
+                if s[i] == s[j]:
+                    w[i, j] += value*v[c]*test(s[:i] + s[i+1:j] + s[j+1:])
+        return u, w
+
+    placements = 0
+    for m in range(2, 9):
+        a = metric(m, pstf)
+        x = sum(pstf(t)*test(t) for t in product(range(3), repeat=m-2))
+        check(x and len(a) == comb(m, 2), "metric placement count")
+        for (i, j), y in a.items():
+            check(y == x*(3 if j == 1 else int(i < 2)), "metric contraction")
+        check(Q(sum(a.values()), len(a)) == Q(2*(2*m-1)*x, m*(m-1)), "metric average")
+        placements += len(a)
+    sigma = (1, -1, 0)
+    for n in range(1, 8):
+        u, w = shear(n, pstf, sigma)
+        x = sum(sigma[t[0]]*pstf(t)*test(t) for t in product(range(3), repeat=n))
+        check(x and u == [0] + [x]*n, "first shear row")
+        check(all(y == (x if i == 0 else 0) for (i, j), y in w.items()), "second shear row")
+        upper = Q(n+1, 2*n+3)*(Q(sum(u), n+1) - Q(n, 2*n+1)*Q(sum(w.values()), len(w)))
+        check(Q(n*x, 2*n+1) + upper == Q(2*n*x, 2*n+3), "mixed shear coefficient")
+        placements += len(u) + len(w)
+    check(metric(4, test)[2, 3] != 0, "nonzero internal metric trace")
+    check(shear(2, test, sigma)[1][1, 2] != 0, "nonzero brightness trace")
+    check(shear(1, pstf, (1, 1, 1))[0][0] != 0, "nonzero shear trace")
+    print(f"PASS: {placements} labelled contractions and three nonzero trace controls")
+
+
 def aligned_inputs():
     # Apply the two generators separately in the Legendre basis, then change basis.
     # beta_n is the reciprocal leading coefficient of P_n in the monic PSTF basis.
@@ -1733,7 +1795,7 @@ def references(readme, audit):
         g, refs, title = row["group"], row["v5_references"], row["title"]
         status = {"T21": "CERTIFIED", "T22": "CERTIFIED", "T23": "CERTIFIED", "T24": "CERTIFIED",
                   "T25": "CERTIFIED", "T26": "CERTIFIED", "T27": "CERTIFIED",
-                  "T28": "CERTIFIED", "T29": "CERTIFIED"}.get(g, "OPEN")
+                  "T28": "CERTIFIED", "T29": "CERTIFIED", "T30": "PARTIAL"}.get(g, "OPEN")
         expected.append([g, row["related_claims"], refs,
                          f"**{status}** · [{title}](CONTRACTS.md#{g.lower()})"])
         check(row["status"] == status and
@@ -1752,13 +1814,16 @@ def references(readme, audit):
     current = readme.split("## Current situation")[1].split("## Future situation")[0]
     for module in ("FiniteVelocity", "LowVelocity", "SkyTails", "BrightnessMean", "ThomsonGain", "DensitySource",
                    "CollisionRanks", "TimeEnergy", "ObservationBounds", "ObserverKernel", "ForegroundWeights", "PotentialSplit",
-                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation", "BoostProjection", "SmallRanks"):
+                   "DistributedSky", "CoherentPower", "ShellCharts", "NormalisedFlow", "IncomingSky", "SpatialSlots", "EnergyRatio", "TransportMoment", "TiltDerivative", "HorizontalLift", "LiftCancellation", "BoostProjection", "SmallRanks", "TracePairs"):
         check(f"](CMBLean/{module}.lean" in current, module + " proof summary")
     c1 = readme.split("#### v5 C1\n")[1].split("\n#### ")[0]
     check("**Certified — T29 · Low CDM ranks.**" in c1 and "CMBLean/SmallRanks.lean#L" in c1
           and "28/495" in c1 and "226/495" in c1 and "T29 is CERTIFIED" in current
           and "**Programme II remains in development.**" in current,
           "Low CDM ranks and programme status")
+    check("**Proved — T30 · TracePairs.**" in c1 and "CMBLean/TracePairs.lean#L" in c1
+          and "2(2m-1)" in c1 and "2n+3" in c1 and "T30 is PARTIAL" in current
+          and "AxisProducts" in current, "Trace count and remaining aligned products")
     c5 = readme.split("#### v5 C5\n")[1].split("\n#### ")[0]
     check("**T23 · CERTIFIED" in c5 and "**Proved — ObservationBounds." in c5
           and "CMBLean/TimeEnergy.lean#L" in c5 and "CMBLean/ObservationBounds.lean#L" in c5
@@ -1832,7 +1897,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 9 newly certified groups and one open group, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 9 newly certified groups and one partial group, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 
@@ -1845,6 +1910,7 @@ if __name__ == "__main__":
     edges = plan(doc, routes, coverage)
     remaining_contracts(doc, routes)
     aligned_inputs()
+    trace_pairs()
     witnesses()
     low_velocity()
     sky_tails()

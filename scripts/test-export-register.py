@@ -576,6 +576,34 @@ def main():
                 "Small ranks record disagrees with the inspected build " + n)
     types.update(small)
     ax.update(small_ax)
+    folder = ROOT / "evidence/trace-pairs"
+    record = json.loads((folder / "verification.json").read_bytes())
+    pairs = json.loads((folder / "exported-types.json").read_bytes())
+    pairs_ax = json.loads((folder / "axioms.json").read_bytes())
+    require(len(pairs) == 7 and pairs.keys() == pairs_ax.keys() == set(record["new_exports"])
+            and not pairs.keys() & types.keys() and pairs.keys() <= active.keys()
+            and record["group_status"] == "PARTIAL" and record["group"] == "T30"
+            and record["claim"] == "C1" and record["previous_types_preserved"] == len(types)
+            and record["exports"] == len(types) + len(pairs), "Missing or altered pairs evidence")
+    for n in pairs:
+        anchor = {
+            "card": ("app:longer eq:detrace", "B; 32"),
+            "internal": ("app:longer eq:detrace", "B; 32"),
+            "metric": ("app:longer eq:detrace", "B; 32"),
+            "tensor": ("app:longer eq:detrace", "B; 32"),
+            "shear_first": ("app:longer eq:vO", "B; 33"),
+            "shear_second": ("app:longer eq:vO", "B; 33"),
+            "shear_weight": ("app:longer eq:vO eq:red-s", "B; 33; 28"),
+        }[n.removeprefix("CMBLean.trace_pair_")]
+        r = active[n]
+        require(r["module"] == "CMBLean.TracePairs" and r["build_log"] == record["run_url"]
+                and (r["paper_label"], r["equation_number"]) == anchor
+                and r["claim_id"] == "C1" and r["proof_status"].startswith("LEAN BUILD PASS")
+                and r["axiom_report"] == "evidence/trace-pairs/axioms.json"
+                and dict(declaration=n, group="T30", claim="C1") in links,
+                "Trace pairs record disagrees with the inspected build " + n)
+    types.update(pairs)
+    ax.update(pairs_ax)
     fixture = {**{n: active[n] for n in types}, name: row}
     t = {**types, name: "theorem " + name + " : True"}
     a = {**ax, name: []}
@@ -674,7 +702,16 @@ def main():
     changed = "CMBLean.small_cdm_inset"
     reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
     reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
-    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 76 rejections.")
+    changed = "CMBLean.trace_pair_metric"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.trace_pair_tensor"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    changed = "CMBLean.trace_pair_shear_weight"
+    reject(reports, fixture, {**t, changed: t[changed] + " changed"}, a)
+    reject(reports, fixture, t, {**a, changed: [] if a[changed] else ["propext"]})
+    print(f"PASS: {len(prior)} retained, {len(active)} active, temporary extension and 82 rejections.")
 
 
 if __name__ == "__main__":

@@ -1,35 +1,41 @@
-# Programme II · v2.4.1 development
+# Programme II · v2.4.2 development
 
 ## Programme II source review
 
-[Latest review](#the-cdm-quadrupole-and-octupole) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
+[Latest review](#labelled-traces-and-the-mixed-shear-coefficient) · [Audit index](#programme-ii-audit-index) · [v1.2.5 reading](#independent-reading-of-v125) · [v1.1.6 reconciliation](#reconciliation-of-exports-and-claim-links) · [Opening checks](#opening-source-checks) · [Programme I](#scientific-scope)
 
-## The CDM quadrupole and octupole
+## Labelled traces and the mixed shear coefficient
 
-**v2.4.1 · T29 · CERTIFIED.** The eight [SmallRanks results](CMBLean/SmallRanks.lean) concern Paper 1 **arXiv v5 (manuscript v1.2.5)**, Sec. VI, [Fig. 3](evidence/programme-ii/v1.2.5-claims.csv#L114), [Eqs. (69)–(70)](evidence/programme-ii/v1.2.5-claims.csv#L132) and [Eqs. (72)–(74) with the following difference](evidence/programme-ii/v1.2.5-claims.csv#L135). T29 extends the aligned comparison used in C1 and C2. Their existing claims and all other C numbers retain their certified statements. Programme II remains in development. The [contract review](#low-ranks-and-the-remaining-contracts) records the wider work agreed for v5.
+**v2.4.2 · T30 · PARTIAL.** [TracePairs](CMBLean/TracePairs.lean) proves the counting argument in Paper 1 **arXiv v5 (manuscript v1.2.5)**, [App. B](evidence/programme-ii/v1.2.5-claims.csv#L163), lines 1852–1865. The seven results supply one part of [Aligned contractions](CONTRACTS.md#t30). The common-axis products of App. J remain open. C1–C10 retain their certified statements.
 
-**1. Domain.** Take a three-dimensional real rest space, one unit axis and a unit sky direction. Work per unit amplitude in the angular column. In Paper 1 arXiv v4 (manuscript v1.1.6), T16 covers Eqs. (78)–(85) in their recorded ranges. Its [single-mode shear reduction](CMBLean/AlignedCDM.lean) starts at incoming rank two. Its combined row starts at target rank four. The quadrupole couples to a constant input and the octupole to a dipole. These two inputs require their own reductions. No continuation in a rank parameter is assumed.
+**1. Inherited results.** In Paper 1 **arXiv v4 (manuscript v1.1.6)**, [T01](CMBLean/SingleTrace.lean) obtains the metric trace from the Laplacian of the radius squared times a harmonic polynomial. It proves the single subtraction in Eq. (32) when the first trace is itself PSTF. [T03](CMBLean/ShearLongitudinal.lean) proves the longitudinal shear identity in Eq. (28) for a PSTF input of rank at least two and gives the dipole separately. The corresponding v5 equations retain these numbers. Neither calculation needs an enumeration of the labelled slots. The following count recovers the coefficients by the route in v5 App. B.
 
-**2. The two missing inputs.** The [monopole proof](CMBLean/SmallRanks.lean#L14) identifies the constant on the ambient space before taking the derivative. Its shear response is identically zero. For the [dipole](CMBLean/SmallRanks.lean#L24), the aligned shear projected onto the screen equals the screened axis multiplied by the direction cosine μ. The screened derivative of the dipole therefore gives μ(1 − μ²). With monic PSTF modes, Λ₁ = μ and Λ₃ = μ³ − 3μ/5, so the response is 2Λ₁/5 − Λ₃. The [integral test](CMBLean/SmallRanks.lean#L41) proves this split against any test rank using integrability of both products on the sphere.
+**2. Unordered placements.** Fix two slots for the trace. In the [pair sum](CMBLean/TracePairs.lean#L17), pair the first label with each later label and repeat on the tail. Each unordered pair occurs exactly once, when its earlier label is removed. There is no division by two after this enumeration. The [internal trace lemma](CMBLean/TracePairs.lean#L28) requires vanishing only for distinct increasing labels. Diagonal and reversed entries of the weight array are immaterial.
 
-**3. The projected rows.** Apply rank orthogonality and the same-rank pairing to each input. At output two, combine the zero derivative with the responses of incoming ranks two and four. At output three, combine the dipole result with incoming ranks three and five. For independent input amplitudes the [quadrupole](CMBLean/SmallRanks.lean#L68) and [octupole](CMBLean/SmallRanks.lean#L86) multiply the matching target pairing by
+**3. Metric insertion.** In [v5 Eq. (32)](evidence/programme-ii/v1.2.5-claims.csv#L60), write m for the rank after insertion. Let x denote one evaluation of the remaining symmetric tensor. In three spatial dimensions the traced pair gives 3x. Symmetry gives x for each of the m − 2 partners of either traced slot. Every other pair leaves an internal trace. The [sum](CMBLean/TracePairs.lean#L38) and the [comparison with T01](CMBLean/TracePairs.lean#L50) give
 
 ```math
-\begin{aligned}
-S_2&=\frac{2}{7}\tau_2+\frac{16}{49}\tau_4,\\
-S_3&=-\tau_1+\frac{4}{15}\tau_3+\frac{800}{2079}\tau_5 .
-\end{aligned}
+\sum_{i<j} w_{ij}=[3+2(m-2)]x,\qquad
+\frac{3+2(m-2)}{\binom{m}{2}}=\frac{2(2m-1)}{m(m-1)},\qquad m\ge 2 .
 ```
 
-Each statement quantifies over every PSTF test of the output rank. The vanishing constant contribution pertains to the angular operator. It gives no cancellation of a redshift contribution.
+The trace-free subtraction uses the reciprocal. At ranks two and three the averages are 3 and 5/3. At rank four the first possible internal pair must vanish for this formula to hold. An arbitrary symmetric input can require more than one subtraction.
 
-**4. The first point of Fig. 3.** The [normalisation proof](CMBLean/SmallRanks.lean#L105) uses T01 to convert the three amplitudes separately. With fₙ = βₙτₙ the rank-three output multiplied by β₃ has coefficients −2/5, 4/15 and 40/33. Take each relevant Legendre input amplitude equal to one. Positivity of the norms permits the reciprocal choice in the [sphere comparison](CMBLean/SmallRanks.lean#L125). The Newtonian sum is 46/45. The two shifted CDM terms sum to 134/165. The difference of these sums is 104/495. The [plotted diagonal](CMBLean/SmallRanks.lean#L149) is 4/15. Subtracting the difference from the diagonal gives the inset +28/495. Newtonian less full CDM gives −28/495, in the order of the text after Eq. (74).
+**4. Mixed shear.** In [v5 Eq. (33)](evidence/programme-ii/v1.2.5-claims.csv#L61), take n ≥ 1 and a common mixed contraction x. The [first sum](CMBLean/TracePairs.lean#L68) runs over n + 1 choices. Pairing the two shear slots gives the trace of the shear, leaving n contributions. In the [second sum](CMBLean/TracePairs.lean#L76), an internal pair traces the brightness tensor. Exactly n pairs join the distinguished slot to a brightness slot. Both sums therefore equal nx, but their denominators differ. Combining the correction with the other branch gives the [middle coefficient](CMBLean/TracePairs.lean#L85) of [v5 Eq. (28)](evidence/programme-ii/v1.2.5-claims.csv#L56), as in [Eqs. (34)–(35)](evidence/programme-ii/v1.2.5-claims.csv#L62),
 
-**5. Omission check.** Setting the dipole input to zero increases the CDM sum by 2/5. Directly repeating the projection gives +226/495 for the inset. The sign stays positive. This settles the sign issue recorded at v2.4.0. The [polynomial checks](scripts/test-proof-order.py) additionally superpose 27 signed input triples before applying either factor of the shear operator at each output, giving 54 exact comparisons. The [source checks](scripts/test-coverage.py) compare the five rank offsets and all 77 Fig. 3 ordinates. Only the first point is at issue in T29.
+```math
+\frac{n}{2n+1}+\frac{n+1}{2n+3}
+\left[\frac{n}{n+1}-\frac{n}{2n+1}\frac{n}{\binom{n+1}{2}}\right]
+=\frac{2n}{2n+3}.
+```
 
-**6. Boundary.** T29 neither changes the earlier T16 theorem nor supplies a general three-dimensional convolution, a radial integral bound or a uniform rank limit. The remaining App. B and App. J obligations retain their own hypotheses. The [programme and release policy](VERSION_POLICY.md#9-programme-ii--extension-to-manuscript-v125) separates those obligations from the ten primary claims and from publication.
+This gives 2/5 for the dipole and 4/7 for the quadrupole. Rank zero has no such pair average. [T29](#the-cdm-quadrupole-and-octupole) treats the constant angular input directly.
 
-**7. Verification.** [Run 53173013772](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772) at [5aaec1ba](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5aaec1ba36353f1a6e597a31f36be8c0bf7e1d74) restored 684 files and checked 903 exports among 2,660 compiled project constants. All 895 earlier statements and transitive axiom sets agree. The proof archive has SHA-256 `d08a36ab234a9ed243e8588c63a508f473d507357bcb136b1e012e6a65da1324`. The evidence and documentation checkout has the same Lean inputs and a separate archive digest. [Build and proof inputs](evidence/small-ranks/verification.json) · [Printed types](evidence/small-ranks/exported-types.json) · [Axioms](evidence/small-ranks/axioms.json)
+**5. Independent component tests.** The [exact checks](scripts/test-proof-order.py) form real PSTF tensors from the real part of tensor powers of (1, i, 0), whose bilinear self-contraction vanishes. They use the diagonal shear (1, −1, 0) and contract the remaining slots with (2, 1, −1). Direct component sums test 203 labelled placements for metric ranks 2–8 and brightness ranks 1–7. Replacing the trace-free rank-two tensor by the tensor square of the test vector gives 36 for the internal metric placement at rank four and 18 for the internal brightness pair at rank two. Replacing the shear by the identity gives 6 for its trace term at rank one. All three would be lost by discarding internal traces unconditionally.
+
+**6. Scope.** The finite sums take equal mixed values and vanishing internal traces as explicit hypotheses. The tensor comparison uses T01 on a PSTF input. T03 supplies the independent angular identity. The enumeration alone establishes neither an angular convolution for distinct axes nor a radial integral. The second part of T30, [AxisProducts](PROOF-ORDER.md#v24--aligned-estimates), must retain the finite-rank diagonal of v5 Eq. (69) and the common-axis and measure hypotheses of Eqs. (J1)–(J6).
+
+**7. Verification.** [Run 53250119005](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005) at [62db8bb9](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/62db8bb94c6aad610cea78c60bd2a7e1350897f6) restored 688 files and checked 910 exports among 2,690 compiled project constants. All 903 earlier statements and transitive axiom sets agree. The proof archive has SHA-256 `e652793b0af055465781edba5cee8c2892c0cb7195f9e659d20190d01692fb4b`. The evidence and documentation checkout has the same Lean inputs and a separate archive digest. [Build and proof inputs](evidence/trace-pairs/verification.json) · [Printed types](evidence/trace-pairs/exported-types.json) · [Axioms](evidence/trace-pairs/axioms.json)
 
 ## Programme II audit index
 
@@ -39,6 +45,7 @@ The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of 
 
 | Build | Review (v5 order) | Within scope | Conditional | Open | Context | Links |
 |---|---|---:|---:|---:|---:|---:|
+| [v2.4.2](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005) | [Labelled traces](#labelled-traces-and-the-mixed-shear-coefficient) | — | — | — | — | — |
 | [v2.4.1](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772) | [Low CDM ranks](#the-cdm-quadrupole-and-octupole) | — | — | — | — | — |
 | v2.4.0 | [Remaining contracts](#low-ranks-and-the-remaining-contracts) | — | — | — | — | — |
 | [v2.3.9](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53129044767) | [T28 and C9 certified](#fixed-rank-projection-and-the-cutoff-at-three) | — | — | — | — | — |
@@ -87,6 +94,33 @@ The [comparison ledger](evidence/programme-ii/coverage.csv) counts each pair of 
 | **Total** | **Step 4** | **225** | **49** | **97** | **33** | **1,127** |
 
 At v2.0.41 both readings have been compared in full, including App. J with Sec. IV. The link column counts original links once. The [Sec. III review](#radiation-hierarchy-across-editions) retains the citation discrepancy at V5-064. No Programme II certificate has been assigned.
+
+## The CDM quadrupole and octupole
+
+**v2.4.1 · T29 · CERTIFIED.** The eight [SmallRanks results](CMBLean/SmallRanks.lean) concern Paper 1 **arXiv v5 (manuscript v1.2.5)**, Sec. VI, [Fig. 3](evidence/programme-ii/v1.2.5-claims.csv#L114), [Eqs. (69)–(70)](evidence/programme-ii/v1.2.5-claims.csv#L132) and [Eqs. (72)–(74) with the following difference](evidence/programme-ii/v1.2.5-claims.csv#L135). T29 extends the aligned comparison used in C1 and C2. Their existing claims and all other C numbers retain their certified statements. Programme II remains in development. The [contract review](#low-ranks-and-the-remaining-contracts) records the wider work agreed for v5.
+
+**1. Domain.** Take a three-dimensional real rest space, one unit axis and a unit sky direction. Work per unit amplitude in the angular column. In Paper 1 arXiv v4 (manuscript v1.1.6), T16 covers Eqs. (78)–(85) in their recorded ranges. Its [single-mode shear reduction](CMBLean/AlignedCDM.lean) starts at incoming rank two. Its combined row starts at target rank four. The quadrupole couples to a constant input and the octupole to a dipole. These two inputs require their own reductions. No continuation in a rank parameter is assumed.
+
+**2. The two missing inputs.** The [monopole proof](CMBLean/SmallRanks.lean#L14) identifies the constant on the ambient space before taking the derivative. Its shear response is identically zero. For the [dipole](CMBLean/SmallRanks.lean#L24), the aligned shear projected onto the screen equals the screened axis multiplied by the direction cosine μ. The screened derivative of the dipole therefore gives μ(1 − μ²). With monic PSTF modes, Λ₁ = μ and Λ₃ = μ³ − 3μ/5, so the response is 2Λ₁/5 − Λ₃. The [integral test](CMBLean/SmallRanks.lean#L41) proves this split against any test rank using integrability of both products on the sphere.
+
+**3. The projected rows.** Apply rank orthogonality and the same-rank pairing to each input. At output two, combine the zero derivative with the responses of incoming ranks two and four. At output three, combine the dipole result with incoming ranks three and five. For independent input amplitudes the [quadrupole](CMBLean/SmallRanks.lean#L68) and [octupole](CMBLean/SmallRanks.lean#L86) multiply the matching target pairing by
+
+```math
+\begin{aligned}
+S_2&=\frac{2}{7}\tau_2+\frac{16}{49}\tau_4,\\
+S_3&=-\tau_1+\frac{4}{15}\tau_3+\frac{800}{2079}\tau_5 .
+\end{aligned}
+```
+
+Each statement quantifies over every PSTF test of the output rank. The vanishing constant contribution pertains to the angular operator. It gives no cancellation of a redshift contribution.
+
+**4. The first point of Fig. 3.** The [normalisation proof](CMBLean/SmallRanks.lean#L105) uses T01 to convert the three amplitudes separately. With fₙ = βₙτₙ the rank-three output multiplied by β₃ has coefficients −2/5, 4/15 and 40/33. Take each relevant Legendre input amplitude equal to one. Positivity of the norms permits the reciprocal choice in the [sphere comparison](CMBLean/SmallRanks.lean#L125). The Newtonian sum is 46/45. The two shifted CDM terms sum to 134/165. The difference of these sums is 104/495. The [plotted diagonal](CMBLean/SmallRanks.lean#L149) is 4/15. Subtracting the difference from the diagonal gives the inset +28/495. Newtonian less full CDM gives −28/495, in the order of the text after Eq. (74).
+
+**5. Omission check.** Setting the dipole input to zero increases the CDM sum by 2/5. Directly repeating the projection gives +226/495 for the inset. The sign stays positive. This settles the sign issue recorded at v2.4.0. The [polynomial checks](scripts/test-proof-order.py) additionally superpose 27 signed input triples before applying either factor of the shear operator at each output, giving 54 exact comparisons. The [source checks](scripts/test-coverage.py) compare the five rank offsets and all 77 Fig. 3 ordinates. Only the first point is at issue in T29.
+
+**6. Boundary.** T29 neither changes the earlier T16 theorem nor supplies a general three-dimensional convolution, a radial integral bound or a uniform rank limit. The remaining App. B and App. J obligations retain their own hypotheses. The [programme and release policy](VERSION_POLICY.md#9-programme-ii--extension-to-manuscript-v125) separates those obligations from the ten primary claims and from publication.
+
+**7. Verification.** [Run 53173013772](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772) at [5aaec1ba](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5aaec1ba36353f1a6e597a31f36be8c0bf7e1d74) restored 684 files and checked 903 exports among 2,660 compiled project constants. All 895 earlier statements and transitive axiom sets agree. The proof archive has SHA-256 `d08a36ab234a9ed243e8588c63a508f473d507357bcb136b1e012e6a65da1324`. The evidence and documentation checkout has the same Lean inputs and a separate archive digest. [Build and proof inputs](evidence/small-ranks/verification.json) · [Printed types](evidence/small-ranks/exported-types.json) · [Axioms](evidence/small-ranks/axioms.json)
 
 ## Low ranks and the remaining contracts
 

@@ -1,6 +1,6 @@
 # Programme II proof order
 
-**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.9 fixed-rank projection and certification of T28 and C9 · v2.4.0 [contract review](#contract-review-at-v240) · v2.4.1 [low CDM ranks](AUDIT.md#the-cdm-quadrupole-and-octupole).** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
+**Step 5 · v2.0.42 scope accepted · v2.0.44 group register · v2.3.9 fixed-rank projection and certification of T28 and C9 · v2.4.0 [contract review](#contract-review-at-v240) · v2.4.1 [low CDM ranks](AUDIT.md#the-cdm-quadrupole-and-octupole) · v2.4.2 [trace count](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient).** [Comparison](AUDIT.md#step-4-reconciliation) · [Decision record](AUDIT.md#paper-1-editions-and-accepted-proof-order) · [Detailed contracts](CONTRACTS.md#sequential-lean-work-after-reconciliation) · [Next action](NEXT.md#future-situation)
 
 **Paper 1 editions.** Programme I uses **arXiv v4 (manuscript v1.1.6)**. Programme II uses **arXiv v5 (manuscript v1.2.5)**. All manuscript references in the module tables use v5. Reuse names the v4 groups. [Reference convention](VERSION_POLICY.md#paper-1-references)
 
@@ -47,7 +47,7 @@ Read down the tables. Each name abbreviates a planned flat file under CMBLean wi
 
 ## Contract review at v2.4.0
 
-**v2.4.1.** All ten primary claims are certified. [T29](CONTRACTS.md#t29) establishes the first extension below. Of the 40 modules in the work programme, 25 are complete. The seven remaining modules in the aligned calculation and eight in the joint review cover additional statements and their assumptions.
+**v2.4.2.** All ten primary claims are certified. [T29](CONTRACTS.md#t29) is complete. [T30](CONTRACTS.md#t30) is partial, with TracePairs proved and AxisProducts open. Of the 40 planned modules, 26 are complete. Six remain in the aligned calculation and eight in the joint review.
 
 **Review at v2.4.0.** The table records the 16 modules then outstanding, grouped into eleven [contracts](CONTRACTS.md#remaining-programme-ii-contracts). The first five cover the aligned calculation, including the deferred App. B trace count. The other six cover the deferred App. F calculation and the joint review. The original module tables below retain the source order. [Audit](AUDIT.md#low-ranks-and-the-remaining-contracts)
 
@@ -136,7 +136,7 @@ Each observation number below has prefix V5- in the [v1.2.5 reading](evidence/pr
 
 ## Before the first export
 
-Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the frozen 563-name Programme I register with its statements, axiom sets and edition anchors. Validate that subset and independently check the entire active set against the root imports, both print commands, theorem maps, group and claim maps and edition keys. Test deletion, changed type, changed axiom set, an unlisted export and a false edition anchor against a temporary extension. Replay a clean restored build and the compiled dependency check. The [extension test](scripts/test-export-register.py) exercises these checks on a temporary record. The [reference test](scripts/test-proof-order.py) checks group ownership and dependencies for the 25 allocated modules. The other 15 modules remain in the plan without assigned group numbers.
+Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the frozen 563-name Programme I register with its statements, axiom sets and edition anchors. Validate that subset and independently check the entire active set against the root imports, both print commands, theorem maps, group and claim maps and edition keys. Test deletion, changed type, changed axiom set, an unlisted export and a false edition anchor against a temporary extension. Replay a clean restored build and the compiled dependency check. The [extension test](scripts/test-export-register.py) exercises these checks on a temporary record. The [reference test](scripts/test-proof-order.py) checks group ownership and dependencies for the 27 allocated modules, including AxisProducts. The other 13 modules remain in the plan without assigned group numbers.
 
 **v2.1.1.** Both T21 modules passed review. [FiniteVelocity](AUDIT.md#finite-velocity-projection) treats the neighbouring inputs for ℓ ≥ 2. [LowVelocity](AUDIT.md#dipole-and-velocity-square) treats the dipole and the velocity square.
 
@@ -183,3 +183,5 @@ Run the [evidence checks](CONTRACTS.md#proof-and-evidence-checks). Preserve the 
 **v2.4.0.** The [review](#contract-review-at-v240) separates reuse under T16 from low-rank projection and new analytical hypotheses. SmallRanks was the first proposed extension. [Audit](AUDIT.md#low-ranks-and-the-remaining-contracts)
 
 **v2.4.1.** [SmallRanks](CMBLean/SmallRanks.lean) proves the two missing aligned rows against arbitrary PSTF tests. The first Fig. 3 inset value is +28/495. The [App. B trace count](#v21--finite-hierarchy-and-scattering) precedes the App. J axis products. [Audit](AUDIT.md#the-cdm-quadrupole-and-octupole)
+
+**v2.4.2.** [TracePairs](CMBLean/TracePairs.lean) counts unordered placements and both shear terms in App. B. T30 still requires the common-axis products in App. J. [Audit](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient)
