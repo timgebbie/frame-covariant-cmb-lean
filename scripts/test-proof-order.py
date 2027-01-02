@@ -1722,7 +1722,7 @@ def references(readme, audit):
           and "Tabs. II and IV" in v5["T20"][1], "table anchors")
 
     register = read(DATA / "v1.2.5-groups.csv")
-    check([r["group"] for r in register] == [f"T{i}" for i in range(21, 30)], "v5 groups")
+    check([r["group"] for r in register] == [f"T{i}" for i in range(21, 31)], "v5 groups")
     extensions = [r for r in table(extension_block, 4) if r[0].startswith(("T", "[T"))]
     expected = []
     owner = {}
@@ -1832,7 +1832,7 @@ def references(readme, audit):
             check(names == direct and status.startswith("**" + state + "**") and
                   detail[1].lstrip().startswith("**" + state + " · " + direct[:3] + "–" + direct[-3:]),
                   claim + " contract")
-    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 9 newly certified groups, "
+    print(f"PASS: 101 v4 and 116 v5 rows, 21 inherited groups, 9 newly certified groups and one open group, "
           f"{len(owner)} allocated modules and 10 v5 claim links.")
 
 

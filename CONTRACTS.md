@@ -348,6 +348,10 @@ For the continuous scalar Born example the T24 kernel and first moment give the 
 
 **Certified at v2.4.1.** [SmallRanks](CMBLean/SmallRanks.lean) uses the [dipole projection](CMBLean/SmallRanks.lean#L41) and T16 for inputs of rank at least two. Against arbitrary PSTF tests the constant angular derivative vanishes and the dipole enters the octupole with coefficient −1. The [normalised comparison](CMBLean/SmallRanks.lean#L125) uses T01 and the Newtonian T16 row. Repeat the CDM projection with the dipole absent to check the first ordinate. [Statements](evidence/small-ranks/exported-types.json) · [Axioms](evidence/small-ranks/axioms.json) · [Audit](AUDIT.md#the-cdm-quadrupole-and-octupole)
 
+#### T30
+
+**Aligned contractions · OPEN.** Count the surviving labelled pairs in App. B and derive the aligned products in Eqs. (J1)–(J6) with the radial measure and the finite-rank diagonal. Paper 1 v5 (v1.2.5), Eqs. (28), (32)–(33) and (69). The trace calculation requires a three-dimensional rest space, identical mixed contractions and vanishing internal traces. The aligned estimate requires a common unit axis. Distinct axes require an angular convolution.
+
 ### Remaining Programme II contracts
 
 **v2.4.0 · Accepted work programme.** Each item below states what would extend a certified result. The [module and observation table](PROOF-ORDER.md#contract-review-at-v240) gives the proof order, and the [audit](AUDIT.md#low-ranks-and-the-remaining-contracts) derives the low-rank and sampling tests. References here use Paper 1 arXiv v5 (manuscript v1.2.5). C1–C10 retain their existing scope. Allocate each extension its own T number when opened. Use the original T number for a repeated application with all its hypotheses.

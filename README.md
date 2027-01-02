@@ -14,7 +14,7 @@
 
 > Tim Gebbie, **Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy.**
 >
-> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.4.1 · Development** · manuscript v1.2.5
+> [arXiv:astro-ph/9912072v5](https://arxiv.org/abs/astro-ph/9912072v5) · **Lean v2.4.2 · Development** · manuscript v1.2.5
 >
 > Frozen manuscript baseline: [`TG-FrameCovariantCMBR-v1.2.5-arxiv.zip`](https://github.com/timgebbie/frame-covariant-cmb-reproducibility/blob/0a5129ff62fd7fbaf42cd26dc926a1f0c83244e9/source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip).
 
@@ -930,6 +930,7 @@ The [machine-readable theorem map](theorem-map.json) and its [CSV equivalent](th
 | T27 | C9 | Sec. II A, 17, D4, I3–I4 | **CERTIFIED** · [Brightness transport](CONTRACTS.md#t27) |
 | T28 | C2 C9 | I5–I10 | **CERTIFIED** · [Tilt and angular projection](CONTRACTS.md#t28) |
 | T29 | C1 C2 | Fig. 3, 69–70, 72–74 | **CERTIFIED** · [Low CDM ranks](CONTRACTS.md#t29) |
+| T30 | C1 | 28, 32–33, 69, App. B, J1–J2, J5–J6 | **OPEN** · [Aligned contractions](CONTRACTS.md#t30) |
 
 The [remaining work](PROOF-ORDER.md#reading-the-order) includes the signed finite-path calculation, aligned estimates, scalar and tensor restrictions and statistical checks. The [extension contracts](CONTRACTS.md#remaining-programme-ii-contracts) distinguish each new result from the original claim.
 

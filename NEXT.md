@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.4.2 · T30 open.** Seven [TracePairs](CMBLean/TracePairs.lean) declarations await the pinned Lean build. The last accepted checkpoint follows.
+
 **Programme II · Lean v2.4.1 · development.** All ten primary claims C1–C10 are certified within their stated domains. The wider v5 work programme is still open. [SmallRanks](CMBLean/SmallRanks.lean) completes [T29](CONTRACTS.md#t29) for Paper 1 arXiv v5 (manuscript v1.2.5), Sec. VI, Fig. 3 and Eqs. (69)–(70), (72)–(74). The inset is +28/495 at rank three. Dropping the dipole gives +226/495. [Audit](AUDIT.md#the-cdm-quadrupole-and-octupole). The 903 declarations comprise 563 released and 340 Programme II results. C1–C8 and T00–T20 retain their original scope. No claim was reopened.
 
 **Proof checkpoint.** [Run 53173013772](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53173013772) at [5aaec1ba](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/5aaec1ba36353f1a6e597a31f36be8c0bf7e1d74) restored 684 files and checked all 903 declarations. [Build record](evidence/small-ranks/verification.json) · [Printed types](evidence/small-ranks/exported-types.json) · [Axioms](evidence/small-ranks/axioms.json). Use the separate build of the exact documentation and evidence checkout for its archive digest.

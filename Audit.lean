@@ -2607,3 +2607,24 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.small_cdm_figure
 #print axioms CMBLean.small_cdm_figure
+
+#print CMBLean.trace_pair_card
+#print axioms CMBLean.trace_pair_card
+
+#print CMBLean.trace_pair_internal
+#print axioms CMBLean.trace_pair_internal
+
+#print CMBLean.trace_pair_metric
+#print axioms CMBLean.trace_pair_metric
+
+#print CMBLean.trace_pair_tensor
+#print axioms CMBLean.trace_pair_tensor
+
+#print CMBLean.trace_pair_shear_first
+#print axioms CMBLean.trace_pair_shear_first
+
+#print CMBLean.trace_pair_shear_second
+#print axioms CMBLean.trace_pair_shear_second
+
+#print CMBLean.trace_pair_shear_weight
+#print axioms CMBLean.trace_pair_shear_weight

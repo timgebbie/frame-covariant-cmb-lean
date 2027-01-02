@@ -339,3 +339,10 @@ CMBLean.small_cdm_octupole,T29,C1
 CMBLean.small_cdm_beta,T29,C1
 CMBLean.small_cdm_inset,T29,C1
 CMBLean.small_cdm_figure,T29,C1
+CMBLean.trace_pair_card,T30,C1
+CMBLean.trace_pair_internal,T30,C1
+CMBLean.trace_pair_metric,T30,C1
+CMBLean.trace_pair_tensor,T30,C1
+CMBLean.trace_pair_shear_first,T30,C1
+CMBLean.trace_pair_shear_second,T30,C1
+CMBLean.trace_pair_shear_weight,T30,C1
