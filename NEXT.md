@@ -2,6 +2,8 @@
 
 ## Current situation
 
+**v2.4.3 · T30 partial.** Eleven [AxisProducts](CMBLean/AxisProducts.lean) declarations await the pinned Lean build. The last accepted checkpoint follows.
+
 **Programme II · Lean v2.4.2 · development.** All ten primary claims C1–C10 are certified under their stated hypotheses. T00–T29 retain their certified statements. [T30](CONTRACTS.md#t30) is PARTIAL. [TracePairs](CMBLean/TracePairs.lean) proves the count in App. B of Paper 1 arXiv v5 (manuscript v1.2.5) and recovers the mixed shear coefficient in Eq. (28). AxisProducts remains open. [Audit](AUDIT.md#labelled-traces-and-the-mixed-shear-coefficient). The 910 declarations comprise 563 Programme I and 347 Programme II results. The wider v5 programme has completed 26 of 40 modules.
 
 **Proof checkpoint.** [Run 53250119005](https://github.com/timgebbie/frame-covariant-cmb-lean/actions/runs/53250119005) at [62db8bb9](https://github.com/timgebbie/frame-covariant-cmb-lean/tree/62db8bb94c6aad610cea78c60bd2a7e1350897f6) restored 688 files and checked all 910 declarations. [Build record](evidence/trace-pairs/verification.json) · [Printed types](evidence/trace-pairs/exported-types.json) · [Axioms](evidence/trace-pairs/axioms.json). Use the build of the exact evidence and documentation checkout for its archive digest.

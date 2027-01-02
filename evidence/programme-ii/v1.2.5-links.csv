@@ -346,3 +346,14 @@ CMBLean.trace_pair_tensor,T30,C1
 CMBLean.trace_pair_shear_first,T30,C1
 CMBLean.trace_pair_shear_second,T30,C1
 CMBLean.trace_pair_shear_weight,T30,C1
+CMBLean.axis_product_shift,T30,C1
+CMBLean.axis_product_perpendicular,T30,C1
+CMBLean.axis_product_accel_up,T30,C1
+CMBLean.axis_product_accel_down,T30,C1
+CMBLean.axis_product_shear_up,T30,C1
+CMBLean.axis_product_shear_down,T30,C1
+CMBLean.axis_product_factorise,T30,C1
+CMBLean.axis_product_mixed,T30,C1
+CMBLean.axis_product_newtonian,T30,C1
+CMBLean.axis_product_cdm,T30,C1
+CMBLean.axis_product_limits,T30,C1

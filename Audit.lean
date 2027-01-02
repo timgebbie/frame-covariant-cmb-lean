@@ -2628,3 +2628,36 @@ set_option pp.deepTerms.threshold 120 in
 
 #print CMBLean.trace_pair_shear_weight
 #print axioms CMBLean.trace_pair_shear_weight
+
+#print CMBLean.axis_product_shift
+#print axioms CMBLean.axis_product_shift
+
+#print CMBLean.axis_product_perpendicular
+#print axioms CMBLean.axis_product_perpendicular
+
+#print CMBLean.axis_product_accel_up
+#print axioms CMBLean.axis_product_accel_up
+
+#print CMBLean.axis_product_accel_down
+#print axioms CMBLean.axis_product_accel_down
+
+#print CMBLean.axis_product_shear_up
+#print axioms CMBLean.axis_product_shear_up
+
+#print CMBLean.axis_product_shear_down
+#print axioms CMBLean.axis_product_shear_down
+
+#print CMBLean.axis_product_factorise
+#print axioms CMBLean.axis_product_factorise
+
+#print CMBLean.axis_product_mixed
+#print axioms CMBLean.axis_product_mixed
+
+#print CMBLean.axis_product_newtonian
+#print axioms CMBLean.axis_product_newtonian
+
+#print CMBLean.axis_product_cdm
+#print axioms CMBLean.axis_product_cdm
+
+#print CMBLean.axis_product_limits
+#print axioms CMBLean.axis_product_limits
